@@ -2478,6 +2478,22 @@
     },
     "awards": {
       "title": "Awards",
+      "metrics": {
+        "title": "Metrics",
+        "summary": "Summary",
+        "totalVotes": "Total votes",
+        "uniqueVoters": "Unique voters",
+        "exboUsers": "EXBO users",
+        "turnout": "Turnout",
+        "excludedVotes": "Excluded votes",
+        "excluded": "excluded",
+        "timeline": "Vote dynamics",
+        "byHour": "By hour",
+        "byDay": "By day",
+        "votes": "votes",
+        "loading": "Loading...",
+        "noData": "No data"
+      },
       "campaigns": "Campaigns",
       "campaignContext": "Campaign context",
       "campaignTitle": "Campaign title",
@@ -4946,6 +4962,7 @@
   },
   "awards": {
     "alreadyVoted": "You have already voted in this category",
+    "backToCategories": "Back to nominations",
     "authRequired": "Sign in to vote",
     "categories": "Categories",
     "categoriesCount": "categories",

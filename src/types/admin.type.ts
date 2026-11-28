@@ -916,6 +916,40 @@ export interface AdminAwardCampaignList {
 	items: AdminAwardCampaign[]
 }
 
+export interface AdminAwardMetricNominee {
+	id: string
+	name: string
+	avatar_url: string | null
+	votes_count: number
+	excluded_count: number
+	share: number
+}
+
+export interface AdminAwardMetricCategory {
+	id: string
+	slug: string
+	kind: AwardCategoryKind
+	title_i18n: LocalizedText
+	votes_count: number
+	excluded_count: number
+	nominees_count: number
+	nominees: AdminAwardMetricNominee[]
+}
+
+export interface AdminAwardMetrics {
+	total: number
+	excluded: number
+	unique_voters: number
+	exbo_voters: number
+	exbo_users: number
+	turnout: number
+	timeline: {
+		granularity: 'hour' | 'day'
+		buckets: { at: string; votes: number }[]
+	}
+	categories: AdminAwardMetricCategory[]
+}
+
 export interface AdminAwardVoteParams {
 	cursor?: string
 	take?: number

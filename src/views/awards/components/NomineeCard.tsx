@@ -4,8 +4,6 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
-import { CLink } from '@/components/ui/Link'
-import { cn } from '@/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { AwardNominee } from '@/types/awards.type'
 
@@ -23,72 +21,50 @@ export function NomineeCard({
 	disabled = false,
 }: NomineeCardProps) {
 	const t = useTranslations('awards')
-	const socialLinks = Array.isArray(candidate.social_links)
-		? candidate.social_links
-		: []
 	const avatar = resolveImageUrl(candidate.avatar_url)
 
 	return (
-		<article
-			className={cn(
-				'bg-card ring-primary/20 relative flex h-full flex-col items-center gap-4 rounded-2xl p-5 text-center shadow-lg ring-2 transition-all duration-300',
-				selected && 'bg-primary/10 ring-primary'
-			)}
-		>
-			{avatar ? (
-				<div className="bg-muted ring-primary/30 relative size-28 overflow-hidden rounded-full ring-4">
+		<article className="group flex h-full flex-col gap-2">
+			<div className="bg-muted relative aspect-square overflow-hidden rounded-lg transition-transform duration-300 group-hover:scale-[1.02]">
+				{avatar ? (
 					<Image
 						alt={candidate.name}
 						className="object-cover"
 						fill
-						sizes="112px"
+						sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
 						src={avatar}
 					/>
-				</div>
-			) : (
-				<div className="bg-primary/20 text-primary ring-primary/30 flex size-28 items-center justify-center rounded-full text-4xl font-semibold ring-4">
-					{candidate.name.slice(0, 1).toUpperCase()}
-				</div>
-			)}
-
-			<div className="flex flex-col gap-1">
-				<h3 className="text-lg font-semibold tracking-tight">
-					{candidate.name}
-				</h3>
-				<p className="text-muted-foreground text-sm">
-					{candidate.description}
-				</p>
+				) : (
+					<div className="from-primary/25 via-card to-primary/10 flex h-full items-center justify-center bg-linear-to-br">
+						<Icon
+							className="text-primary/70 text-4xl"
+							icon="lucide:sparkles"
+						/>
+					</div>
+				)}
 			</div>
 
-			<div className="mt-auto flex w-full flex-col gap-2 pt-2">
-				{socialLinks.map((link) => (
-					<CLink
-						className="w-full justify-center gap-2"
-						externalIcon={false}
-						href={link.url}
-						key={`${link.label}-${link.url}`}
-						size="sm"
-						variant="outline"
-					>
-						<Icon className="text-base" icon="lucide:link" />
-						{link.label}
-					</CLink>
-				))}
-				<Button
-					aria-pressed={selected}
-					className="w-full gap-2"
-					disabled={disabled}
-					onClick={onVote}
-					size="sm"
-					variant={selected ? 'primary' : 'bordered'}
-				>
-					<Icon
-						className="text-base"
-						icon={selected ? 'lucide:check' : 'lucide:vote'}
-					/>
-					{selected ? t('alreadyVoted') : t('vote')}
-				</Button>
-			</div>
+			<h3 className="line-clamp-2 min-h-10 text-center text-sm font-semibold tracking-tight sm:text-base">
+				{candidate.name}
+			</h3>
+
+			<Button
+				aria-pressed={selected}
+				className="mt-auto h-8 w-full gap-1.5 text-xs sm:text-sm"
+				disabled={disabled}
+				onClick={onVote}
+				size="sm"
+				variant={selected ? 'primary' : 'secondary'}
+			>
+				{selected ? (
+					<>
+						<Icon className="text-xs" icon="lucide:check" />
+						{t('alreadyVoted')}
+					</>
+				) : (
+					t('vote')
+				)}
+			</Button>
 		</article>
 	)
 }

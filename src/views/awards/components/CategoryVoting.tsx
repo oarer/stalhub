@@ -38,7 +38,7 @@ export function CategoryVoting({
 	results: AwardResults | undefined
 	resultsPending: boolean
 	resultsError: boolean
-	panelRef: Ref<HTMLDivElement>
+	panelRef?: Ref<HTMLDivElement>
 	onVote: (nominee: AwardNominee) => void
 	onPlayerVote: (playerName: string) => void
 	onNominate: () => void
@@ -57,7 +57,7 @@ export function CategoryVoting({
 	return (
 		<motion.div
 			animate={{ opacity: 1, y: 0 }}
-			className="bg-card/60 ring-primary/30 relative flex w-full scroll-mt-28 flex-col gap-6 rounded-3xl p-5 shadow-2xl ring-2 backdrop-blur-md sm:p-7"
+			className="relative flex w-full scroll-mt-28 flex-col gap-4"
 			initial={{ opacity: 0, y: 16 }}
 			key={category.id}
 			ref={panelRef}

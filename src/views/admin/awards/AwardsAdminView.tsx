@@ -10,6 +10,7 @@ import { effectiveAwardStatus } from '@/lib/awardStatus'
 import { adminAwardsQueries } from '@/queries/admin/awards.queries'
 import CampaignsTab from './CampaignsTab'
 import CategoriesTab from './CategoriesTab'
+import MetricsTab from './MetricsTab'
 import NomineesTab from './NomineesTab'
 import ResultsTab from './ResultsTab'
 import VotesTab from './VotesTab'
@@ -87,6 +88,9 @@ export default function AwardsAdminView() {
 					<Tabs.Trigger value="votes">
 						{t('admin.awards.votes')}
 					</Tabs.Trigger>
+					<Tabs.Trigger value="metrics">
+						{t('admin.awards.metrics.title')}
+					</Tabs.Trigger>
 					<Tabs.Trigger value="results">
 						{t('admin.awards.results')}
 					</Tabs.Trigger>
@@ -106,6 +110,9 @@ export default function AwardsAdminView() {
 				</Tabs.Content>
 				<Tabs.Content value="votes">
 					<VotesTab campaign={campaign} />
+				</Tabs.Content>
+				<Tabs.Content value="metrics">
+					<MetricsTab campaign={campaign} />
 				</Tabs.Content>
 				<Tabs.Content value="results">
 					<ResultsTab campaign={campaign} />

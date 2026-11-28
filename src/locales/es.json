@@ -2446,6 +2446,22 @@
     },
     "awards": {
       "title": "Premios",
+      "metrics": {
+        "title": "Métricas",
+        "summary": "Resumen",
+        "totalVotes": "Votos totales",
+        "uniqueVoters": "Votantes únicos",
+        "exboUsers": "Usuarios EXBO",
+        "turnout": "Participación",
+        "excludedVotes": "Votos excluidos",
+        "excluded": "excluidos",
+        "timeline": "Dinámica de votos",
+        "byHour": "Por hora",
+        "byDay": "Por día",
+        "votes": "votos",
+        "loading": "Cargando...",
+        "noData": "Sin datos"
+      },
       "campaigns": "Campañas",
       "campaignContext": "Contexto de campaña",
       "campaignTitle": "Título de campaña",
@@ -4875,6 +4891,7 @@
   },
   "awards": {
     "alreadyVoted": "Ya has votado en esta categoría",
+    "backToCategories": "Volver a nominaciones",
     "authRequired": "Inicia sesión para votar",
     "categories": "Categorías",
     "categoriesCount": "categorías",

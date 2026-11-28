@@ -2,6 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
+import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useRef, useState } from 'react'
 import { Button } from '@/components/ui/Button'
@@ -38,6 +39,9 @@ export default function AwardsView({
 		isError,
 	} = useQuery(awardsQueries.current(userId))
 	const [active, setActive] = useState(initialCategorySlug ?? '')
+	const [categoryOpen, setCategoryOpen] = useState(
+		Boolean(initialCategorySlug)
+	)
 	const [confirm, setConfirm] = useState<AwardNominee | null>(null)
 	const [playerConfirm, setPlayerConfirm] = useState<string | null>(null)
 	const [nextCategory, setNextCategory] = useState<AwardCategory | null>(null)
@@ -65,12 +69,13 @@ export default function AwardsView({
 
 	const openCategory = useCallback((slug: string) => {
 		setActive(slug)
+		setCategoryOpen(true)
 		window.setTimeout(() => {
 			votingRef.current?.scrollIntoView({
 				behavior: 'smooth',
 				block: 'start',
 			})
-		}, 80)
+		}, 300)
 	}, [])
 
 	const voteError = (e: unknown) => {
@@ -217,32 +222,70 @@ export default function AwardsView({
 				)}
 			</div>
 
-			<AwardsCategories
-				activeSlug={categoryFallback.slug}
-				categories={campaign.categories}
-				onActiveChange={setActive}
-				onSelect={openCategory}
-				published={published}
-				results={results.data}
-				resultsError={results.isError}
-				resultsPending={results.isPending}
-			/>
-
-			<CategoryVoting
-				campaignCanVote={campaign.can_vote}
-				category={categoryFallback}
-				onNominate={() => setNominate(true)}
-				onPlayerVote={setPlayerConfirm}
-				onShare={() => setPngOpen(true)}
-				onVote={setConfirm}
-				panelRef={votingRef}
-				published={published}
-				reason={reason}
-				results={results.data}
-				resultsError={results.isError}
-				resultsPending={results.isPending}
-				status={status}
-			/>
+			<AnimatePresence initial={false} mode="wait">
+				{categoryOpen ? (
+					<motion.div
+						animate={{ opacity: 1, y: 0 }}
+						className="flex flex-col gap-3"
+						exit={{ opacity: 0, y: -8 }}
+						initial={{ opacity: 0, y: 12 }}
+						key={`panel-${categoryFallback.id}`}
+						transition={{
+							duration: 0.26,
+							ease: [0.22, 1, 0.36, 1],
+						}}
+					>
+						<div className="flex items-center">
+							<Button
+								className="gap-1.5"
+								onClick={() => setCategoryOpen(false)}
+								size="sm"
+								variant="secondary"
+							>
+								<Icon icon="lucide:arrow-left" />
+								{t('awards.backToCategories')}
+							</Button>
+						</div>
+						<CategoryVoting
+							campaignCanVote={campaign.can_vote}
+							category={categoryFallback}
+							onNominate={() => setNominate(true)}
+							onPlayerVote={setPlayerConfirm}
+							onShare={() => setPngOpen(true)}
+							onVote={setConfirm}
+							panelRef={votingRef}
+							published={published}
+							reason={reason}
+							results={results.data}
+							resultsError={results.isError}
+							resultsPending={results.isPending}
+							status={status}
+						/>
+					</motion.div>
+				) : (
+					<motion.div
+						animate={{ opacity: 1, y: 0 }}
+						exit={{ opacity: 0, y: -8 }}
+						initial={{ opacity: 0, y: 12 }}
+						key="categories"
+						transition={{
+							duration: 0.26,
+							ease: [0.22, 1, 0.36, 1],
+						}}
+					>
+						<AwardsCategories
+							activeSlug={categoryFallback.slug}
+							categories={campaign.categories}
+							onActiveChange={openCategory}
+							onSelect={openCategory}
+							published={published}
+							results={results.data}
+							resultsError={results.isError}
+							resultsPending={results.isPending}
+						/>
+					</motion.div>
+				)}
+			</AnimatePresence>
 
 			<AwardPngDialog
 				campaign={campaign}

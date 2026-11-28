@@ -2483,6 +2483,22 @@
     },
     "awards": {
       "title": "Награды",
+      "metrics": {
+        "title": "Метрики",
+        "summary": "Сводка",
+        "totalVotes": "Всего голосов",
+        "uniqueVoters": "Уникальных голосующих",
+        "exboUsers": "EXBO-пользователей",
+        "turnout": "Явка",
+        "excludedVotes": "Исключено голосов",
+        "excluded": "исключено",
+        "timeline": "Динамика голосов",
+        "byHour": "По часам",
+        "byDay": "По дням",
+        "votes": "голосов",
+        "loading": "Загрузка...",
+        "noData": "Нет данных"
+      },
       "campaigns": "Кампании",
       "campaignContext": "Контекст кампании",
       "campaignTitle": "Название кампании",
@@ -4947,6 +4963,7 @@
   },
   "awards": {
     "alreadyVoted": "Вы уже проголосовали",
+    "backToCategories": "К номинациям",
     "authRequired": "Войдите, чтобы голосовать",
     "categories": "Категории",
     "ended": "Голосование завершено",

@@ -28,23 +28,23 @@ export function UpdateCard({
 	return (
 		<article
 			className={cn(
-				'bg-card ring-primary/20 grid overflow-hidden rounded-2xl shadow-lg ring-2 transition-all duration-300 md:grid-cols-[minmax(0,280px)_1fr]',
+				'bg-card ring-primary/20 grid overflow-hidden rounded-2xl shadow-lg ring-2 transition-all duration-300 md:grid-cols-[minmax(0,220px)_1fr]',
 				selected && 'bg-primary/10 ring-primary'
 			)}
 		>
-			<div className="bg-muted relative aspect-16/10 overflow-hidden md:aspect-auto md:min-h-56">
+			<div className="bg-muted relative aspect-16/10 overflow-hidden md:aspect-auto md:min-h-44">
 				{avatar ? (
 					<Image
 						alt={candidate.name}
 						className="object-cover"
 						fill
-						sizes="(max-width: 768px) 100vw, 280px"
+						sizes="(max-width: 768px) 100vw, 220px"
 						src={avatar}
 					/>
 				) : (
-					<div className="bg-primary/10 flex h-full min-h-56 items-center justify-center">
+					<div className="bg-primary/10 flex h-full min-h-44 items-center justify-center">
 						<Icon
-							className="text-primary text-5xl"
+							className="text-primary text-4xl"
 							icon="lucide:package-open"
 						/>
 					</div>
@@ -59,7 +59,7 @@ export function UpdateCard({
 				</span>
 			</div>
 
-			<div className="flex flex-col gap-3 p-5">
+			<div className="flex flex-col gap-2 p-4">
 				<div className="flex flex-wrap items-center gap-2">
 					{candidate.date && (
 						<span className="text-muted-foreground inline-flex items-center gap-1 text-xs font-medium">
@@ -75,39 +75,36 @@ export function UpdateCard({
 					)}
 				</div>
 
-				<h3 className="text-xl font-semibold tracking-tight">
+				<h3 className="text-lg font-semibold tracking-tight">
 					{candidate.name}
 				</h3>
-				<p className="text-muted-foreground max-w-2xl text-sm">
+				<p className="text-muted-foreground line-clamp-3 max-w-2xl text-xs">
 					{candidate.description}
 				</p>
 
 				<div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
 					{candidate.patch_url && (
 						<CLink
-							className="gap-2"
+							className="h-8 gap-1.5 text-xs"
 							externalIcon={false}
 							href={candidate.patch_url}
 							size="sm"
 							variant="outline"
 						>
-							<Icon
-								className="text-base"
-								icon="lucide:file-text"
-							/>
+							<Icon className="text-sm" icon="lucide:file-text" />
 							Патчноут
 						</CLink>
 					)}
 					<Button
 						aria-pressed={selected}
-						className="gap-2"
+						className="h-8 gap-1.5 text-xs"
 						disabled={disabled}
 						onClick={onVote}
 						size="sm"
 						variant={selected ? 'primary' : 'bordered'}
 					>
 						<Icon
-							className="text-base"
+							className="text-sm"
 							icon={selected ? 'lucide:check' : 'lucide:vote'}
 						/>
 						{selected ? t('alreadyVoted') : t('vote')}

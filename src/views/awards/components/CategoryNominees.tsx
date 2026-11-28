@@ -50,8 +50,8 @@ export function CategoryNominees({
 		<motion.div
 			className={
 				category.kind === 'updates'
-					? 'grid gap-4'
-					: 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3'
+					? 'grid gap-3'
+					: 'grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5'
 			}
 			initial="hidden"
 			variants={gridVariants}

@@ -2446,6 +2446,22 @@
     },
     "awards": {
       "title": "어워드",
+      "metrics": {
+        "title": "지표",
+        "summary": "요약",
+        "totalVotes": "총 투표수",
+        "uniqueVoters": "고유 투표자",
+        "exboUsers": "EXBO 사용자",
+        "turnout": "투표율",
+        "excludedVotes": "제외된 투표",
+        "excluded": "제외",
+        "timeline": "투표 추이",
+        "byHour": "시간별",
+        "byDay": "일별",
+        "votes": "표",
+        "loading": "불러오는 중...",
+        "noData": "데이터 없음"
+      },
       "campaigns": "캠페인",
       "campaignContext": "캠페인 컨텍스트",
       "campaignTitle": "캠페인 제목",
@@ -4875,6 +4891,7 @@
   },
   "awards": {
     "alreadyVoted": "이 카테고리에서 이미 투표했습니다",
+    "backToCategories": "후보 목록으로",
     "authRequired": "투표하려면 로그인하세요",
     "categories": "카테고리",
     "categoriesCount": "카테고리",

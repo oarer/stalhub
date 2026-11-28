@@ -29,7 +29,7 @@ export function AwardClanCard({
 	return (
 		<motion.article
 			className={cn(
-				'flex h-full flex-col gap-3 rounded-xl border p-4',
+				'flex h-full flex-col gap-2 rounded-xl border p-3 text-sm',
 				selected
 					? 'border-primary bg-primary/10'
 					: 'border-border bg-card'
@@ -42,20 +42,21 @@ export function AwardClanCard({
 				</span>
 			</p>
 			{typeof nominee.clan_member_count === 'number' && (
-				<div className="text-muted-foreground flex items-center gap-1 text-sm">
+				<div className="text-muted-foreground flex items-center gap-1 text-xs">
 					<Icon icon="lucide:users" />
 					<span>{nominee.clan_member_count}</span>
 				</div>
 			)}
 			{nominee.description && (
-				<p className="text-muted-foreground text-sm">
+				<p className="text-muted-foreground line-clamp-2 text-xs">
 					{nominee.description}
 				</p>
 			)}
 			<Button
-				className="w-full gap-2"
+				className="mt-auto h-8 w-full gap-1.5 text-xs sm:text-sm"
 				disabled={disabled}
 				onClick={() => onVote(nominee)}
+				size="sm"
 				variant={selected ? 'secondary' : 'primary'}
 			>
 				<Icon icon={selected ? 'lucide:check' : 'lucide:vote'} />

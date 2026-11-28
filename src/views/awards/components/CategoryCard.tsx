@@ -42,21 +42,29 @@ export function CategoryCard({
 	return (
 		<motion.article
 			animate={{ opacity: 1 }}
-			className={cn('flex cursor-pointer flex-col gap-2.5', className)}
+			className={cn(
+				'group flex cursor-pointer flex-col gap-2',
+				className
+			)}
 			initial={{ opacity: 0 }}
 			onClick={onCardClick}
 			transition={{ duration: 0.35 }}
 		>
-			<div className="bg-muted relative aspect-square overflow-hidden rounded-xl transition-shadow duration-300">
+			<div
+				className={cn(
+					'bg-muted relative overflow-hidden rounded-lg transition-transform duration-300 group-hover:scale-[1.02]',
+					compact ? 'aspect-[4/3]' : 'aspect-square'
+				)}
+			>
 				{image ? (
 					<Image
 						alt={category.title}
-						className="object-cover transition-transform duration-700"
+						className="object-cover"
 						fill
 						sizes={
 							compact
-								? '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw'
-								: '(max-width: 768px) 100vw, 33vw'
+								? '(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw'
+								: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw'
 						}
 						src={image}
 					/>
@@ -65,7 +73,7 @@ export function CategoryCard({
 						<Icon
 							className={cn(
 								'text-primary/70',
-								compact ? 'text-4xl' : 'text-5xl'
+								compact ? 'text-3xl' : 'text-4xl'
 							)}
 							icon={kindIcon[category.kind]}
 						/>
@@ -75,7 +83,8 @@ export function CategoryCard({
 
 			<h3
 				className={cn(
-					'line-clamp-2 text-center text-lg font-semibold tracking-tight sm:text-xl'
+					'line-clamp-2 text-center font-semibold tracking-tight',
+					compact ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'
 				)}
 			>
 				{category.title}
@@ -83,7 +92,10 @@ export function CategoryCard({
 
 			<Button
 				aria-pressed={active}
-				className="w-full gap-2"
+				className={cn(
+					'w-full gap-1.5 font-medium',
+					compact ? 'h-7 text-xs' : 'h-8 text-xs sm:text-sm'
+				)}
 				onClick={(event) => {
 					event.stopPropagation()
 					onVote()
@@ -93,7 +105,7 @@ export function CategoryCard({
 			>
 				{active ? (
 					<>
-						<Icon className="text-sm" icon="lucide:check" />
+						<Icon className="text-xs" icon="lucide:check" />
 						{t('selected')}
 					</>
 				) : (

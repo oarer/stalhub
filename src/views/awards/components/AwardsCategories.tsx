@@ -27,24 +27,26 @@ export function AwardsCategories({
 	resultsError: boolean
 }) {
 	const t = useTranslations()
-	const featured = categories.slice(0, 3)
-	const rest = categories.slice(3)
+	const featured = categories.slice(0, 4)
+	const rest = categories.slice(4)
 
 	return (
 		<div className="flex w-full flex-col gap-5">
-			<div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-				<p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase">
-					{published
-						? t('awards.results.title')
-						: t('awards.categories')}
-				</p>
-				<h2
-					className={`${mtsExtended.className} mt-1 text-2xl font-semibold tracking-tight sm:text-3xl`}
-				>
-					{published
-						? t('awards.results.categoriesTitle')
-						: t('awards.chooseCategory')}
-				</h2>
+			<div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+				<div className="flex flex-col gap-1">
+					<p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase">
+						{published
+							? t('awards.results.title')
+							: t('awards.categories')}
+					</p>
+					<h2
+						className={`${mtsExtended.className} mt-1 text-2xl font-semibold tracking-tight sm:text-3xl`}
+					>
+						{published
+							? t('awards.results.categoriesTitle')
+							: t('awards.chooseCategory')}
+					</h2>
+				</div>
 			</div>
 
 			{published ? (
@@ -69,7 +71,7 @@ export function AwardsCategories({
 				) : null
 			) : (
 				<>
-					<div className="grid gap-4 md:grid-cols-3">
+					<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
 						{featured.map((category) => (
 							<CategoryCard
 								active={category.slug === activeSlug}
@@ -87,12 +89,12 @@ export function AwardsCategories({
 							<p className="text-muted-foreground mb-6 text-center text-xs font-semibold tracking-[0.2em] uppercase">
 								{t('awards.otherCategories')}
 							</p>
-							<div className="flex w-full flex-wrap gap-x-4 gap-y-6 sm:gap-x-5">
+							<div className="flex w-full flex-wrap gap-x-3 gap-y-5 sm:gap-x-4">
 								{rest.map((category) => (
 									<CategoryCard
 										active={category.slug === activeSlug}
 										category={category}
-										className="min-w-0 grow basis-[calc(50%_-_0.5rem)] sm:basis-[calc(33.333%_-_0.833rem)] lg:basis-[calc(25%_-_0.9375rem)]"
+										className="min-w-0 grow basis-[calc(50%-0.375rem)] sm:basis-[calc(25%-0.5625rem)] lg:basis-[calc(16.666%-0.625rem)]"
 										key={category.id}
 										onCardClick={() =>
 											onActiveChange(category.slug)

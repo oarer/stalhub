@@ -45,6 +45,8 @@ export const adminAwardsQueries = {
 		queryOptions({
 			queryKey: [...key, id, 'stats'],
 			queryFn: () => api.stats(id),
+			refetchInterval: 15000,
+			refetchIntervalInBackground: false,
 		}),
 	results: (id: string) =>
 		queryOptions({

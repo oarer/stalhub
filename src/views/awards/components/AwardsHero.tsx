@@ -36,7 +36,7 @@ export function AwardsHero({
 
 			<GradientText
 				animationSpeed={4}
-				className={`${mtsExtended.className} text-4xl font-bold tracking-tight sm:text-6xl`}
+				className={`${mtsExtended.className} text-4xl leading-10 font-bold tracking-tight sm:text-6xl`}
 				colors={['var(--primary)', '#ffff']}
 				yoyo={false}
 			>
@@ -48,7 +48,7 @@ export function AwardsHero({
 			</GradientText>
 
 			{!published && (
-				<p className="text-muted-foreground max-w-2xl text-sm font-medium text-balance sm:text-base">
+				<p className="text-muted-foreground max-w-2xl text-sm font-medium text-balance sm:text-lg">
 					{t('awards.heroTagline')}
 				</p>
 			)}

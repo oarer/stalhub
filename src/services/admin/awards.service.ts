@@ -5,6 +5,7 @@ import type {
 	AdminAwardCategory,
 	AdminAwardCategoryInput,
 	AdminAwardCreateCampaignInput,
+	AdminAwardMetrics,
 	AdminAwardNominee,
 	AdminAwardNomineeInput,
 	AdminAwardPage,
@@ -199,7 +200,7 @@ class AdminAwardsService {
 		return data
 	}
 
-	async stats(campaignId: string) {
+	async stats(campaignId: string): Promise<AdminAwardMetrics> {
 		const { data } = await apiClient.get(
 			`/api/v1/admin/awards/${campaignId}/stats`
 		)
