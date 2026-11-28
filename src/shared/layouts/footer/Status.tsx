@@ -4,7 +4,6 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef } from 'react'
 import { mtsWide } from '@/app/fonts'
-import { toast } from '@/components/ui/Toast'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { statusQueries } from '@/queries/status/status.queries'
 import type { Service } from '@/types/status.type'
@@ -36,34 +35,9 @@ export const StatusWidget = () => {
 	}
 
 	useEffect(() => {
-		if (isError) {
-			toast.error(t('status_widget.services_down'))
-			return
-		}
-
-		const newProblems = currentProblems.filter(
-			(name) => !prevProblemsRef.current.includes(name)
-		)
-
-		if (newProblems.length > 0) {
-			toast.error(
-				`${t('status_widget.services_down')} ${newProblems.join(', ')}`
-			)
-		}
-
-		const recovered = prevProblemsRef.current.filter(
-			(name) => !currentProblems.includes(name)
-		)
-
-		if (recovered.length > 0) {
-			toast.success(
-				`${t('status_widget.services_up')} ${recovered.join(', ')}`
-			)
-		}
-
 		prevProblemsRef.current = currentProblems
 		lastGoodProblemsRef.current = currentProblems
-	}, [currentProblems, isError, t])
+	}, [currentProblems])
 
 	return (
 		<div className="flex items-center gap-2 py-0.5">

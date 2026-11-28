@@ -44,13 +44,13 @@ export function NomineeCard({
 				)}
 			</div>
 
-			<h3 className="line-clamp-2 min-h-10 text-center text-sm font-semibold tracking-tight sm:text-base">
+			<h3 className="line-clamp-2 text-center text-sm font-semibold tracking-tight sm:text-base">
 				{candidate.name}
 			</h3>
 
 			<Button
 				aria-pressed={selected}
-				className="mt-auto h-8 w-full gap-1.5 text-xs sm:text-sm"
+				className="mt-auto w-full gap-1.5 py-1.5 text-xs sm:text-sm"
 				disabled={disabled}
 				onClick={onVote}
 				size="sm"

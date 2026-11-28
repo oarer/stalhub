@@ -22,7 +22,7 @@ import Hound from '@/shared/layouts/Hound'
 import MiniAppChrome from '@/shared/layouts/miniapp/MiniAppChrome'
 import ThemeApplier from '@/shared/layouts/nav/components/theme/ThemeApplier'
 import Nav from '@/shared/layouts/nav/Nav'
-/* import PageTransitionEffect from '@/shared/transitionEffects/PageTransitionEffect' */
+import PageTransitionEffect from '@/shared/transitionEffects/PageTransitionEffect'
 
 export const generateMetadata = async () => {
 	const headersList = await headers()
@@ -84,7 +84,9 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
 											footer={<Footer />}
 											nav={<Nav />}
 										>
-											{children}
+											<PageTransitionEffect>
+												{children}
+											</PageTransitionEffect>
 										</MiniAppChrome>
 									)}
 								</MiniAppProvider>

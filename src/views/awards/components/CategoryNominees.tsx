@@ -51,7 +51,7 @@ export function CategoryNominees({
 			className={
 				category.kind === 'updates'
 					? 'grid gap-3'
-					: 'grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5'
+					: 'grid gap-x-4 gap-y-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5'
 			}
 			initial="hidden"
 			variants={gridVariants}
