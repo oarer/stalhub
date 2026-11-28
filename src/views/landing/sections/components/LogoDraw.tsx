@@ -62,7 +62,6 @@ const GEAR_WHISKERS: Whisker[] = GEAR_SEGMENTS.map(parseFirstHandle).filter(
 const segmentVariants: Variants = {
 	hidden: { pathLength: 0, opacity: 0 },
 	visible: (order: number) => ({
-		animationName: 'visible',
 		pathLength: 1.02,
 		opacity: 1,
 		transition: {
@@ -76,7 +75,6 @@ const segmentVariants: Variants = {
 		},
 	}),
 	exit: {
-		animationName: 'exit',
 		pathLength: 1.02,
 		opacity: 1,
 		transition: {
@@ -88,7 +86,6 @@ const segmentVariants: Variants = {
 const dotVariants: Variants = {
 	hidden: { pathLength: 0, opacity: 0 },
 	visible: (order: number) => ({
-		animationName: 'visible',
 		pathLength: 1.02,
 		opacity: 1,
 		transition: {
@@ -102,7 +99,6 @@ const dotVariants: Variants = {
 		},
 	}),
 	exit: {
-		animationName: 'exit',
 		pathLength: 1.02,
 		opacity: 1,
 		transition: {
@@ -117,7 +113,6 @@ const fillVariants: Variants = {
 	hidden: { fillOpacity: 0 },
 	visible: { fillOpacity: 0 },
 	exit: {
-		animationName: 'exit',
 		fillOpacity: 1,
 		transition: { duration: 0.8 },
 	},
