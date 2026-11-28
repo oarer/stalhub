@@ -2,7 +2,12 @@ import type { Locale } from '@/types/item.type'
 
 export type LocalizedText = Partial<Record<Locale, string>>
 
-export type AwardCategoryKind = 'nominees' | 'updates' | 'clan' | 'player'
+export type AwardCategoryKind =
+	| 'nominees'
+	| 'updates'
+	| 'clan'
+	| 'player'
+	| 'weapon'
 
 export type AwardCampaignStatus = 'draft' | 'voting' | 'ended' | 'published'
 
@@ -36,6 +41,18 @@ export interface AwardNominee {
 	player_uuid?: string | null
 	player_region?: string | null
 	player_alliance?: string | null
+	weapon_id?: string | null
+}
+
+export interface AwardWeaponCandidate {
+	id: string
+	name: string
+	category: string
+	icon_url: string
+}
+
+export interface AwardWeaponSearchResponse {
+	items: AwardWeaponCandidate[]
 }
 
 export interface AwardPlayerTop {
@@ -54,6 +71,7 @@ export interface AwardCategory {
 	description?: string
 	kind: AwardCategoryKind
 	image_url?: string | null
+	allow_suggestions?: boolean
 	nominees: AwardNominee[]
 	my_vote_nominee_id: string | null
 	top?: AwardPlayerTop[]
@@ -88,6 +106,7 @@ export interface AwardResultsNominee {
 	player_uuid?: string | null
 	player_region?: string | null
 	player_alliance?: string | null
+	weapon_id?: string | null
 }
 
 export interface AwardResultsCategory {
@@ -145,6 +164,20 @@ export interface NominateClanInput {
 	clan_name: string
 }
 
+export interface SuggestNomineeInput {
+	category_id: string
+	name?: string
+	weapon_id?: string
+	description?: string
+	social_links?: AwardSocialLink[]
+}
+
+export interface SuggestNomineeResponse {
+	id: string
+	status: 'APPROVED' | 'PENDING' | 'REJECTED'
+	created_at: string
+}
+
 export interface NominateClanResponse {
 	id: string
 	category_id: string
@@ -166,6 +199,10 @@ export type AwardErrorCode =
 	| 'verification_unavailable'
 	| 'too_many_requests'
 	| 'category_cap_exceeded'
+	| 'already_nominated'
+	| 'invalid_name'
+	| 'invalid_social_links'
+	| 'invalid_weapon'
 
 export interface AwardErrorPayload {
 	code: AwardErrorCode

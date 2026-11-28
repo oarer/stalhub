@@ -6,10 +6,13 @@ import type {
 	AwardPlayerSearchResponse,
 	AwardPlayerTop,
 	AwardResults,
+	AwardWeaponSearchResponse,
 	CastPlayerVoteInput,
 	CastVoteInput,
 	NominateClanInput,
 	NominateClanResponse,
+	SuggestNomineeInput,
+	SuggestNomineeResponse,
 } from '@/types/awards.type'
 
 export class AwardApiError extends Error {
@@ -81,6 +84,18 @@ class AwardsService {
 		)
 	}
 
+	searchWeapons(
+		query: string,
+		signal?: AbortSignal
+	): Promise<AwardWeaponSearchResponse> {
+		return this.request(() =>
+			apiClient.get<AwardWeaponSearchResponse>(
+				'/api/v1/awards/weapons/search',
+				{ params: { q: query }, signal }
+			)
+		)
+	}
+
 	getPlayerTop(categoryId: string, limit = 10): Promise<AwardPlayerTop[]> {
 		return this.request(() =>
 			apiClient.get<AwardPlayerTop[]>('/api/v1/awards/players/top', {
@@ -92,6 +107,17 @@ class AwardsService {
 	castPlayerVote(input: CastPlayerVoteInput): Promise<{ id: string }> {
 		return this.request(() =>
 			apiClient.post<{ id: string }>('/api/v1/awards/votes/player', input)
+		)
+	}
+
+	suggestNominee(
+		input: SuggestNomineeInput
+	): Promise<SuggestNomineeResponse> {
+		return this.request(() =>
+			apiClient.post<SuggestNomineeResponse>(
+				'/api/v1/awards/suggest',
+				input
+			)
 		)
 	}
 

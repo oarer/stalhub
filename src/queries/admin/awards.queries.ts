@@ -28,10 +28,20 @@ export const adminAwardsQueries = {
 			queryKey: [...key, campaignId, 'categories'],
 			queryFn: () => api.listCategories(campaignId),
 		}),
-	listNominees: (campaignId: string, categoryId: string) =>
+	listNominees: (
+		campaignId: string,
+		categoryId: string,
+		status?: 'APPROVED' | 'PENDING' | 'REJECTED'
+	) =>
 		queryOptions({
-			queryKey: [...key, campaignId, categoryId, 'nominees'],
-			queryFn: () => api.listNominees(campaignId, categoryId),
+			queryKey: [
+				...key,
+				campaignId,
+				categoryId,
+				'nominees',
+				status ?? 'all',
+			],
+			queryFn: () => api.listNominees(campaignId, categoryId, status),
 		}),
 	votes: (id: string, params: AdminAwardVoteParams = {}) =>
 		queryOptions({

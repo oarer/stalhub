@@ -829,6 +829,7 @@ export interface AdminAwardCategory {
 	title_i18n: LocalizedText
 	description_i18n: LocalizedText
 	image_url: string | null
+	allow_suggestions: boolean
 	nominees_count: number
 }
 
@@ -848,7 +849,12 @@ export interface AdminAwardNominee {
 	player_uuid: string | null
 	player_region: string | null
 	player_alliance: string | null
+	weapon_id: string | null
 	nominated_by: number | null
+	status: 'APPROVED' | 'PENDING' | 'REJECTED'
+	rejection_reason: string | null
+	reviewed_by: number | null
+	reviewed_at: string | null
 	created_at: string
 	updated_at: string
 }
@@ -883,6 +889,7 @@ export interface AdminAwardResultsNominee {
 	player_uuid: string | null
 	player_region: string | null
 	player_alliance: string | null
+	weapon_id?: string | null
 }
 
 export interface AdminAwardResultsCategory {
@@ -975,7 +982,12 @@ export interface AdminAwardUpdateCampaignInput {
 	is_test?: boolean
 }
 
-export type AdminAwardCategoryKind = 'NOMINEES' | 'UPDATES' | 'CLAN' | 'PLAYER'
+export type AdminAwardCategoryKind =
+	| 'NOMINEES'
+	| 'UPDATES'
+	| 'CLAN'
+	| 'PLAYER'
+	| 'WEAPON'
 
 export interface AdminAwardCategoryInput {
 	slug?: string
@@ -984,6 +996,7 @@ export interface AdminAwardCategoryInput {
 	title_i18n: LocalizedText
 	description_i18n: LocalizedText
 	image_url: string
+	allow_suggestions?: boolean
 }
 
 export interface AdminAwardNomineeInput {
@@ -993,6 +1006,8 @@ export interface AdminAwardNomineeInput {
 	patch_url?: string | null
 	social_links?: { label: string; url: string }[]
 	description_i18n: LocalizedText
+	status?: 'APPROVED' | 'PENDING' | 'REJECTED'
+	rejection_reason?: string | null
 }
 
 export interface AdminAwardVoteUpdateInput {

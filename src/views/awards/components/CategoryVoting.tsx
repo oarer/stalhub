@@ -28,6 +28,7 @@ export function CategoryVoting({
 	onVote,
 	onPlayerVote,
 	onNominate,
+	onSuggest,
 	onShare,
 }: {
 	category: AwardCategory
@@ -42,6 +43,7 @@ export function CategoryVoting({
 	onVote: (nominee: AwardNominee) => void
 	onPlayerVote: (playerName: string) => void
 	onNominate: () => void
+	onSuggest: () => void
 	onShare: () => void
 }) {
 	const t = useTranslations('awards')
@@ -68,6 +70,7 @@ export function CategoryVoting({
 				hasWinner={hasWinner}
 				onNominate={onNominate}
 				onShare={onShare}
+				onSuggest={onSuggest}
 				published={published}
 				status={status}
 			/>

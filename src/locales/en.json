@@ -2566,7 +2566,15 @@
       "slug": "Slug",
       "testCampaign": "Test campaign",
       "testCampaignHint": "Allows multiple campaigns in one year. Never shown publicly.",
-      "testBadge": "TEST"
+      "testBadge": "TEST",
+      "allowSuggestions": "Allow player suggestions",
+      "status": "Status",
+      "statusAll": "All",
+      "statusPending": "Pending",
+      "statusApproved": "Approved",
+      "statusRejected": "Rejected",
+      "approve": "Approve",
+      "reject": "Reject"
     }
   },
   "test": {
@@ -5042,14 +5050,16 @@
       "clan": "Best Clan",
       "nominees": "Nominees",
       "updates": "Updates",
-      "player": "Best Player"
+      "player": "Best Player",
+      "weapon": "Meta of the Year"
     },
     "voteForKind": {
       "user": "Vote for player",
       "clan": "Vote for clan",
       "nominees": "Vote for nominee",
       "updates": "Vote for update",
-      "player": "Vote for player"
+      "player": "Vote for player",
+      "weapon": "Vote for a weapon"
     },
     "countdown": {
       "label": "Voting ends in",
@@ -5077,6 +5087,40 @@
       "openProfile": "Open profile",
       "voted": "Your vote for the player is accepted",
       "voteUnavailable": "Failed to vote for the player"
+    },
+    "suggestNominee": {
+      "title": "Suggest a nominee",
+      "hint": "Suggest your candidate — it will appear after moderator review.",
+      "name": "Name or title",
+      "description": "Description (optional)",
+      "descriptionPlaceholder": "Why does this candidate deserve it?",
+      "links": "Links",
+      "addLink": "Add link",
+      "linkLabel": "Label",
+      "linkUrl": "URL",
+      "submit": "Submit",
+      "cancel": "Cancel",
+      "submitted": "Request sent for review",
+      "alreadyExists": "This nominee already exists",
+      "tooMany": "Too many requests",
+      "cooldown": "Wait {seconds}s before the next request",
+      "capExceeded": "Nominee limit for this category reached",
+      "invalidUrl": "Invalid link"
+    },
+    "suggestWeapon": {
+      "title": "Suggest a weapon",
+      "hint": "Pick a weapon from the game catalog. UNO items are unavailable.",
+      "placeholder": "Start typing a weapon name",
+      "searching": "Searching...",
+      "empty": "No weapons found",
+      "submitted": "Weapon sent for review",
+      "alreadyExists": "This weapon has already been suggested",
+      "tooMany": "Too many requests",
+      "cooldown": "Wait {seconds}s before the next request",
+      "capExceeded": "Nominee limit for this category reached",
+      "notFound": "Weapon not found",
+      "submit": "Suggest",
+      "cancel": "Cancel"
     }
   }
 }

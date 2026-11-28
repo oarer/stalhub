@@ -71,7 +71,7 @@ export function AwardsCategories({
 				) : null
 			) : (
 				<>
-					<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+					<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
 						{featured.map((category) => (
 							<CategoryCard
 								active={category.slug === activeSlug}
@@ -89,7 +89,7 @@ export function AwardsCategories({
 							<p className="text-muted-foreground mb-6 text-center text-xs font-semibold tracking-[0.2em] uppercase">
 								{t('awards.otherCategories')}
 							</p>
-							<div className="flex w-full flex-wrap gap-x-3 gap-y-5 sm:gap-x-4">
+							<div className="flex w-full flex-wrap gap-6">
 								{rest.map((category) => (
 									<CategoryCard
 										active={category.slug === activeSlug}

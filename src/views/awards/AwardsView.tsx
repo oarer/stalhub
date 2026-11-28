@@ -19,6 +19,8 @@ import type { AwardCategory, AwardNominee } from '@/types/awards.type'
 import AwardNominateClanDialog from './components/AwardNominateClanDialog'
 import AwardPngDialog from './components/AwardPngDialog'
 import AwardResultsPngDialog from './components/AwardResultsPngDialog'
+import AwardSuggestNomineeDialog from './components/AwardSuggestNomineeDialog'
+import AwardSuggestWeaponDialog from './components/AwardSuggestWeaponDialog'
 import { AwardsCategories } from './components/AwardsCategories'
 import { AwardsHero } from './components/AwardsHero'
 import { CategoryVoting } from './components/CategoryVoting'
@@ -46,6 +48,8 @@ export default function AwardsView({
 	const [playerConfirm, setPlayerConfirm] = useState<string | null>(null)
 	const [nextCategory, setNextCategory] = useState<AwardCategory | null>(null)
 	const [nominate, setNominate] = useState(false)
+	const [suggest, setSuggest] = useState(false)
+	const [weaponSuggest, setWeaponSuggest] = useState(false)
 	const [pngOpen, setPngOpen] = useState(false)
 	const [resultsImagesOpen, setResultsImagesOpen] = useState(false)
 	const votingRef = useRef<HTMLDivElement>(null)
@@ -199,7 +203,7 @@ export default function AwardsView({
 		: ''
 
 	return (
-		<section className="relative mx-auto flex max-w-380 flex-col gap-12 px-4 pt-32 pb-16 sm:px-6 xl:pt-40">
+		<section className="relative mx-auto flex max-w-400 flex-col gap-12 px-4 pt-32 pb-16 sm:px-6 xl:pt-40">
 			<div className="bg-primary/15 pointer-events-none absolute inset-x-0 top-16 mx-auto h-80 max-w-4xl rounded-full blur-[120px]" />
 			<div className="flex flex-col gap-8">
 				<AwardsHero
@@ -252,6 +256,11 @@ export default function AwardsView({
 							onNominate={() => setNominate(true)}
 							onPlayerVote={setPlayerConfirm}
 							onShare={() => setPngOpen(true)}
+							onSuggest={() =>
+								categoryFallback.kind === 'weapon'
+									? setWeaponSuggest(true)
+									: setSuggest(true)
+							}
 							onVote={setConfirm}
 							panelRef={votingRef}
 							published={published}
@@ -337,6 +346,23 @@ export default function AwardsView({
 					categoryId={categoryFallback.id}
 					onOpenChange={setNominate}
 					open={nominate}
+				/>
+			)}
+			{categoryFallback.allow_suggestions &&
+				categoryFallback.kind !== 'clan' &&
+				categoryFallback.kind !== 'player' &&
+				categoryFallback.kind !== 'weapon' && (
+					<AwardSuggestNomineeDialog
+						categoryId={categoryFallback.id}
+						onOpenChange={setSuggest}
+						open={suggest}
+					/>
+				)}
+			{categoryFallback.kind === 'weapon' && (
+				<AwardSuggestWeaponDialog
+					categoryId={categoryFallback.id}
+					onOpenChange={setWeaponSuggest}
+					open={weaponSuggest}
 				/>
 			)}
 		</section>

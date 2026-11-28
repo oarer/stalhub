@@ -8,6 +8,7 @@ import type {
 	CastPlayerVoteInput,
 	CastVoteInput,
 	NominateClanInput,
+	SuggestNomineeInput,
 } from '@/types/awards.type'
 
 export const awardsQueries = {
@@ -50,6 +51,20 @@ export const useCastPlayerVote = () => {
 	return useMutation({
 		mutationFn: (input: CastPlayerVoteInput) =>
 			awardsService.castPlayerVote(input),
+		onSuccess: async () => {
+			await queryClient.invalidateQueries({
+				queryKey: ['awards'],
+			})
+		},
+	})
+}
+
+export const useSuggestNomineeMutation = () => {
+	const queryClient = useQueryClient()
+
+	return useMutation({
+		mutationFn: (input: SuggestNomineeInput) =>
+			awardsService.suggestNominee(input),
 		onSuccess: async () => {
 			await queryClient.invalidateQueries({
 				queryKey: ['awards'],

@@ -2534,7 +2534,15 @@
       "slug": "Slug",
       "testCampaign": "Campaña de prueba",
       "testCampaignHint": "Permite varias campañas en un año. No se muestra al público.",
-      "testBadge": "PRUEBA"
+      "testBadge": "PRUEBA",
+      "allowSuggestions": "Permitir sugerencias de jugadores",
+      "status": "Estado",
+      "statusAll": "Todos",
+      "statusPending": "Pendiente",
+      "statusApproved": "Aprobado",
+      "statusRejected": "Rechazado",
+      "approve": "Aprobar",
+      "reject": "Rechazar"
     }
   },
   "test": {
@@ -4971,14 +4979,16 @@
       "clan": "Mejor clan",
       "nominees": "Nominados",
       "updates": "Actualizaciones",
-      "player": "Mejor jugador"
+      "player": "Mejor jugador",
+      "weapon": "Meta del año"
     },
     "voteForKind": {
       "user": "Vota por el jugador",
       "clan": "Vota por el clan",
       "nominees": "Vota por el nominado",
       "updates": "Vota por la actualización",
-      "player": "Vota por el jugador"
+      "player": "Vota por el jugador",
+      "weapon": "Vota por un arma"
     },
     "countdown": {
       "label": "La votación termina en",
@@ -5006,6 +5016,40 @@
       "openProfile": "Abrir perfil",
       "voted": "Tu voto por el jugador ha sido aceptado",
       "voteUnavailable": "No se pudo votar por el jugador"
+    },
+    "suggestNominee": {
+      "title": "Sugerir un nominado",
+      "hint": "Sugiere tu candidato — aparecerá tras la revisión del moderador.",
+      "name": "Nombre o título",
+      "description": "Descripción (opcional)",
+      "descriptionPlaceholder": "¿Por qué merece este candidato?",
+      "links": "Enlaces",
+      "addLink": "Añadir enlace",
+      "linkLabel": "Nombre",
+      "linkUrl": "Enlace",
+      "submit": "Enviar",
+      "cancel": "Cancelar",
+      "submitted": "Solicitud enviada para revisión",
+      "alreadyExists": "Este nominado ya existe",
+      "tooMany": "Demasiadas solicitudes",
+      "cooldown": "Espera {seconds} s antes de la siguiente solicitud",
+      "capExceeded": "Límite de nominados de la categoría alcanzado",
+      "invalidUrl": "Enlace inválido"
+    },
+    "suggestWeapon": {
+      "title": "Sugerir un arma",
+      "hint": "Elige un arma del catálogo del juego. Los objetos UNO no están disponibles.",
+      "placeholder": "Empieza a escribir el nombre del arma",
+      "searching": "Buscando...",
+      "empty": "No se encontraron armas",
+      "submitted": "Arma enviada para revisión",
+      "alreadyExists": "Esta arma ya ha sido sugerida",
+      "tooMany": "Demasiadas solicitudes",
+      "cooldown": "Espera {seconds} s antes de la siguiente solicitud",
+      "capExceeded": "Límite de nominados de la categoría alcanzado",
+      "notFound": "Arma no encontrada",
+      "submit": "Sugerir",
+      "cancel": "Cancelar"
     }
   }
 }

@@ -39,6 +39,9 @@ interface Props {
 export default function NomineesTab({ campaign }: Props) {
 	const t = useTranslations()
 	const [categoryId, setCategoryId] = useState('')
+	const [statusFilter, setStatusFilter] = useState<
+		AdminAwardNominee['status'] | 'ALL'
+	>('ALL')
 	const [editing, setEditing] = useState<AdminAwardNominee | null>(null)
 	const [deleting, setDeleting] = useState<AdminAwardNominee | null>(null)
 	const [open, setOpen] = useState(false)
@@ -58,7 +61,8 @@ export default function NomineesTab({ campaign }: Props) {
 	const nominees = useQuery({
 		...adminAwardsQueries.listNominees(
 			campaign?.id ?? '',
-			category?.id ?? ''
+			category?.id ?? '',
+			statusFilter === 'ALL' ? undefined : statusFilter
 		),
 		enabled: !!campaign && !!category,
 	})
@@ -134,6 +138,23 @@ export default function NomineesTab({ campaign }: Props) {
 					{ onSuccess: done }
 				)
 	}
+	const moderate = (
+		nominee: AdminAwardNominee,
+		status: AdminAwardNominee['status']
+	) => {
+		if (!category) return
+		update.mutate(
+			{
+				campaignId: campaign.id,
+				categoryId: category.id,
+				id: nominee.id,
+				input: { status },
+			},
+			{
+				onSuccess: () => toast.success(t('admin.awards.saved')),
+			}
+		)
+	}
 	const confirmDelete = () => {
 		if (!category || !deleting) return
 		remove.mutate(
@@ -169,23 +190,63 @@ export default function NomineesTab({ campaign }: Props) {
 				<h2 className="text-xl font-semibold">
 					{t('admin.awards.nominees')}
 				</h2>
-				<div className="flex flex-col gap-1 text-sm">
-					<span>{t('admin.awards.categories')}</span>
-					<Combobox
-						className="min-w-56"
-						onValueChange={(value) => value && setCategoryId(value)}
-						options={(categories.data?.items ?? []).map((c) => ({
-							value: c.id,
-							label: c.title_i18n.ru ?? c.slug,
-						}))}
-						placeholder="admin.awards.selectCategory"
-						translateOptions={false}
-						value={category.id}
-					/>
+				<div className='flex items-center gap-4'>
+					<div className="flex flex-col gap-1 text-sm">
+						<span>{t('admin.awards.categories')}</span>
+						<Combobox
+							className="min-w-56"
+							onValueChange={(value) =>
+								value && setCategoryId(value)
+							}
+							options={(categories.data?.items ?? []).map(
+								(c) => ({
+									value: c.id,
+									label: c.title_i18n.ru ?? c.slug,
+								})
+							)}
+							placeholder="admin.awards.selectCategory"
+							translateOptions={false}
+							value={category.id}
+						/>
+					</div>
+					<div className="flex flex-col gap-1 text-sm">
+						<span>{t('admin.awards.status')}</span>
+						<Combobox
+							className="min-w-40"
+							onValueChange={(value) =>
+								setStatusFilter(
+									value as AdminAwardNominee['status'] | 'ALL'
+								)
+							}
+							options={[
+								{
+									value: 'ALL',
+									label: 'admin.awards.statusAll',
+								},
+								{
+									value: 'PENDING',
+									label: 'admin.awards.statusPending',
+								},
+								{
+									value: 'APPROVED',
+									label: 'admin.awards.statusApproved',
+								},
+								{
+									value: 'REJECTED',
+									label: 'admin.awards.statusRejected',
+								},
+							]}
+							value={statusFilter}
+						/>
+					</div>
+					{category.kind !== 'clan' &&
+						category.kind !== 'player' &&
+						category.kind !== 'weapon' && (
+							<Button onClick={() => reset()}>
+								{t('ui.create')}
+							</Button>
+						)}
 				</div>
-				{category.kind !== 'clan' && category.kind !== 'player' && (
-					<Button onClick={() => reset()}>{t('ui.create')}</Button>
-				)}
 			</div>
 			<Card.Root>
 				<Table.Root>
@@ -199,6 +260,7 @@ export default function NomineesTab({ campaign }: Props) {
 							<Table.Head>
 								{t('admin.awards.nominatedBy')}
 							</Table.Head>
+							<Table.Head>{t('admin.awards.status')}</Table.Head>
 							<Table.Head>
 								{t('admin.awards.createdAt')}
 							</Table.Head>
@@ -235,6 +297,15 @@ export default function NomineesTab({ campaign }: Props) {
 								</Table.Cell>
 								<Table.Cell>{n.nominated_by ?? '—'}</Table.Cell>
 								<Table.Cell>
+									{t(
+										`admin.awards.status${n.status
+											.charAt(0)
+											.toUpperCase()}${n.status
+											.slice(1)
+											.toLowerCase()}`
+									)}
+								</Table.Cell>
+								<Table.Cell>
 									{n.created_at
 										? new Date(
 												n.created_at
@@ -253,6 +324,38 @@ export default function NomineesTab({ campaign }: Props) {
 										</Button>
 									) : (
 										<>
+											{n.status === 'PENDING' && (
+												<>
+													<Button
+														onClick={() =>
+															moderate(
+																n,
+																'APPROVED'
+															)
+														}
+														size="sm"
+														variant="outline"
+													>
+														{t(
+															'admin.awards.approve'
+														)}
+													</Button>
+													<Button
+														onClick={() =>
+															moderate(
+																n,
+																'REJECTED'
+															)
+														}
+														size="sm"
+														variant="ghost"
+													>
+														{t(
+															'admin.awards.reject'
+														)}
+													</Button>
+												</>
+											)}
 											<Button
 												onClick={() => reset(n)}
 												size="sm"

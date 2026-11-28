@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/Card'
 import { Combobox } from '@/components/ui/Combobox'
 import Input from '@/components/ui/Input'
 import { Modal } from '@/components/ui/Modal'
+import { Switch } from '@/components/ui/Switch'
 import { Table } from '@/components/ui/Table'
 import { toast } from '@/components/ui/Toast'
 import { resolveImageUrl } from '@/lib/imageUrl'
@@ -45,6 +46,7 @@ export default function CategoriesTab({
 	const [slug, setSlug] = useState('')
 	const [position, setPosition] = useState(0)
 	const [kind, setKind] = useState<AwardCategoryKind>('nominees')
+	const [allowSuggestions, setAllowSuggestions] = useState(false)
 	const [title, setTitle] = useState<LocalizedText>(empty())
 	const [description, setDescription] = useState<LocalizedText>(empty())
 	const [imageUrl, setImageUrl] = useState('')
@@ -61,6 +63,7 @@ export default function CategoriesTab({
 		setSlug(c?.slug ?? '')
 		setPosition(c?.position ?? 0)
 		setKind(c?.kind ?? 'nominees')
+		setAllowSuggestions(c?.allow_suggestions ?? false)
 		setTitle(c?.title_i18n ?? empty())
 		setDescription(c?.description_i18n ?? empty())
 		setImageUrl(c?.image_url ?? '')
@@ -75,6 +78,7 @@ export default function CategoriesTab({
 			title_i18n: title,
 			description_i18n: description,
 			image_url: imageUrl,
+			allow_suggestions: allowSuggestions,
 		}
 		const done = () => {
 			setOpen(false)
@@ -201,6 +205,7 @@ export default function CategoriesTab({
 										'updates',
 										'clan',
 										'player',
+										'weapon',
 									] as const
 								).map((k) => ({
 									value: k,
@@ -210,6 +215,15 @@ export default function CategoriesTab({
 								value={kind}
 							/>
 						</div>
+						{kind !== 'clan' &&
+							kind !== 'player' &&
+							kind !== 'weapon' && (
+								<Switch
+									checked={allowSuggestions}
+									label={t('admin.awards.allowSuggestions')}
+									onCheckedChange={setAllowSuggestions}
+								/>
+							)}
 						<div className="flex flex-col gap-2">
 							<p className="text-sm font-semibold">
 								{t('admin.awards.image')} *
@@ -339,6 +353,7 @@ export default function CategoriesTab({
 									upload.isPending
 								}
 								onClick={save}
+								variant="secondary"
 							>
 								{t('ui.save')}
 							</Button>

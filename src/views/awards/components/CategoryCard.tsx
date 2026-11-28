@@ -4,6 +4,7 @@ import { Icon } from '@iconify/react'
 import { motion } from 'motion/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
+import { mtsExtended } from '@/app/fonts'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
@@ -23,6 +24,7 @@ const kindIcon: Record<AwardCategory['kind'], string> = {
 	updates: 'lucide:package-open',
 	clan: 'lucide:users',
 	player: 'lucide:medal',
+	weapon: 'lucide:crosshair',
 }
 
 export function CategoryCard({
@@ -52,14 +54,14 @@ export function CategoryCard({
 		>
 			<div
 				className={cn(
-					'bg-muted relative overflow-hidden rounded-lg transition-transform duration-300 group-hover:scale-[1.02]',
-					compact ? 'aspect-[4/3]' : 'aspect-square'
+					'relative overflow-hidden rounded-2xl transition-transform duration-300 group-hover:scale-[1.02]',
+					compact ? 'aspect-4/3' : 'aspect-square'
 				)}
 			>
 				{image ? (
 					<Image
 						alt={category.title}
-						className="object-cover"
+						className="object-contain"
 						fill
 						sizes={
 							compact
@@ -83,8 +85,9 @@ export function CategoryCard({
 
 			<h3
 				className={cn(
+					mtsExtended.className,
 					'line-clamp-2 text-center font-semibold tracking-tight',
-					compact ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'
+					compact ? 'text-xs sm:text-lg' : 'text-sm sm:text-xl'
 				)}
 			>
 				{category.title}
@@ -93,8 +96,8 @@ export function CategoryCard({
 			<Button
 				aria-pressed={active}
 				className={cn(
-					'w-full gap-1.5 font-medium',
-					compact ? 'h-7 text-xs' : 'h-8 text-xs sm:text-sm'
+					mtsExtended.className,
+					'w-full gap-2 self-center px-8 py-1 text-xs font-medium tracking-widest sm:text-lg'
 				)}
 				onClick={(event) => {
 					event.stopPropagation()
@@ -105,7 +108,7 @@ export function CategoryCard({
 			>
 				{active ? (
 					<>
-						<Icon className="text-xs" icon="lucide:check" />
+						<Icon className="text-lg" icon="lucide:check" />
 						{t('selected')}
 					</>
 				) : (

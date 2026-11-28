@@ -35,10 +35,12 @@ class AdminAwardsService {
 
 	async listNominees(
 		campaignId: string,
-		categoryId: string
+		categoryId: string,
+		status?: AdminAwardNominee['status']
 	): Promise<{ items: AdminAwardNominee[] }> {
 		const { data } = await apiClient.get(
-			`/api/v1/admin/awards/${campaignId}/categories/${categoryId}/nominees`
+			`/api/v1/admin/awards/${campaignId}/categories/${categoryId}/nominees`,
+			{ params: status ? { status } : undefined }
 		)
 		return data
 	}

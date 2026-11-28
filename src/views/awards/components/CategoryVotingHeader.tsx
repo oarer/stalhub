@@ -11,6 +11,7 @@ export function CategoryVotingHeader({
 	status,
 	published,
 	onNominate,
+	onSuggest,
 	onShare,
 }: {
 	category: AwardCategory
@@ -18,6 +19,7 @@ export function CategoryVotingHeader({
 	published: boolean
 	hasWinner: boolean
 	onNominate: () => void
+	onSuggest: () => void
 	onShare: () => void
 }) {
 	const t = useTranslations()
@@ -46,6 +48,20 @@ export function CategoryVotingHeader({
 						{t('awards.nominateClan.title')}
 					</Button>
 				)}
+				{category.kind === 'weapon' && status === 'voting' && (
+					<Button onClick={onSuggest}>
+						{t('awards.suggestWeapon.title')}
+					</Button>
+				)}
+				{category.kind !== 'clan' &&
+					category.kind !== 'player' &&
+					category.kind !== 'weapon' &&
+					category.allow_suggestions &&
+					status === 'voting' && (
+						<Button onClick={onSuggest}>
+							{t('awards.suggestNominee.title')}
+						</Button>
+					)}
 				{(status === 'voting' || status === 'published') && (
 					<Button
 						className="gap-2"
