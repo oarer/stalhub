@@ -23,6 +23,7 @@ import MiniAppChrome from '@/shared/layouts/miniapp/MiniAppChrome'
 import ThemeApplier from '@/shared/layouts/nav/components/theme/ThemeApplier'
 import Nav from '@/shared/layouts/nav/Nav'
 import PageTransitionEffect from '@/shared/transitionEffects/PageTransitionEffect'
+import SiteEntrance from '@/shared/transitionEffects/SiteEntrance'
 
 export const generateMetadata = async () => {
 	const headersList = await headers()
@@ -67,7 +68,13 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
 					defer
 					src="https://umami.stalhub.dev/script.js"
 				/>
-				<Suspense fallback={<div />}>
+				<Suspense
+					fallback={
+						<div className="flex min-h-dvh items-center justify-center">
+							<div className="border-primary/20 border-t-primary size-8 animate-spin rounded-full border-2" />
+						</div>
+					}
+				>
 					<ThemeProvider
 						attribute="class"
 						disableTransitionOnChange
@@ -80,16 +87,18 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
 									{isCeremony ? (
 										children
 									) : (
-										<MiniAppChrome
-											footer={<Footer />}
-											nav={<Nav />}
-										>
-											<PageTransitionEffect
-												rootSegments={['/me']}
+										<SiteEntrance>
+											<MiniAppChrome
+												footer={<Footer />}
+												nav={<Nav />}
 											>
-												{children}
-											</PageTransitionEffect>
-										</MiniAppChrome>
+												<PageTransitionEffect
+													rootSegments={['/me']}
+												>
+													{children}
+												</PageTransitionEffect>
+											</MiniAppChrome>
+										</SiteEntrance>
 									)}
 								</MiniAppProvider>
 							</Providers>

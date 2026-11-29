@@ -1,9 +1,11 @@
+'use client'
+
 import { useSearchParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 
 import { useUwuStore } from '@/stores/useUwu.store'
 
-export function UwuProvider({ children }: { children: React.ReactNode }) {
+function UwuEffects() {
 	const searchParams = useSearchParams()
 	const { uwuMode, setUwuMode } = useUwuStore()
 	const [initialized, setInitialized] = useState(false)
@@ -29,5 +31,16 @@ export function UwuProvider({ children }: { children: React.ReactNode }) {
 		localStorage.setItem('uwuMode', uwuMode ? 'true' : 'false')
 	}, [uwuMode, initialized])
 
-	return <>{children}</>
+	return null
+}
+
+export function UwuProvider({ children }: { children: React.ReactNode }) {
+	return (
+		<>
+			{children}
+			<Suspense fallback={null}>
+				<UwuEffects />
+			</Suspense>
+		</>
+	)
 }
