@@ -1,16 +1,14 @@
 'use client'
 
-import {
-	useQuery,
-	useSuspenseInfiniteQuery,
-	useSuspenseQuery,
-} from '@tanstack/react-query'
+import { Icon } from '@iconify/react'
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
 import { Card } from '@/components/ui/Card'
+import { CLink } from '@/components/ui/Link'
 import { getLocale } from '@/lib/getLocale'
-import { auctionQueries } from '@/queries/auction/auction.queries'
 import { itemQueries } from '@/queries/item/item.queries'
 import { useModulesStore } from '@/stores/useModules.store'
 import {
@@ -39,11 +37,7 @@ import {
 	TextBlock,
 } from './components/blocks'
 import { ItemComparison } from './components/ItemComparison'
-import { clampAutoRefreshInterval } from './components/tabs/AuctionAutoRefresh'
-import ItemTabs from './components/tabs/AuctionTabs'
-
-const AUTO_REFRESH_ENABLED_KEY = 'auction:autoRefresh:enabled'
-const AUTO_REFRESH_INTERVAL_KEY = 'auction:autoRefresh:interval'
+import Barter from './components/tabs/Barter'
 
 const messageKey = (message: Message): string =>
 	message.type === 'translation' ? message.key : message.text
@@ -53,9 +47,8 @@ type ItemsViewProps = { path: string[]; id: string; githubUrl: string }
 export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 	const [numericVariants, setNumericVariants] = useState<number>(0)
 	const [selected, setSelected] = useState<Record<string, string>>({})
-	const [autoRefreshEnabled, setAutoRefreshEnabled] = useState(false)
-	const [autoRefreshIntervalSec, setAutoRefreshIntervalSec] = useState(30)
 	const locale = getLocale()
+	const t = useTranslations()
 
 	const modulesLoad = useModulesStore((s) => s.load)
 
@@ -63,104 +56,14 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 		modulesLoad()
 	}, [modulesLoad])
 
-	useEffect(() => {
-		try {
-			const storedEnabled = localStorage.getItem(AUTO_REFRESH_ENABLED_KEY)
-			if (storedEnabled !== null) {
-				setAutoRefreshEnabled(storedEnabled === '1')
-			}
-			const storedInterval = localStorage.getItem(
-				AUTO_REFRESH_INTERVAL_KEY
-			)
-			if (storedInterval !== null) {
-				setAutoRefreshIntervalSec(
-					clampAutoRefreshInterval(Number(storedInterval))
-				)
-			}
-		} catch {
-			// ignore storage errors
-		}
-	}, [])
-
-	const handleAutoRefreshEnabledChange = (enabled: boolean) => {
-		setAutoRefreshEnabled(enabled)
-		try {
-			localStorage.setItem(AUTO_REFRESH_ENABLED_KEY, enabled ? '1' : '0')
-		} catch {
-			// ignore storage errors
-		}
-	}
-
-	const handleAutoRefreshIntervalChange = (sec: number) => {
-		const clamped = clampAutoRefreshInterval(sec)
-		setAutoRefreshIntervalSec(clamped)
-		try {
-			localStorage.setItem(AUTO_REFRESH_INTERVAL_KEY, String(clamped))
-		} catch {
-			// ignore storage errors
-		}
-	}
-
 	const iconUrl = `https://cdn.stalhub.dev/db/icons/${path.join('/')}.png`
 
 	const { data } = useSuspenseQuery(itemQueries.byGithubUrl(githubUrl))
 
-	const isUno = path[0] === 'uno' || data.uno === true
-
-	const {
-		data: auctionHistoryInfinite,
-		hasNextPage: historyHasNextPage,
-		fetchNextPage: fetchHistoryNextPage,
-		refetch: refetchHistory,
-		isFetching: isFetchingHistory,
-		dataUpdatedAt: historyUpdatedAt,
-	} = useSuspenseInfiniteQuery({
-		...auctionQueries.historyInfinite({
-			id,
-			limit: 50,
-			uno: isUno,
-		}),
-		refetchInterval: autoRefreshEnabled
-			? clampAutoRefreshInterval(autoRefreshIntervalSec) * 1000
-			: undefined,
-		refetchIntervalInBackground: false,
-	})
-	const {
-		data: auctionCurrentInfinite,
-		hasNextPage: currentHasNextPage,
-		fetchNextPage: fetchCurrentNextPage,
-		refetch: refetchCurrent,
-		isFetching: isFetchingCurrent,
-		dataUpdatedAt: currentUpdatedAt,
-	} = useSuspenseInfiniteQuery({
-		...auctionQueries.lotsInfinite({
-			id,
-			limit: 50,
-			uno: isUno,
-		}),
-		refetchInterval: autoRefreshEnabled
-			? clampAutoRefreshInterval(autoRefreshIntervalSec) * 1000
-			: undefined,
-		refetchIntervalInBackground: false,
-	})
-
-	const isRefreshing = isFetchingHistory || isFetchingCurrent
-	const lastUpdatedAt = Math.max(historyUpdatedAt, currentUpdatedAt)
-
-	const handleManualRefresh = () => {
-		void Promise.all([refetchHistory(), refetchCurrent()])
-	}
-
-	const auctionCurrent = useMemo(
-		() => auctionCurrentInfinite.pages.flatMap((page) => page.lots),
-		[auctionCurrentInfinite.pages]
-	)
-	const auctionHistory = useMemo(
-		() => auctionHistoryInfinite.pages.flatMap((page) => page.prices),
-		[auctionHistoryInfinite.pages]
-	)
-
 	const { data: barter } = useSuspenseQuery(itemQueries.barter(id))
+
+	const hasBarter =
+		(barter?.recipes?.length ?? 0) > 0 || (barter?.used_in?.length ?? 0) > 0
 
 	const isWeapon = data.category.startsWith('weapon/')
 
@@ -305,26 +208,47 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 				</Card.Root>
 
 				<div className="flex flex-col gap-4">
-					<ItemTabs
-						auctionCurrent={auctionCurrent}
-						auctionHistory={auctionHistory}
-						autoRefreshEnabled={autoRefreshEnabled}
-						autoRefreshIntervalSec={autoRefreshIntervalSec}
-						barter={barter}
-						currentHasMore={currentHasNextPage}
-						historyHasMore={historyHasNextPage}
-						isRefreshing={isRefreshing}
-						lastUpdatedAt={lastUpdatedAt}
-						onAutoRefreshEnabledChange={
-							handleAutoRefreshEnabledChange
-						}
-						onAutoRefreshIntervalChange={
-							handleAutoRefreshIntervalChange
-						}
-						onCurrentLoadMore={fetchCurrentNextPage}
-						onHistoryLoadMore={fetchHistoryNextPage}
-						onManualRefresh={handleManualRefresh}
-					/>
+					<Card.Root className="border-primary/20 relative overflow-hidden">
+						<Card.Content className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+							<div className="flex items-center gap-3">
+								<span className="bg-primary/15 text-primary flex size-11 shrink-0 items-center justify-center rounded-xl">
+									<Icon
+										className="text-2xl"
+										icon="lucide:gavel"
+									/>
+								</span>
+								<div>
+									<p className="text-muted-foreground text-xs font-semibold tracking-widest uppercase">
+										{t('items.auction.title')}
+									</p>
+									<p className="text-foreground text-sm font-medium">
+										{t('items.auction.cta')}
+									</p>
+								</div>
+							</div>
+							<CLink
+								className="shrink-0 gap-2"
+								href={`/items/auction/${path.join('/')}`}
+								size="md"
+								variant="primary"
+							>
+								<Icon
+									className="text-lg"
+									icon="lucide:arrow-right"
+								/>
+								{t('items.auction.open')}
+							</CLink>
+						</Card.Content>
+					</Card.Root>
+
+					{barter && hasBarter && (
+						<div className="space-y-3">
+							<h2 className="text-foreground text-lg font-semibold">
+								{t('barter.currency_options.barter')}
+							</h2>
+							<Barter data={barter} />
+						</div>
+					)}
 
 					{damageBlocks.map(({ block, key }) => (
 						<DamageChart block={block} key={key} />

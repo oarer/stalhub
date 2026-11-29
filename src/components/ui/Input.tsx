@@ -8,6 +8,7 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> & {
 	label?: string
 	containerClass?: string
 	onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
+	showStepper?: boolean
 }
 
 export default function Input({
@@ -24,6 +25,7 @@ export default function Input({
 	id: propId,
 	placeholder: propPlaceholder,
 	label,
+	showStepper = true,
 	...rest
 }: Props) {
 	const [showPassword, setShowPassword] = useState(false)
@@ -175,7 +177,7 @@ export default function Input({
 				</label>
 			)}
 
-			{type === 'number' && (
+			{type === 'number' && showStepper && (
 				<div className="absolute top-1/2 right-2 flex -translate-y-1/2 flex-col">
 					<button
 						aria-label="increase"

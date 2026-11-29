@@ -1739,7 +1739,8 @@
       "metrics": "메트릭",
       "uno": "UNO API",
       "disputes": "분쟁",
-      "feedCategories": "피드 카테고리"
+      "feedCategories": "피드 카테고리",
+      "hotAuction": "핫 경매"
     },
     "dashboard": {
       "title": "대시보드",
@@ -2543,6 +2544,91 @@
       "statusRejected": "거부됨",
       "approve": "승인",
       "reject": "거부"
+    },
+    "hotAuction": {
+      "title": "핫 경매",
+      "subtitle": "라이브 연결 모니터링 및 hot-auction 채널 설정",
+      "enabled": "채널 활성화",
+      "disabled": "채널 비활성화",
+      "limits": "제한",
+      "regionsTitle": "지역 및 접근",
+      "health": {
+        "title": "오류 및 드롭"
+      },
+      "stats": {
+        "connections": "연결",
+        "uniqueUsers": "고유 사용자 {count}명",
+        "channels": "활성 채널",
+        "limit": "한도: {count}",
+        "upstreamRpm": "분당 UNO 요청",
+        "avgLatency": "평균 지연: {ms} ms",
+        "cacheHitRate": "캐시 적중률",
+        "cacheCounts": "{hits} / {misses}",
+        "errors": "업스트림 오류",
+        "dropped": "드롭됨 (backpressure)"
+      },
+      "filters": {
+        "allRegions": "모든 지역"
+      },
+      "config": {
+        "title": "채널 설정",
+        "enabled": "활성화",
+        "auth": "인증 사용자만",
+        "authOn": "예",
+        "authOff": "아니오",
+        "ttl": "TTL, ms",
+        "jitter": "지터",
+        "jitterMin": "지터 최소, ms",
+        "jitterMax": "지터 최대, ms",
+        "maxItems": "연결당 아이템",
+        "maxConnsPerUser": "사용자당 연결",
+        "maxConnections": "총 연결",
+        "maxChannels": "채널 (0 = 무제한)",
+        "allowedItems": "허용할 카탈로그 ID (비워 두면 모두 허용)",
+        "regions": "허용 지역",
+        "regionsPlaceholder": "지역",
+        "updated": "업데이트",
+        "hint": "변경 사항은 즉시 적용되며 채널 폴링이 재시작됩니다",
+        "save": "저장",
+        "reset": "초기화"
+      },
+      "validation": {
+        "ttl": "TTL은 1000~120000 ms 여야 합니다",
+        "jitterMin": "최소 지터는 0 이상이어야 합니다",
+        "jitterMax": "최대 지터는 0 이상이어야 합니다",
+        "jitterRange": "최소 지터는 최대 지터보다 클 수 없습니다",
+        "maxChannels": "채널 제한을 0~100,000 사이로 입력하세요",
+        "allowedItems": "유효한 카탈로그 ID를 최대 1,000개 입력하세요",
+        "maxItems": "아이템 한도는 1~50 이어야 합니다",
+        "regions": "지역을 하나 이상 선택하세요"
+      },
+      "connections": {
+        "topic": "토픽",
+        "region": "지역",
+        "user": "사용자 ID",
+        "id": "ID",
+        "subscriptions": "구독",
+        "connectedAt": "연결 시간",
+        "lastMessage": "마지막 메시지",
+        "messages": "메시지",
+        "empty": "활성 연결이 없습니다",
+        "total": "총 {count}",
+        "kick": "연결 해제",
+        "kickTitle": "연결 해제",
+        "kickDescription": "연결 {id}이(가) 코드 4403으로 닫힙니다.",
+        "kickReason": "사유 (감사 로그)",
+        "kickReasonPlaceholder": "예: 의심스러운 활동",
+        "cancel": "취소"
+      },
+      "toast": {
+        "saved": "설정이 저장되었습니다",
+        "kicked": "연결이 해제되었습니다",
+        "error": "작업을 완료할 수 없습니다"
+      },
+      "unavailable": {
+        "forbidden": "라이브 연결에 접근할 수 없습니다",
+        "backend": "hot-auction 엔드포인트가 응답하지 않습니다 — 백엔드가 업데이트되었는지 확인하세요"
+      }
     }
   },
   "test": {
@@ -3642,17 +3728,59 @@
       "charts": "그래프",
       "sort": "정렬",
       "sort_default": "기본",
+      "sort_newest": "최신순",
       "sort_price": "가격",
       "sort_rarity": "희귀도",
+      "sort_direction": "정렬 방향",
+      "sort_asc": "오름차순",
+      "sort_desc": "내림차순",
       "range_from": "부터",
       "range_to": "까지",
       "autoRefresh": "자동 새로고침",
+      "autoRefreshEvery": "{interval}마다 갱신",
+      "autoRefreshOff": "업데이트 일시 중지됨",
+      "updateMode": "업데이트 소스",
+      "updateModeWs": "Live (WS)",
+      "updateModeRest": "일반",
+      "updateModeHint": "live 채널(WS)과 일반 요청 간 전환",
       "refreshNow": "지금 새로고침",
       "secondsShort": "초",
       "nextRefresh": "{sec}초 후",
       "lastUpdate": "업데이트: {time}",
       "minutesShort": "분",
-      "intervalHint": "10초 – 5분"
+      "intervalHint": "10초 – 5분",
+      "loadMore": "더 불러오기",
+      "live": {
+        "title": "Live",
+        "fresh": "데이터 최신",
+        "aging": "데이터 지연 중",
+        "stale": "데이터 만료",
+        "unknown": "데이터 대기 중",
+        "reconnecting": "재연결 중…",
+        "age": "{sec}초 전",
+        "next": "{sec}초 후 갱신",
+        "limitExceeded": "라이브 구독 한도: 연결당 {count}개 아이템",
+        "upstreamError": "UNO 경매를 일시적으로 사용할 수 없습니다 — 일반 경매 데이터를 표시합니다",
+        "upstreamStale": "마지막 라이브 데이터가 오래되었을 수 있습니다",
+        "autoRefresh": "라이브 갱신",
+        "autoRefreshHint": "라이브 채널에서 데이터가 자동으로 전송됩니다",
+        "tooltip": {
+          "title": "/ws 라이브 경매",
+          "ttl": "서버가 {sec}초마다 데이터를 갱신합니다",
+          "observed": "관측 시각: {time}",
+          "limit": "연결당 아이템 한도: {count}"
+        }
+      },
+      "title": "경매",
+      "cta": "현재 경매 물품, 판매 기록 및 가격 차트",
+      "open": "경매 보기",
+      "openItem": "아이템 보기",
+      "summary": {
+        "currentLots": "현재 물품",
+        "minCurrent": "최저 입찰",
+        "minBuyout": "최저 즉시 구매",
+        "lastSale": "최근 판매"
+      }
     },
     "comparison": {
       "button": "비교",

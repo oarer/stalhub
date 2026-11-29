@@ -250,7 +250,7 @@ export interface Lot {
 	amount: number
 	startPrice: number
 	currentPrice?: number
-	buyoutPrice: number
+	buyoutPrice?: number
 	startTime: Date
 	endTime: Date
 	additional?: ArtifactAdditional

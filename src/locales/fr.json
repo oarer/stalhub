@@ -1739,7 +1739,8 @@
       "metrics": "Métriques",
       "uno": "UNO API",
       "disputes": "Litiges",
-      "feedCategories": "Catégories du fil"
+      "feedCategories": "Catégories du fil",
+      "hotAuction": "Enchère hot"
     },
     "dashboard": {
       "title": "Tableau de bord",
@@ -2543,6 +2544,91 @@
       "statusRejected": "Rejeté",
       "approve": "Approuver",
       "reject": "Rejeter"
+    },
+    "hotAuction": {
+      "title": "Enchère hot",
+      "subtitle": "Suivi des connexions live et réglages du canal hot-auction",
+      "enabled": "Canal activé",
+      "disabled": "Canal désactivé",
+      "limits": "Limites",
+      "regionsTitle": "Régions et accès",
+      "health": {
+        "title": "Erreurs et abandons"
+      },
+      "stats": {
+        "connections": "Connexions",
+        "uniqueUsers": "{count} utilisateurs uniques",
+        "channels": "Canaux actifs",
+        "limit": "limite : {count}",
+        "upstreamRpm": "Requêtes UNO par minute",
+        "avgLatency": "latence moyenne : {ms} ms",
+        "cacheHitRate": "Hits de cache",
+        "cacheCounts": "{hits} / {misses}",
+        "errors": "Erreurs upstream",
+        "dropped": "Abandonnés (backpressure)"
+      },
+      "filters": {
+        "allRegions": "Toutes les régions"
+      },
+      "config": {
+        "title": "Réglages du canal",
+        "enabled": "Activé",
+        "auth": "Utilisateurs autorisés uniquement",
+        "authOn": "oui",
+        "authOff": "non",
+        "ttl": "TTL, ms",
+        "jitter": "Jitter",
+        "jitterMin": "Jitter min, ms",
+        "jitterMax": "Jitter max, ms",
+        "maxItems": "Objets par connexion",
+        "maxConnsPerUser": "Connexions par utilisateur",
+        "maxConnections": "Connexions totales",
+        "maxChannels": "Canaux (0 = sans limite)",
+        "allowedItems": "ID de catalogue autorisés (vide = tous)",
+        "regions": "Régions autorisées",
+        "regionsPlaceholder": "Régions",
+        "updated": "Mis à jour",
+        "hint": "Les changements s'appliquent immédiatement et relancent le polling des canaux",
+        "save": "Enregistrer",
+        "reset": "Réinitialiser"
+      },
+      "validation": {
+        "ttl": "Le TTL doit être compris entre 1000 et 120000 ms",
+        "jitterMin": "Le jitter minimum doit être ≥ 0",
+        "jitterMax": "Le jitter maximum doit être ≥ 0",
+        "jitterRange": "Le jitter minimum ne peut pas dépasser le maximum",
+        "maxChannels": "Saisissez une limite de 0 à 100 000 canaux",
+        "allowedItems": "Saisissez jusqu’à 1 000 ID de catalogue valides",
+        "maxItems": "La limite d'objets doit être comprise entre 1 et 50",
+        "regions": "Sélectionnez au moins une région"
+      },
+      "connections": {
+        "topic": "Sujet",
+        "region": "Région",
+        "user": "ID utilisateur",
+        "id": "ID",
+        "subscriptions": "Abonnements",
+        "connectedAt": "Connecté",
+        "lastMessage": "Dernier message",
+        "messages": "Messages",
+        "empty": "Aucune connexion active",
+        "total": "Total : {count}",
+        "kick": "Déconnecter",
+        "kickTitle": "Déconnecter la connexion",
+        "kickDescription": "La connexion {id} sera fermée avec le code 4403.",
+        "kickReason": "Raison (journal d'audit)",
+        "kickReasonPlaceholder": "ex. activité suspecte",
+        "cancel": "Annuler"
+      },
+      "toast": {
+        "saved": "Réglages enregistrés",
+        "kicked": "Connexion fermée",
+        "error": "Impossible d'effectuer l'action"
+      },
+      "unavailable": {
+        "forbidden": "Pas d'accès aux connexions live",
+        "backend": "Les endpoints hot-auction ne répondent pas — vérifiez que le backend est à jour"
+      }
     }
   },
   "test": {
@@ -3642,17 +3728,59 @@
       "charts": "Graphiques",
       "sort": "Trier",
       "sort_default": "Par défaut",
+      "sort_newest": "Plus récentes",
       "sort_price": "Prix",
       "sort_rarity": "Rareté",
+      "sort_direction": "Sens du tri",
+      "sort_asc": "Croissant",
+      "sort_desc": "Décroissant",
       "range_from": "de",
       "range_to": "à",
       "autoRefresh": "Actualisation auto",
+      "autoRefreshEvery": "Actualisation toutes les {interval}",
+      "autoRefreshOff": "Actualisations en pause",
+      "updateMode": "Source de mise à jour",
+      "updateModeWs": "Live (WS)",
+      "updateModeRest": "Classique",
+      "updateModeHint": "Basculer entre le canal live (WS) et les requêtes classiques",
       "refreshNow": "Actualiser",
       "secondsShort": "s",
       "nextRefresh": "dans {sec} s",
       "lastUpdate": "Mis à jour : {time}",
       "minutesShort": "min",
-      "intervalHint": "10 s – 5 min"
+      "intervalHint": "10 s – 5 min",
+      "loadMore": "Charger plus",
+      "live": {
+        "title": "Live",
+        "fresh": "données à jour",
+        "aging": "données vieillissantes",
+        "stale": "données obsolètes",
+        "unknown": "en attente des données",
+        "reconnecting": "reconnexion…",
+        "age": "il y a {sec}s",
+        "next": "rafraîchissement dans {sec}s",
+        "limitExceeded": "Limite d'abonnements live : {count} objets par connexion",
+        "upstreamError": "L'enchère UNO est indisponible — affichage des données d'enchère standard",
+        "upstreamStale": "Les dernières données live peuvent être obsolètes",
+        "autoRefresh": "Rafraîchissement live",
+        "autoRefreshHint": "Les données sont poussées automatiquement par le canal live",
+        "tooltip": {
+          "title": "Enchère live via /ws",
+          "ttl": "Le serveur actualise les données toutes les {sec}s",
+          "observed": "Observé : {time}",
+          "limit": "Limite d'objets par connexion : {count}"
+        }
+      },
+      "title": "Enchères",
+      "cta": "Lots actuels, historique des ventes et graphiques de prix",
+      "open": "Voir les enchères",
+      "openItem": "Voir l'objet",
+      "summary": {
+        "currentLots": "Lots actuels",
+        "minCurrent": "Offre min.",
+        "minBuyout": "Achat min.",
+        "lastSale": "Dernière vente"
+      }
     },
     "comparison": {
       "button": "Comparer",

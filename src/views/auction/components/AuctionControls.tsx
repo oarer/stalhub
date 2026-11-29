@@ -1,7 +1,9 @@
 'use client'
 
+import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
+import { Button } from '@/components/ui/Button'
 import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
 import Input from '@/components/ui/Input'
 import type { ModuleGroupKey, ModuleRarity } from '@/types/module.type'
@@ -11,6 +13,7 @@ import {
 	useModulesData,
 } from '@/views/calcs/modules/utils/moduleCalc'
 import {
+	type AuctionSortDirection,
 	type AuctionSortKey,
 	type LotRangeFilter,
 	RARITY_ORDER,
@@ -18,6 +21,7 @@ import {
 
 const SORT_OPTIONS: ComboboxOption[] = [
 	{ value: 'default', label: 'items.auction.sort_default' },
+	{ value: 'newest', label: 'items.auction.sort_newest' },
 	{ value: 'price', label: 'items.auction.sort_price' },
 	{ value: 'rarity', label: 'items.auction.sort_rarity' },
 ]
@@ -39,6 +43,8 @@ type Props = {
 	lots: { additional?: ArtifactAdditional }[]
 	sort: AuctionSortKey
 	onSortChange: (sort: AuctionSortKey) => void
+	sortDirection: AuctionSortDirection
+	onSortDirectionToggle: () => void
 	selectedModules: string[]
 	onSelectedModulesChange: (values: string[]) => void
 	selectedRarities: ModuleRarity[]
@@ -51,6 +57,8 @@ export function AuctionControls({
 	lots,
 	sort,
 	onSortChange,
+	sortDirection,
+	onSortDirectionToggle,
 	selectedModules,
 	onSelectedModulesChange,
 	selectedRarities,
@@ -60,6 +68,11 @@ export function AuctionControls({
 }: Props) {
 	const t = useTranslations()
 	const modules = useModulesData()
+	const sortDirectionTitle = `${t('items.auction.sort_direction')}: ${t(
+		sortDirection === 'desc'
+			? 'items.auction.sort_desc'
+			: 'items.auction.sort_asc'
+	)}`
 
 	const categoryOptions = useMemo(() => {
 		const byGroup = new Map<ModuleGroupKey, ComboboxOption[]>()
@@ -97,16 +110,36 @@ export function AuctionControls({
 	}, [lots, modules])
 
 	return (
-		<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-			<Combobox
-				className="w-full"
-				onValueChange={(v) =>
-					onSortChange((v || 'default') as AuctionSortKey)
-				}
-				options={SORT_OPTIONS}
-				placeholder="items.auction.sort"
-				value={sort}
-			/>
+		<div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
+			<div className="flex gap-2 sm:col-span-2 xl:col-span-1">
+				<Combobox
+					className="min-w-0 flex-1"
+					onValueChange={(v) =>
+						onSortChange((v || 'default') as AuctionSortKey)
+					}
+					options={SORT_OPTIONS}
+					placeholder="items.auction.sort"
+					value={sort}
+				/>
+
+				<Button
+					aria-label={sortDirectionTitle}
+					className="size-10 shrink-0 px-0"
+					onClick={onSortDirectionToggle}
+					size="md"
+					title={sortDirectionTitle}
+					variant="outline"
+				>
+					<Icon
+						className="text-lg"
+						icon={
+							sortDirection === 'desc'
+								? 'lucide:arrow-down'
+								: 'lucide:arrow-up'
+						}
+					/>
+				</Button>
+			</div>
 
 			<Combobox
 				className="w-full"
@@ -118,11 +151,20 @@ export function AuctionControls({
 				placeholder="items.auction.sort_rarity"
 				values={selectedRarities}
 			/>
-			<div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:col-span-2">
+
+			<div className="bg-background/40 ring-primary/15 flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 ring-1 sm:col-span-2 xl:col-span-2">
+				<Icon
+					className="text-muted-foreground size-4 shrink-0"
+					icon="lucide:coins"
+				/>
+				<span className="text-muted-foreground hidden shrink-0 text-[11px] font-semibold sm:inline">
+					{t('items.auction.sort_price')}
+				</span>
 				<Input
-					containerClass="min-w-0"
+					aria-label={`${t('items.auction.sort_price')}: ${t('items.auction.range_from')}`}
+					className="h-8 border-0 bg-transparent px-1.5 text-center shadow-none focus:border-0"
+					containerClass="min-w-0 flex-1"
 					inputMode="numeric"
-					label={t('items.auction.range_from')}
 					min={0}
 					onChange={(e) =>
 						onPriceChange({
@@ -133,18 +175,19 @@ export function AuctionControls({
 									: Number(e.target.value),
 						})
 					}
+					placeholder={t('items.auction.range_from')}
+					showStepper={false}
 					type="number"
 					value={price.min ?? ''}
 				/>
 
-				<span className="text-foreground font-mono text-xs font-semibold tracking-widest uppercase">
-					{t('items.auction.sort_price')}
-				</span>
+				<span className="text-muted-foreground shrink-0">—</span>
 
 				<Input
-					containerClass="min-w-0"
+					aria-label={`${t('items.auction.sort_price')}: ${t('items.auction.range_to')}`}
+					className="h-8 border-0 bg-transparent px-1.5 text-center shadow-none focus:border-0"
+					containerClass="min-w-0 flex-1"
 					inputMode="numeric"
-					label={t('items.auction.range_to')}
 					min={0}
 					onChange={(e) =>
 						onPriceChange({
@@ -155,10 +198,13 @@ export function AuctionControls({
 									: Number(e.target.value),
 						})
 					}
+					placeholder={t('items.auction.range_to')}
+					showStepper={false}
 					type="number"
 					value={price.max ?? ''}
 				/>
 			</div>
+
 			{GROUP_ORDER.map((group) => {
 				const options = categoryOptions.get(group)
 				if (!options?.length) return null

@@ -1771,7 +1771,8 @@
       "metrics": "Metrics",
       "uno": "UNO API",
       "disputes": "Disputes",
-      "feedCategories": "Feed categories"
+      "feedCategories": "Feed categories",
+      "hotAuction": "Hot auction"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -2575,6 +2576,91 @@
       "statusRejected": "Rejected",
       "approve": "Approve",
       "reject": "Reject"
+    },
+    "hotAuction": {
+      "title": "Hot auction",
+      "subtitle": "Live connection monitoring and hot-auction channel settings",
+      "enabled": "Channel enabled",
+      "disabled": "Channel disabled",
+      "limits": "Limits",
+      "regionsTitle": "Regions & access",
+      "health": {
+        "title": "Errors & drops"
+      },
+      "stats": {
+        "connections": "Connections",
+        "uniqueUsers": "{count} unique users",
+        "channels": "Active channels",
+        "limit": "limit: {count}",
+        "upstreamRpm": "UNO requests per minute",
+        "avgLatency": "avg latency: {ms} ms",
+        "cacheHitRate": "Cache hits",
+        "cacheCounts": "{hits} / {misses}",
+        "errors": "Upstream errors",
+        "dropped": "Dropped (backpressure)"
+      },
+      "filters": {
+        "allRegions": "All regions"
+      },
+      "config": {
+        "title": "Channel settings",
+        "enabled": "Enabled",
+        "auth": "Authorized users only",
+        "authOn": "yes",
+        "authOff": "no",
+        "ttl": "TTL, ms",
+        "jitter": "Jitter",
+        "jitterMin": "Jitter min, ms",
+        "jitterMax": "Jitter max, ms",
+        "maxItems": "Items per connection",
+        "maxConnsPerUser": "Connections per user",
+        "maxConnections": "Total connections",
+        "maxChannels": "Channels (0 = unlimited)",
+        "allowedItems": "Allowed catalog IDs (empty = all)",
+        "regions": "Allowed regions",
+        "regionsPlaceholder": "Regions",
+        "updated": "Updated",
+        "hint": "Changes apply immediately and restart channel polling",
+        "save": "Save",
+        "reset": "Reset"
+      },
+      "validation": {
+        "ttl": "TTL must be between 1000 and 120000 ms",
+        "jitterMin": "Minimum jitter must be ≥ 0",
+        "jitterMax": "Maximum jitter must be ≥ 0",
+        "jitterRange": "Minimum jitter cannot exceed maximum",
+        "maxChannels": "Enter a channel limit from 0 to 100,000",
+        "allowedItems": "Enter up to 1,000 valid catalog IDs",
+        "maxItems": "Items limit must be between 1 and 50",
+        "regions": "Select at least one region"
+      },
+      "connections": {
+        "topic": "Topic",
+        "region": "Region",
+        "user": "User ID",
+        "id": "ID",
+        "subscriptions": "Subscriptions",
+        "connectedAt": "Connected",
+        "lastMessage": "Last message",
+        "messages": "Messages",
+        "empty": "No active connections",
+        "total": "Total: {count}",
+        "kick": "Disconnect",
+        "kickTitle": "Disconnect connection",
+        "kickDescription": "Connection {id} will be closed with code 4403.",
+        "kickReason": "Reason (for audit log)",
+        "kickReasonPlaceholder": "e.g. suspicious activity",
+        "cancel": "Cancel"
+      },
+      "toast": {
+        "saved": "Settings saved",
+        "kicked": "Connection closed",
+        "error": "Action failed"
+      },
+      "unavailable": {
+        "forbidden": "No access to live connections",
+        "backend": "Hot-auction endpoints are not responding — make sure the backend is updated"
+      }
     }
   },
   "test": {
@@ -3674,17 +3760,59 @@
       "charts": "Charts",
       "sort": "Sort",
       "sort_default": "Default",
+      "sort_newest": "Newest",
       "sort_price": "Price",
       "sort_rarity": "Rarity",
+      "sort_direction": "Sort direction",
+      "sort_asc": "Ascending",
+      "sort_desc": "Descending",
       "range_from": "from",
       "range_to": "to",
       "autoRefresh": "Auto-refresh",
+      "autoRefreshEvery": "Refreshes every {interval}",
+      "autoRefreshOff": "Updates are paused",
+      "updateMode": "Update source",
+      "updateModeWs": "Live (WS)",
+      "updateModeRest": "Regular",
+      "updateModeHint": "Switch between the live channel (WS) and regular requests",
       "refreshNow": "Refresh now",
       "secondsShort": "sec",
       "nextRefresh": "in {sec}s",
       "lastUpdate": "Updated: {time}",
       "minutesShort": "min",
-      "intervalHint": "10s – 5min"
+      "intervalHint": "10s – 5min",
+      "loadMore": "Load more",
+      "live": {
+        "title": "Live",
+        "fresh": "data is fresh",
+        "aging": "data is aging",
+        "stale": "data is stale",
+        "unknown": "waiting for data",
+        "reconnecting": "reconnecting…",
+        "age": "{sec}s ago",
+        "next": "refresh in {sec}s",
+        "limitExceeded": "Live subscription limit: {count} items per connection",
+        "upstreamError": "UNO auction is temporarily unavailable — showing plain auction data",
+        "upstreamStale": "The last live data may be out of date",
+        "autoRefresh": "Live refresh",
+        "autoRefreshHint": "Data is pushed automatically by the live channel",
+        "tooltip": {
+          "title": "Live auction over /ws",
+          "ttl": "The server refreshes data every {sec}s",
+          "observed": "Observed at: {time}",
+          "limit": "Items per connection limit: {count}"
+        }
+      },
+      "title": "Auction",
+      "cta": "Current lots, sales history and price charts",
+      "open": "View auction",
+      "openItem": "View item",
+      "summary": {
+        "currentLots": "Current lots",
+        "minCurrent": "Min. bid",
+        "minBuyout": "Min. buyout",
+        "lastSale": "Last sale"
+      }
     },
     "comparison": {
       "button": "Compare",

@@ -7,7 +7,14 @@ import {
 	getRarityIndex,
 } from '@/views/calcs/modules/utils/moduleCalc'
 
-export type AuctionSortKey = 'default' | 'price' | 'rarity' | `module:${string}`
+export type AuctionSortKey =
+	| 'default'
+	| 'price'
+	| 'rarity'
+	| 'newest'
+	| `module:${string}`
+
+export type AuctionSortDirection = 'asc' | 'desc'
 
 export const RARITY_ORDER: ModuleRarity[] = [
 	'common',
@@ -23,7 +30,10 @@ export interface SortableLot {
 	additional?: ArtifactAdditional
 	startPrice?: number
 	currentPrice?: number
+	buyoutPrice?: number
 	price?: number
+	startTime?: Date | string
+	time?: Date | string
 }
 
 export interface LotRangeFilter {
@@ -38,9 +48,25 @@ export interface LotFilters {
 	selectedRarities?: Set<ModuleRarity>
 }
 
+function positivePrice(value?: number): number | null {
+	return typeof value === 'number' && value > 0 ? value : null
+}
+
 export function getLotPrice(lot: SortableLot): number {
 	if (typeof lot.price === 'number') return lot.price
-	return lot.currentPrice ?? lot.startPrice ?? 0
+	return (
+		positivePrice(lot.currentPrice) ??
+		positivePrice(lot.startPrice) ??
+		positivePrice(lot.buyoutPrice) ??
+		0
+	)
+}
+
+export function getLotDate(lot: SortableLot): number {
+	const value = lot.startTime ?? lot.time
+	if (!value) return 0
+	const time = new Date(value).getTime()
+	return Number.isFinite(time) ? time : 0
 }
 
 export function getLotRarityRank(additional?: ArtifactAdditional): number {
@@ -177,46 +203,69 @@ export function filterLots<T extends SortableLot>(
 	)
 }
 
+function compareNullable(
+	a: number | null,
+	b: number | null,
+	direction: AuctionSortDirection
+): number {
+	if (a === null && b === null) return 0
+	if (a === null) return 1
+	if (b === null) return -1
+	return direction === 'asc' ? a - b : b - a
+}
+
 export function sortLots<T extends SortableLot>(
 	lots: T[],
 	key: AuctionSortKey,
-	selectedModules?: Set<string>
+	selectedModules?: Set<string>,
+	direction: AuctionSortDirection = 'desc'
 ): T[] {
 	if (key === 'price') {
-		return [...lots].sort((a, b) => getLotPrice(b) - getLotPrice(a))
+		return [...lots].sort((a, b) =>
+			direction === 'asc'
+				? getLotPrice(a) - getLotPrice(b)
+				: getLotPrice(b) - getLotPrice(a)
+		)
 	}
 
 	if (key === 'rarity') {
-		return [...lots].sort(
-			(a, b) =>
-				getLotRarityRank(b.additional) - getLotRarityRank(a.additional)
+		return [...lots].sort((a, b) =>
+			direction === 'asc'
+				? getLotRarityRank(a.additional) -
+					getLotRarityRank(b.additional)
+				: getLotRarityRank(b.additional) -
+					getLotRarityRank(a.additional)
+		)
+	}
+
+	if (key === 'newest') {
+		return [...lots].sort((a, b) =>
+			direction === 'asc'
+				? getLotDate(a) - getLotDate(b)
+				: getLotDate(b) - getLotDate(a)
 		)
 	}
 
 	if (key.startsWith('module:')) {
 		const definitionId = key.slice('module:'.length)
-		return [...lots].sort((a, b) => {
-			const pa = getLotModulePercent(a.additional, definitionId)
-			const pb = getLotModulePercent(b.additional, definitionId)
-
-			if (pa === null && pb === null) return 0
-			if (pa === null) return 1
-			if (pb === null) return -1
-			return pb - pa
-		})
+		return [...lots].sort((a, b) =>
+			compareNullable(
+				getLotModulePercent(a.additional, definitionId),
+				getLotModulePercent(b.additional, definitionId),
+				direction
+			)
+		)
 	}
 
 	if (selectedModules?.size) {
-		return [...lots].sort((a, b) => {
-			const pa = getBestSelectedPercent(a.additional, selectedModules)
-			const pb = getBestSelectedPercent(b.additional, selectedModules)
-
-			if (pa === null && pb === null) return 0
-			if (pa === null) return 1
-			if (pb === null) return -1
-			return pb - pa
-		})
+		return [...lots].sort((a, b) =>
+			compareNullable(
+				getBestSelectedPercent(a.additional, selectedModules),
+				getBestSelectedPercent(b.additional, selectedModules),
+				direction
+			)
+		)
 	}
 
-	return lots
+	return direction === 'asc' ? [...lots].reverse() : lots
 }

@@ -1778,7 +1778,8 @@
       "uno": "UNO API",
       "disputes": "Споры",
       "feedCategories": "Категории ленты",
-      "awards": "Итоги года"
+      "awards": "Итоги года",
+      "hotAuction": "Hot-аукцион"
     },
     "dashboard": {
       "title": "Дашборд",
@@ -2580,6 +2581,91 @@
       "statusRejected": "Отклонён",
       "approve": "Одобрить",
       "reject": "Отклонить"
+    },
+    "hotAuction": {
+      "title": "Hot-аукцион",
+      "subtitle": "Мониторинг live-соединений и настройки канала hot-auction",
+      "enabled": "Канал включён",
+      "disabled": "Канал выключен",
+      "limits": "Лимиты",
+      "regionsTitle": "Регионы и доступ",
+      "health": {
+        "title": "Ошибки и дропы"
+      },
+      "stats": {
+        "connections": "Соединения",
+        "uniqueUsers": "{count} уникальных пользователей",
+        "channels": "Активные каналы",
+        "limit": "лимит: {count}",
+        "upstreamRpm": "Запросы к UNO, в минуту",
+        "avgLatency": "средняя задержка: {ms} мс",
+        "cacheHitRate": "Кэш-хиты",
+        "cacheCounts": "{hits} / {misses}",
+        "errors": "Ошибки upstream",
+        "dropped": "Отброшено (backpressure)"
+      },
+      "filters": {
+        "allRegions": "Все регионы"
+      },
+      "config": {
+        "title": "Настройки канала",
+        "enabled": "Включено",
+        "auth": "Только для авторизованных",
+        "authOn": "да",
+        "authOff": "нет",
+        "ttl": "TTL, мс",
+        "jitter": "Джиттер",
+        "jitterMin": "Джиттер min, мс",
+        "jitterMax": "Джиттер max, мс",
+        "maxItems": "Предметов на соединение",
+        "maxConnsPerUser": "Соединений на пользователя",
+        "maxConnections": "Всего соединений",
+        "maxChannels": "Каналы (0 = без лимита)",
+        "allowedItems": "Разрешённые ID каталога (пусто = все)",
+        "regions": "Разрешённые регионы",
+        "regionsPlaceholder": "Регионы",
+        "updated": "Обновлено",
+        "hint": "Изменения применяются сразу и перезапускают опрос каналов",
+        "save": "Сохранить",
+        "reset": "Сбросить"
+      },
+      "validation": {
+        "ttl": "TTL должен быть от 1000 до 120000 мс",
+        "jitterMin": "Минимальный джиттер должен быть ≥ 0",
+        "jitterMax": "Максимальный джиттер должен быть ≥ 0",
+        "jitterRange": "Минимальный джиттер не может быть больше максимального",
+        "maxChannels": "Введите лимит от 0 до 100 000 каналов",
+        "allowedItems": "Введите не более 1 000 корректных ID каталога",
+        "maxItems": "Лимит предметов — от 1 до 50",
+        "regions": "Выберите хотя бы один регион"
+      },
+      "connections": {
+        "topic": "Топик",
+        "region": "Регион",
+        "user": "ID пользователя",
+        "id": "ID",
+        "subscriptions": "Подписки",
+        "connectedAt": "Подключено",
+        "lastMessage": "Последнее сообщение",
+        "messages": "Сообщений",
+        "empty": "Нет активных соединений",
+        "total": "Всего: {count}",
+        "kick": "Отключить",
+        "kickTitle": "Отключить соединение",
+        "kickDescription": "Соединение {id} будет закрыто с кодом 4403.",
+        "kickReason": "Причина (в журнал)",
+        "kickReasonPlaceholder": "Например: подозрительная активность",
+        "cancel": "Отмена"
+      },
+      "toast": {
+        "saved": "Настройки сохранены",
+        "kicked": "Соединение отключено",
+        "error": "Не удалось выполнить действие"
+      },
+      "unavailable": {
+        "forbidden": "Нет доступа к live-соединениям",
+        "backend": "Эндпоинты hot-auction ещё не отвечают — проверьте, что бэкенд обновлён"
+      }
     }
   },
   "test": {
@@ -3679,17 +3765,59 @@
       "charts": "Графики",
       "sort": "Сортировка",
       "sort_default": "По умолчанию",
+      "sort_newest": "Самые свежие",
       "sort_price": "Цена",
       "sort_rarity": "Редкость",
+      "sort_direction": "Направление сортировки",
+      "sort_asc": "По возрастанию",
+      "sort_desc": "По убыванию",
       "range_from": "от",
       "range_to": "до",
       "autoRefresh": "Автообновление",
+      "autoRefreshEvery": "Обновление каждые {interval}",
+      "autoRefreshOff": "Обновления приостановлены",
+      "updateMode": "Источник обновления",
+      "updateModeWs": "Live (WS)",
+      "updateModeRest": "Обычный",
+      "updateModeHint": "Переключить live-канал (WS) и обычные запросы",
       "refreshNow": "Обновить сейчас",
       "secondsShort": "сек",
       "nextRefresh": "через {sec} с",
       "lastUpdate": "Обновлено: {time}",
       "minutesShort": "мин",
-      "intervalHint": "10 с – 5 мин"
+      "intervalHint": "10 с – 5 мин",
+      "loadMore": "Загрузить ещё",
+      "live": {
+        "title": "Live",
+        "fresh": "данные свежие",
+        "aging": "данные устаревают",
+        "stale": "данные устарели",
+        "unknown": "ожидание данных",
+        "reconnecting": "переподключение…",
+        "age": "{sec} с назад",
+        "next": "обновление через {sec} с",
+        "limitExceeded": "Лимит live-подписок: {count} предмета на соединение",
+        "upstreamError": "Аукцион UNO временно недоступен — показаны данные обычного аукциона",
+        "upstreamStale": "Последние live-данные могли устареть",
+        "autoRefresh": "Live-обновление",
+        "autoRefreshHint": "Данные приходят автоматически из live-канала",
+        "tooltip": {
+          "title": "Live-аукцион через /ws",
+          "ttl": "Сервер обновляет данные раз в {sec} с",
+          "observed": "Наблюдено: {time}",
+          "limit": "Лимит предметов на соединение: {count}"
+        }
+      },
+      "title": "Аукцион",
+      "cta": "Текущие лоты, история продаж и графики цен",
+      "open": "Смотреть аукцион",
+      "openItem": "К предмету",
+      "summary": {
+        "currentLots": "Текущих лотов",
+        "minCurrent": "Мин. ставка",
+        "minBuyout": "Мин. выкуп",
+        "lastSale": "Последняя продажа"
+      }
     },
     "comparison": {
       "button": "Сравнить",

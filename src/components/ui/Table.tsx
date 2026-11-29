@@ -54,10 +54,17 @@ export function alignClass(align: ColumnAlign): string {
 	return alignClasses[align]
 }
 
-function TableRoot({ className, ...props }: React.ComponentProps<'table'>) {
+function TableRoot({
+	className,
+	containerClassName,
+	...props
+}: React.ComponentProps<'table'> & { containerClassName?: string }) {
 	return (
 		<div
-			className="relative w-full overflow-x-auto overflow-y-hidden"
+			className={cn(
+				'relative w-full overflow-x-auto overflow-y-hidden',
+				containerClassName
+			)}
 			data-slot="table-container"
 		>
 			<table

@@ -77,15 +77,15 @@ export function LotRankBadge({
 	if (!color || !labelKey) return null
 
 	return (
-		<div
-			className="self-start rounded-md px-2 py-0.5 text-sm font-semibold"
+		<span
+			className="inline-block self-start rounded-md px-2 py-0.5 text-sm font-semibold whitespace-nowrap"
 			style={{
 				background: `color-mix(in srgb, ${color} 18%, transparent)`,
 				color,
 			}}
 		>
 			{t(labelKey)}
-		</div>
+		</span>
 	)
 }
 
@@ -178,6 +178,12 @@ export function ModuleAttributes({
 			})}
 		</div>
 	)
+}
+
+export function hasAdditionalDetails(additional?: ArtifactAdditional): boolean {
+	if (!additional) return false
+	if ((additional.attributes ?? []).length > 0) return true
+	return additional.qlt != null
 }
 
 export function AdditionalDetails({

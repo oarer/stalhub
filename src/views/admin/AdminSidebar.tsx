@@ -152,6 +152,11 @@ const groups: {
 				href: '/admin/uno',
 				icon: 'lucide:shield-alert',
 			},
+			{
+				title: 'admin.sidebar.hotAuction',
+				href: '/admin/hot-auction',
+				icon: 'lucide:radio-tower',
+			},
 		],
 	},
 ]

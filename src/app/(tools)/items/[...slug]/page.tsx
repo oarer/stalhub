@@ -7,7 +7,6 @@ import { generateItemMetadata } from '@/lib/generateItemMetadata'
 import { getLocaleServer } from '@/lib/getLocaleServer'
 import { dynamicAlternates, dynamicTwitter } from '@/lib/seo'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { auctionQueries } from '@/queries/auction/auction.queries'
 import { itemQueries } from '@/queries/item/item.queries'
 import type { Item } from '@/types/item.type'
 import ItemsView from '@/views/items'
@@ -71,17 +70,7 @@ export default async function ItemsPage({ params }: PageProps) {
 		notFound()
 	}
 
-	const uno = path[0] === 'uno' || item.uno === true
-
-	await Promise.allSettled([
-		queryClient.fetchQuery(itemQueries.barter(id)),
-		queryClient.fetchInfiniteQuery(
-			auctionQueries.lotsInfinite({ id, uno })
-		),
-		queryClient.fetchInfiniteQuery(
-			auctionQueries.historyInfinite({ id, uno })
-		),
-	])
+	await Promise.allSettled([queryClient.fetchQuery(itemQueries.barter(id))])
 
 	if (item.category.startsWith('weapon/')) {
 		await Promise.allSettled([
