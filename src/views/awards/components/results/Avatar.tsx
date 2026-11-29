@@ -10,7 +10,6 @@ import type { RankedNominee } from '../../utils/award-results'
 import { nomineeName } from '../../utils/results-presentation'
 
 const BLUR_LAYERS = [18, 26, 34]
-const PLACEHOLDER_AVATAR = '/images/avatars/oarer.jpg'
 const AVATAR_MASK =
 	'radial-gradient(circle, rgba(0,0,0,1) 40%, rgba(0,0,0,0.6) 60%, rgba(0,0,0,0.3) 80%, rgba(0,0,0,0) 90%)'
 
@@ -33,8 +32,7 @@ export function Avatar({
 				: null
 	const factionIcon = faction ? `/images/alliance/${faction}.png` : null
 	const avatar =
-		resolveImageUrl(nominee.avatar_url) ??
-		(factionIcon ? null : PLACEHOLDER_AVATAR)
+		resolveImageUrl(nominee.avatar_url) ?? factionIcon
 
 	return (
 		<div
