@@ -128,6 +128,7 @@ export function ProfileMusicSection({
 								type="file"
 							/>
 							<Button
+								className="gap-2"
 								loading={isUploadPending}
 								onClick={handlePickFile}
 								size="sm"
@@ -141,6 +142,7 @@ export function ProfileMusicSection({
 							</Button>
 							{isUploadedFile && onDeleteFile && (
 								<Button
+									className="gap-2"
 									disabled={isUploadPending}
 									loading={isDeletePending}
 									onClick={onDeleteFile}

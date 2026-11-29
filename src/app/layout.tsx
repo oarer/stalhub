@@ -84,7 +84,9 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
 											footer={<Footer />}
 											nav={<Nav />}
 										>
-											<PageTransitionEffect>
+											<PageTransitionEffect
+												rootSegments={['/me']}
+											>
 												{children}
 											</PageTransitionEffect>
 										</MiniAppChrome>

@@ -4,6 +4,7 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import { usePathname, useRouter } from 'next/navigation'
 import { Suspense, useEffect } from 'react'
 import { userQueries } from '@/queries/user/user.queries'
+import PageTransitionEffect from '@/shared/transitionEffects/PageTransitionEffect'
 import { usePatchMe } from '@/views/me/hooks/usePatchMe'
 import ClassicLayout from '@/views/me/layouts/ClassicLayout'
 import CompactLayout from '@/views/me/layouts/CompactLayout'
@@ -28,15 +29,19 @@ export default function MeLayout({ children }: { children: React.ReactNode }) {
 	}, [user.onboarded, isOnboarding, router])
 
 	if (!user.onboarded) {
-		return <>{children}</>
+		return <PageTransitionEffect>{children}</PageTransitionEffect>
 	}
 
 	if (isArticleEditor) {
-		return <>{children}</>
+		return <PageTransitionEffect>{children}</PageTransitionEffect>
 	}
 
+	const animatedChildren = (
+		<PageTransitionEffect>{children}</PageTransitionEffect>
+	)
+
 	const layoutProps = {
-		children,
+		children: animatedChildren,
 		user,
 		unreadCount,
 		pathname,

@@ -87,7 +87,7 @@ function LinkCharacter({ onLinked }: { onLinked: () => void }) {
 	}
 
 	return (
-		<Card.Root className="flex flex-col gap-4 p-5">
+		<div className="flex flex-col gap-4 p-5">
 			<div>
 				<h2 className="text-lg font-semibold">{t('title')}</h2>
 				<p className="text-muted-foreground text-sm">{t('linkHint')}</p>
@@ -140,7 +140,7 @@ function LinkCharacter({ onLinked }: { onLinked: () => void }) {
 					{t('linkAction')}
 				</Button>
 			</div>
-		</Card.Root>
+		</div>
 	)
 }
 
@@ -284,7 +284,7 @@ function AnalyticsContent({ onChanged }: { onChanged: () => void }) {
 
 	return (
 		<div className="flex flex-col gap-4">
-			<Card.Root className="flex flex-col gap-3 p-5">
+			<div className="flex flex-col gap-3 p-5">
 				<div className="flex flex-wrap items-center justify-between gap-3">
 					<div className="flex items-center gap-3">
 						<div className="bg-card rounded-lg p-1">
@@ -402,7 +402,7 @@ function AnalyticsContent({ onChanged }: { onChanged: () => void }) {
 						{t('privateHint')}
 					</p>
 				)}
-			</Card.Root>
+			</div>
 
 			<Tabs.Root onValueChange={setTab} value={tab}>
 				<Tabs.List className="grid grid-cols-3">

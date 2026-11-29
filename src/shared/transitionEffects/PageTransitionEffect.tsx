@@ -4,6 +4,7 @@ import {
 	AnimatePresence,
 	cubicBezier,
 	motion,
+	useIsPresent,
 	useReducedMotion,
 } from 'motion/react'
 import { LayoutRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
@@ -12,10 +13,15 @@ import { type ReactNode, useContext, useRef } from 'react'
 
 function FrozenRouter({ children }: { children: ReactNode }) {
 	const context = useContext(LayoutRouterContext)
-	const frozen = useRef(context).current
+	const isPresent = useIsPresent()
+	const frozen = useRef(context)
+
+	if (isPresent) {
+		frozen.current = context
+	}
 
 	return (
-		<LayoutRouterContext.Provider value={frozen}>
+		<LayoutRouterContext.Provider value={frozen.current}>
 			{children}
 		</LayoutRouterContext.Provider>
 	)
@@ -42,11 +48,20 @@ const transition = {
 
 export default function PageTransitionEffect({
 	children,
+	rootSegments = [],
 }: {
 	children: ReactNode
+	rootSegments?: string[]
 }) {
 	const pathname = usePathname()
 	const shouldReduceMotion = useReducedMotion()
+
+	const isRootScoped = rootSegments.some(
+		(segment) => pathname === segment || pathname.startsWith(`${segment}/`)
+	)
+	const transitionKey = isRootScoped
+		? `/${pathname.split('/').filter(Boolean)[0] ?? ''}`
+		: pathname
 
 	if (shouldReduceMotion) {
 		return <>{children}</>
@@ -58,7 +73,7 @@ export default function PageTransitionEffect({
 				animate="enter"
 				exit="exit"
 				initial="hidden"
-				key={pathname}
+				key={transitionKey}
 				style={{ width: '100%' }}
 				transition={transition}
 				variants={variants}
