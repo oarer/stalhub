@@ -2543,7 +2543,14 @@
       "statusApproved": "승인됨",
       "statusRejected": "거부됨",
       "approve": "승인",
-      "reject": "거부"
+      "reject": "거부",
+      "importJson": "JSON 가져오기",
+      "importJsonHint": "base64 아바타가 포함된 JSON을 업로드하세요. 후보자는 slug 또는 제목이 일치하는 카테고리에 추가됩니다.",
+      "importJsonProgress": "{total}개 중 {current}개 가져오는 중",
+      "importJsonSuccess": "가져오기 완료: 생성 {created}, 업데이트 {updated}, 건너뜀 {skipped}, 실패 {failed}",
+      "importJsonError": "JSON을 읽을 수 없습니다",
+      "importJsonEmpty": "JSON에 후보자가 없습니다",
+      "importJsonMissingCategories": "카테고리를 찾을 수 없음: {slugs}"
     },
     "hotAuction": {
       "title": "핫 경매",

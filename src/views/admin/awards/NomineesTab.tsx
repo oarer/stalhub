@@ -27,6 +27,7 @@ import type {
 } from '@/types/admin.type'
 import type { LocalizedText } from '@/types/awards.type'
 import AwardImageUpload from './components/AwardImageUpload'
+import AwardNomineesImport from './components/AwardNomineesImport'
 
 const locales = ['ru', 'en', 'es', 'fr', 'ko'] as const
 const emptyText = (): LocalizedText => ({})
@@ -239,6 +240,10 @@ export default function NomineesTab({ campaign }: Props) {
 							value={statusFilter}
 						/>
 					</div>
+					<AwardNomineesImport
+						campaign={campaign}
+						categories={categories.data?.items ?? []}
+					/>
 					{category.kind !== 'clan' &&
 						category.kind !== 'player' &&
 						category.kind !== 'weapon' && (

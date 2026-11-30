@@ -2543,7 +2543,14 @@
       "statusApproved": "Aprobado",
       "statusRejected": "Rechazado",
       "approve": "Aprobar",
-      "reject": "Rechazar"
+      "reject": "Rechazar",
+      "importJson": "Importar JSON",
+      "importJsonHint": "Sube un JSON con avatares en base64. Los nominados se añaden a las categorías que coincidan por slug o título.",
+      "importJsonProgress": "Importando {current} de {total}",
+      "importJsonSuccess": "Importación completada: creados {created}, actualizados {updated}, omitidos {skipped}, errores {failed}",
+      "importJsonError": "No se pudo leer el JSON",
+      "importJsonEmpty": "No hay nominados en el JSON",
+      "importJsonMissingCategories": "Categorías no encontradas: {slugs}"
     },
     "hotAuction": {
       "title": "Subasta hot",

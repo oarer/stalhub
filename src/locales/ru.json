@@ -2580,7 +2580,14 @@
       "statusApproved": "Одобрен",
       "statusRejected": "Отклонён",
       "approve": "Одобрить",
-      "reject": "Отклонить"
+      "reject": "Отклонить",
+      "importJson": "Импорт JSON",
+      "importJsonHint": "Загрузите JSON с аватарками (base64). Номинанты добавятся в категории с совпадающим slug или названием.",
+      "importJsonProgress": "Импорт {current} из {total}",
+      "importJsonSuccess": "Импорт завершён: создано {created}, обновлено {updated}, пропущено {skipped}, ошибок {failed}",
+      "importJsonError": "Не удалось прочитать JSON",
+      "importJsonEmpty": "В JSON нет номинантов",
+      "importJsonMissingCategories": "Категории не найдены: {slugs}"
     },
     "hotAuction": {
       "title": "Hot-аукцион",

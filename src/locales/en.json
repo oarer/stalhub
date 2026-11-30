@@ -2575,7 +2575,14 @@
       "statusApproved": "Approved",
       "statusRejected": "Rejected",
       "approve": "Approve",
-      "reject": "Reject"
+      "reject": "Reject",
+      "importJson": "Import JSON",
+      "importJsonHint": "Upload JSON with base64 avatars. Nominees are added to categories matching by slug or title.",
+      "importJsonProgress": "Importing {current} of {total}",
+      "importJsonSuccess": "Import finished: created {created}, updated {updated}, skipped {skipped}, failed {failed}",
+      "importJsonError": "Failed to read JSON",
+      "importJsonEmpty": "No nominees in JSON",
+      "importJsonMissingCategories": "Categories not found: {slugs}"
     },
     "hotAuction": {
       "title": "Hot auction",
