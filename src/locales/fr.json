@@ -3683,6 +3683,30 @@
     "compare": "Comparer",
     "compareStop": "Quitter la comparaison"
   },
+  "buildSync": {
+    "title": "Builds",
+    "open": "Ouvrir la build",
+    "current": "Ouverte",
+    "delete": "Supprimer la build",
+    "enable": "Synchroniser avec le cloud",
+    "cancel": "Arrêter la synchronisation",
+    "linked": "Synchronisée",
+    "limit": "Dans le cloud : {count} sur {limit}",
+    "limitReached": "Limite de builds cloud atteinte",
+    "conflictHint": "Certaines builds ont changé sur un autre appareil. Choisissez la version à garder.",
+    "keepLocal": "Garder la copie locale",
+    "takeCloud": "Utiliser la copie cloud",
+    "restoreCloud": "Renvoyer la copie locale",
+    "unlinkKeepLocal": "Garder uniquement la copie locale",
+    "error": "Impossible de synchroniser les builds",
+    "retry": "Réessayer",
+    "cloudOnly": "Uniquement dans le cloud",
+    "cloudOnlyHint": "Pas encore sur cet appareil",
+    "download": "Télécharger sur cet appareil",
+    "emptyLocal": "Aucune build enregistrée",
+    "loginHint": "Connectez-vous pour synchroniser vos builds entre appareils",
+    "unsavedDraft": "La build actuelle n'est pas encore enregistrée"
+  },
   "items": {
     "catalog": {
       "title": "Objets",

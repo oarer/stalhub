@@ -8,8 +8,11 @@ import type {
 	AwardCampaign,
 	AwardCategory,
 	AwardNominee,
+	AwardResultsCategory,
 } from '@/types/awards.type'
 import { normalizeUnoFaction } from '@/views/uno/utils/uno.utils'
+import { categoryVoteDisplay } from '../utils/award-results'
+import { awardVoteText } from '../utils/award-vote-display'
 
 interface Result {
 	votes_count: number
@@ -21,6 +24,7 @@ interface Props {
 	category: AwardCategory
 	nominee: AwardNominee
 	result?: Result
+	resultCategory?: AwardResultsCategory | null
 	baseUrl: string
 }
 
@@ -41,7 +45,14 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 	function AwardPngTemplate(
-		{ campaign, category, nominee, result, baseUrl },
+		{
+			campaign,
+			category,
+			nominee,
+			result,
+			resultCategory,
+			baseUrl,
+		},
 		ref
 	) {
 		const published = campaign.status === 'published'
@@ -57,6 +68,15 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 		const initial = name.slice(0, 1).toUpperCase()
 		const place = result?.place
 		const displayUrl = `${baseUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}/awards`
+		const votesLabel = result
+			? awardVoteText(
+					result.votes_count,
+					resultCategory
+						? categoryVoteDisplay(resultCategory)
+						: { mode: 'absolute', total: 0 },
+					(count) => String(count)
+				)
+			: null
 		const tagline =
 			category.description && category.description !== category.title
 				? category.description
@@ -190,10 +210,12 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 								</p>
 
 								<div className="mt-10 flex gap-3">
-									<Stat
-										label="Голосов"
-										value={String(result?.votes_count ?? 0)}
-									/>
+									{votesLabel && (
+										<Stat
+											label="Голосов"
+											value={votesLabel}
+										/>
+									)}
 									{place && (
 										<Stat
 											label="Место"

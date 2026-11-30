@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { buildSignature } from '@/lib/buildSync'
 import type {
 	Art,
 	BoostCategory,
@@ -78,6 +79,7 @@ type BuildState = {
 		data: Partial<Pick<SavedBuild, 'name' | 'apiBuildId' | 'tags'>>
 	) => void
 	autoSave: () => void
+	replaceSavedBuild: (saved: SavedBuild) => void
 
 	exportBuild: (name?: string) => Promise<string | null>
 	importBuild: (encoded: string) => Promise<boolean>
@@ -213,7 +215,10 @@ function commitBuildTarget(
 	set((state) => ({
 		savedBuilds: state.savedBuilds.map((saved, index) =>
 			index === target.savedIndex
-				? { ...saved, build: nextBuild, updatedAt: Date.now() }
+				? buildSignature({ ...saved, build: nextBuild }) ===
+					buildSignature(saved)
+					? saved
+					: { ...saved, build: nextBuild, updatedAt: Date.now() }
 				: saved
 		),
 	}))
@@ -411,10 +416,23 @@ const doAutoSave = (
 	const index = savedBuilds.findIndex((b) => b.id === currentBuildId)
 	if (index === -1) return
 
+	const nextBuild = JSON.parse(JSON.stringify(build)) as Build
+	const nextDefaults = JSON.parse(JSON.stringify(defaults)) as BuildDefaults
+	const saved = savedBuilds[index]
+	if (
+		buildSignature({
+			...saved,
+			build: nextBuild,
+			defaults: nextDefaults,
+		}) === buildSignature(saved)
+	) {
+		return
+	}
+
 	savedBuilds[index] = {
-		...savedBuilds[index],
-		build: JSON.parse(JSON.stringify(build)),
-		defaults: JSON.parse(JSON.stringify(defaults)),
+		...saved,
+		build: nextBuild,
+		defaults: nextDefaults,
 		updatedAt: Date.now(),
 	}
 
@@ -755,19 +773,40 @@ export const useBuildStore = create<BuildState>()(
 						(b) => b.id === currentBuildId
 					)
 					if (currentIndex !== -1) {
-						savedBuilds[currentIndex] = {
-							...savedBuilds[currentIndex],
-							build: JSON.parse(JSON.stringify(build)),
-							defaults: JSON.parse(JSON.stringify(defaults)),
-							updatedAt: Date.now(),
+						const current = savedBuilds[currentIndex]
+						const nextBuild = JSON.parse(
+							JSON.stringify(build)
+						) as Build
+						const nextDefaults = JSON.parse(
+							JSON.stringify(defaults)
+						) as BuildDefaults
+
+						if (
+							buildSignature({
+								...current,
+								build: nextBuild,
+								defaults: nextDefaults,
+							}) !== buildSignature(current)
+						) {
+							savedBuilds[currentIndex] = {
+								...current,
+								build: nextBuild,
+								defaults: nextDefaults,
+								updatedAt: Date.now(),
+							}
 						}
 					}
 				}
 
 				const saved = savedBuilds.find((b) => b.id === id)
-				if (!saved) return
+				if (!saved) {
+					// Keep the flushed edits even if the target vanished.
+					set({ savedBuilds: [...savedBuilds] })
+					return
+				}
 
 				set({
+					savedBuilds: [...savedBuilds],
 					build: normalizeBuildArtifacts(
 						JSON.parse(JSON.stringify(saved.build))
 					),
@@ -837,6 +876,58 @@ export const useBuildStore = create<BuildState>()(
 
 			autoSave: () => {
 				doAutoSave(set, get)
+			},
+
+			replaceSavedBuild: (saved) => {
+				const {
+					id,
+					name,
+					build,
+					defaults,
+					apiBuildId,
+					tags,
+					createdAt,
+					updatedAt,
+				} = saved
+				const normalized = normalizeBuildArtifacts(
+					JSON.parse(JSON.stringify(build))
+				)
+				const next: SavedBuild = {
+					id,
+					name,
+					build: normalized,
+					defaults: JSON.parse(
+						JSON.stringify(defaults)
+					) as BuildDefaults,
+					apiBuildId,
+					tags,
+					createdAt,
+					updatedAt,
+				}
+
+				set((state) => {
+					const isCurrent = state.currentBuildId === id
+					const exists = state.savedBuilds.some(
+						(build) => build.id === id
+					)
+					return {
+						savedBuilds: exists
+							? state.savedBuilds.map((build) =>
+									build.id === id ? next : build
+								)
+							: [...state.savedBuilds, next],
+						build: isCurrent
+							? normalizeBuildArtifacts(
+									JSON.parse(JSON.stringify(normalized))
+								)
+							: state.build,
+						defaults: isCurrent
+							? (JSON.parse(
+									JSON.stringify(next.defaults)
+								) as BuildDefaults)
+							: state.defaults,
+					}
+				})
 			},
 
 			exportBuild: async (name?: string) => {

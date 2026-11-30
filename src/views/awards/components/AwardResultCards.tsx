@@ -74,7 +74,7 @@ interface HighlightCardProps {
 	showPlace?: boolean
 	size?: 'default' | 'compact'
 	title: string
-	votes?: number
+	votesText?: string | null
 }
 
 export function AwardHighlightCard({
@@ -88,7 +88,7 @@ export function AwardHighlightCard({
 	showPlace = true,
 	size = 'default',
 	title,
-	votes,
+	votesText,
 }: HighlightCardProps) {
 	const t = useTranslations('awards')
 	const compact = size === 'compact'
@@ -227,16 +227,18 @@ export function AwardHighlightCard({
 						compact ? 'gap-1.5 pt-2.5' : 'gap-2 pt-4'
 					)}
 				>
-					<span
-						className={cn(
-							'border-border/60 bg-background/40 text-muted-foreground border',
-							compact
-								? 'rounded-lg px-2 py-1 text-[10px]'
-								: 'rounded-xl px-3 py-1.5 text-xs'
-						)}
-					>
-						{t('results.votes', { count: votes ?? 0 })}
-					</span>
+					{votesText ? (
+						<span
+							className={cn(
+								'border-border/60 bg-background/40 text-muted-foreground border',
+								compact
+									? 'rounded-lg px-2 py-1 text-[10px]'
+									: 'rounded-xl px-3 py-1.5 text-xs'
+							)}
+						>
+							{votesText}
+						</span>
+					) : null}
 					{place && showPlace ? (
 						<span
 							className={cn(

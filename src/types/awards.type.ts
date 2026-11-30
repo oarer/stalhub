@@ -118,6 +118,7 @@ export interface AwardResultsCategory {
 	image_url?: string | null
 	winner_ids: string[]
 	top?: AwardPlayerTop[] | null
+	total_votes?: number | null
 	nominees: AwardResultsNominee[]
 }
 

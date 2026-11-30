@@ -1,7 +1,7 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { forwardRef } from 'react'
 import { mtsExtended, mtsWide, unbounded } from '@/app/fonts'
 import { cn } from '@/lib/cn'
@@ -9,10 +9,13 @@ import { resolveImageUrl } from '@/lib/imageUrl'
 import type { AwardResultsCategory } from '@/types/awards.type'
 import { normalizeUnoFaction } from '@/views/uno/utils/uno.utils'
 import {
+	categoryVoteDisplay,
 	getCategoryWinners,
 	type RankedNominee,
 	rankCategoryNominees,
+	sumWinnerVotes,
 } from '../utils/award-results'
+import { awardVoteText } from '../utils/award-vote-display'
 import { nomineeName } from '../utils/results-presentation'
 
 const AVATAR_MASK =
@@ -164,7 +167,7 @@ interface ResultCardProps {
 	place?: number | null
 	size?: 'large' | 'compact'
 	title: string
-	votes?: number
+	votesText?: string | null
 }
 
 function ResultCard({
@@ -175,7 +178,7 @@ function ResultCard({
 	place,
 	size = 'large',
 	title,
-	votes,
+	votesText,
 }: ResultCardProps) {
 	const t = useTranslations('awards')
 	const compact = size === 'compact'
@@ -262,16 +265,18 @@ function ResultCard({
 						compact ? 'gap-1.5 pt-2.5' : 'gap-2 pt-4'
 					)}
 				>
-					<span
-						className={cn(
-							'border border-white/10 bg-white/5 text-white/55',
-							compact
-								? 'rounded-lg px-2 py-1 text-[10px]'
-								: 'rounded-xl px-3 py-1.5 text-xs'
-						)}
-					>
-						{t('results.votes', { count: votes ?? 0 })}
-					</span>
+					{votesText ? (
+						<span
+							className={cn(
+								'border border-white/10 bg-white/5 text-white/55',
+								compact
+									? 'rounded-lg px-2 py-1 text-[10px]'
+									: 'rounded-xl px-3 py-1.5 text-xs'
+							)}
+						>
+							{votesText}
+						</span>
+					) : null}
 					{place ? (
 						<span
 							className={cn(
@@ -324,6 +329,7 @@ export const AwardCategoryResultsPngTemplate = forwardRef<
 	ref
 ) {
 	const t = useTranslations('awards')
+	const locale = useLocale()
 	const ranked = rankCategoryNominees(category, category.nominees.length)
 	const winnerIds = new Set(
 		getCategoryWinners(category).map((nominee) => nominee.id)
@@ -331,6 +337,7 @@ export const AwardCategoryResultsPngTemplate = forwardRef<
 	const tie = winnerIds.size > 1
 	const top = ranked.slice(0, 3)
 	const rest = ranked.slice(3)
+	const voteDisplay = categoryVoteDisplay(category)
 	const cardProps = (nominee: RankedNominee) => {
 		const winner = winnerIds.has(nominee.id) || nominee.rank === 1
 
@@ -350,7 +357,12 @@ export const AwardCategoryResultsPngTemplate = forwardRef<
 			name: nomineeName(nominee),
 			place: nominee.rank,
 			title: category.title,
-			votes: nominee.votes_count,
+			votesText: awardVoteText(
+				nominee.votes_count,
+				voteDisplay,
+				(count) => t('results.votes', { count }),
+				locale
+			),
 		}
 	}
 
@@ -422,6 +434,7 @@ export const AwardOverallResultsPngTemplate = forwardRef<
 	ref
 ) {
 	const t = useTranslations('awards')
+	const locale = useLocale()
 	const featured = categories.slice(0, 3)
 	const rest = categories.slice(3)
 	const cardProps = (category: AwardResultsCategory) => {
@@ -450,9 +463,11 @@ export const AwardOverallResultsPngTemplate = forwardRef<
 						: t('results.noWinner'),
 			place: winner?.rank ?? null,
 			title: category.title,
-			votes: winners.reduce(
-				(sum, nominee) => sum + nominee.votes_count,
-				0
+			votesText: awardVoteText(
+				sumWinnerVotes(winners),
+				categoryVoteDisplay(category),
+				(count) => t('results.votes', { count }),
+				locale
 			),
 		}
 	}

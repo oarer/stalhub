@@ -49,9 +49,12 @@ export default function AwardPngDialog({
 	const category =
 		categories.find((c) => c.id === categoryId) ?? categories[0]
 	const nominee = category?.nominees.find((n) => n.id === nomineeId)
-	const result = results?.categories
-		.find((c) => c.id === category?.id)
-		?.nominees.find((n) => n.id === nominee?.id)
+	const resultCategory = results?.categories.find(
+		(c) => c.id === category?.id
+	)
+	const result = resultCategory?.nominees.find(
+		(n) => n.id === nominee?.id
+	)
 	const [previewOpen, setPreviewOpen] = useState(false)
 	const png = useAwardPng()
 
@@ -152,6 +155,7 @@ export default function AwardPngDialog({
 						nominee={nominee}
 						ref={png.ref}
 						result={result}
+						resultCategory={resultCategory}
 					/>
 				</div>
 			)}

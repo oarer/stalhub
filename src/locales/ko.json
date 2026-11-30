@@ -3683,6 +3683,30 @@
     "compare": "비교",
     "compareStop": "비교 종료"
   },
+  "buildSync": {
+    "title": "빌드",
+    "open": "빌드 열기",
+    "current": "열림",
+    "delete": "빌드 삭제",
+    "enable": "클라우드에 동기화",
+    "cancel": "동기화 취소",
+    "linked": "동기화됨",
+    "limit": "클라우드: {limit}개 중 {count}개",
+    "limitReached": "클라우드 빌드 한도에 도달했습니다",
+    "conflictHint": "다른 기기에서 일부 빌드가 변경되었습니다. 유지할 버전을 선택하세요.",
+    "keepLocal": "로컬 사본 유지",
+    "takeCloud": "클라우드 사본 사용",
+    "restoreCloud": "로컬 사본 다시 업로드",
+    "unlinkKeepLocal": "로컬 사본만 유지",
+    "error": "빌드를 동기화하지 못했습니다",
+    "retry": "다시 시도",
+    "cloudOnly": "클라우드에만 있음",
+    "cloudOnlyHint": "이 기기에는 아직 없음",
+    "download": "이 기기로 다운로드",
+    "emptyLocal": "저장된 빌드가 없습니다",
+    "loginHint": "로그인하면 기기 간에 빌드를 동기화할 수 있습니다",
+    "unsavedDraft": "현재 빌드는 아직 저장되지 않았습니다"
+  },
   "items": {
     "catalog": {
       "title": "아이템",

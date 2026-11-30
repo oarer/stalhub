@@ -11,9 +11,11 @@ import { Top3Slide } from './Top3Slide'
 export function ResultsSlide({
 	slide,
 	categories,
+	locale,
 }: {
 	slide: ResultSlide
 	categories: AwardResultsCategory[]
+	locale?: string
 }) {
 	if (slide.type === 'overall') {
 		return <OverallSlide categories={categories} />
@@ -27,6 +29,7 @@ export function ResultsSlide({
 		return (
 			<PlacesSlide
 				category={slide.category}
+				locale={locale}
 				nominees={slide.nominees}
 				top3={slide.top3}
 			/>
@@ -37,5 +40,5 @@ export function ResultsSlide({
 		return <Top3Slide category={slide.category} nominees={slide.nominees} />
 	}
 
-	return <CategorySummary category={slide.category} />
+	return <CategorySummary category={slide.category} locale={locale} />
 }

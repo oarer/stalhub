@@ -3,17 +3,21 @@
 import { mtsExtended } from '@/app/fonts'
 import type { AwardResultsCategory } from '@/types/awards.type'
 import type { RankedNominee } from '../../utils/award-results'
+import { categoryVoteDisplay } from '../../utils/award-results'
 import { ResultCard } from './ResultCard'
 
 export function PlacesSlide({
 	category,
 	nominees,
 	top3,
+	locale,
 }: {
 	category: AwardResultsCategory
 	nominees: RankedNominee[]
 	top3: RankedNominee[]
+	locale?: string
 }) {
+	const voteDisplay = categoryVoteDisplay(category)
 	const cards = [
 		...top3.map((nominee, index) => ({
 			hidden: true,
@@ -41,8 +45,10 @@ export function PlacesSlide({
 						delay={0.05 + index * 0.04}
 						hidden={card.hidden}
 						key={card.nominee.id}
+						locale={locale}
 						nominee={card.nominee}
 						rank={card.rank}
+						voteDisplay={voteDisplay}
 					/>
 				))}
 			</div>

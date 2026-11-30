@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { mtsWide } from '@/app/fonts'
 import type { AwardResultsCategory } from '@/types/awards.type'
 import {
+	categoryVoteDisplay,
 	getCategoryWinners,
 	rankCategoryNominees,
 } from '../../utils/award-results'
@@ -12,11 +13,14 @@ import { ResultCard } from './ResultCard'
 
 export function CategorySummary({
 	category,
+	locale,
 }: {
 	category: AwardResultsCategory
+	locale?: string
 }) {
 	const t = useTranslations('awards')
 	const ranked = rankCategoryNominees(category, category.nominees.length)
+	const voteDisplay = categoryVoteDisplay(category)
 	const winners = new Set(
 		getCategoryWinners(category).map((nominee) => nominee.id)
 	)
@@ -46,9 +50,11 @@ export function CategorySummary({
 							winners.has(nominee.id) || nominee.rank === 1
 						}
 						key={nominee.id}
+						locale={locale}
 						nominee={nominee}
 						rank={nominee.rank}
 						showPlace={false}
+						voteDisplay={voteDisplay}
 					/>
 				))}
 				{ranked.length === 0 && (

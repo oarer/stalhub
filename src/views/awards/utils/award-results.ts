@@ -2,6 +2,10 @@ import type {
 	AwardResultsCategory,
 	AwardResultsNominee,
 } from '@/types/awards.type'
+import {
+	type AwardVoteDisplay,
+	awardVoteDisplay,
+} from './award-vote-display'
 
 export interface RankedNominee extends AwardResultsNominee {
 	rank: number
@@ -35,6 +39,16 @@ export function getCategoryWinners(
 	if (explicit.length > 0) return explicit
 
 	return ranked.filter((nominee) => nominee.rank === 1)
+}
+
+export function categoryVoteDisplay(
+	category: AwardResultsCategory
+): AwardVoteDisplay {
+	return awardVoteDisplay(category)
+}
+
+export function sumWinnerVotes(winners: RankedNominee[]): number {
+	return winners.reduce((sum, nominee) => sum + nominee.votes_count, 0)
 }
 
 function hashSeed(value: string): number {

@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 import { Modal } from '@/components/ui/Modal'
 import { cn } from '@/lib/cn'
@@ -27,6 +27,7 @@ export default function ResultsPresentation({
 	mode?: 'modal' | 'page'
 }) {
 	const t = useTranslations('awards')
+	const locale = useLocale()
 	const {
 		isLast,
 		next,
@@ -102,6 +103,7 @@ export default function ResultsPresentation({
 						{started && slide ? (
 							<ResultsSlide
 								categories={results.categories}
+								locale={locale}
 								slide={slide}
 							/>
 						) : (

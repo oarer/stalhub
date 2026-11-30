@@ -900,6 +900,7 @@ export interface AdminAwardResultsCategory {
 	kind: AwardCategoryKind
 	image_url: string | null
 	winner_ids: string[]
+	total_votes?: number | null
 	nominees: AdminAwardResultsNominee[]
 	ties: boolean
 	tie_ids: string[]

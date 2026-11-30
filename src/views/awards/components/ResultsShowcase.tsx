@@ -1,10 +1,15 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/cn'
 import type { AwardResults, AwardResultsCategory } from '@/types/awards.type'
-import { getCategoryWinners } from '../utils/award-results'
+import {
+	categoryVoteDisplay,
+	getCategoryWinners,
+	sumWinnerVotes,
+} from '../utils/award-results'
+import { awardVoteText } from '../utils/award-vote-display'
 import { nomineeName } from '../utils/results-presentation'
 import { AwardHighlightCard } from './AwardResultCards'
 
@@ -18,8 +23,16 @@ export default function ResultsShowcase({
 	onSelect: (slug: string) => void
 }) {
 	const t = useTranslations('awards')
+	const locale = useLocale()
 	const featured = results.categories.slice(0, 3)
 	const rest = results.categories.slice(3)
+	const votesText = (category: AwardResultsCategory) =>
+		awardVoteText(
+			sumWinnerVotes(getCategoryWinners(category)),
+			categoryVoteDisplay(category),
+			(count) => t('results.votes', { count }),
+			locale
+		)
 
 	return (
 		<div className="flex flex-col gap-5">
@@ -33,10 +46,6 @@ export default function ResultsShowcase({
 							: winners.length === 1
 								? nomineeName(winners[0])
 								: t('results.noWinner')
-					const votes = winners.reduce(
-						(sum, nominee) => sum + nominee.votes_count,
-						0
-					)
 
 					return (
 						<motion.div
@@ -76,7 +85,7 @@ export default function ResultsShowcase({
 								name={name}
 								onClick={() => onSelect(category.slug)}
 								title={category.title}
-								votes={votes}
+								votesText={votesText(category)}
 							/>
 						</motion.div>
 					)
@@ -95,6 +104,7 @@ export default function ResultsShowcase({
 								index={index}
 								key={category.id}
 								onSelect={onSelect}
+								votesText={votesText(category)}
 							/>
 						))}
 					</div>
@@ -108,10 +118,12 @@ function CompactCategory({
 	category,
 	index,
 	onSelect,
+	votesText,
 }: {
 	category: AwardResultsCategory
 	index: number
 	onSelect: (slug: string) => void
+	votesText: string | null
 }) {
 	const t = useTranslations('awards')
 	const winners = getCategoryWinners(category)
@@ -122,7 +134,6 @@ function CompactCategory({
 			: winners.length === 1
 				? nomineeName(winners[0])
 				: t('results.noWinner')
-	const votes = winners.reduce((sum, nominee) => sum + nominee.votes_count, 0)
 
 	return (
 		<motion.div
@@ -152,7 +163,7 @@ function CompactCategory({
 				onClick={() => onSelect(category.slug)}
 				size="compact"
 				title={category.title}
-				votes={votes}
+				votesText={votesText}
 			/>
 		</motion.div>
 	)

@@ -1,11 +1,13 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import type { AwardResultsCategory } from '@/types/awards.type'
 import {
+	categoryVoteDisplay,
 	getCategoryWinners,
 	rankCategoryNominees,
 } from '../utils/award-results'
+import { awardVoteText } from '../utils/award-vote-display'
 import { nomineeName } from '../utils/results-presentation'
 import { AwardHighlightCard } from './AwardResultCards'
 
@@ -15,6 +17,7 @@ export function CategoryResults({
 	results: AwardResultsCategory | undefined
 }) {
 	const t = useTranslations('awards')
+	const locale = useLocale()
 	if (!results) return null
 
 	const ranked = rankCategoryNominees(results, results.nominees.length)
@@ -24,6 +27,14 @@ export function CategoryResults({
 	const tie = winnerIds.size > 1
 	const top = ranked.slice(0, 3)
 	const rest = ranked.slice(3)
+	const voteDisplay = categoryVoteDisplay(results)
+	const votesText = (votes: number) =>
+		awardVoteText(
+			votes,
+			voteDisplay,
+			(count) => t('results.votes', { count }),
+			locale
+		)
 
 	if (ranked.length === 0) {
 		return (
@@ -64,7 +75,7 @@ export function CategoryResults({
 							place={nominee.rank}
 							showPlace={false}
 							title={results.title}
-							votes={nominee.votes_count}
+							votesText={votesText(nominee.votes_count)}
 						/>
 					)
 				})}
@@ -106,7 +117,7 @@ export function CategoryResults({
 									showPlace={false}
 									size="compact"
 									title={results.title}
-									votes={nominee.votes_count}
+									votesText={votesText(nominee.votes_count)}
 								/>
 							)
 						})}

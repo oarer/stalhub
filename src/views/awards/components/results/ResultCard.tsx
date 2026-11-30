@@ -7,6 +7,8 @@ import { useState } from 'react'
 import { cn } from '@/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { RankedNominee } from '../../utils/award-results'
+import type { AwardVoteDisplay } from '../../utils/award-vote-display'
+import { awardVoteText } from '../../utils/award-vote-display'
 import { nomineeName } from '../../utils/results-presentation'
 
 export function ResultCard({
@@ -16,6 +18,8 @@ export function ResultCard({
 	highlight = false,
 	delay = 0,
 	showPlace = true,
+	voteDisplay,
+	locale,
 }: {
 	nominee?: RankedNominee
 	hidden?: boolean
@@ -23,11 +27,21 @@ export function ResultCard({
 	highlight?: boolean
 	delay?: number
 	showPlace?: boolean
+	voteDisplay: AwardVoteDisplay
+	locale?: string
 }) {
 	const t = useTranslations('awards')
 	const [expanded, setExpanded] = useState(false)
 	const avatar = resolveImageUrl(nominee?.avatar_url)
 	const name = nominee ? nomineeName(nominee) : ''
+	const votesLabel = nominee
+		? awardVoteText(
+				nominee.votes_count,
+				voteDisplay,
+				(count) => t('results.votes', { count }),
+				locale
+			)
+		: null
 
 	return (
 		<motion.div
@@ -113,11 +127,9 @@ export function ResultCard({
 						{t('results.place', { place: rank })}
 					</span>
 				) : null}
-				{!hidden && (
+				{!hidden && votesLabel && (
 					<span className="text-muted-foreground text-xs">
-						{t('results.votes', {
-							count: nominee?.votes_count ?? 0,
-						})}
+						{votesLabel}
 					</span>
 				)}
 			</div>

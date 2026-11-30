@@ -1,11 +1,16 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
 import { cn } from '@/lib/cn'
 import type { AwardResultsCategory } from '@/types/awards.type'
-import { getCategoryWinners } from '../../utils/award-results'
+import {
+	categoryVoteDisplay,
+	getCategoryWinners,
+	sumWinnerVotes,
+} from '../../utils/award-results'
+import { awardVoteText } from '../../utils/award-vote-display'
 import { nomineeName } from '../../utils/results-presentation'
 import { AwardHighlightCard } from '../AwardResultCards'
 import { ConfettiBurst } from './ConfettiBurst'
@@ -74,6 +79,7 @@ function OverallWinnerCard({
 	className?: string
 }) {
 	const t = useTranslations('awards')
+	const locale = useLocale()
 	const winners = getCategoryWinners(category)
 	const winner = winners[0]
 	const name =
@@ -82,7 +88,12 @@ function OverallWinnerCard({
 			: winners.length === 1
 				? nomineeName(winners[0])
 				: t('results.noWinner')
-	const votes = winners.reduce((sum, nominee) => sum + nominee.votes_count, 0)
+	const votesText = awardVoteText(
+		sumWinnerVotes(winners),
+		categoryVoteDisplay(category),
+		(count) => t('results.votes', { count }),
+		locale
+	)
 
 	return (
 		<motion.div
@@ -116,9 +127,10 @@ function OverallWinnerCard({
 							: null
 				}
 				name={name}
+				showPlace={false}
 				size={compact ? 'compact' : 'default'}
 				title={category.title}
-				votes={votes}
+				votesText={votesText}
 			/>
 		</motion.div>
 	)

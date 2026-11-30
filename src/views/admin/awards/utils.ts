@@ -67,6 +67,7 @@ export function toAwardResults(
 			})),
 			slug: category.slug,
 			title: localizedText(category.title_i18n, locale) ?? category.slug,
+			total_votes: category.total_votes ?? null,
 			winner_ids: category.winner_ids,
 		})
 	)
