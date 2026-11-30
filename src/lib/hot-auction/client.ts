@@ -268,8 +268,7 @@ export class HotAuctionClient {
 		return resolveHotAuctionWsUrl({
 			explicit: process.env.NEXT_PUBLIC_HOT_AUCTION_WS_URL,
 			apiBase: process.env.NEXT_PUBLIC_API,
-			origin:
-				typeof window !== 'undefined' ? window.location.origin : null,
+			origin: process.env.NEXT_PUBLIC_API,
 			prefer: isDev ? 'api' : 'origin',
 		})
 	}
