@@ -16,12 +16,9 @@ type SocialLink = { label: string; url: string }
 
 const MAX_LINKS = 5
 
-export function CategorySuggestNominee({
-	categoryId,
-}: {
-	categoryId: string
-}) {
+export function CategorySuggestNominee({ categoryId }: { categoryId: string }) {
 	const t = useTranslations()
+	const [open, setOpen] = useState(false)
 	const [name, setName] = useState('')
 	const [description, setDescription] = useState('')
 	const [links, setLinks] = useState<SocialLink[]>([])
@@ -115,96 +112,154 @@ export function CategorySuggestNominee({
 
 	return (
 		<Card.Root>
-			<div className="flex flex-col gap-1">
-				<p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
-					{t('awards.suggestNominee.title')}
-				</p>
-				<p className="text-muted-foreground text-xs">
-					{t('awards.suggestNominee.hint')}
-				</p>
-			</div>
-			<Input
-				label={t('awards.suggestNominee.name')}
-				maxLength={100}
-				onChange={(e) => setName(e.target.value)}
-				value={name}
-			/>
-			<div className="flex flex-col gap-1 text-sm font-semibold">
-				<span>{t('awards.suggestNominee.description')}</span>
-				<Textarea
-					aria-label={t('awards.suggestNominee.description')}
-					maxLength={500}
-					onChange={(e) => setDescription(e.target.value)}
-					placeholder={t('awards.suggestNominee.descriptionPlaceholder')}
-					rows={3}
-					value={description}
-				/>
-			</div>
-			<div className="flex flex-col gap-2">
-				<div className="flex items-center justify-between gap-2">
-					<p className="text-sm font-semibold">
-						{t('awards.suggestNominee.links')}
+			<button
+				aria-expanded={open}
+				className="flex w-full cursor-pointer items-center justify-between gap-3 text-left"
+				onClick={() => setOpen((current) => !current)}
+				type="button"
+			>
+				<div className="flex flex-col gap-1">
+					<p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
+						{t('awards.suggestNominee.title')}
 					</p>
-					<Button
-						disabled={links.length >= MAX_LINKS}
-						onClick={addLink}
-						size="sm"
-						type="button"
-						variant="outline"
-					>
-						<Icon icon="lucide:plus" />
-						{t('awards.suggestNominee.addLink')}
-					</Button>
+					<p className="text-muted-foreground text-xs">
+						{t('awards.suggestNominee.hint')}
+					</p>
 				</div>
-				<AnimatePresence initial={false}>
-					{links.map((link, index) => (
-						<motion.div
-							animate={{ opacity: 1, y: 0 }}
-							className="flex items-end gap-2"
-							exit={{ opacity: 0, y: -4 }}
-							initial={{ opacity: 0, y: -4 }}
-							key={index}
-							layout
-						>
-							<Input
-								containerClass="flex-1"
-								label={t('awards.suggestNominee.linkLabel')}
-								maxLength={60}
-								onChange={(e) =>
-									updateLink(index, 'label', e.target.value)
-								}
-								value={link.label}
-							/>
-							<Input
-								containerClass="flex-[2]"
-								label={t('awards.suggestNominee.linkUrl')}
-								onChange={(e) =>
-									updateLink(index, 'url', e.target.value)
-								}
-								placeholder="https://"
-								value={link.url}
-							/>
-							<Button
-								aria-label={t('ui.delete')}
-								onClick={() => removeLink(index)}
-								type="button"
-								variant="ghost"
-							>
-								×
-							</Button>
-						</motion.div>
-					))}
-				</AnimatePresence>
-			</div>
-			<div className="flex items-center justify-end gap-2 pt-1">
-				<Button
-					disabled={name.trim().length < 2}
-					loading={mutation.isPending}
-					onClick={submit}
+				<motion.div
+					animate={{ rotate: open ? 180 : 0 }}
+					className="text-muted-foreground shrink-0"
+					transition={{ duration: 0.3, ease: 'easeInOut' }}
 				>
-					{t('awards.suggestNominee.submit')}
-				</Button>
-			</div>
+					<Icon className="text-xl" icon="lucide:chevron-down" />
+				</motion.div>
+			</button>
+			<AnimatePresence initial={false}>
+				{open && (
+					<motion.div
+						animate={{ height: 'auto', opacity: 1 }}
+						className="overflow-visible"
+						exit={{ height: 0, opacity: 0 }}
+						initial={{ height: 0, opacity: 0 }}
+						transition={{
+							height: {
+								duration: 0.28,
+								ease: [0.04, 0.62, 0.23, 0.98],
+							},
+							opacity: { duration: 0.2, ease: 'easeInOut' },
+						}}
+					>
+						<div className="flex flex-col gap-2 pt-1">
+							<Input
+								label={t('awards.suggestNominee.name')}
+								maxLength={100}
+								onChange={(e) => setName(e.target.value)}
+								value={name}
+							/>
+							<div className="flex flex-col gap-1 text-sm font-semibold">
+								<span>
+									{t('awards.suggestNominee.description')}
+								</span>
+								<Textarea
+									aria-label={t(
+										'awards.suggestNominee.description'
+									)}
+									maxLength={500}
+									onChange={(e) =>
+										setDescription(e.target.value)
+									}
+									placeholder={t(
+										'awards.suggestNominee.descriptionPlaceholder'
+									)}
+									rows={3}
+									value={description}
+								/>
+							</div>
+							<div className="flex flex-col gap-2">
+								<p className="text-sm font-semibold">
+									{t('awards.suggestNominee.links')}
+								</p>
+
+								<AnimatePresence initial={false}>
+									{links.map((link, index) => (
+										<motion.div
+											animate={{ opacity: 1, y: 0 }}
+											className="flex items-end gap-2"
+											exit={{ opacity: 0, y: -4 }}
+											initial={{ opacity: 0, y: -4 }}
+											key={index}
+											layout
+										>
+											<Input
+												containerClass="flex-1"
+												label={t(
+													'awards.suggestNominee.linkLabel'
+												)}
+												maxLength={60}
+												onChange={(e) =>
+													updateLink(
+														index,
+														'label',
+														e.target.value
+													)
+												}
+												value={link.label}
+											/>
+											<Input
+												containerClass="flex-[2]"
+												label={t(
+													'awards.suggestNominee.linkUrl'
+												)}
+												onChange={(e) =>
+													updateLink(
+														index,
+														'url',
+														e.target.value
+													)
+												}
+												value={link.url}
+											/>
+											<Button
+												aria-label={t('ui.delete')}
+												className="p-3"
+												onClick={() =>
+													removeLink(index)
+												}
+												type="button"
+												variant="ghost"
+											>
+												<Icon
+													className="text-xl"
+													icon="lucide:x"
+												/>
+											</Button>
+										</motion.div>
+									))}
+								</AnimatePresence>
+							</div>
+							<div className="flex items-center justify-end gap-2 pt-1">
+								<Button
+									className="gap-2"
+									disabled={links.length >= MAX_LINKS}
+									onClick={addLink}
+									type="button"
+									variant="secondary"
+								>
+									<Icon icon="lucide:plus" />
+									{t('awards.suggestNominee.addLink')}
+								</Button>
+								<Button
+									disabled={name.trim().length < 2}
+									loading={mutation.isPending}
+									onClick={submit}
+								>
+									{t('awards.suggestNominee.submit')}
+								</Button>
+							</div>
+						</div>
+					</motion.div>
+				)}
+			</AnimatePresence>
 		</Card.Root>
 	)
 }

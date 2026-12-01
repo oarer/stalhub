@@ -172,7 +172,7 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 						</div>
 
 						{published ? (
-							<div className="mt-10 flex flex-col items-center">
+							<div className="mt-18 flex flex-col items-center">
 								<span className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-full px-6 py-2 text-sm font-semibold">
 									<Icon
 										icon={
@@ -218,22 +218,22 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 								</div>
 							</div>
 						) : (
-							<div className="mt-10 flex flex-col items-center">
+							<div className="mt-14 flex flex-col items-center">
 								<div className="flex items-center gap-3">
 									<span className="bg-primary/50 h-px w-9" />
-									<span className="text-primary text-2xl font-semibold tracking-[0.35em] uppercase">
+									<span className="text-primary text-5xl font-semibold tracking-[0.35em] uppercase">
 										Голосуй за
 									</span>
 									<span className="bg-primary/50 h-px w-9" />
 								</div>
 
 								<h1
-									className={`${mtsExtended.className} mt-4 max-w-[820px] text-[96px] leading-[0.94] font-bold text-balance break-words`}
+									className={`${mtsExtended.className} mt-6 max-w-210 text-[96px] leading-[0.94] font-bold text-balance`}
 								>
 									{name}
 								</h1>
 
-								<div className="mt-7 flex items-center gap-4 text-white/40">
+								<div className="mt-8 flex items-center gap-4 text-white/40">
 									<span className="h-px w-12 bg-current" />
 									<span className="text-2xl font-medium tracking-[0.35em] uppercase">
 										в номинации
@@ -247,13 +247,9 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 									{category.title}
 								</p>
 
-								<div className="mt-12 flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.05] px-8 py-2">
-									<Icon
-										className="text-primary text-3xl"
-										icon="lucide:vote"
-									/>
+								<div className="mt-18 flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.05] px-8 py-3">
 									<span
-										className={`${unbounded.className} text-2xl font-semibold text-white/80`}
+										className={`${unbounded.className} text-[40px] font-semibold text-white/80`}
 									>
 										{displayUrl}
 									</span>
