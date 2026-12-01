@@ -95,6 +95,29 @@ function extractSources(cssText: string, baseUrl: string): FontFaceSource[] {
 	return sources
 }
 
+export async function loadFontsForNode(root: HTMLElement): Promise<void> {
+	if (typeof document === 'undefined' || !document.fonts) return
+
+	const specs = new Set<string>()
+	const walk = (element: Element) => {
+		const style = window.getComputedStyle(element)
+		if (style.fontFamily) {
+			specs.add(
+				`${style.fontStyle} ${style.fontWeight} 16px ${style.fontFamily}`
+			)
+		}
+		for (const child of Array.from(element.children)) walk(child)
+	}
+	walk(root)
+
+	await Promise.all(
+		Array.from(specs).map((spec) =>
+			document.fonts.load(spec).catch(() => undefined)
+		)
+	)
+	await document.fonts.ready
+}
+
 async function collectFontFaceSources(): Promise<FontFaceSource[]> {
 	const sources: FontFaceSource[] = []
 
@@ -148,14 +171,19 @@ export async function getFontEmbedCss(root: HTMLElement): Promise<string> {
 	if (cached) return cached
 
 	const request = (async () => {
-		const sources = await sourcesCache
+		const sources = await sourcesCache!
+
+		if (sources.length === 0) sourcesCache = null
 		const used = sources.filter((source) =>
 			usedFamilies.includes(source.family)
 		)
 		const embedded = await Promise.all(
 			used.map((source) => embedUrls(source.text, source.baseUrl))
 		)
-		return embedded.join('\n')
+		const css = embedded.join('\n')
+
+		if (!css) cssCache.delete(key)
+		return css
 	})()
 
 	cssCache.set(key, request)

@@ -4,7 +4,7 @@ import { toBlob } from 'html-to-image'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from '@/components/ui/Toast'
-import { getFontEmbedCss } from '@/lib/font-embed'
+import { getFontEmbedCss, loadFontsForNode } from '@/lib/font-embed'
 
 const PLACEHOLDER =
 	'data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="2" height="2"%3E%3Crect width="2" height="2" fill="%23111318"/%3E%3C/svg%3E'
@@ -47,7 +47,7 @@ export function useAwardResultsPng(filename = 'awards-results.png') {
 		if (!node || isGenerating) return null
 		setGenerating(true)
 		try {
-			await document.fonts.ready
+			await loadFontsForNode(node)
 			await Promise.all(
 				Array.from(node.querySelectorAll('img')).map(async (image) => {
 					const source = image.currentSrc || image.src

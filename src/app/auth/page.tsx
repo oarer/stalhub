@@ -299,6 +299,14 @@ export default function Page() {
 													EXBO
 												</p>
 											</Button>
+											<Link
+												className="text-muted-foreground hover:text-primary text-xs underline underline-offset-2 transition-colors"
+												href="https://stalhub.dev/blog/25"
+												rel="noreferrer"
+												target="_blank"
+											>
+												{t('auth.exboHelp')}
+											</Link>
 										</div>
 									</div>
 								)}

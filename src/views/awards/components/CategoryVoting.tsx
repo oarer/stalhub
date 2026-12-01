@@ -47,10 +47,13 @@ export function CategoryVoting({
 }) {
 	const t = useTranslations('awards')
 	const voting = status === 'voting'
-	const canSuggestWeapon = voting && category.kind === 'weapon'
-	const canNominateClan = voting && category.kind === 'clan'
+	const canSuggestWeapon =
+		voting && campaignCanVote && category.kind === 'weapon'
+	const canNominateClan =
+		voting && campaignCanVote && category.kind === 'clan'
 	const canSuggestNominee =
 		voting &&
+		campaignCanVote &&
 		Boolean(category.allow_suggestions) &&
 		category.kind !== 'clan' &&
 		category.kind !== 'player' &&

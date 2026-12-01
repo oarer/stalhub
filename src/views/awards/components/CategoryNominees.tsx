@@ -65,7 +65,7 @@ export function CategoryNominees({
 			}
 			initial="hidden"
 			variants={gridVariants}
-			viewport={{ once: true, amount: 0.1 }}
+			viewport={{ once: true, amount: 'some' }}
 			whileInView="visible"
 		>
 			{category.nominees.map((nominee) => (
