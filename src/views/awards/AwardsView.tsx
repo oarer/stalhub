@@ -203,14 +203,13 @@ export default function AwardsView({
 		: ''
 
 	return (
-		<section className="relative mx-auto flex max-w-400 flex-col gap-12 px-4 pt-32 pb-16 sm:px-6 xl:pt-40">
+		<section className="relative mx-auto flex max-w-420 flex-col gap-12 px-4 pt-32 pb-16 sm:px-24 xl:pt-40">
 			<div className="bg-primary/15 pointer-events-none absolute inset-x-0 top-16 mx-auto h-80 max-w-4xl rounded-full blur-[120px]" />
 			<div className="flex flex-col gap-8">
 				<AwardsHero
 					campaign={campaign}
 					published={published}
 					status={status}
-					totalCandidates={totalCandidates}
 				/>
 				{published && results.data && (
 					<div className="flex justify-center">

@@ -88,7 +88,6 @@ export default function NomineesTab({ campaign }: Props) {
 	}
 	const save = () => {
 		if (!category || !name.trim()) return
-		if (category.kind === 'nominees' && !description.ru?.trim()) return
 		const trimmedPatch = patch.trim()
 		if (
 			category.kind === 'updates' &&

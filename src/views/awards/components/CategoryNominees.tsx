@@ -3,7 +3,7 @@
 import { motion, type Variants } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import type { AwardCategory, AwardNominee } from '@/types/awards.type'
-import { resolveAwardMedia } from '../utils/media-embed'
+import { awardCategoryMediaKind, resolveAwardMedia } from '../utils/media-embed'
 import AwardClanCard from './AwardClanCard'
 import { MediaNomineeCard } from './MediaNomineeCard'
 import { NomineeCard } from './NomineeCard'
@@ -39,9 +39,12 @@ export function CategoryNominees({
 	const t = useTranslations('awards')
 	const selected = category.my_vote_nominee_id
 	const voteDisabled = !canVote || Boolean(selected)
-	const hasMedia = category.nominees.some((nominee) =>
-		Boolean(resolveAwardMedia(nominee))
-	)
+	const mediaKind = awardCategoryMediaKind(category)
+	const hasMedia = mediaKind
+		? category.nominees.some((nominee) =>
+				Boolean(resolveAwardMedia(nominee, mediaKind))
+			)
+		: false
 
 	if (category.nominees.length === 0) {
 		return (
@@ -85,11 +88,11 @@ export function CategoryNominees({
 							onVote={() => onVote(nominee)}
 							selected={selected === nominee.id}
 						/>
-					) : resolveAwardMedia(nominee) ? (
+					) : mediaKind && resolveAwardMedia(nominee, mediaKind) ? (
 						<MediaNomineeCard
 							candidate={nominee}
 							disabled={voteDisabled}
-							media={resolveAwardMedia(nominee)!}
+							media={resolveAwardMedia(nominee, mediaKind)!}
 							onVote={() => onVote(nominee)}
 							selected={selected === nominee.id}
 						/>

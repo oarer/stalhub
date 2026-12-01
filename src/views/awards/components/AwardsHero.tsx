@@ -4,7 +4,6 @@ import { Icon } from '@iconify/react'
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
-import { Badge } from '@/components/ui/Badge'
 import GradientText from '@/components/ui/GradientText'
 import type { AwardCampaign, AwardCampaignStatus } from '@/types/awards.type'
 import { Countdown } from './Countdown'
@@ -13,12 +12,10 @@ export function AwardsHero({
 	campaign,
 	status,
 	published,
-	totalCandidates,
 }: {
 	campaign: AwardCampaign
 	status: AwardCampaignStatus
 	published: boolean
-	totalCandidates: number
 }) {
 	const t = useTranslations()
 
@@ -52,20 +49,6 @@ export function AwardsHero({
 					{t('awards.heroTagline')}
 				</p>
 			)}
-			<div className="flex flex-wrap justify-center gap-2">
-				<Badge variant="stalhub">
-					<Icon icon="lucide:layers" />
-					{t('awards.categoriesCount', {
-						count: campaign.categories.length,
-					})}
-				</Badge>
-				<Badge variant="secondary">
-					<Icon icon="lucide:users" />
-					{t('awards.participants', {
-						count: totalCandidates,
-					})}
-				</Badge>
-			</div>
 
 			{status === 'voting' && campaign.ends_at && (
 				<Countdown

@@ -4,6 +4,8 @@ export type AwardMedia =
 	| { kind: 'twitch'; slug: string; url: string }
 	| { kind: 'youtube'; id: string; url: string }
 
+export type AwardMediaKind = AwardMedia['kind']
+
 function parseTwitchClip(value: string): string | null {
 	try {
 		const url = new URL(value)
@@ -65,11 +67,24 @@ function nomineeUrls(nominee: AwardNominee): string[] {
 	return urls
 }
 
-export function resolveAwardMedia(nominee: AwardNominee): AwardMedia | null {
+export function resolveAwardMedia(
+	nominee: AwardNominee,
+	kind?: AwardMediaKind
+): AwardMedia | null {
 	for (const url of nomineeUrls(nominee)) {
 		const media = mediaFromUrl(url)
-		if (media) return media
+		if (media && (!kind || media.kind === kind)) return media
 	}
+	return null
+}
+
+export function awardCategoryMediaKind(category: {
+	slug: string
+	title: string
+}): AwardMediaKind | null {
+	const value = `${category.slug} ${category.title}`.toLowerCase()
+	if (/clip|клип/.test(value)) return 'twitch'
+	if (/video|видео|видос/.test(value)) return 'youtube'
 	return null
 }
 
