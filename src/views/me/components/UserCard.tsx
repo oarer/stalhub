@@ -8,6 +8,7 @@ import { Tooltip } from '@/components/ui/Tooltip'
 import Avatar from '@/components/ui/user/Avatar'
 import Username from '@/components/ui/user/Username'
 import { cn } from '@/lib/cn'
+import { resolveImageUrl } from '@/lib/imageUrl'
 import type { UserCardProps } from '@/types/me.types'
 import type { UserBadge } from '@/types/user.type'
 import { BgVariantSelector } from '@/views/me/components/BgSelector'
@@ -100,7 +101,11 @@ export default forwardRef<HTMLDivElement, UserCardProps>(function UserCard(
 												<Image
 													alt={badge.name}
 													height={20}
-													src={badge.image}
+													src={
+														resolveImageUrl(
+															badge.image
+														) ?? ''
+													}
 													width={20}
 												/>
 											) : null}
