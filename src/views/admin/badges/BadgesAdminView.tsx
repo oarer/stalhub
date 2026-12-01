@@ -13,11 +13,16 @@ import { Tabs } from '@/components/ui/Tabs'
 import { Table } from '@/components/ui/Table'
 import { toast } from '@/components/ui/Toast'
 import { Tooltip } from '@/components/ui/Tooltip'
+import { resolveImageUrl } from '@/lib/imageUrl'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { adminBadgeQueries } from '@/queries/admin/badge.queries'
+import {
+	adminBadgeQueries,
+	useUploadBadgeImage,
+} from '@/queries/admin/badge.queries'
 import { adminBadgeService } from '@/services/admin/badge.service'
 import type { AdminBadge } from '@/types/admin.type'
 import { AdminDeleteModal, AdminTableHeader } from '../components/AdminTable'
+import BadgeImageUpload from './BadgeImageUpload'
 
 type BadgeMode = 'icon' | 'image'
 
@@ -77,12 +82,12 @@ function BadgePreview({
 				>
 					{mode === 'icon' ? (
 						<Icon className="size-5 text-neutral-950" icon={icon} />
-					) : image ? (
+					) : resolveImageUrl(image) ? (
 						<Image
 							alt={name}
 							className="rounded-sm object-cover"
 							height={20}
-							src={image}
+							src={resolveImageUrl(image) ?? ''}
 							unoptimized
 							width={20}
 						/>
@@ -101,6 +106,7 @@ export default function BadgesAdminView() {
 	const queryClient = getQueryClient()
 
 	const { data: badges } = useSuspenseQuery(adminBadgeQueries.list())
+	const uploadImage = useUploadBadgeImage()
 
 	const [createName, setCreateName] = useState('')
 	const [createMode, setCreateMode] = useState<BadgeMode>('icon')
@@ -228,7 +234,28 @@ export default function BadgesAdminView() {
 									/>
 								</div>
 							) : (
-								<div className="w-full md:w-auto md:max-w-80">
+								<div className="flex w-full flex-col gap-2 md:w-auto md:max-w-80">
+									<BadgeImageUpload
+										onFile={(file) =>
+											uploadImage.mutate(
+												{ file },
+												{
+													onSuccess: (result) =>
+														setCreateImage(
+															result.url
+														),
+													onError: () =>
+														toast.error(
+															t(
+																'admin.badges.uploadError'
+															)
+														),
+												}
+											)
+										}
+										uploading={uploadImage.isPending}
+										value={createImage}
+									/>
 									<Input
 										label="admin.badges.imageUrl"
 										onChange={(
@@ -452,13 +479,36 @@ export default function BadgesAdminView() {
 									value={editIcon}
 								/>
 							) : (
-								<Input
-									label="admin.badges.imageUrl"
-									onChange={(
-										e: React.ChangeEvent<HTMLInputElement>
-									) => setEditImage(e.target.value)}
-									value={editImage}
-								/>
+								<div className="flex flex-col gap-2">
+									<BadgeImageUpload
+										onFile={(file) =>
+											uploadImage.mutate(
+												{ file },
+												{
+													onSuccess: (result) =>
+														setEditImage(
+															result.url
+														),
+													onError: () =>
+														toast.error(
+															t(
+																'admin.badges.uploadError'
+															)
+														),
+												}
+											)
+										}
+										uploading={uploadImage.isPending}
+										value={editImage}
+									/>
+									<Input
+										label="admin.badges.imageUrl"
+										onChange={(
+											e: React.ChangeEvent<HTMLInputElement>
+										) => setEditImage(e.target.value)}
+										value={editImage}
+									/>
+								</div>
 							)}
 
 							<div className="flex items-center gap-2">

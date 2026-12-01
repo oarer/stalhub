@@ -1,4 +1,4 @@
-import { queryOptions } from '@tanstack/react-query'
+import { queryOptions, useMutation } from '@tanstack/react-query'
 
 import { adminBadgeService } from '@/services/admin/badge.service'
 import type { AdminBadge } from '@/types/admin.type'
@@ -22,3 +22,14 @@ class AdminBadgeQueries {
 }
 
 export const adminBadgeQueries = new AdminBadgeQueries()
+
+export const useUploadBadgeImage = () =>
+	useMutation({
+		mutationFn: ({
+			file,
+			previousUrl,
+		}: {
+			file: File
+			previousUrl?: string
+		}) => adminBadgeService.uploadImage(file, previousUrl),
+	})

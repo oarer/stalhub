@@ -11,6 +11,7 @@ import { useDebounce } from '@/hooks/useDebounce'
 import { awardsService } from '@/services/awards/awards.service'
 import type { AwardCategory, AwardPlayerCandidate } from '@/types/awards.type'
 import { AwardPlayerCard } from './AwardPlayerCard'
+import { Card } from '@/components/ui/Card'
 
 interface PlayerChoice {
 	name: string
@@ -69,7 +70,7 @@ export function CategoryPlayers({
 
 	return (
 		<div className="flex flex-col gap-6">
-			<div className="flex flex-col gap-3 rounded-2xl border p-4 sm:p-5">
+			<Card.Root>
 				<p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
 					{t('player.searchLabel')}
 				</p>
@@ -122,7 +123,7 @@ export function CategoryPlayers({
 					{options.length > 0 && (
 						<motion.div
 							animate={{ opacity: 1, y: 0 }}
-							className="flex max-h-72 flex-col gap-2 overflow-y-auto pr-1"
+							className="grid max-h-80 gap-x-4 gap-y-6 overflow-y-auto pr-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
 							exit={{ opacity: 0, y: -4 }}
 							initial={{ opacity: 0, y: -4 }}
 							key="options"
@@ -161,7 +162,7 @@ export function CategoryPlayers({
 						</motion.div>
 					)}
 				</AnimatePresence>
-			</div>
+			</Card.Root>
 
 			<div className="flex flex-col gap-2">
 				<div className="flex items-center gap-2">
@@ -170,15 +171,12 @@ export function CategoryPlayers({
 						{t('player.topTitle')}
 					</p>
 				</div>
-				<p className="text-muted-foreground text-xs">
-					{t('player.topDescription')}
-				</p>
 				{top.length === 0 ? (
 					<p className="text-muted-foreground py-4 text-center text-sm">
 						{t('empty')}
 					</p>
 				) : (
-					<div className="grid gap-2 sm:grid-cols-2">
+					<div className="grid gap-x-4 gap-y-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
 						{top.map((player) => (
 							<AwardPlayerCard
 								alliance={player.alliance}

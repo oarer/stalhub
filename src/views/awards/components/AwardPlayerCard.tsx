@@ -8,6 +8,7 @@ import { CLink } from '@/components/ui/Link'
 import { cn } from '@/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import { allianceColors } from '@/types/player.type'
+import { UnoFaction } from '@/views/uno/components/UnoFaction'
 import { normalizeUnoFaction } from '@/views/uno/utils/uno.utils'
 
 interface AwardPlayerCardProps {
@@ -44,57 +45,43 @@ export function AwardPlayerCard({
 	return (
 		<article
 			className={cn(
-				'bg-card ring-primary/20 relative flex w-full items-center gap-3 rounded-2xl p-3 shadow-lg ring-2 transition-all duration-300',
-				selected
-					? 'bg-primary/10 ring-primary'
-					: 'hover:ring-primary/40'
+				'group flex h-full flex-col',
+				compact ? 'gap-1.5' : 'gap-2'
 			)}
 		>
-			{avatar ? (
-				<div className="bg-muted ring-primary/30 relative size-12 shrink-0 overflow-hidden rounded-full ring-2">
+			<div className="bg-muted relative aspect-square overflow-hidden rounded-lg transition-transform duration-300 group-hover:scale-[1.02]">
+				{avatar ? (
 					<Image
 						alt={name}
 						className="object-cover"
 						fill
-						sizes="48px"
+						sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 25vw"
 						src={avatar}
 					/>
-				</div>
-			) : (
-				<div
-					className={cn(
-						'flex size-12 shrink-0 items-center justify-center rounded-full text-lg font-semibold ring-2',
-						factionColor ?? 'text-primary',
-						selected ? 'ring-primary' : 'ring-primary/30'
-					)}
-				>
-					{name.slice(0, 1).toUpperCase()}
-				</div>
-			)}
+				) : (
+					<div className="from-primary/25 via-card to-primary/10 flex h-full items-center justify-center bg-linear-to-br">
+						{faction ? (
+							<UnoFaction
+								faction={faction}
+								showLabel={false}
+								size={56}
+							/>
+						) : (
+							<Icon
+								className="text-primary/70 text-4xl"
+								icon="lucide:user-round"
+							/>
+						)}
+					</div>
+				)}
 
-			<div className="flex min-w-0 flex-1 flex-col">
-				<span className="truncate font-semibold">{name}</span>
-				<span className="text-muted-foreground flex items-center gap-2 truncate text-xs">
-					{region && <span>{region}</span>}
-					{faction && (
-						<>
-							<span>·</span>
-							<span className={factionColor}>
-								{t(`player.alliance.${faction}`)}
-							</span>
-						</>
-					)}
-				</span>
-			</div>
-
-			<div className="flex shrink-0 items-center gap-1">
 				{profileHref && (
 					<CLink
 						aria-label={ta('player.openProfile')}
-						className="size-9 justify-center"
+						className="bg-background/70 absolute top-2 right-2 size-8 justify-center p-2 backdrop-blur"
 						href={profileHref}
 						size="sm"
-						variant="outline"
+						variant="secondary"
 					>
 						<Icon
 							className="text-base"
@@ -102,27 +89,40 @@ export function AwardPlayerCard({
 						/>
 					</CLink>
 				)}
-				{showVote && (
-					<Button
-						aria-pressed={selected}
-						className="gap-2"
-						disabled={disabled}
-						onClick={onVote}
-						size="sm"
-						variant={selected ? 'primary' : 'bordered'}
-					>
-						<Icon
-							className="text-base"
-							icon={selected ? 'lucide:check' : 'lucide:vote'}
-						/>
-						<span
-							className={compact ? 'hidden sm:inline' : undefined}
-						>
-							{selected ? ta('alreadyVoted') : ta('vote')}
-						</span>
-					</Button>
-				)}
 			</div>
+
+			<h3
+				className="line-clamp-2 text-center text-sm font-semibold tracking-tight sm:text-base"
+				style={{ color: factionColor }}
+			>
+				{name}
+			</h3>
+
+			{region && (
+				<div className="text-muted-foreground flex flex-wrap items-center justify-center gap-1.5 text-xs">
+					{region && <span>{region}</span>}
+				</div>
+			)}
+
+			{showVote && (
+				<Button
+					aria-pressed={selected}
+					className="mt-auto w-full gap-1.5 py-1.5 text-xs sm:text-sm"
+					disabled={disabled}
+					onClick={onVote}
+					size="sm"
+					variant={selected ? 'primary' : 'secondary'}
+				>
+					{selected ? (
+						<>
+							<Icon className="text-xs" icon="lucide:check" />
+							{ta('alreadyVoted')}
+						</>
+					) : (
+						ta('vote')
+					)}
+				</Button>
+			)}
 		</article>
 	)
 }

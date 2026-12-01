@@ -10,20 +10,15 @@ export function CategoryVotingHeader({
 	category,
 	status,
 	published,
-	onNominate,
-	onSuggest,
 	onShare,
 }: {
 	category: AwardCategory
 	status: AwardCampaignStatus
 	published: boolean
 	hasWinner: boolean
-	onNominate: () => void
-	onSuggest: () => void
 	onShare: () => void
 }) {
 	const t = useTranslations()
-	const selected = category.my_vote_nominee_id
 
 	return (
 		<div className="border-border/50 flex flex-col gap-4 border-b pb-2 md:flex-row md:items-center">
@@ -43,25 +38,6 @@ export function CategoryVotingHeader({
 				</p>
 			</div>
 			<div className="flex flex-wrap items-center gap-2">
-				{category.kind === 'clan' && status === 'voting' && (
-					<Button onClick={onNominate}>
-						{t('awards.nominateClan.title')}
-					</Button>
-				)}
-				{category.kind === 'weapon' && status === 'voting' && (
-					<Button onClick={onSuggest}>
-						{t('awards.suggestWeapon.title')}
-					</Button>
-				)}
-				{category.kind !== 'clan' &&
-					category.kind !== 'player' &&
-					category.kind !== 'weapon' &&
-					category.allow_suggestions &&
-					status === 'voting' && (
-						<Button onClick={onSuggest}>
-							{t('awards.suggestNominee.title')}
-						</Button>
-					)}
 				{(status === 'voting' || status === 'published') && (
 					<Button
 						className="gap-2"

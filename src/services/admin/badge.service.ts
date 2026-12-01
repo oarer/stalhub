@@ -40,6 +40,24 @@ class AdminBadgeService {
 		await apiClient.delete(`/api/v1/admin/badges/${id}`)
 	}
 
+	async uploadImage(
+		file: File,
+		previousUrl?: string
+	): Promise<{ url: string }> {
+		const form = new FormData()
+		form.append('file', file)
+		if (previousUrl) form.append('previous_url', previousUrl)
+		const { data } = await apiClient.post<{ url: string }>(
+			'/api/v1/admin/badges/image',
+			form,
+			{
+				headers: { 'Content-Type': 'multipart/form-data' },
+				timeout: 0,
+			}
+		)
+		return data
+	}
+
 	async assignUser(badgeId: number, userId: number): Promise<void> {
 		await apiClient.post(`/api/v1/admin/badges/${badgeId}/users/${userId}`)
 	}

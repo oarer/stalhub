@@ -33,9 +33,6 @@ export function PlayerVoteConfirmDialog({
 						{t('awards.voteFor')}
 					</p>
 					<p className="text-[15px] font-medium">{playerName}</p>
-					<p className="text-muted-foreground text-xs">
-						{t('awards.player.topDescription')}
-					</p>
 				</Modal.Body>
 				<Modal.Footer>
 					<Modal.Close>{t('ui.cancel')}</Modal.Close>

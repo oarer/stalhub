@@ -16,11 +16,8 @@ import {
 import { AwardApiError } from '@/services/awards/awards.service'
 import { useAuthStore } from '@/stores/useAuth.store'
 import type { AwardCategory, AwardNominee } from '@/types/awards.type'
-import AwardNominateClanDialog from './components/AwardNominateClanDialog'
 import AwardPngDialog from './components/AwardPngDialog'
 import AwardResultsPngDialog from './components/AwardResultsPngDialog'
-import AwardSuggestNomineeDialog from './components/AwardSuggestNomineeDialog'
-import AwardSuggestWeaponDialog from './components/AwardSuggestWeaponDialog'
 import { AwardsCategories } from './components/AwardsCategories'
 import { AwardsHero } from './components/AwardsHero'
 import { CategoryVoting } from './components/CategoryVoting'
@@ -47,9 +44,6 @@ export default function AwardsView({
 	const [confirm, setConfirm] = useState<AwardNominee | null>(null)
 	const [playerConfirm, setPlayerConfirm] = useState<string | null>(null)
 	const [nextCategory, setNextCategory] = useState<AwardCategory | null>(null)
-	const [nominate, setNominate] = useState(false)
-	const [suggest, setSuggest] = useState(false)
-	const [weaponSuggest, setWeaponSuggest] = useState(false)
 	const [pngOpen, setPngOpen] = useState(false)
 	const [resultsImagesOpen, setResultsImagesOpen] = useState(false)
 	const votingRef = useRef<HTMLDivElement>(null)
@@ -252,14 +246,8 @@ export default function AwardsView({
 						<CategoryVoting
 							campaignCanVote={campaign.can_vote}
 							category={categoryFallback}
-							onNominate={() => setNominate(true)}
 							onPlayerVote={setPlayerConfirm}
 							onShare={() => setPngOpen(true)}
-							onSuggest={() =>
-								categoryFallback.kind === 'weapon'
-									? setWeaponSuggest(true)
-									: setSuggest(true)
-							}
 							onVote={setConfirm}
 							panelRef={votingRef}
 							published={published}
@@ -338,30 +326,6 @@ export default function AwardsView({
 						openCategory(nextCategory.slug)
 						setNextCategory(null)
 					}}
-				/>
-			)}
-			{categoryFallback.kind === 'clan' && (
-				<AwardNominateClanDialog
-					categoryId={categoryFallback.id}
-					onOpenChange={setNominate}
-					open={nominate}
-				/>
-			)}
-			{categoryFallback.allow_suggestions &&
-				categoryFallback.kind !== 'clan' &&
-				categoryFallback.kind !== 'player' &&
-				categoryFallback.kind !== 'weapon' && (
-					<AwardSuggestNomineeDialog
-						categoryId={categoryFallback.id}
-						onOpenChange={setSuggest}
-						open={suggest}
-					/>
-				)}
-			{categoryFallback.kind === 'weapon' && (
-				<AwardSuggestWeaponDialog
-					categoryId={categoryFallback.id}
-					onOpenChange={setWeaponSuggest}
-					open={weaponSuggest}
 				/>
 			)}
 		</section>

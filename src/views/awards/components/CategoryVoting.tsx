@@ -10,8 +10,11 @@ import type {
 	AwardNominee,
 	AwardResults,
 } from '@/types/awards.type'
+import { CategoryNominateClan } from './CategoryNominateClan'
 import { CategoryNominees } from './CategoryNominees'
 import { CategoryPlayers } from './CategoryPlayers'
+import { CategorySuggestNominee } from './CategorySuggestNominee'
+import { CategorySuggestWeapon } from './CategorySuggestWeapon'
 import { CategoryResults } from './CategoryResults'
 import { CategoryVotingHeader } from './CategoryVotingHeader'
 
@@ -27,8 +30,6 @@ export function CategoryVoting({
 	panelRef,
 	onVote,
 	onPlayerVote,
-	onNominate,
-	onSuggest,
 	onShare,
 }: {
 	category: AwardCategory
@@ -42,11 +43,18 @@ export function CategoryVoting({
 	panelRef?: Ref<HTMLDivElement>
 	onVote: (nominee: AwardNominee) => void
 	onPlayerVote: (playerName: string) => void
-	onNominate: () => void
-	onSuggest: () => void
 	onShare: () => void
 }) {
 	const t = useTranslations('awards')
+	const voting = status === 'voting'
+	const canSuggestWeapon = voting && category.kind === 'weapon'
+	const canNominateClan = voting && category.kind === 'clan'
+	const canSuggestNominee =
+		voting &&
+		Boolean(category.allow_suggestions) &&
+		category.kind !== 'clan' &&
+		category.kind !== 'player' &&
+		category.kind !== 'weapon'
 	const categoryResult = results?.categories.find(
 		(item) => item.id === category.id
 	)
@@ -68,12 +76,24 @@ export function CategoryVoting({
 			<CategoryVotingHeader
 				category={category}
 				hasWinner={hasWinner}
-				onNominate={onNominate}
 				onShare={onShare}
-				onSuggest={onSuggest}
 				published={published}
 				status={status}
 			/>
+
+			{!published && (
+				<>
+					{canNominateClan && (
+						<CategoryNominateClan categoryId={category.id} />
+					)}
+					{canSuggestWeapon && (
+						<CategorySuggestWeapon categoryId={category.id} />
+					)}
+					{canSuggestNominee && (
+						<CategorySuggestNominee categoryId={category.id} />
+					)}
+				</>
+			)}
 
 			{!published && reason && (
 				<p className="text-warning text-sm">{reason}</p>
