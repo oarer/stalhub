@@ -8,6 +8,7 @@ import { cn } from '@/lib/cn'
 import type { AwardNominee } from '@/types/awards.type'
 import { allianceColors } from '@/types/player.type'
 import { normalizeUnoFaction } from '@/views/uno/utils/uno.utils'
+import { SocialLinks } from './SocialLinks'
 
 interface AwardClanCardProps {
 	nominee: AwardNominee
@@ -52,6 +53,10 @@ export function AwardClanCard({
 					{nominee.description}
 				</p>
 			)}
+			<SocialLinks
+				className="justify-start"
+				links={nominee.social_links}
+			/>
 			<Button
 				className="mt-auto h-8 w-full gap-1.5 text-xs sm:text-sm"
 				disabled={disabled}

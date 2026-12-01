@@ -15,6 +15,7 @@ import useClickOutside from '@/hooks/useClickOutside'
 import { getLocale } from '@/lib/getLocale'
 import { useSettingsStore } from '@/stores/useSettings.store'
 import ThemeGrid from './theme/ThemeGrid'
+import WinterToggle from './WinterToggle'
 
 interface LocaleConfig {
 	code: string
@@ -147,16 +148,26 @@ export default function NavSettings() {
 
 						<Divider orientation="vertical" />
 
-						<div className="flex w-36 flex-col items-center justify-center gap-3 px-2">
-							<Icon className="text-3xl" icon="lucide:radar" />
-							<p className="text-center text-sm font-semibold">
-								{t('nav.uno')}
+						<div className="flex w-64 flex-col gap-1">
+							<p className="text-muted-foreground px-3 pb-1 text-xs font-semibold tracking-widest uppercase">
+								{t('nav.settings')}
 							</p>
-							<Switch
-								aria-label={t('nav.uno')}
-								checked={showUno}
-								onCheckedChange={setShowUno}
-							/>
+							<div className="hover:bg-muted/50 flex items-center gap-3 rounded-xl px-3 py-2">
+								<Icon
+									className="shrink-0 text-xl"
+									icon="lucide:radar"
+								/>
+								<p className="min-w-0 flex-1 text-sm font-semibold">
+									{t('nav.uno')}
+								</p>
+								<Switch
+									aria-label={t('nav.uno')}
+									checked={showUno}
+									onCheckedChange={setShowUno}
+								/>
+							</div>
+
+							<WinterToggle className="w-full" />
 						</div>
 					</motion.div>
 				)}

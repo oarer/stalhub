@@ -23,6 +23,15 @@
       "title_accent": "Stalhub",
       "subtitle": "Build calculators, TTK, arsenal, articles, guides and free clan analytics"
     },
+    "awards_hero": {
+      "badge": "Year in review is live",
+      "title": "The StalZone year in review has begun",
+      "news": "Voting is open: pick the players, clans and moments that defined the season. Every result lands in one ceremony — no filler, no extra clicks.",
+      "cta": "See the results",
+      "status": "Voting is open",
+      "image_alt": "A night-time school room in the StalZone world, warm lamp light over empty desks",
+      "image_caption": "A frame from the game world"
+    },
     "footer": {
       "title": "Action without borders",
       "subtitle": "Join an active community and contribute to the project",
@@ -246,6 +255,10 @@
     "home": "Home",
     "settings": "Settings",
     "uno": "UNO items",
+    "winter": {
+      "effects": "Winter effects",
+      "hint": "Garland and snowfall. Motion stops on its own after a few minutes."
+    },
     "collapse": "Collapse",
     "expand": "Expand",
     "articles": "Articles",
@@ -361,10 +374,6 @@
           "dashboard": {
             "label": "Dashboard",
             "description": "Those very widgets"
-          },
-          "loot": {
-            "label": "Шансы",
-            "description": "Шансы на той или иной дроп"
           },
           "maps": {
             "label": "Interactive map"
@@ -5131,9 +5140,9 @@
     "alreadyVoted": "You have already voted in this category",
     "backToCategories": "Back to nominations",
     "authRequired": "Sign in to vote",
-    "categories": "Categories",
-    "categoriesCount": "categories",
-    "chooseCategory": "Choose a category",
+    "categories": "Nominations",
+    "categoriesCount": "nominations",
+    "chooseCategory": "Choose a nomination",
     "heroTagline": "Best players, clans and achievements of the year",
     "heroTitle": "Awards",
     "loadError": "Failed to load awards data",
@@ -5154,12 +5163,12 @@
     },
     "notExbo": "Only EXBO members can vote",
     "noVote": "No votes",
-    "otherCategories": "Other categories",
+    "otherCategories": "Other nominations",
     "participants": "participants",
     "pngCopied": "Image copied",
     "pngCopyError": "Copy error",
     "results": {
-      "categoriesTitle": "Results by category",
+      "categoriesTitle": "Results by nomination",
       "resultsTagline": "Voting results",
       "resultsTitle": "Results",
       "title": "Results",
@@ -5184,7 +5193,7 @@
       "progress": "{current} of {total}",
       "watch": "Watch results",
       "images": "Results images",
-      "imageCategory": "Category results",
+      "imageCategory": "Nomination results",
       "imageOverall": "Overall results",
       "generateImage": "Generate image"
     },
@@ -5272,7 +5281,7 @@
       "placeholder": "Start typing a weapon name",
       "searching": "Searching...",
       "empty": "No weapons found",
-      "submitted": "Weapon sent for review",
+      "submitted": "Weapon added",
       "alreadyExists": "This weapon has already been suggested",
       "tooMany": "Too many requests",
       "cooldown": "Wait {seconds}s before the next request",

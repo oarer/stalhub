@@ -35,7 +35,7 @@ def main():
     env = dict(os.environ)
     # Never inherit application credentials into the child stack.
     for key in list(env):
-        if key.startswith(('NEXT_PUBLIC_', 'S3_', 'SC_', 'EXBO_', 'DISCORD_', 'TELEGRAM_', 'OPENAI_', 'JWT_', 'DATABASE_', 'REDIS_', 'BUN_REDIS_', 'STALHUB_', 'TG_', 'BLOG_', 'AUCTION_', 'IMAGE_SERVICE_', 'LAUNCHER_', 'ENCRYPT_')):
+        if key.startswith(('NEXT_PUBLIC_', 'S3_', 'SC_', 'EXBO_', 'DISCORD_', 'TELEGRAM_', 'OPENAI_', 'JWT_', 'DATABASE_', 'REDIS_', 'BUN_REDIS_', 'STALHUB_', 'TG_', 'BLOG_', 'AUCTION_', 'IMAGE_SERVICE_', 'LAUNCHER_', 'ENCRYPT_', 'LOOT_')):
             del env[key]
     env.update({
         'STALHUB_E2E': '1', 'NODE_ENV': 'development',
@@ -46,6 +46,8 @@ def main():
         'NEXT_PUBLIC_API': 'http://localhost:4311',
         'LAUNCHER_SOURCES': '[]', 'LAUNCHER_AUTH_QUERY': 'offline',
         'OPENAI_API_KEY': 'offline-e2e-not-a-secret', 'JWT_SECRET': 'e2e-only-signing-key-not-for-production',
+        'ENCRYPT_KEY': 'e2e-only-encryption-key-not-for-production',
+        'LOOT_KEY': 'e2e-only-loot-key-not-for-production',
         'DOTENV_CONFIG_PATH': str(scratch / 'nonexistent.env'), 'NEXT_TELEMETRY_DISABLED': '1',
         'NEXT_FONT_GOOGLE_MOCKED_RESPONSES': str(ROOT / 'e2e/google-fonts.cjs'),
     })
@@ -96,13 +98,14 @@ def main():
                     return connection.recv(64).startswith(b'+PONG')
             wait(redis_ready, 'Redis')
         else:
-            for image in ('postgres:17-alpine', 'redis:7-alpine'):
+            postgres_image = os.environ.get('E2E_POSTGRES_IMAGE', 'postgres:17-alpine')
+            for image in (postgres_image, 'redis:7-alpine'):
                 run(['docker', 'image', 'inspect', image], stdout=subprocess.DEVNULL)
             pg = f'stalhub-e2e-pg-{suffix}'
             run(['docker', 'run', '--rm', '-d', '--name', pg,
                  '-p', '127.0.0.1:55432:5432', '--tmpfs', '/var/lib/postgresql/data',
                  '-e', 'POSTGRES_USER=stalhub_e2e', '-e', 'POSTGRES_PASSWORD=stalhub_e2e',
-                 '-e', 'POSTGRES_DB=stalhub_e2e', 'postgres:17-alpine'])
+                 '-e', 'POSTGRES_DB=stalhub_e2e', postgres_image])
             containers.append(pg)
             rd = f'stalhub-e2e-redis-{suffix}'
             run(['docker', 'run', '--rm', '-d', '--name', rd, '-p', '127.0.0.1:56379:6379',

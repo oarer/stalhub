@@ -11,6 +11,7 @@ export const unbounded = Unbounded({
 	weight: 'variable',
 	subsets: ['latin', 'cyrillic'],
 	variable: '--font-unbounded',
+	fallback: ['Arial', 'Liberation Sans', 'Helvetica', 'sans-serif'],
 })
 
 export const montserrat = Montserrat({
@@ -63,6 +64,7 @@ export const mtsWide = localFont({
 		{ path: '../../public/fonts/mts/MTSWide-Black.woff2', weight: '900' },
 	],
 	display: 'swap',
+	fallback: ['Arial', 'Liberation Sans', 'Helvetica', 'sans-serif'],
 })
 
 export const mtsExtended = localFont({
@@ -85,6 +87,7 @@ export const mtsExtended = localFont({
 		},
 	],
 	display: 'swap',
+	fallback: ['Arial', 'Liberation Sans', 'Helvetica', 'sans-serif'],
 })
 
 export const mtsUltraExtended = localFont({

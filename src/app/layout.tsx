@@ -22,6 +22,8 @@ import Hound from '@/shared/layouts/Hound'
 import MiniAppChrome from '@/shared/layouts/miniapp/MiniAppChrome'
 import ThemeApplier from '@/shared/layouts/nav/components/theme/ThemeApplier'
 import Nav from '@/shared/layouts/nav/Nav'
+import WinterMotion from '@/shared/layouts/WinterMotion'
+import WinterSnowfall from '@/shared/layouts/WinterSnowfall'
 import PageTransitionEffect from '@/shared/transitionEffects/PageTransitionEffect'
 import SiteEntrance from '@/shared/transitionEffects/SiteEntrance'
 
@@ -99,6 +101,12 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
 												</PageTransitionEffect>
 											</MiniAppChrome>
 										</SiteEntrance>
+									)}
+									{!isCeremony && (
+										<>
+											<WinterMotion />
+											<WinterSnowfall />
+										</>
 									)}
 								</MiniAppProvider>
 							</Providers>

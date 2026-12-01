@@ -96,7 +96,7 @@ export default function AwardPngDialog({
 					</Modal.Header>
 					<div className="flex flex-col gap-3">
 						<div className="flex flex-col gap-1">
-							<span>{t('admin.awards.categories')}</span>
+							<span>{t('awards.categories')}</span>
 							<Combobox
 								onValueChange={(value) =>
 									value && setCategoryId(value)
@@ -105,7 +105,7 @@ export default function AwardPngDialog({
 									value: c.id,
 									label: c.title,
 								}))}
-								placeholder="admin.awards.selectCategory"
+								placeholder="awards.chooseCategory"
 								translateOptions={false}
 								value={category?.id ?? ''}
 							/>

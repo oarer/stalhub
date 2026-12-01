@@ -23,6 +23,15 @@
       "title_accent": "Stalhub",
       "subtitle": "빌드 계산기, TTK, 아스널, 아티클, 가이드 및 무료 클랜 분석"
     },
+    "awards_hero": {
+      "badge": "올해의 결산이 시작되었습니다",
+      "title": "StalZone 올해의 결산이 시작되었습니다",
+      "news": "투표가 열렸습니다. 시즌을 빛낸 최고의 플레이어, 클랜, 순간을 골라 주세요. 모든 결과는 하나의 시상식으로 모입니다.",
+      "cta": "결과 보기",
+      "status": "투표 진행 중",
+      "image_alt": "StalZone 세계의 밤 교실, 빈 책상 위로 따뜻한 조명",
+      "image_caption": "게임 세계의 한 장면"
+    },
     "footer": {
       "title": "경계 없는 행동",
       "subtitle": "활발한 커뮤니티에 참여하여 프로젝트에 기여하세요",
@@ -246,6 +255,10 @@
     "home": "홈",
     "settings": "설정",
     "uno": "UNO 아이템",
+    "winter": {
+      "effects": "겨울 효과",
+      "hint": "가랜드와 눈. 몇 분 뒤 움직임이 자동으로 멈춥니다."
+    },
     "collapse": "접기",
     "expand": "펼치기",
     "articles": "게시글",
@@ -361,10 +374,6 @@
           "dashboard": {
             "label": "대시보드",
             "description": "바로 그 위젯들"
-          },
-          "loot": {
-            "label": "Шансы",
-            "description": "Шансы на той или иной дроп"
           },
           "maps": {
             "label": "인터랙티브 지도"
@@ -5060,9 +5069,9 @@
     "alreadyVoted": "이 카테고리에서 이미 투표했습니다",
     "backToCategories": "후보 목록으로",
     "authRequired": "투표하려면 로그인하세요",
-    "categories": "카테고리",
-    "categoriesCount": "카테고리",
-    "chooseCategory": "카테고리 선택",
+    "categories": "후보 부문",
+    "categoriesCount": "개 부문",
+    "chooseCategory": "부문 선택",
     "heroTagline": "올해의 최고 플레이어, 클랜 및 성과",
     "heroTitle": "어워드",
     "loadError": "어워드 데이터를 불러오지 못했습니다",
@@ -5083,12 +5092,12 @@
     },
     "notExbo": "EXBO 회원만 투표할 수 있습니다",
     "noVote": "투표 없음",
-    "otherCategories": "다른 카테고리",
+    "otherCategories": "다른 부문",
     "participants": "참가자",
     "pngCopied": "이미지 복사됨",
     "pngCopyError": "복사 오류",
     "results": {
-      "categoriesTitle": "카테고리별 결과",
+      "categoriesTitle": "부문별 결과",
       "resultsTagline": "투표 결과",
       "resultsTitle": "결과",
       "title": "결과",
@@ -5113,7 +5122,7 @@
       "progress": "{current} / {total}",
       "watch": "결과 보기",
       "images": "결과 이미지",
-      "imageCategory": "카테고리 결과",
+      "imageCategory": "부문 결과",
       "imageOverall": "전체 결과",
       "generateImage": "이미지 생성"
     },
@@ -5201,7 +5210,7 @@
       "placeholder": "무기 이름을 입력하세요",
       "searching": "검색 중...",
       "empty": "무기를 찾을 수 없습니다",
-      "submitted": "무기가 검토를 위해 제출되었습니다",
+      "submitted": "무기가 추가되었습니다",
       "alreadyExists": "이 무기는 이미 추천되었습니다",
       "tooMany": "요청이 너무 많습니다",
       "cooldown": "다음 요청까지 {seconds}초 기다려 주세요",

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @import "./tokens/colors.css";
+@import "./winter.css";
 
 @font-face {
 	font-family: "CoverExtended";

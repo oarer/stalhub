@@ -23,6 +23,15 @@
       "title_accent": "Stalhub",
       "subtitle": "Calculadoras de builds, TTK, arsenal, artículos, guías y análisis de clanes gratis"
     },
+    "awards_hero": {
+      "badge": "Los resultados del año ya están aquí",
+      "title": "Comenzaron los resultados del año de StalZone",
+      "news": "La votación está abierta: elige a los mejores jugadores, clanes y momentos de la temporada. Todos los resultados en una sola ceremonia, sin relleno.",
+      "cta": "Ver los resultados",
+      "status": "Votación abierta",
+      "image_alt": "Aula nocturna del mundo de StalZone con luz cálida sobre mesas vacías",
+      "image_caption": "Fotograma del mundo del juego"
+    },
     "footer": {
       "title": "Acción sin fronteras",
       "subtitle": "Únete a la comunidad activa y aporta tu granito de arena al proyecto",
@@ -246,6 +255,10 @@
     "home": "Inicio",
     "settings": "Ajustes",
     "uno": "Objetos UNO",
+    "winter": {
+      "effects": "Efectos de invierno",
+      "hint": "Guirnalda y nieve. El movimiento se detiene solo tras unos minutos."
+    },
     "collapse": "Contraer",
     "expand": "Expandir",
     "articles": "Artículos",
@@ -361,10 +374,6 @@
           "dashboard": {
             "label": "Panel",
             "description": "Esos widgets"
-          },
-          "loot": {
-            "label": "Шансы",
-            "description": "Шансы на той или иной дроп"
           },
           "maps": {
             "label": "Mapa interactivo"
@@ -5060,9 +5069,9 @@
     "alreadyVoted": "Ya has votado en esta categoría",
     "backToCategories": "Volver a nominaciones",
     "authRequired": "Inicia sesión para votar",
-    "categories": "Categorías",
-    "categoriesCount": "categorías",
-    "chooseCategory": "Elige una categoría",
+    "categories": "Nominaciones",
+    "categoriesCount": "nominaciones",
+    "chooseCategory": "Elige una nominación",
     "heroTagline": "Los mejores jugadores, clanes y logros del año",
     "heroTitle": "Premios",
     "loadError": "No se pudieron cargar los datos de premios",
@@ -5083,12 +5092,12 @@
     },
     "notExbo": "Solo los miembros de EXBO pueden votar",
     "noVote": "Sin votos",
-    "otherCategories": "Otras categorías",
+    "otherCategories": "Otras nominaciones",
     "participants": "participantes",
     "pngCopied": "Imagen copiada",
     "pngCopyError": "Error al copiar",
     "results": {
-      "categoriesTitle": "Resultados por categoría",
+      "categoriesTitle": "Resultados por nominación",
       "resultsTagline": "Resultados de votación",
       "resultsTitle": "Resultados",
       "title": "Resultados",
@@ -5113,7 +5122,7 @@
       "progress": "{current} de {total}",
       "watch": "Ver resultados",
       "images": "Imágenes de resultados",
-      "imageCategory": "Resultados de categoría",
+      "imageCategory": "Resultados de la nominación",
       "imageOverall": "Resultados generales",
       "generateImage": "Generar imagen"
     },
@@ -5201,7 +5210,7 @@
       "placeholder": "Empieza a escribir el nombre del arma",
       "searching": "Buscando...",
       "empty": "No se encontraron armas",
-      "submitted": "Arma enviada para revisión",
+      "submitted": "Arma añadida",
       "alreadyExists": "Esta arma ya ha sido sugerida",
       "tooMany": "Demasiadas solicitudes",
       "cooldown": "Espera {seconds} s antes de la siguiente solicitud",

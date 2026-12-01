@@ -10,6 +10,7 @@ import ItemSearchModal from '@/components/modals/ItemSearch'
 import { NAV_STRUCTURE } from '@/constants/nav.const'
 import useSvg from '@/hooks/useSvg'
 import NavDropdown from './components/NavDropdown'
+import NavGarland from './components/NavGarland'
 import NavMe from './components/NavMe'
 import NavSettings from './components/NavSettings'
 import NavMobile from './NavMobile'
@@ -80,13 +81,14 @@ export default function Nav() {
 			}}
 			className={`text-foreground fixed top-0 z-90 w-full items-center backdrop-blur-sm transition-colors duration-500 ${
 				isScrolled
-					? 'outline-primary/40 outline-2'
+					? 'outline-primary/20 outline-2'
 					: 'outline-primary/2 outline-2'
 			}`}
 			initial={{ paddingTop: '1.5rem', paddingBottom: '1.5rem' }}
 			transition={{ duration: 0.7 }}
 		>
-			<nav className="mx-auto xl:max-w-360">
+			<nav className="relative mx-auto xl:max-w-360">
+				<NavGarland />
 				<div className="mx-auto grid grid-cols-[1fr_auto_1fr] items-center gap-6 px-10 lg:gap-3 lg:px-6 xl:gap-5 xl:px-10">
 					<div className="lg:hidden">
 						<NavMobile />

@@ -1,0 +1,54 @@
+.scene {
+	--hero-glow: var(--primary);
+	--hero-scene-opacity: 0.3;
+	--hero-scene-blur: 40px;
+	--hero-chibi-opacity: 0.6;
+	--hero-chibi-blur: 24px;
+	--hero-chibi-shadow: 45%;
+	--hero-chibi-shadow-blur: 22px;
+	--hero-image-shadow: 35%;
+	--hero-image-shadow-blur: 38px;
+}
+
+.sceneGlow {
+	position: absolute;
+	inset: 6%;
+	z-index: 0;
+	border-radius: 50%;
+	background: radial-gradient(circle, var(--hero-glow), transparent 10%);
+	opacity: var(--hero-scene-opacity);
+	filter: blur(var(--hero-scene-blur));
+	pointer-events: none;
+}
+
+.chibi {
+	filter: drop-shadow(
+		0 0 var(--hero-chibi-shadow-blur)
+			color-mix(
+				in oklch,
+				var(--hero-glow) var(--hero-chibi-shadow),
+				transparent
+			)
+	);
+}
+
+.chibiGlow {
+	position: absolute;
+	inset: 12%;
+	border-radius: 50%;
+	background: radial-gradient(circle, var(--hero-glow), transparent 20%);
+	opacity: var(--hero-chibi-opacity);
+	filter: blur(var(--hero-chibi-blur));
+	pointer-events: none;
+}
+
+.heroImage {
+	filter: drop-shadow(
+		0 0 var(--hero-image-shadow-blur)
+			color-mix(
+				in oklch,
+				var(--hero-glow) var(--hero-image-shadow),
+				transparent
+			)
+	);
+}

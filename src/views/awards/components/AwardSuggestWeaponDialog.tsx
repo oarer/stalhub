@@ -12,6 +12,7 @@ import { useDebounce } from '@/hooks/useDebounce'
 import { useSuggestNomineeMutation } from '@/queries/awards/awards.queries'
 import { AwardApiError, awardsService } from '@/services/awards/awards.service'
 import type { AwardWeaponCandidate } from '@/types/awards.type'
+import { weaponColor } from '../utils/weapon-color'
 
 export default function AwardSuggestWeaponDialog({
 	open,
@@ -115,7 +116,12 @@ export default function AwardSuggestWeaponDialog({
 									className="size-12 rounded-lg object-contain"
 									src={selected.icon_url}
 								/>
-								<p className="truncate font-semibold">
+								<p
+									className="truncate font-semibold"
+									style={{
+										color: weaponColor(selected.color),
+									}}
+								>
 									{selected.name}
 								</p>
 							</motion.div>
@@ -151,7 +157,12 @@ export default function AwardSuggestWeaponDialog({
 										className="size-10 rounded-lg object-contain"
 										src={option.icon_url}
 									/>
-									<span className="truncate font-semibold">
+									<span
+										className="truncate font-semibold"
+										style={{
+											color: weaponColor(option.color),
+										}}
+									>
 										{option.name}
 									</span>
 								</button>

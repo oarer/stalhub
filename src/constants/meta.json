@@ -349,15 +349,6 @@
 			"кв сталзон"
 		]
 	},
-	"/loot": {
-		"title": "Калькулятор лута · StalHub",
-		"description": "Расчёт лута и фарма в StalZone: доход с точек и маршрутов.",
-		"keywords": [
-			"лут сталкрафт",
-			"stalcraft loot",
-			"фарм сталзон"
-		]
-	},
 	"/balance": {
 		"title": "Баланс оружия StalZone · StalHub",
 		"description": "Сравнение баланса оружия StalZone между патчами: нерфы и баффы.",

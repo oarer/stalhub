@@ -3,7 +3,9 @@
 import { motion, type Variants } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import type { AwardCategory, AwardNominee } from '@/types/awards.type'
+import { resolveAwardMedia } from '../utils/media-embed'
 import AwardClanCard from './AwardClanCard'
+import { MediaNomineeCard } from './MediaNomineeCard'
 import { NomineeCard } from './NomineeCard'
 import { UpdateCard } from './UpdateCard'
 
@@ -37,6 +39,9 @@ export function CategoryNominees({
 	const t = useTranslations('awards')
 	const selected = category.my_vote_nominee_id
 	const voteDisabled = !canVote || Boolean(selected)
+	const hasMedia = category.nominees.some((nominee) =>
+		Boolean(resolveAwardMedia(nominee))
+	)
 
 	if (category.nominees.length === 0) {
 		return (
@@ -51,7 +56,9 @@ export function CategoryNominees({
 			className={
 				category.kind === 'updates'
 					? 'grid gap-3'
-					: 'grid gap-x-4 gap-y-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5'
+					: hasMedia
+						? 'grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3'
+						: 'grid gap-x-4 gap-y-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5'
 			}
 			initial="hidden"
 			variants={gridVariants}
@@ -75,6 +82,14 @@ export function CategoryNominees({
 						<AwardClanCard
 							disabled={voteDisabled}
 							nominee={nominee}
+							onVote={() => onVote(nominee)}
+							selected={selected === nominee.id}
+						/>
+					) : resolveAwardMedia(nominee) ? (
+						<MediaNomineeCard
+							candidate={nominee}
+							disabled={voteDisabled}
+							media={resolveAwardMedia(nominee)!}
 							onVote={() => onVote(nominee)}
 							selected={selected === nominee.id}
 						/>

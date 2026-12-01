@@ -21,8 +21,8 @@ export function OverallSlide({
 	categories: AwardResultsCategory[]
 }) {
 	const t = useTranslations('awards')
-	const featured = categories.slice(0, 3)
-	const rest = categories.slice(3)
+	const featured = categories.slice(0, 4)
+	const rest = categories.slice(4)
 
 	return (
 		<div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
@@ -39,7 +39,7 @@ export function OverallSlide({
 
 			<div className="relative flex flex-col gap-4">
 				<ConfettiBurst seed="overall" />
-				<div className="grid gap-4 md:grid-cols-3">
+				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					{featured.map((category, index) => (
 						<OverallWinnerCard
 							category={category}
@@ -50,11 +50,11 @@ export function OverallSlide({
 				</div>
 
 				{rest.length > 0 && (
-					<div className="flex w-full flex-wrap gap-x-4 gap-y-6 sm:gap-x-5">
+					<div className="flex w-full flex-wrap justify-center gap-x-4 gap-y-6 sm:gap-x-5">
 						{rest.map((category, index) => (
 							<OverallWinnerCard
 								category={category}
-								className="min-w-0 grow basis-[calc(50%_-_0.5rem)] sm:basis-[calc(33.333%_-_0.833rem)] lg:basis-[calc(25%_-_0.9375rem)]"
+								className="min-w-0 basis-[calc(50%_-_0.5rem)] sm:basis-[calc(33.333%_-_0.8333rem)] lg:basis-[calc(16.666%_-_1.0417rem)]"
 								compact
 								index={index}
 								key={category.id}
@@ -119,6 +119,7 @@ function OverallWinnerCard({
 							? t('results.winner')
 							: t('results.title')
 				}
+				color={winner?.color}
 				faction={
 					category.kind === 'clan'
 						? winner?.clan_faction

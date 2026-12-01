@@ -1,0 +1,131 @@
+:root {
+	--winter-frost: #f4f8ff;
+	--winter-frost-muted: #c8d6e6;
+}
+
+@keyframes winter-snow-fall {
+	from {
+		transform: translate3d(0, -14vh, 0);
+	}
+	to {
+		transform: translate3d(var(--winter-drift, 0px), 114vh, 0);
+	}
+}
+
+@keyframes winter-lamp-flicker {
+	0%,
+	100% {
+		opacity: 0.62;
+	}
+	38% {
+		opacity: 0.94;
+	}
+	52% {
+		opacity: 0.72;
+	}
+	68% {
+		opacity: 1;
+	}
+}
+
+@keyframes winter-lamp-blink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.22;
+	}
+}
+
+@keyframes winter-wire-sway {
+	0%,
+	100% {
+		transform: rotate(-0.12deg);
+	}
+	50% {
+		transform: rotate(0.12deg);
+	}
+}
+
+.winter-snowflake {
+	position: absolute;
+	top: -14vh;
+	border-radius: 9999px;
+	background: var(--winter-frost, #f4f8ff);
+	opacity: var(--winter-opacity, 0.5);
+	filter: blur(var(--winter-blur, 0px));
+	animation: winter-snow-fall var(--winter-duration, 34s) linear infinite;
+	animation-delay: var(--winter-delay, 0s);
+	will-change: transform;
+}
+
+.winter-wire {
+	transform-origin: top center;
+	animation: winter-wire-sway 18s ease-in-out infinite;
+}
+
+.winter-lamp {
+	animation: winter-lamp-flicker var(--winter-duration, 7s) ease-in-out
+		infinite;
+	animation-delay: var(--winter-delay, 0s);
+}
+
+.winter-lamp-blink {
+	animation: winter-lamp-blink var(--winter-duration, 3s) ease-in-out
+		infinite;
+	animation-delay: var(--winter-delay, 0s);
+}
+
+.winter-bulb {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	transform-origin: top center;
+}
+
+.winter-bulb-cap {
+	width: 5px;
+	height: 3px;
+	border-radius: 2px 2px 0 0;
+	background: linear-gradient(180deg, #c3b493, #6b5c47);
+	box-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
+}
+
+.winter-bulb-glass {
+	position: relative;
+	width: 8px;
+	height: 14px;
+	border-radius: 4px 4px 6px 6px / 3px 3px 12px 12px;
+}
+
+.winter-bulb-glass::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 1.5px;
+	width: 1.5px;
+	height: 4px;
+	border-radius: 9999px;
+	background: rgb(255 255 255 / 0.85);
+	filter: blur(0.3px);
+}
+
+html[data-winter-paused="true"] .winter-anim {
+	animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.winter-anim {
+		animation: none;
+	}
+
+	.winter-snowflake {
+		display: none;
+	}
+}
+
+.winter-layer {
+	pointer-events: none;
+	user-select: none;
+}

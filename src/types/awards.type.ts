@@ -34,6 +34,7 @@ export interface AwardNominee {
 	clan_tag?: string
 	clan_member_count?: number
 	clan_faction?: string | null
+	color?: string | null
 	social_links?: AwardSocialLink[]
 	description?: string
 	votes_count?: number
@@ -49,6 +50,7 @@ export interface AwardWeaponCandidate {
 	name: string
 	category: string
 	icon_url: string
+	color?: string | null
 }
 
 export interface AwardWeaponSearchResponse {
@@ -99,6 +101,7 @@ export interface AwardResultsNominee {
 	clan_tag?: string
 	clan_member_count?: number
 	clan_faction?: string | null
+	color?: string | null
 	social_links?: AwardSocialLink[]
 	description?: string
 	votes_count: number

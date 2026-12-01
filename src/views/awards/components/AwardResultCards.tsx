@@ -7,6 +7,7 @@ import { mtsExtended, unbounded } from '@/app/fonts'
 import { cn } from '@/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import { normalizeUnoFaction } from '@/views/uno/utils/uno.utils'
+import { weaponColor } from '../utils/weapon-color'
 
 const AVATAR_MASK =
 	'radial-gradient(circle, rgba(0,0,0,1) 40%, rgba(0,0,0,0.6) 60%, rgba(0,0,0,0.3) 80%, rgba(0,0,0,0) 90%)'
@@ -67,6 +68,7 @@ interface HighlightCardProps {
 	avatarUrl?: string | null
 	badge: string
 	className?: string
+	color?: string | null
 	faction?: string | null
 	name: string
 	onClick?: () => void
@@ -81,6 +83,7 @@ export function AwardHighlightCard({
 	avatarUrl,
 	badge,
 	className,
+	color,
 	faction,
 	name,
 	onClick,
@@ -217,6 +220,7 @@ export function AwardHighlightCard({
 					className={`${mtsExtended.className} line-clamp-2 font-bold tracking-tight text-balance ${
 						compact ? 'mt-1.5 text-base' : 'mt-2 text-2xl'
 					}`}
+					style={{ color: weaponColor(color) }}
 				>
 					{name}
 				</h3>

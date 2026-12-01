@@ -63,6 +63,7 @@ export function CategoryResults({
 											place: nominee.rank,
 										})
 							}
+							color={nominee.color}
 							faction={
 								results.kind === 'clan'
 									? nominee.clan_faction
@@ -104,6 +105,7 @@ export function CategoryResults({
 												})
 									}
 									className="min-w-0 grow basis-80"
+									color={nominee.color}
 									faction={
 										results.kind === 'clan'
 											? nominee.clan_faction

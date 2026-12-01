@@ -10,6 +10,8 @@ import type { RankedNominee } from '../../utils/award-results'
 import type { AwardVoteDisplay } from '../../utils/award-vote-display'
 import { awardVoteText } from '../../utils/award-vote-display'
 import { nomineeName } from '../../utils/results-presentation'
+import { weaponColor } from '../../utils/weapon-color'
+import { SocialLinks } from '../SocialLinks'
 
 export function ResultCard({
 	nominee,
@@ -84,9 +86,17 @@ export function ResultCard({
 					<div className="bg-muted-foreground/20 h-5 w-1/2 max-w-48 rounded" />
 				) : (
 					<>
-						<p className="truncate text-sm font-semibold sm:text-base">
-							{name}
-						</p>
+						<div className="flex flex-wrap items-center gap-2">
+							<p
+								className="truncate text-sm font-semibold sm:text-base"
+								style={{
+									color: weaponColor(nominee?.color),
+								}}
+							>
+								{name}
+							</p>
+							<SocialLinks links={nominee?.social_links} />
+						</div>
 						{nominee?.description && (
 							<>
 								<p

@@ -8,6 +8,7 @@ import { CLink } from '@/components/ui/Link'
 import { cn } from '@/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { AwardNominee } from '@/types/awards.type'
+import { SocialLinks } from './SocialLinks'
 
 interface UpdateCardProps {
 	candidate: AwardNominee
@@ -81,6 +82,11 @@ export function UpdateCard({
 				<p className="text-muted-foreground line-clamp-3 max-w-2xl text-xs">
 					{candidate.description}
 				</p>
+
+				<SocialLinks
+					className="justify-start"
+					links={candidate.social_links}
+				/>
 
 				<div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
 					{candidate.patch_url && (

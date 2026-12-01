@@ -233,14 +233,6 @@ export const NAV_STRUCTURE: NavGroup[] = [
 				titleKey: 'nav.groups.calculators.categories.info.title',
 				items: [
 					{
-						key: 'loot',
-						icon: 'lucide:pen',
-						href: '/loot',
-						labelKey: 'nav.groups.other.items.loot.label',
-						descriptionKey:
-							'nav.groups.other.items.loot.description',
-					},
-					{
 						key: 'maps',
 						icon: 'lucide:map',
 						href: '/map',

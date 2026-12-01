@@ -6,6 +6,8 @@ import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { AwardNominee } from '@/types/awards.type'
+import { weaponColor } from '../utils/weapon-color'
+import { SocialLinks } from './SocialLinks'
 
 interface NomineeCardProps {
 	candidate: AwardNominee
@@ -44,9 +46,14 @@ export function NomineeCard({
 				)}
 			</div>
 
-			<h3 className="line-clamp-2 text-center text-sm font-semibold tracking-tight sm:text-base">
+			<h3
+				className="line-clamp-2 text-center text-sm font-semibold tracking-tight sm:text-base"
+				style={{ color: weaponColor(candidate.color) }}
+			>
 				{candidate.name}
 			</h3>
+
+			<SocialLinks links={candidate.social_links} />
 
 			<Button
 				aria-pressed={selected}

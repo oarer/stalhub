@@ -20,6 +20,7 @@ import useSvg from '@/hooks/useSvg'
 import { getLocale } from '@/lib/getLocale'
 import { useSettingsStore } from '@/stores/useSettings.store'
 import type { AccordionItem } from '@/types/ui/accordion.type'
+import WinterToggle from './components/WinterToggle'
 
 const locales = [
 	{ code: 'ru', title: 'Русский', iconName: 'twemoji:flag-russia' },
@@ -281,6 +282,7 @@ export default function NavMobile() {
 														}
 													/>
 												</div>
+												<WinterToggle />
 											</div>
 											<div className="bg-card ring-primary/50 flex flex-col gap-4 rounded-xl p-4 shadow-lg ring-2">
 												{MobileLinks.map((link) => (

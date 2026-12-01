@@ -24,8 +24,8 @@ export default function ResultsShowcase({
 }) {
 	const t = useTranslations('awards')
 	const locale = useLocale()
-	const featured = results.categories.slice(0, 3)
-	const rest = results.categories.slice(3)
+	const featured = results.categories.slice(0, 4)
+	const rest = results.categories.slice(4)
 	const votesText = (category: AwardResultsCategory) =>
 		awardVoteText(
 			sumWinnerVotes(getCategoryWinners(category)),
@@ -36,7 +36,7 @@ export default function ResultsShowcase({
 
 	return (
 		<div className="flex flex-col gap-5">
-			<div className="grid w-full gap-4 md:grid-cols-3">
+			<div className="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-4">
 				{featured.map((category, index) => {
 					const winners = getCategoryWinners(category)
 					const winner = winners[0]
@@ -49,8 +49,8 @@ export default function ResultsShowcase({
 
 					return (
 						<motion.div
-							className="h-full w-full"
 							animate={{ opacity: 1, y: 0 }}
+							className="h-full w-full"
 							initial={{ opacity: 0, y: 18 }}
 							key={category.id}
 							transition={{
@@ -75,6 +75,7 @@ export default function ResultsShowcase({
 										: undefined,
 									'cursor-pointer'
 								)}
+								color={winner?.color}
 								faction={
 									category.kind === 'clan'
 										? winner?.clan_faction
@@ -97,7 +98,7 @@ export default function ResultsShowcase({
 					<p className="text-muted-foreground mb-4 text-xs font-semibold tracking-[0.2em] uppercase">
 						{t('otherCategories')}
 					</p>
-					<div className="flex w-full flex-wrap gap-3">
+					<div className="flex w-full flex-wrap justify-center gap-3">
 						{rest.map((category, index) => (
 							<CompactCategory
 								category={category}
@@ -137,8 +138,8 @@ function CompactCategory({
 
 	return (
 		<motion.div
-			className="h-full min-w-0 grow basis-80"
 			animate={{ opacity: 1, y: 0 }}
+			className="h-full min-w-0 grow-0 basis-[calc(50%_-_0.375rem)] sm:basis-[calc(33.333%_-_0.5rem)] lg:basis-[calc(16.666%_-_0.625rem)]"
 			initial={{ opacity: 0, y: 12 }}
 			transition={{ duration: 0.35, delay: 0.15 + index * 0.04 }}
 		>
@@ -152,6 +153,7 @@ function CompactCategory({
 							: t('results.title')
 				}
 				className="cursor-pointer"
+				color={winner?.color}
 				faction={
 					category.kind === 'clan'
 						? winner?.clan_faction

@@ -45,7 +45,7 @@ export function CategoryCard({
 		<motion.article
 			animate={{ opacity: 1 }}
 			className={cn(
-				'group flex cursor-pointer flex-col gap-2',
+				'group flex cursor-pointer flex-col gap-1.5',
 				className
 			)}
 			initial={{ opacity: 0 }}
@@ -55,7 +55,7 @@ export function CategoryCard({
 			<div
 				className={cn(
 					'relative overflow-hidden rounded-2xl transition-transform duration-300 group-hover:scale-[1.02]',
-					compact ? 'aspect-4/3' : 'aspect-square'
+					compact ? 'aspect-5/4' : 'aspect-4/3'
 				)}
 			>
 				{image ? (
@@ -75,7 +75,7 @@ export function CategoryCard({
 						<Icon
 							className={cn(
 								'text-primary/70',
-								compact ? 'text-3xl' : 'text-4xl'
+								compact ? 'text-2xl' : 'text-3xl'
 							)}
 							icon={kindIcon[category.kind]}
 						/>
@@ -87,7 +87,7 @@ export function CategoryCard({
 				className={cn(
 					mtsExtended.className,
 					'line-clamp-2 text-center font-semibold tracking-tight',
-					compact ? 'text-xs sm:text-lg' : 'text-sm sm:text-xl'
+					compact ? 'text-xs sm:text-base' : 'text-sm sm:text-lg'
 				)}
 			>
 				{category.title}
@@ -97,7 +97,7 @@ export function CategoryCard({
 				aria-pressed={active}
 				className={cn(
 					mtsExtended.className,
-					'w-full gap-2 self-center px-8 py-1 text-xs font-medium tracking-widest sm:text-lg'
+					'w-full gap-2 self-center px-6 py-1 text-xs font-medium tracking-widest sm:text-base'
 				)}
 				onClick={(event) => {
 					event.stopPropagation()
@@ -108,7 +108,7 @@ export function CategoryCard({
 			>
 				{active ? (
 					<>
-						<Icon className="text-lg" icon="lucide:check" />
+						<Icon className="text-base" icon="lucide:check" />
 						{t('selected')}
 					</>
 				) : (

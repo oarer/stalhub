@@ -6,6 +6,8 @@ import { mtsExtended } from '@/app/fonts'
 import type { AwardResultsCategory } from '@/types/awards.type'
 import type { RankedNominee } from '../../utils/award-results'
 import { nomineeName } from '../../utils/results-presentation'
+import { weaponColor } from '../../utils/weapon-color'
+import { SocialLinks } from '../SocialLinks'
 import { Avatar } from './Avatar'
 import { ConfettiBurst } from './ConfettiBurst'
 
@@ -69,9 +71,13 @@ export function Top3Slide({
 						}}
 					>
 						<Avatar category={category} nominee={nominee} />
-						<p className="z-2 text-lg font-semibold text-balance">
+						<p
+							className="z-2 text-lg font-semibold text-balance"
+							style={{ color: weaponColor(nominee.color) }}
+						>
 							{nomineeName(nominee)}
 						</p>
+						<SocialLinks links={nominee.social_links} />
 					</motion.div>
 				))}
 			</div>

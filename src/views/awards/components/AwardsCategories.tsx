@@ -89,12 +89,12 @@ export function AwardsCategories({
 							<p className="text-muted-foreground mb-6 text-center text-xs font-semibold tracking-[0.2em] uppercase">
 								{t('awards.otherCategories')}
 							</p>
-							<div className="flex w-full flex-wrap gap-6">
+							<div className="flex w-full flex-wrap justify-center gap-6">
 								{rest.map((category) => (
 									<CategoryCard
 										active={category.slug === activeSlug}
 										category={category}
-										className="min-w-0 grow basis-[calc(50%-0.375rem)] sm:basis-[calc(25%-0.5625rem)] lg:basis-[calc(16.666%-0.625rem)]"
+										className="min-w-0 basis-[calc(50%_-_0.75rem)] sm:basis-[calc(25%_-_1.125rem)] lg:basis-[calc(16.666%_-_1.25rem)]"
 										key={category.id}
 										onCardClick={() =>
 											onActiveChange(category.slug)

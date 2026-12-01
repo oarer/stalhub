@@ -1,125 +1,183 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { mtsExtended, mtsWide } from '@/app/fonts'
 import { CLink } from '@/components/ui/Link'
-import SwapText from '@/components/ui/SwapText'
-import { featuresHero } from '@/constants/landing.const'
-import LogoDrawAnimation from './components/LogoDraw'
+import { useWinterEnabled } from '@/stores/useWinter.store'
+import styles from '../../../shared/styles/Hero.module.css'
+
+const CHIBIS = [
+	{
+		src: '/public/images/landing/chibis/clan.png',
+		className: 'right-[24%] bottom-[26%] w-16 sm:w-20 lg:w-24',
+		delay: 2.4,
+		rotate: 3,
+	},
+]
 
 export default function Hero() {
-	const t = useTranslations()
-	const swapTexts = [
-		t('landing.swap.tools'),
-		t('landing.swap.calcs'),
-		t('landing.swap.analytics'),
-	]
+	const t = useTranslations('landing.awards_hero')
+	const shouldReduceMotion = useReducedMotion()
+	const winterEnabled = useWinterEnabled()
+
+	const rise = (delay: number) => ({
+		initial: {
+			y: shouldReduceMotion ? 0 : 22,
+			opacity: 0,
+		},
+		animate: { y: 0, opacity: 1 },
+		transition: {
+			duration: shouldReduceMotion ? 0.01 : 0.55,
+			delay: shouldReduceMotion ? 0 : delay,
+			ease: [0.22, 1, 0.36, 1] as const,
+		},
+	})
 
 	return (
 		<section
-			className="relative min-h-screen scroll-mt-24 overflow-hidden py-16 md:py-24"
+			className="relative min-h-dvh scroll-mt-24 overflow-visible pt-10 pb-20 md:pt-16 md:pb-28"
 			id="hero"
 		>
-			<div className="mx-auto grid w-full items-center gap-10 lg:grid-cols-[1.15fr_0.95fr] lg:gap-12">
-				<div className="relative flex min-w-0 flex-col items-center gap-4 text-center lg:items-start lg:text-left">
-					<div className="flex flex-col gap-2">
-						<motion.h1
-							animate={{ y: 0, opacity: 1 }}
-							className={`${mtsWide.className} flex w-full min-w-0 flex-col items-center gap-1 text-4xl leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl lg:items-start xl:text-6xl`}
-							initial={{ y: 24, opacity: 0 }}
-							transition={{ duration: 0.5 }}
-						>
-							<span className="sr-only">
-								StalHub — калькуляторы, сборки и гайды для
-								StalZone (Stalcraft):{' '}
-							</span>
-							<span aria-hidden>
-								<SwapText
-									className="text-primary"
-									texts={swapTexts}
-								/>
-							</span>
-						</motion.h1>
-						<motion.h2
-							animate={{ y: 0, opacity: 1 }}
-							className={`${mtsWide.className} flex w-full min-w-0 flex-col items-center gap-1 text-[19px] font-bold tracking-tight text-balance lg:items-start lg:text-[25px] xl:text-3xl`}
-							initial={{ y: 24, opacity: 0 }}
-							transition={{ duration: 0.5, delay: 0.08 }}
-						>
-							{t('landing.sub_title')}
-						</motion.h2>
-					</div>
-					{/* <p
-						className={`absolute -top-5 right-1/3 rotate-15 font-mono font-semibold text-muted-foreground text-sm`}
+			<div className="mx-auto grid w-full items-center gap-14 lg:grid-cols-[1.1fr_0.95fr] lg:gap-16">
+				<div className="flex min-w-0 flex-col gap-6">
+					<motion.h1
+						className={`${mtsWide.className} text-foreground text-[34px] leading-[1.06] font-semibold tracking-tight text-balance sm:text-5xl xl:text-[56px]`}
+						{...rise(0.06)}
 					>
-						try aslo stalzone-eco
-					</p> */}
+						{t.rich('title', {
+							primary: (chunks) => (
+								<span className="text-primary">{chunks}</span>
+							),
+						})}
+					</motion.h1>
+
 					<motion.p
-						animate={{ y: 0, opacity: 1 }}
-						className={`${mtsExtended.className} w-full max-w-xl text-sm leading-relaxed font-medium dark:text-white/80`}
-						initial={{ y: 24, opacity: 0 }}
-						transition={{ duration: 0.5, delay: 0.15 }}
+						className={`${mtsExtended.className} text-muted-foreground max-w-xl text-[15px] leading-relaxed font-medium sm:text-base`}
+						{...rise(0.14)}
 					>
-						{t('landing.need')}
+						{t('news')}
 					</motion.p>
 
 					<motion.div
-						animate={{ y: 0, opacity: 1 }}
-						className="grid w-full max-w-lg grid-cols-2 gap-y-5 sm:max-w-none sm:grid-cols-4"
-						initial={{ y: 24, opacity: 0 }}
-						transition={{ duration: 0.5, delay: 0.25 }}
-					>
-						{featuresHero.map((stat) => (
-							<div
-								className="min-w-0 text-center lg:text-left"
-								key={stat.label}
-							>
-								<p
-									className={`${mtsWide.className} text-primary truncate text-2xl font-bold tracking-tight tabular-nums`}
-								>
-									{stat.value}
-								</p>
-								<p
-									className={`${mtsExtended.className} mt-1 text-xs font-medium sm:text-sm`}
-								>
-									{t(stat.label)}
-								</p>
-							</div>
-						))}
-					</motion.div>
-
-					<motion.div
-						animate={{ y: 0, opacity: 1 }}
-						className="flex w-full justify-center lg:justify-start"
-						initial={{ y: 24, opacity: 0 }}
-						transition={{ duration: 0.5, delay: 0.35 }}
+						className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6"
+						{...rise(0.22)}
 					>
 						<CLink
-							className={`${mtsExtended.className} w-full justify-center gap-2 rounded-xl font-medium sm:w-auto`}
-							href="/calcs"
+							className={`${mtsExtended.className} w-full justify-center gap-2 rounded-xl border-2 font-semibold sm:w-auto`}
+							href="/awards"
 							size="lg"
 							variant="primary"
 						>
 							<Icon
-								aria-hidden
+								aria-hidden="true"
 								className="text-xl"
-								icon="lucide:rocket"
+								icon="lucide:trophy"
 							/>
-							{t('landing.start')}
+							{t('cta')}
 						</CLink>
 					</motion.div>
 				</div>
 
-				<motion.div
+				<motion.figure
 					animate={{ opacity: 1, scale: 1 }}
-					className="mx-auto flex w-full max-w-xs shrink-0 justify-center sm:max-w-sm lg:mx-0 lg:max-w-none lg:justify-end"
-					initial={{ opacity: 0, scale: 0.92 }}
-					transition={{ duration: 0.6, delay: 0.2 }}
+					className="relative mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none"
+					initial={{
+						opacity: 0,
+						scale: shouldReduceMotion ? 1 : 0.97,
+					}}
+					transition={{
+						duration: shouldReduceMotion ? 0.01 : 0.7,
+						delay: shouldReduceMotion ? 0 : 0.16,
+					}}
 				>
-					<LogoDrawAnimation />
-				</motion.div>
+					<div className={`relative mt-4 aspect-4/3 ${styles.scene}`}>
+						<div aria-hidden="true" className={styles.sceneGlow} />
+						<div
+							aria-hidden="true"
+							className="pointer-events-none absolute inset-0"
+						>
+							{CHIBIS.map((chibi) => (
+								<motion.div
+									animate={
+										shouldReduceMotion
+											? undefined
+											: {
+													y: [0, -10, 0],
+													rotate: [
+														chibi.rotate,
+														chibi.rotate + 2,
+														chibi.rotate,
+													],
+												}
+									}
+									className={`absolute opacity-90 ${styles.chibi} ${chibi.className}`}
+									initial={{
+										opacity: 0,
+										scale: shouldReduceMotion ? 1 : 0.8,
+									}}
+									key={chibi.src}
+									transition={{
+										y: {
+											duration: 6,
+											repeat: Number.POSITIVE_INFINITY,
+											ease: 'easeInOut',
+											delay: chibi.delay,
+										},
+										rotate: {
+											duration: 6,
+											repeat: Number.POSITIVE_INFINITY,
+											ease: 'easeInOut',
+											delay: chibi.delay,
+										},
+										opacity: {
+											duration: shouldReduceMotion
+												? 0.01
+												: 0.6,
+											delay: shouldReduceMotion
+												? 0
+												: chibi.delay,
+										},
+										scale: {
+											duration: shouldReduceMotion
+												? 0.01
+												: 0.6,
+											delay: shouldReduceMotion
+												? 0
+												: chibi.delay,
+										},
+									}}
+									viewport={{ once: true }}
+									whileInView={{ opacity: 0.9, scale: 1 }}
+								>
+									<div
+										aria-hidden="true"
+										className={styles.chibiGlow}
+									/>
+									<Image
+										alt=""
+										className="relative h-auto w-full object-contain"
+										height={3200}
+										sizes="(min-width: 1024px) 176px, (min-width: 640px) 144px, 112px"
+										src={chibi.src}
+										width={3200}
+									/>
+								</motion.div>
+							))}
+						</div>
+
+						<Image
+							alt=""
+							className={`relative z-10 object-contain ${styles.heroImage}`}
+							fill
+							priority
+							sizes="(min-width: 1024px) 46vw, (min-width: 640px) 90vw, 100vw"
+							src="/public/images/landing/awards_5.png"
+						/>
+					</div>
+				</motion.figure>
 			</div>
 		</section>
 	)
