@@ -67,6 +67,11 @@ export function AwardsCategories({
 						activeSlug={activeSlug}
 						onSelect={onSelect}
 						results={results}
+						votedCategoryIds={categories
+							.filter((category) =>
+								Boolean(category.my_vote_nominee_id)
+							)
+							.map((category) => category.id)}
 					/>
 				) : null
 			) : (

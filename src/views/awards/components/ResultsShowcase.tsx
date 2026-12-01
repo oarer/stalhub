@@ -17,13 +17,16 @@ export default function ResultsShowcase({
 	results,
 	activeSlug,
 	onSelect,
+	votedCategoryIds,
 }: {
 	results: AwardResults
 	activeSlug: string
 	onSelect: (slug: string) => void
+	votedCategoryIds?: string[]
 }) {
 	const t = useTranslations('awards')
 	const locale = useLocale()
+	const voted = new Set(votedCategoryIds ?? [])
 	const featured = results.categories.slice(0, 4)
 	const rest = results.categories.slice(4)
 	const votesText = (category: AwardResultsCategory) =>
@@ -86,6 +89,7 @@ export default function ResultsShowcase({
 								name={name}
 								onClick={() => onSelect(category.slug)}
 								title={category.title}
+								voted={voted.has(category.id)}
 								votesText={votesText(category)}
 							/>
 						</motion.div>
@@ -105,6 +109,7 @@ export default function ResultsShowcase({
 								index={index}
 								key={category.id}
 								onSelect={onSelect}
+								voted={voted.has(category.id)}
 								votesText={votesText(category)}
 							/>
 						))}
@@ -119,11 +124,13 @@ function CompactCategory({
 	category,
 	index,
 	onSelect,
+	voted,
 	votesText,
 }: {
 	category: AwardResultsCategory
 	index: number
 	onSelect: (slug: string) => void
+	voted: boolean
 	votesText: string | null
 }) {
 	const t = useTranslations('awards')
@@ -165,6 +172,7 @@ function CompactCategory({
 				onClick={() => onSelect(category.slug)}
 				size="compact"
 				title={category.title}
+				voted={voted}
 				votesText={votesText}
 			/>
 		</motion.div>

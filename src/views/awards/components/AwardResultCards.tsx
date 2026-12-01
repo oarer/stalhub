@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
@@ -76,6 +77,7 @@ interface HighlightCardProps {
 	showPlace?: boolean
 	size?: 'default' | 'compact'
 	title: string
+	voted?: boolean
 	votesText?: string | null
 }
 
@@ -91,6 +93,7 @@ export function AwardHighlightCard({
 	showPlace = true,
 	size = 'default',
 	title,
+	voted = false,
 	votesText,
 }: HighlightCardProps) {
 	const t = useTranslations('awards')
@@ -231,6 +234,22 @@ export function AwardHighlightCard({
 						compact ? 'gap-1.5 pt-2.5' : 'gap-2 pt-4'
 					)}
 				>
+					{voted ? (
+						<span
+							className={cn(
+								'border-primary/40 bg-primary/10 text-primary flex items-center gap-1 border font-medium',
+								compact
+									? 'rounded-lg px-2 py-1 text-[10px]'
+									: 'rounded-xl px-3 py-1.5 text-xs'
+							)}
+						>
+							<Icon
+								className={compact ? 'text-[10px]' : 'text-xs'}
+								icon="lucide:check"
+							/>
+							{t('yourVote')}
+						</span>
+					) : null}
 					{votesText ? (
 						<span
 							className={cn(

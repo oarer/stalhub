@@ -13,8 +13,10 @@ import { AwardHighlightCard } from './AwardResultCards'
 
 export function CategoryResults({
 	results,
+	votedNomineeId,
 }: {
 	results: AwardResultsCategory | undefined
+	votedNomineeId?: string | null
 }) {
 	const t = useTranslations('awards')
 	const locale = useLocale()
@@ -76,6 +78,7 @@ export function CategoryResults({
 							place={nominee.rank}
 							showPlace={false}
 							title={results.title}
+							voted={nominee.id === votedNomineeId}
 							votesText={votesText(nominee.votes_count)}
 						/>
 					)
@@ -119,6 +122,7 @@ export function CategoryResults({
 									showPlace={false}
 									size="compact"
 									title={results.title}
+									voted={nominee.id === votedNomineeId}
 									votesText={votesText(nominee.votes_count)}
 								/>
 							)

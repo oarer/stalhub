@@ -108,7 +108,10 @@ export function CategoryVoting({
 						{t('loadError')}
 					</p>
 				) : results ? (
-					<CategoryResults results={categoryResult} />
+					<CategoryResults
+						results={categoryResult}
+						votedNomineeId={category.my_vote_nominee_id}
+					/>
 				) : resultsPending ? (
 					<div className="text-muted-foreground flex items-center gap-3">
 						<Icon
