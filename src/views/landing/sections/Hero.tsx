@@ -6,14 +6,12 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { mtsExtended, mtsWide } from '@/app/fonts'
 import { CLink } from '@/components/ui/Link'
-import { useWinterEnabled } from '@/stores/useWinter.store'
 import styles from '../../../shared/styles/Hero.module.css'
 
 const CHIBIS = [
 	{
 		src: '/public/images/landing/chibis/clan.png',
 		className: 'right-[24%] bottom-[26%] w-16 sm:w-20 lg:w-24',
-		delay: 2.4,
 		rotate: 3,
 	},
 ]
@@ -21,7 +19,6 @@ const CHIBIS = [
 export default function Hero() {
 	const t = useTranslations('landing.awards_hero')
 	const shouldReduceMotion = useReducedMotion()
-	const winterEnabled = useWinterEnabled()
 
 	const rise = (delay: number) => ({
 		initial: {
@@ -119,36 +116,7 @@ export default function Hero() {
 										scale: shouldReduceMotion ? 1 : 0.8,
 									}}
 									key={chibi.src}
-									transition={{
-										y: {
-											duration: 6,
-											repeat: Number.POSITIVE_INFINITY,
-											ease: 'easeInOut',
-											delay: chibi.delay,
-										},
-										rotate: {
-											duration: 6,
-											repeat: Number.POSITIVE_INFINITY,
-											ease: 'easeInOut',
-											delay: chibi.delay,
-										},
-										opacity: {
-											duration: shouldReduceMotion
-												? 0.01
-												: 0.6,
-											delay: shouldReduceMotion
-												? 0
-												: chibi.delay,
-										},
-										scale: {
-											duration: shouldReduceMotion
-												? 0.01
-												: 0.6,
-											delay: shouldReduceMotion
-												? 0
-												: chibi.delay,
-										},
-									}}
+
 									viewport={{ once: true }}
 									whileInView={{ opacity: 0.9, scale: 1 }}
 								>
