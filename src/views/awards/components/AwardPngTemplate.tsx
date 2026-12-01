@@ -45,14 +45,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 	function AwardPngTemplate(
-		{
-			campaign,
-			category,
-			nominee,
-			result,
-			resultCategory,
-			baseUrl,
-		},
+		{ campaign, category, nominee, result, resultCategory, baseUrl },
 		ref
 	) {
 		const published = campaign.status === 'published'
@@ -254,13 +247,13 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 									{category.title}
 								</p>
 
-								<div className="mt-12 flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.05] px-8 py-3.5">
+								<div className="mt-12 flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.05] px-8 py-2">
 									<Icon
-										className="text-primary text-lg"
+										className="text-primary text-3xl"
 										icon="lucide:vote"
 									/>
 									<span
-										className={`${unbounded.className} text-lg text-white/80`}
+										className={`${unbounded.className} text-2xl font-semibold text-white/80`}
 									>
 										{displayUrl}
 									</span>
