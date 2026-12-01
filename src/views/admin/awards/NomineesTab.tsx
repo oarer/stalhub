@@ -27,6 +27,7 @@ import type {
 } from '@/types/admin.type'
 import type { LocalizedText } from '@/types/awards.type'
 import AwardImageUpload from './components/AwardImageUpload'
+import AwardNomineesExport from './components/AwardNomineesExport'
 import AwardNomineesImport from './components/AwardNomineesImport'
 
 const locales = ['ru', 'en', 'es', 'fr', 'ko'] as const
@@ -239,6 +240,10 @@ export default function NomineesTab({ campaign }: Props) {
 							value={statusFilter}
 						/>
 					</div>
+					<AwardNomineesExport
+						campaign={campaign}
+						categories={categories.data?.items ?? []}
+					/>
 					<AwardNomineesImport
 						campaign={campaign}
 						categories={categories.data?.items ?? []}

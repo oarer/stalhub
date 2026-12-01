@@ -2597,7 +2597,13 @@
       "importJsonSuccess": "Import finished: created {created}, updated {updated}, skipped {skipped}, failed {failed}",
       "importJsonError": "Failed to read JSON",
       "importJsonEmpty": "No nominees in JSON",
-      "importJsonMissingCategories": "Categories not found: {slugs}"
+      "importJsonMissingCategories": "Categories not found: {slugs}",
+      "exportJson": "Export JSON",
+      "exportJsonHint": "Download all nominees in the import format (JSON with base64 avatars).",
+      "exportJsonProgress": "Exporting {current} of {total}",
+      "exportJsonSuccess": "Exported nominees: {count}",
+      "exportJsonEmpty": "No nominees to export",
+      "exportJsonError": "Export failed"
     },
     "hotAuction": {
       "title": "Hot auction",

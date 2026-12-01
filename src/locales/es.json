@@ -2565,7 +2565,13 @@
       "importJsonSuccess": "Importación completada: creados {created}, actualizados {updated}, omitidos {skipped}, errores {failed}",
       "importJsonError": "No se pudo leer el JSON",
       "importJsonEmpty": "No hay nominados en el JSON",
-      "importJsonMissingCategories": "Categorías no encontradas: {slugs}"
+      "importJsonMissingCategories": "Categorías no encontradas: {slugs}",
+      "exportJson": "Exportar JSON",
+      "exportJsonHint": "Descarga todos los nominados en el formato de importación (JSON con avatares en base64).",
+      "exportJsonProgress": "Exportando {current} de {total}",
+      "exportJsonSuccess": "Nominados exportados: {count}",
+      "exportJsonEmpty": "No hay nominados para exportar",
+      "exportJsonError": "La exportación falló"
     },
     "hotAuction": {
       "title": "Subasta hot",

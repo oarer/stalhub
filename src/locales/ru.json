@@ -2602,7 +2602,13 @@
       "importJsonSuccess": "Импорт завершён: создано {created}, обновлено {updated}, пропущено {skipped}, ошибок {failed}",
       "importJsonError": "Не удалось прочитать JSON",
       "importJsonEmpty": "В JSON нет номинантов",
-      "importJsonMissingCategories": "Категории не найдены: {slugs}"
+      "importJsonMissingCategories": "Категории не найдены: {slugs}",
+      "exportJson": "Экспорт JSON",
+      "exportJsonHint": "Скачать всех номинантов в формате для импорта (JSON с аватарками в base64).",
+      "exportJsonProgress": "Экспорт {current} из {total}",
+      "exportJsonSuccess": "Экспортировано номинантов: {count}",
+      "exportJsonEmpty": "Нет номинантов для экспорта",
+      "exportJsonError": "Не удалось выполнить экспорт"
     },
     "hotAuction": {
       "title": "Hot-аукцион",

@@ -2565,7 +2565,13 @@
       "importJsonSuccess": "가져오기 완료: 생성 {created}, 업데이트 {updated}, 건너뜀 {skipped}, 실패 {failed}",
       "importJsonError": "JSON을 읽을 수 없습니다",
       "importJsonEmpty": "JSON에 후보자가 없습니다",
-      "importJsonMissingCategories": "카테고리를 찾을 수 없음: {slugs}"
+      "importJsonMissingCategories": "카테고리를 찾을 수 없음: {slugs}",
+      "exportJson": "JSON 내보내기",
+      "exportJsonHint": "가져오기 형식(JSON, base64 아바타 포함)으로 모든 후보자를 다운로드합니다.",
+      "exportJsonProgress": "{total}개 중 {current}개 내보내는 중",
+      "exportJsonSuccess": "내보낸 후보자: {count}",
+      "exportJsonEmpty": "내보낼 후보자가 없습니다",
+      "exportJsonError": "내보내기에 실패했습니다"
     },
     "hotAuction": {
       "title": "핫 경매",

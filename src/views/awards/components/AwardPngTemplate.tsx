@@ -228,7 +228,7 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 							<div className="mt-10 flex flex-col items-center">
 								<div className="flex items-center gap-3">
 									<span className="bg-primary/50 h-px w-9" />
-									<span className="text-primary text-base font-semibold tracking-[0.35em] uppercase">
+									<span className="text-primary text-2xl font-semibold tracking-[0.35em] uppercase">
 										Голосуй за
 									</span>
 									<span className="bg-primary/50 h-px w-9" />
@@ -242,7 +242,7 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 
 								<div className="mt-7 flex items-center gap-4 text-white/40">
 									<span className="h-px w-12 bg-current" />
-									<span className="text-sm font-medium tracking-[0.35em] uppercase">
+									<span className="text-2xl font-medium tracking-[0.35em] uppercase">
 										в номинации
 									</span>
 									<span className="h-px w-12 bg-current" />
