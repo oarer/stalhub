@@ -4,7 +4,6 @@ import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/Button'
-import { cn } from '@/lib/cn'
 import type { AwardNominee } from '@/types/awards.type'
 import { type AwardMedia, youtubeThumbnail } from '../utils/media-embed'
 import { SocialLinks } from './SocialLinks'
@@ -34,12 +33,7 @@ export function MediaNomineeCard({
 
 	return (
 		<article
-			className={cn(
-				'flex h-full flex-col gap-2 rounded-2xl border p-2 transition-colors',
-				selected
-					? 'border-primary bg-primary/10'
-					: 'border-border bg-card/60'
-			)}
+			className="flex h-full flex-col gap-2 p-2"
 		>
 			<div className="bg-muted relative aspect-video w-full overflow-hidden rounded-xl">
 				{media.kind === 'twitch' ? (
