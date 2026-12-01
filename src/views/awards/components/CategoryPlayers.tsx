@@ -123,7 +123,11 @@ export function CategoryPlayers({
 					{options.length > 0 && (
 						<motion.div
 							animate={{ opacity: 1, y: 0 }}
-							className="grid max-h-80 gap-x-4 gap-y-6 overflow-y-auto pr-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+							className={cn(
+								picked
+									? 'flex'
+									: 'grid max-h-80 gap-x-4 gap-y-6 overflow-y-auto pr-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
+							)}
 							exit={{ opacity: 0, y: -4 }}
 							initial={{ opacity: 0, y: -4 }}
 							key="options"
@@ -132,6 +136,7 @@ export function CategoryPlayers({
 							{options.map((option, index) => (
 								<motion.div
 									animate={{ opacity: 1, y: 0 }}
+									className="w-45"
 									initial={{ opacity: 0, y: 6 }}
 									key={`${option.name}-${index}`}
 									transition={{
