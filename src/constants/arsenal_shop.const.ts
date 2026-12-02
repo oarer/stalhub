@@ -1,6 +1,3 @@
-// Вкладка "Магазин" арсенала: быстрый выбор репутации + ассортимент.
-// ID найдены в listing.json (cdn.stalhub.dev/db/listing.json).
-
 export type ShopItem = { id: string; icon: string; ru: string }
 export type ShopExchange = { give: ShopItem[]; get: ShopItem }
 

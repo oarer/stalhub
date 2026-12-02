@@ -15,16 +15,7 @@ export const contacts: AboutMember[] = [
 			},
 		],
 	},
-	{
-		name: 'teamdima',
-		description: 'about.uno_developer_role',
-		links: [
-			{
-				href: 'https://github.com/DeTTK',
-				icon: 'mdi:github',
-			},
-		],
-	},
+	// uno made by teamdima
 	{
 		name: 'shnyuvsik',
 		description: 'about.ad_role',
@@ -89,16 +80,6 @@ export const thanks: AboutMember[] = [
 		links: [
 			{
 				href: 'https://t.me/flacee',
-				icon: 'basil:telegram-outline',
-			},
-		],
-	},
-	{
-		name: 'art3mlapa',
-		description: 'about.old_designer_role',
-		links: [
-			{
-				href: 'https://t.me/jvmdump',
 				icon: 'basil:telegram-outline',
 			},
 		],

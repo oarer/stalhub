@@ -9,7 +9,7 @@ import {
 	ARSENAL_SHOP_10K,
 	ARSENAL_SHOP_20K,
 	ARSENAL_SHOP_30K,
-} from '@/constants/arsenal-shop.const'
+} from '@/constants/arsenal_shop.const'
 
 export function ArsenalShop({
 	onPickReputation,
