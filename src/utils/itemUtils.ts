@@ -1,4 +1,3 @@
-import { getLocale } from '@/lib/getLocale'
 import type {
 	AddStatBlock,
 	ElementListBlock,
@@ -7,7 +6,8 @@ import type {
 	Item,
 	Locale,
 	Message,
-} from '@/types/item.type'
+} from '@/entities/items'
+import { getLocale } from '@/lib/getLocale'
 
 export type Formatted = {
 	value?: Record<string, string>
@@ -50,8 +50,7 @@ export const isUsageElement = (
 
 export const isThresholdElement = (
 	el: InfoElement
-): el is Extract<InfoElement, { type: 'threshold' }> =>
-	el.type === 'threshold'
+): el is Extract<InfoElement, { type: 'threshold' }> => el.type === 'threshold'
 
 export const hasFormatted = (v: unknown): v is { formatted?: Formatted } =>
 	typeof v === 'object' && v !== null && 'formatted' in (v as object)

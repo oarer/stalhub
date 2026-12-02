@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import {
 	armorItemKeysForLevel,
 	computeUpgrade,
-} from '@/views/calcs/upgrade/utils/upgrade'
+} from '@/features/calcs/ui/upgrade/utils/upgrade'
 
 const costs = {
 	artifactKey: 'art.blizzard_crystal',

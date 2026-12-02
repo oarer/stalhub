@@ -1,4 +1,4 @@
-import ClanOrdersView from '@/views/clan/ClanOrdersView'
+import { ClanOrdersView } from '@/features/clan'
 
 export default function ClanOrdersPage() {
 	return <ClanOrdersView />

@@ -3,9 +3,9 @@
 import { Card } from '@/components/ui/Card'
 import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
 import Input from '@/components/ui/Input'
-import { ItemsList } from '@/shared/components/ItemsList'
+import type { Item, Locale } from '@/entities/items'
 import type { FavoriteType } from '@/stores/useFavorites.store'
-import type { Item, Locale } from '@/types/item.type'
+import { ItemsList } from '@/widgets/items-list'
 
 interface ItemPickerPanelProps {
 	cardClassName?: string

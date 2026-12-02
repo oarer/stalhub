@@ -1,4 +1,4 @@
-import type { Message } from '@/types/item.type'
+import type { Message } from '@/entities/items'
 import type { DBAchievements } from '@/types/player.type'
 import dbAchievementsJson from './achievements.json'
 

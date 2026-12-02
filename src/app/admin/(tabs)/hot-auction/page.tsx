@@ -1,4 +1,4 @@
-import HotAuctionAdminView from '@/views/admin/hot-auction/HotAuctionAdminView'
+import { HotAuctionAdminView } from '@/features/admin'
 
 export default function AdminHotAuctionPage() {
 	return <HotAuctionAdminView />

@@ -1,4 +1,4 @@
-import UnoAdminView from '@/views/admin/uno/UnoAdminView'
+import { UnoAdminView } from '@/features/admin'
 
 export default function AdminUnoPage() {
 	return <UnoAdminView />

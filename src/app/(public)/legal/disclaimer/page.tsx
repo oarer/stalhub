@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import TOSView from '@/views/legal/TOSView'
+import TOSView from '@/features/legal'
 
 export default async function DisclaimerPage() {
 	const filePath = path.join(

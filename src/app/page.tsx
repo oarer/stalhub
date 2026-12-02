@@ -1,4 +1,4 @@
-import LandingView from '@/views/landing'
+import { LandingView } from '@/features/landing'
 
 export default function HomePage() {
 	return <LandingView />

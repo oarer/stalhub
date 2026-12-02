@@ -3,7 +3,7 @@ import type { AwardResultsNominee } from '@/types/awards.type'
 import {
 	awardVoteDisplay,
 	awardVoteText,
-} from '@/views/awards/utils/award-vote-display'
+} from '@/features/awards/ui/utils/award-vote-display'
 
 const nominees = (...counts: number[]): AwardResultsNominee[] =>
 	counts.map((votes_count, index) => ({

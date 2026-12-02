@@ -9,24 +9,28 @@ import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { HoverCard } from '@/components/ui/HoverCard'
 import { Modal } from '@/components/ui/Modal'
+import {
+	InfoColor,
+	type Item,
+	infoColorMap,
+	itemsQueries,
+} from '@/entities/items'
 import { getLocale } from '@/lib/getLocale'
 import { getItemIcon } from '@/lib/itemIcon'
 import { useVisibleItems } from '@/lib/unoItems'
-import { itemsQueries } from '@/queries/calcs/items.queries'
-import { useBuildStore } from '@/stores/useBuild.store'
+import { useBuildStore } from '@/entities/build'
 import {
 	BoostButtons,
 	type BoostCategory,
 	type ModalProps,
 } from '@/types/build.type'
-import { InfoColor, type Item, infoColorMap } from '@/types/item.type'
 import { collectListBlocks, messageToString } from '@/utils/itemUtils'
 import {
 	buildEffectFilterMap,
 	buildEffectOptions,
 	filterItemsByEffects,
-} from '@/views/calcs/builds/utils/effectFilters'
-import { ListBlock } from '@/views/items/components/blocks'
+} from '@/features/calcs'
+import { ListBlock } from '@/widgets/item-blocks'
 import { ItemPickerPanel } from './ItemPickerPanel'
 
 const CATEGORIES = Object.keys(BoostButtons) as BoostCategory[]

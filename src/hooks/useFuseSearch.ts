@@ -5,7 +5,7 @@ import cyrillicToTranslit from 'cyrillic-to-translit-js'
 import Fuse from 'fuse.js'
 import { useEffect, useMemo, useRef } from 'react'
 
-import type { Locale } from '@/types/item.type'
+import type { Locale } from '@/entities/items'
 
 const translit = cyrillicToTranslit({ preset: 'ru' })
 

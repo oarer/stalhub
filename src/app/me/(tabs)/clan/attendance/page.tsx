@@ -1,4 +1,4 @@
-import ClanAttendanceView from '@/views/clan/ClanAttendanceView'
+import { ClanAttendanceView } from '@/features/clan'
 
 export default function ClanAttendancePage() {
 	return <ClanAttendanceView />

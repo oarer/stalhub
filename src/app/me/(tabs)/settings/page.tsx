@@ -1,4 +1,4 @@
-import MeSettingsView from '@/views/me/MeSettingsView'
+import { MeSettingsView } from '@/features/me'
 
 export default function Page() {
 	return <MeSettingsView />

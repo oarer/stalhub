@@ -1,4 +1,4 @@
-import type { Lot } from './item.type'
+import type { Lot } from '@/entities/items'
 
 export type HotAuctionRegion = 'ru' | 'eu'
 export type HotAuctionTopic = 'hot-auction'

@@ -1,0 +1,115 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
+import { memo, useMemo } from 'react'
+import { Divider } from '@/components/ui/Divider'
+import type { Item } from '@/entities/items'
+import { getLocale } from '@/lib/getLocale'
+import { collectListBlocks } from '@/utils/itemUtils'
+import { ListBlock } from '@/widgets/item-blocks'
+import {
+	CUSTOM_ROF_MAP,
+	type CustomRof,
+	getWeaponStats,
+	type HitZone,
+} from '../constants/ttk'
+import { getDmgPerShot, getNumericStat, type ModuleDamageMods } from '../utils'
+
+interface WeaponStatsPanelProps {
+	weapon: Item
+	ammo: Item | null
+	hitZone: HitZone
+	variantIndex: number
+	useBurstRof: boolean
+	holdTime?: number
+	moduleMods?: ModuleDamageMods
+}
+
+const WeaponStatsPanel = memo(function Wsp({
+	weapon,
+	ammo,
+	hitZone,
+	variantIndex,
+	useBurstRof,
+	holdTime = 0,
+	moduleMods,
+}: WeaponStatsPanelProps) {
+	const t = useTranslations()
+	const dmg0 = useMemo(
+		() =>
+			getDmgPerShot(
+				weapon,
+				ammo,
+				hitZone,
+				0,
+				variantIndex,
+				undefined,
+				moduleMods,
+				holdTime
+			),
+		[weapon, ammo, hitZone, variantIndex, moduleMods, holdTime]
+	)
+	const rofConfig = useMemo((): CustomRof => {
+		if (useBurstRof && CUSTOM_ROF_MAP[weapon.id]) {
+			return CUSTOM_ROF_MAP[weapon.id]
+		}
+		return {
+			rof: getNumericStat(
+				weapon,
+				'weapon.tooltip.weapon.info.rate_of_fire'
+			),
+		}
+	}, [weapon, useBurstRof])
+	const locale = getLocale()
+
+	const statsList = useMemo(
+		() => getWeaponStats(dmg0, rofConfig.rof),
+		[dmg0, rofConfig.rof]
+	)
+
+	const filteredBlocks = useMemo(
+		() =>
+			collectListBlocks(weapon.infoBlocks)
+				.filter(
+					(b) => Array.isArray(b.elements) && b.elements.length > 0
+				)
+				.filter((_, idx) => idx !== 0),
+		[weapon]
+	)
+
+	return (
+		<div className="flex flex-col gap-3 text-sm">
+			<div className="grid grid-cols-2 gap-2">
+				{statsList.map(({ labelKey, value, color }) => (
+					<div
+						className="bg-card flex flex-col items-center rounded-lg py-2"
+						key={labelKey}
+					>
+						<span className="text-xs text-neutral-500">
+							{t(labelKey)}
+						</span>
+						<span
+							className={`font-mono text-[17px] font-semibold ${color}`}
+						>
+							{value}
+						</span>
+					</div>
+				))}
+			</div>
+			<Divider />
+			<div className="flex max-h-69.5 flex-col gap-2 overflow-y-auto mask-y-from-95% mask-y-to-100%">
+				{filteredBlocks.map((block, idx) => (
+					<ListBlock
+						block={block}
+						key={idx}
+						locale={locale}
+						numericVariants={variantIndex}
+						withCard={false}
+					/>
+				))}
+			</div>
+		</div>
+	)
+})
+
+export { WeaponStatsPanel }

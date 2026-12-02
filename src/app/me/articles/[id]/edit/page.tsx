@@ -1,4 +1,4 @@
-import ArticleEditorView from '@/views/me/ArticleEditorView'
+import { ArticleEditorView } from '@/features/article-editor'
 
 export default async function Page({
 	params,

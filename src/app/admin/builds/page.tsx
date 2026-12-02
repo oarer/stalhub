@@ -1,4 +1,4 @@
-import BuildsAdminView from '@/views/admin/builds/BuildsAdminView'
+import { BuildsAdminView } from '@/features/admin'
 
 export default function AdminBuildsPage() {
 	return <BuildsAdminView />

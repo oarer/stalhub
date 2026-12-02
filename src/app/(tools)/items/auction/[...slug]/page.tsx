@@ -3,14 +3,14 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { breadcrumbJsonLd, JsonLd } from '@/components/seo/JsonLd'
 import { SITE_META } from '@/constants/meta'
+import { auctionQueries } from '@/entities/auction'
+import type { Item } from '@/entities/items'
+import { itemQueries } from '@/entities/items'
+import { AuctionView } from '@/features/auction'
 import { generateItemMetadata } from '@/lib/generateItemMetadata'
 import { getLocaleServer } from '@/lib/getLocaleServer'
 import { dynamicAlternates, dynamicTwitter } from '@/lib/seo'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { auctionQueries } from '@/queries/auction/auction.queries'
-import { itemQueries } from '@/queries/item/item.queries'
-import type { Item } from '@/types/item.type'
-import AuctionView from '@/views/auction'
 
 type PageProps = {
 	params: Promise<{ slug: string[] }>

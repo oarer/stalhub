@@ -1,4 +1,4 @@
-import AdminUsersView from '@/views/admin/users/UsersAdminView'
+import { AdminUsersView } from '@/features/admin'
 
 export default function AdminUsersPage() {
 	return <AdminUsersView />

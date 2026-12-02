@@ -1,4 +1,4 @@
-import AchievementsAdminView from '@/views/admin/achievements/AchievementsAdminView'
+import { AchievementsAdminView } from '@/features/admin'
 
 export default function Page() {
 	return <AchievementsAdminView />

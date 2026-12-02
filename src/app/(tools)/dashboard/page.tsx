@@ -1,4 +1,4 @@
-import { DashboardView } from '@/views/dashboard/DashboardView'
+import { DashboardView } from '@/features/dashboard'
 
 export default function DashboardPage() {
 	return <DashboardView />

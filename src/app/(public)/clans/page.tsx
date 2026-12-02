@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { clanQueries } from '@/entities/clan'
+import { ClanCatalogView } from '@/features/clans'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { clanQueries } from '@/queries/clan/clan.queries'
-import ClanCatalogView from '@/views/clans/ClanCatalogView'
 
 export default async function ClansPage() {
 	const queryClient = getQueryClient()

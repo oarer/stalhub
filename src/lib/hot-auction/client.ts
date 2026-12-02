@@ -1,3 +1,4 @@
+import type { Lot } from '@/entities/items'
 import { nextReconnectDelay } from '@/lib/hot-auction/backoff'
 import { resolveHotAuctionWsUrl } from '@/lib/hot-auction/url'
 import {
@@ -10,7 +11,6 @@ import {
 	type HotAuctionRegion,
 	parseHotAuctionServerMessage,
 } from '@/types/hot-auction.type'
-import type { Lot } from '@/types/item.type'
 
 export type HotAuctionConnectionStatus =
 	| 'idle'
@@ -217,9 +217,7 @@ export class HotAuctionClient {
 
 		void (async () => {
 			try {
-				const { apiClient } = await import(
-					'@/app/api/interceptors/root.interceptor'
-				)
+				const { apiClient } = await import('@/shared/api/client')
 				await apiClient.post('/api/v1/auth/refresh', undefined, {
 					skipAuthRefresh: true,
 				})

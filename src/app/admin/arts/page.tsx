@@ -1,4 +1,4 @@
-import ArtsAdminView from '@/views/admin/arts/ArtsAdminView'
+import { ArtsAdminView } from '@/features/admin'
 
 export default function AdminArtsPage() {
 	return <ArtsAdminView />

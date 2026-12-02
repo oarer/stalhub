@@ -1,5 +1,5 @@
-import type { Art } from './art.type'
-import type { BuildApi } from './build-api.type'
+import type { Art } from '@/entities/art'
+import type { BuildApi } from '@/entities/build-api'
 import type { Post } from './post.type'
 import type { TierList } from './tier-list.type'
 

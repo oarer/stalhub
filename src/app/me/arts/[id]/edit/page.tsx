@@ -1,4 +1,4 @@
-import ArtEditView from '@/views/me/arts/ArtEditView'
+import { ArtEditView } from '@/features/art-editor'
 
 export default async function Page({
 	params,

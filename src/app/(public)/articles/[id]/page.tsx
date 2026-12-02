@@ -8,12 +8,14 @@ import {
 	JsonLd,
 } from '@/components/seo/JsonLd'
 import { SITE_META } from '@/constants/meta'
+import {
+	articleImageUrl,
+	articleQueries,
+	articleService,
+} from '@/entities/article'
+import { ArticleView } from '@/features/articles'
 import { dynamicAlternates, dynamicTwitter } from '@/lib/seo'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { articleQueries } from '@/queries/article/article.queries'
-import { articleService } from '@/services/article/article.service'
-import { articleImageUrl } from '@/types/article.type'
-import ArticleView from '@/views/articles/ArticleView'
 
 type PageProps = {
 	params: Promise<{ id: string }>
@@ -25,8 +27,7 @@ export async function generateMetadata({
 	const { id } = await params
 	const t = await getTranslations()
 
-	const baseUrl =
-		process.env.NEXT_PUBLIC_BASE_URL || 'https://stalhub.dev'
+	const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://stalhub.dev'
 	const ogImageUrl = `${baseUrl}/api/og/${id}`
 
 	try {

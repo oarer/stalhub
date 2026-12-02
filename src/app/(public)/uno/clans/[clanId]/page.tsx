@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { unoQueries } from '@/entities/uno'
+import { UnoClanView } from '@/features/uno'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { unoQueries } from '@/queries/uno/uno.queries'
-import UnoClanView from '@/views/uno/UnoClanView'
 
 type PageProps = { params: Promise<{ clanId: string }> }
 

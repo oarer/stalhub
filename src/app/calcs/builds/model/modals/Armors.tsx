@@ -7,12 +7,11 @@ import { useMemo, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { toast } from '@/components/ui/Toast'
+import { InfoColor, infoColorMap, itemsQueries } from '@/entities/items'
 import { getLocale } from '@/lib/getLocale'
 import { useVisibleItems } from '@/lib/unoItems'
-import { itemsQueries } from '@/queries/calcs/items.queries'
-import { useBuildStore } from '@/stores/useBuild.store'
+import { useBuildStore } from '@/entities/build'
 import type { ModalProps } from '@/types/build.type'
-import { InfoColor, infoColorMap } from '@/types/item.type'
 import {
 	collectListBlocks,
 	isNumericVariantsBlock,
@@ -22,8 +21,8 @@ import {
 	buildEffectFilterMap,
 	buildEffectOptions,
 	filterItemsByEffects,
-} from '@/views/calcs/builds/utils/effectFilters'
-import { ListBlock, NumericVariantsCard } from '@/views/items/components/blocks'
+} from '@/features/calcs'
+import { ListBlock, NumericVariantsCard } from '@/widgets/item-blocks'
 import { ItemPickerPanel } from './ItemPickerPanel'
 
 export default function ArmorModal({ onClose }: ModalProps) {

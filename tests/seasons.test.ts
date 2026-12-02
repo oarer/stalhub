@@ -3,7 +3,7 @@ import type { UnoSeason } from '@/types/uno/uno.type'
 import {
 	buildSeasonTimeline,
 	type SeasonEntry,
-} from '@/views/uno/components/seasons/seasons.utils'
+} from '@/features/uno/ui/components/seasons/seasons.utils'
 
 function season(id: string, period: string[], isCurrent = false): UnoSeason {
 	return {

@@ -1,8 +1,8 @@
 import { join } from 'node:path'
 import { Resvg } from '@resvg/resvg-js'
 import type { NextRequest } from 'next/server'
+import { tierListService } from '@/entities/tier-list'
 import { buildContentOgSvg } from '@/lib/content-og'
-import { tierListService } from '@/services/tier-list/tier-list.service'
 
 export const runtime = 'nodejs'
 

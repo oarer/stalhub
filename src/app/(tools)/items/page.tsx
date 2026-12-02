@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { Skeleton } from '@/components/ui/Skeleton'
-import ItemCatalogView from '@/views/items/ItemCatalogView'
+import { ItemCatalogView } from '@/features/items'
 
 export const metadata: Metadata = {
 	title: 'Каталог предметов · StalHub',

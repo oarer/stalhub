@@ -3,10 +3,10 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { Badge } from '@/components/ui/Badge'
+import { allianceBackground } from '@/entities/user'
 import { cn } from '@/lib/cn'
 import type { PublicClan } from '@/types/clan/clan.type'
 import { TOURNAMENT_DAYS } from '@/types/clan/clan.type'
-import { allianceBackground } from '@/types/user.type'
 
 interface ClanCardProps {
 	clan: PublicClan

@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { articleService } from '@/services/article/article.service'
-import type { Article } from '@/types/article.type'
+import type { Article } from '@/entities/article'
+import { articleService } from '@/entities/article'
 
 let cache: Article[] | null = null
 let inflight: Promise<Article[]> | null = null

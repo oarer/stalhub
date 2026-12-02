@@ -1,4 +1,4 @@
-import { ArtistView } from '@/views/commissions/ArtistsView'
+import { ArtistView } from '@/features/commissions'
 
 export default async function Page({
 	params,

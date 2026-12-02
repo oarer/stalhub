@@ -1,6 +1,6 @@
-import type { LoadoutData } from '../loadout/loadout.type'
+import type { LoadoutData } from '@/entities/loadout'
+import type { UserBadge } from '@/entities/user'
 import type { Alliance } from '../player.type'
-import type { UserBadge } from '../user.type'
 
 type ClanStatus = 'FROZEN' | 'ACTIVE' | 'CANCELED'
 export type StageType = 'TOURNAMENT' | 'BRAWL' | 'BASE_CAPTURE'
@@ -513,3 +513,5 @@ export interface PublicClansStats {
 		kd: number
 	} | null
 }
+
+export type AttendanceFilter = 'ALL' | 'TOURNAMENT' | 'BRAWL'

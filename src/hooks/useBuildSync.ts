@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useAuthStore } from '@/entities/session'
 import {
 	buildSignature,
 	cloudOnlyBuilds,
@@ -15,14 +16,13 @@ import {
 	type SyncPresence,
 	type SyncState,
 	unsyncBuild,
-} from '@/lib/buildSync'
+} from '@/entities/build'
 import {
 	buildSyncService,
 	type SyncBuild,
-} from '@/services/build-sync/build-sync.service'
-import { useAuthStore } from '@/stores/useAuth.store'
-import { type SavedBuild, useBuildStore } from '@/stores/useBuild.store'
-import { useBuildSyncStore } from '@/stores/useBuildSync.store'
+} from '@/entities/build'
+import { type SavedBuild, useBuildStore } from '@/entities/build'
+import { useBuildSyncStore } from '@/entities/build'
 
 const FOCUS_THROTTLE_MS = 30_000
 const PUSH_DEBOUNCE_MS = 1_200

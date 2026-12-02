@@ -1,4 +1,4 @@
-import OnboardingView from '@/views/me/onboarding/OnboardingView'
+import { OnboardingView } from '@/features/me'
 
 export default function Page() {
 	return <OnboardingView />

@@ -1,4 +1,4 @@
-import ScNodesAdminView from '@/views/admin/sc-nodes/ScNodesAdminView'
+import { ScNodesAdminView } from '@/features/admin'
 
 export default function AdminScNodesPage() {
 	return <ScNodesAdminView />

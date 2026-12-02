@@ -1,0 +1,332 @@
+'use client'
+
+import { Icon } from '@iconify/react'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { useTranslations } from 'next-intl'
+import { useState } from 'react'
+import { mtsExtended } from '@/app/fonts'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
+import Input from '@/components/ui/Input'
+import { Pagination } from '@/components/ui/Pagination'
+import { Table } from '@/components/ui/Table'
+import { adminBanQueries } from '@/entities/admin'
+import { useDebounce } from '@/hooks/useDebounce'
+import { AdminEmptyRow } from '@/widgets/admin-table'
+
+const BAN_RULES = [
+	{ value: 'login_bruteforce', label: 'Login Bruteforce' },
+	{ value: 'request_abuse', label: 'Request Abuse' },
+	{ value: 'content_spam', label: 'Content Spam' },
+] as const
+
+export default function BansAdminView() {
+	const t = useTranslations()
+	const [search, setSearch] = useState('')
+	const [rule, setRule] = useState<string>('')
+	const [auto, setAuto] = useState<'all' | 'auto' | 'manual'>('all')
+	const [page, setPage] = useState(1)
+	const take = 24
+	const debouncedSearch = useDebounce(search)
+
+	const { data } = useSuspenseQuery(
+		adminBanQueries.list({
+			take,
+			page,
+			search: debouncedSearch || undefined,
+			rule: rule || undefined,
+			auto: auto === 'all' ? undefined : auto === 'auto',
+		})
+	)
+
+	const { data: stats } = useSuspenseQuery(adminBanQueries.stats())
+
+	const totalPages = data ? Math.ceil(data.total_count / take) : 1
+
+	return (
+		<div className="flex flex-col gap-6">
+			<h1
+				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+			>
+				{t('admin.bans.title')}
+			</h1>
+
+			{stats && (
+				<div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+					<Card.Root>
+						<Card.Content className="flex items-center gap-3 py-4">
+							<div className="flex size-10 items-center justify-center rounded-lg bg-amber-500/10">
+								<Icon
+									className="size-5 text-amber-400"
+									icon="lucide:alert-triangle"
+								/>
+							</div>
+							<div>
+								<p className="font-mono text-2xl font-medium">
+									{stats.total_warnings}
+								</p>
+								<p className="text-foreground text-xs font-medium">
+									{t('admin.bans.stats.warnings')}
+								</p>
+							</div>
+						</Card.Content>
+					</Card.Root>
+					<Card.Root>
+						<Card.Content className="flex items-center gap-3 py-4">
+							<div className="flex size-10 items-center justify-center rounded-lg bg-red-500/10">
+								<Icon
+									className="size-5 text-red-400"
+									icon="lucide:ban"
+								/>
+							</div>
+							<div>
+								<p className="font-mono text-2xl font-medium">
+									{stats.total_bans}
+								</p>
+								<p className="text-foreground text-xs font-medium">
+									{t('admin.bans.stats.bans')}
+								</p>
+							</div>
+						</Card.Content>
+					</Card.Root>
+					<Card.Root>
+						<Card.Content className="flex items-center gap-3 py-4">
+							<div className="flex size-10 items-center justify-center rounded-lg bg-orange-500/10">
+								<Icon
+									className="size-5 text-orange-400"
+									icon="lucide:bot"
+								/>
+							</div>
+							<div>
+								<p className="font-mono text-2xl font-medium">
+									{stats.auto_banned_users}
+								</p>
+								<p className="text-foreground text-xs font-medium">
+									{t('admin.bans.stats.autoBanned')}
+								</p>
+							</div>
+						</Card.Content>
+					</Card.Root>
+					<Card.Root>
+						<Card.Content className="flex items-center gap-3 py-4">
+							<div className="flex size-10 items-center justify-center rounded-lg bg-yellow-500/10">
+								<Icon
+									className="size-5 text-yellow-400"
+									icon="lucide:shield-alert"
+								/>
+							</div>
+							<div>
+								<p className="font-mono text-2xl font-medium">
+									{stats.auto_warned_users}
+								</p>
+								<p className="text-foreground text-xs font-medium">
+									{t('admin.bans.stats.autoWarned')}
+								</p>
+							</div>
+						</Card.Content>
+					</Card.Root>
+				</div>
+			)}
+
+			{stats && stats.by_rule.length > 0 && (
+				<Card.Root>
+					<Card.Header>
+						<Card.Title>
+							<Icon icon="lucide:bar-chart-3" />
+							{t('admin.bans.stats.byRule')}
+						</Card.Title>
+					</Card.Header>
+					<Card.Content>
+						<div className="flex flex-wrap gap-3">
+							{stats.by_rule.map((entry) => (
+								<div
+									className="border-border bg-card/50 flex items-center gap-2 rounded-lg border px-3 py-2"
+									key={`${entry.rule}-${entry.severity}`}
+								>
+									<Badge
+										variant={
+											entry.severity === 'BAN'
+												? 'danger'
+												: 'secondary'
+										}
+									>
+										{entry.severity}
+									</Badge>
+									<span className="text-sm">
+										{entry.rule}
+									</span>
+									<span className="text-foreground font-mono text-sm font-medium">
+										{entry._count._all}
+									</span>
+								</div>
+							))}
+						</div>
+					</Card.Content>
+				</Card.Root>
+			)}
+
+			<div className="flex flex-wrap items-end gap-3">
+				<div className="w-full flex-1 md:w-80">
+					<Input
+						label="admin.bans.search"
+						onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+							setSearch(e.target.value)
+							setPage(1)
+						}}
+						value={search}
+					/>
+				</div>
+				<div className="flex gap-1">
+					{(['all', 'auto', 'manual'] as const).map((opt) => (
+						<Button
+							className={
+								auto === opt
+									? 'bg-sky-500/10 text-xs text-sky-400 ring-sky-500'
+									: 'text-xs'
+							}
+							key={opt}
+							onClick={() => {
+								setAuto(opt)
+								setPage(1)
+							}}
+							size="sm"
+							variant="outline"
+						>
+							{opt === 'all'
+								? t('admin.bans.filter.all')
+								: opt === 'auto'
+									? t('admin.bans.filter.auto')
+									: t('admin.bans.filter.manual')}
+						</Button>
+					))}
+				</div>
+				<div className="flex gap-1">
+					{[undefined, ...BAN_RULES].map((r) => (
+						<Button
+							className={
+								rule === (r?.value ?? '')
+									? 'bg-sky-500/10 text-xs text-sky-400 ring-sky-500'
+									: 'text-xs'
+							}
+							key={r?.value ?? 'all'}
+							onClick={() => {
+								setRule(r?.value ?? '')
+								setPage(1)
+							}}
+							size="sm"
+							variant="outline"
+						>
+							{r ? r.label : t('admin.bans.filter.allRules')}
+						</Button>
+					))}
+				</div>
+			</div>
+
+			<Card.Root className="overflow-hidden p-0">
+				<div className="overflow-x-auto">
+					<Table.Root>
+						<Table.Header>
+							<Table.Row>
+								<Table.Head>ID</Table.Head>
+								<Table.Head>
+									{t('admin.bans.table.user')}
+								</Table.Head>
+								<Table.Head>
+									{t('admin.bans.table.rule')}
+								</Table.Head>
+								<Table.Head>
+									{t('admin.bans.table.severity')}
+								</Table.Head>
+								<Table.Head>
+									{t('admin.bans.table.type')}
+								</Table.Head>
+								<Table.Head>
+									{t('admin.bans.table.reason')}
+								</Table.Head>
+								<Table.Head>
+									{t('admin.bans.table.date')}
+								</Table.Head>
+							</Table.Row>
+						</Table.Header>
+						<Table.Body>
+							{data?.data.map((ban) => (
+								<Table.Row key={ban.id}>
+									<Table.Cell>
+										<span className="font-mono text-xs text-neutral-400">
+											{ban.id}
+										</span>
+									</Table.Cell>
+									<Table.Cell>
+										<span className="text-sm font-medium">
+											{ban.user?.username ??
+												`#${ban.user_id}`}
+										</span>
+										{ban.user?.name && (
+											<span className="text-foreground ml-1 text-xs">
+												({ban.user.name})
+											</span>
+										)}
+									</Table.Cell>
+									<Table.Cell>
+										<span className="text-xs">
+											{ban.rule}
+										</span>
+									</Table.Cell>
+									<Table.Cell>
+										<Badge
+											variant={
+												ban.severity === 'BAN'
+													? 'danger'
+													: 'secondary'
+											}
+										>
+											{ban.severity}
+										</Badge>
+									</Table.Cell>
+									<Table.Cell>
+										<Badge
+											variant={
+												ban.auto
+													? 'secondary'
+													: 'primary'
+											}
+										>
+											{ban.auto
+												? t('admin.bans.type.auto')
+												: t('admin.bans.type.manual')}
+										</Badge>
+									</Table.Cell>
+									<Table.Cell>
+										<span className="max-w-48 truncate text-xs text-neutral-400">
+											{ban.reason || '—'}
+										</span>
+									</Table.Cell>
+									<Table.Cell>
+										<span className="text-xs text-neutral-400">
+											{new Date(
+												ban.created_at
+											).toLocaleDateString()}
+										</span>
+									</Table.Cell>
+								</Table.Row>
+							))}
+							{(!data || data.data.length === 0) && (
+								<AdminEmptyRow
+									colCount={7}
+									message={t('admin.bans.empty')}
+								/>
+							)}
+						</Table.Body>
+					</Table.Root>
+				</div>
+			</Card.Root>
+
+			<Pagination
+				onPageChange={setPage}
+				page={page}
+				totalPages={totalPages}
+			/>
+		</div>
+	)
+}

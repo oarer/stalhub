@@ -1,4 +1,4 @@
-import { SessionsView } from '@/views/calcs/sessions/SessionsView'
+import { SessionsView } from '@/features/calcs'
 
 export default function Page() {
 	return <SessionsView />

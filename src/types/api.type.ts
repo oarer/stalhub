@@ -1,4 +1,4 @@
-import type { InfoColor, ItemName } from './item.type'
+import type { InfoColor, ItemName } from '@/entities/items'
 
 export enum Regions {
 	RU = 'RU',

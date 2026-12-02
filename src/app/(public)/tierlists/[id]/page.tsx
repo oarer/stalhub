@@ -1,11 +1,10 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 import type { Metadata } from 'next'
+import { itemsQueries } from '@/entities/items'
+import { tierListQueries, tierListService } from '@/entities/tier-list'
+import { TierListDetailView } from '@/features/tierlists'
 import { dynamicAlternates, dynamicTwitter } from '@/lib/seo'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { itemsQueries } from '@/queries/calcs/items.queries'
-import { tierListQueries } from '@/queries/tier-list/tier-list.queries'
-import { tierListService } from '@/services/tier-list/tier-list.service'
-import TierListDetailView from '@/views/tierlists/TierListDetailView'
 
 export async function generateMetadata({
 	params,

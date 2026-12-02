@@ -1,4 +1,4 @@
-import DisputesAdminView from '@/views/admin/disputes/DisputesAdminView'
+import { DisputesAdminView } from '@/features/admin-disputes'
 
 export default function AdminDisputesPage() {
 	return <DisputesAdminView />

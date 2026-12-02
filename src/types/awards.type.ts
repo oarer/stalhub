@@ -1,4 +1,4 @@
-import type { Locale } from '@/types/item.type'
+import type { Locale } from '@/entities/items'
 
 export type LocalizedText = Partial<Record<Locale, string>>
 

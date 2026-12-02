@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { createDebouncedJSONStorage } from '@/shared/lib/persist-storage'
 
 interface SettingsState {
 	showUno: boolean
@@ -14,6 +15,7 @@ export const useSettingsStore = create<SettingsState>()(
 		}),
 		{
 			name: 'app-settings',
+			storage: createDebouncedJSONStorage(() => localStorage),
 			partialize: (state) => ({ showUno: state.showUno }),
 		}
 	)

@@ -3,8 +3,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useReducedMotion } from 'motion/react'
 import { type CSSProperties, type HTMLAttributes, useEffect } from 'react'
+import { userQueries } from '@/entities/user'
 import { cn } from '@/lib/cn'
-import { userQueries } from '@/queries/user/user.queries'
 
 export type UsernameRole = { name: string } | string
 

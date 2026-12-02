@@ -4,7 +4,7 @@ import {
 	normalizeHotAuctionConfig,
 	normalizeHotAuctionConnections,
 	normalizeHotAuctionStats,
-} from '@/services/admin/hot-auction.service'
+} from '@/entities/admin/api/hot-auction.service'
 
 describe('hot-auction CRM normalisation', () => {
 	test('maps the snake_case stats payload from the plan', () => {

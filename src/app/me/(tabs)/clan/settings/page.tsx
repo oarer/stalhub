@@ -1,4 +1,4 @@
-import ClanSettingsView from '@/views/clan/ClanSettingsView'
+import { ClanSettingsView } from '@/features/clan'
 
 export default function ClanSettingsPage() {
 	return <ClanSettingsView />

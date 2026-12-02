@@ -4,8 +4,8 @@ import { Icon } from '@iconify/react'
 
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
+import type { Locale } from '@/entities/items'
 import { getLocale } from '@/lib/getLocale'
-import type { Locale } from '@/types/item.type'
 import type { MarkerClusterFull as MarkerClusterType } from '@/types/map.type'
 import { CheckBox } from '../CheckBox'
 

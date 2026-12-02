@@ -1,4 +1,4 @@
-import MeArticlesView from '@/views/me/MeArticlesView'
+import { MeArticlesView } from '@/features/articles'
 
 export default function Page() {
 	return <MeArticlesView />

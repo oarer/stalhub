@@ -1,4 +1,4 @@
-import { BPView } from '@/views/calcs/bp/BPView'
+import { BPView } from '@/features/calcs'
 
 export default function Page() {
 	return <BPView />

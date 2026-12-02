@@ -1,4 +1,4 @@
-import TierListEditorView from '@/views/tierlists/TierListEditorView'
+import { TierListEditorView } from '@/features/tierlists'
 
 export default function Page() {
 	return <TierListEditorView />

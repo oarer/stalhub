@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
-import type { InfoElement } from '@/types/item.type'
+import type { InfoElement } from '@/entities/items'
 import {
 	buildPositiveNegativeOptions,
 	filterItemsByEffects,
-} from '@/views/calcs/builds/utils/effectFilters'
+} from '@/features/calcs/ui/builds/utils/effectFilters'
 import { item, numeric, translation } from './fixtures'
 
 function debuff(key: string, value: number): InfoElement {

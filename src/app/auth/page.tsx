@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react'
 import { Alert } from '@/components/ui/Alert'
 import { Button } from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
+import { userService } from '@/entities/user'
 import { authService } from '@/services/auth/auth.service'
 import {
 	clearDesktopIntent,
@@ -18,12 +19,11 @@ import {
 } from '@/services/auth/desktop-auth'
 import { discordAuthService } from '@/services/auth/discord/discord.service'
 import { exboAuthService } from '@/services/auth/exbo/auth.service'
+import { telegramAuthService } from '@/services/auth/telegram/telegram.service'
 import {
 	consumeArtistReturn,
 	persistArtistReturn,
-} from '@/services/auth/return-to'
-import { telegramAuthService } from '@/services/auth/telegram/telegram.service'
-import { userService } from '@/services/user/user.service'
+} from '@/shared/lib/return-to'
 import { mtsExtended } from '../fonts'
 
 type Provider = 'discord' | 'telegram' | 'exbo'

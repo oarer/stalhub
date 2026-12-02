@@ -1,10 +1,10 @@
-import axios from 'axios'
 import { NextResponse } from 'next/server'
 import type {
 	DownloadAsset,
 	DownloadPlatform,
 	DownloadRelease,
-} from '@/types/download.type'
+} from '@/features/download'
+import { httpClient } from '@/shared/api/http'
 
 export const revalidate = 3600
 
@@ -41,7 +41,7 @@ function detectPlatform(name: string): DownloadPlatform {
 
 export async function GET() {
 	try {
-		const { data } = await axios.get<GitHubRelease[]>(
+		const { data } = await httpClient.get<GitHubRelease[]>(
 			'https://api.github.com/repos/oarer/stalhub_app/releases?per_page=20',
 			{
 				headers: {

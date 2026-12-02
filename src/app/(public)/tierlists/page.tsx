@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { tierListQueries } from '@/entities/tier-list'
+import { TierListsView } from '@/features/tierlists'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { tierListQueries } from '@/queries/tier-list/tier-list.queries'
-import TierListsView from '@/views/tierlists/TierListsView'
 
 export default async function TierListsPage() {
 	const queryClient = getQueryClient()

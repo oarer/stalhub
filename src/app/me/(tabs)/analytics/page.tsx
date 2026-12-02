@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { Skeleton } from '@/components/ui/Skeleton'
-import PersonalAnalyticsView from '@/views/personal/PersonalAnalyticsView'
+import { PersonalAnalyticsView } from '@/features/personal'
 
 export default function PersonalAnalyticsPage() {
 	return (

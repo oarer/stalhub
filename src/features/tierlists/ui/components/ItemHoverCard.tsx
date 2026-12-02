@@ -1,0 +1,119 @@
+'use client'
+
+import Image from 'next/image'
+import { useLocale } from 'next-intl'
+import type React from 'react'
+import { HoverCard } from '@/components/ui/HoverCard'
+import type { Item, Locale } from '@/entities/items'
+import { type InfoColor, infoColorMap } from '@/entities/items'
+import { getItemIcon } from '@/lib/itemIcon'
+import { TIER_RANK_COLORS, type TierRank } from '@/types/tier-list.type'
+import { collectListBlocks, messageToString } from '@/utils/itemUtils'
+import { ListBlock } from '@/widgets/item-blocks'
+import { formatTierTtk } from '../utils/tier-ttk'
+
+function getIconUrl(item: Item) {
+	return `https://cdn.stalhub.dev/db${getItemIcon(item)}`
+}
+
+function ItemStats({ item, locale }: { item: Item; locale: Locale }) {
+	const statBlocks = collectListBlocks(item.infoBlocks).filter(
+		(b) => Array.isArray(b.elements) && b.elements.length > 0
+	)
+
+	return (
+		<div className="max-h-72 space-y-1.5 overflow-y-auto pr-1">
+			{statBlocks.map((block, i) => (
+				<ListBlock
+					block={block}
+					className="text-xs"
+					key={i}
+					locale={locale}
+					numericVariants={15}
+					withCard={false}
+				/>
+			))}
+		</div>
+	)
+}
+
+export function ItemHoverCard({
+	item,
+	children,
+	side = 'right',
+	ttk,
+	ammoName,
+	rankChange,
+}: {
+	item: Item
+	children: React.ReactNode
+	side?: 'top' | 'bottom' | 'left' | 'right'
+	ttk?: number
+	ammoName?: string | null
+	rankChange?: { prev: TierRank; curr: TierRank } | null
+}) {
+	const locale = useLocale() as Locale
+	const name = messageToString(item.name, locale) || item.id
+	const ttkText = formatTierTtk(ttk ?? 0)
+
+	return (
+		<HoverCard.Root>
+			<HoverCard.Trigger asChild>{children}</HoverCard.Trigger>
+			<HoverCard.Content
+				align="start"
+				className="flex w-72 flex-col gap-2 p-3"
+				side={side}
+			>
+				<div className="flex items-center gap-2">
+					<Image
+						alt={name}
+						className="size-8 shrink-0 object-contain"
+						height={32}
+						src={getIconUrl(item)}
+						width={32}
+					/>
+					<span
+						className={`truncate font-mono text-sm font-semibold`}
+						style={{ color: infoColorMap[item.color as InfoColor] }}
+					>
+						{name}
+					</span>
+				</div>
+
+				{ttk !== undefined && (
+					<div className="border-primary/20 bg-primary/5 flex items-center justify-between rounded-md border px-2 py-1 text-xs">
+						<span className="text-foreground font-semibold">
+							TTK
+						</span>
+						<span className="text-primary font-mono font-semibold">
+							{ttkText} с
+						</span>
+					</div>
+				)}
+
+				{ammoName && (
+					<p className="text-foreground mb-1 text-xs">{ammoName}</p>
+				)}
+
+				{rankChange && rankChange.prev !== rankChange.curr && (
+					<div className="border-muted bg-card/60 flex items-center gap-2 rounded-md border px-2 py-1 text-xs">
+						<span className="text-foreground">Tier</span>
+						<span
+							className={`inline-flex h-5 w-7 items-center justify-center rounded font-semibold ${TIER_RANK_COLORS[rankChange.prev].bg} ${TIER_RANK_COLORS[rankChange.prev].text}`}
+						>
+							{rankChange.prev}
+						</span>
+						<span className="text-foreground/60">→</span>
+						<span
+							className={`inline-flex h-5 w-7 items-center justify-center rounded font-semibold ${TIER_RANK_COLORS[rankChange.curr].bg} ${TIER_RANK_COLORS[rankChange.curr].text}`}
+						>
+							{rankChange.curr}
+						</span>
+					</div>
+				)}
+
+				<ItemStats item={item} locale={locale} />
+			</HoverCard.Content>
+		</HoverCard.Root>
+	)
+}

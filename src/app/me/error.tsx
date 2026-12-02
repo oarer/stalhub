@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect } from 'react'
 import { CLink } from '@/components/ui/Link'
-import ErrorContent from '@/views/errors/shared/ErrorContent'
+import { ErrorContent } from '@/features/errors'
 
 function getResponseStatus(error: unknown): number | undefined {
 	if (axios.isAxiosError(error)) {

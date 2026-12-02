@@ -1,0 +1,40 @@
+import type { PaginatedResponse } from '@/entities/user'
+import { apiClient } from '@/shared/api/client'
+import type {
+	ArticleComment,
+	ArticleCommentCreate,
+} from '../model/article.type'
+
+class ArticleCommentService {
+	async list(
+		articleId: string,
+		{ take = 20, page = 1 } = {}
+	): Promise<PaginatedResponse<ArticleComment>> {
+		const { data } = await apiClient.get<PaginatedResponse<ArticleComment>>(
+			`/api/v1/articles/${articleId}/comments`,
+			{
+				params: { take, page },
+			}
+		)
+		return data
+	}
+
+	async create(
+		articleId: string,
+		comment: ArticleCommentCreate
+	): Promise<ArticleComment> {
+		const { data } = await apiClient.post<ArticleComment>(
+			`/api/v1/articles/${articleId}/comments`,
+			comment
+		)
+		return data
+	}
+
+	async delete(articleId: string, commentId: number): Promise<void> {
+		await apiClient.delete(
+			`/api/v1/articles/${articleId}/comments/${commentId}`
+		)
+	}
+}
+
+export const articleCommentService = new ArticleCommentService()

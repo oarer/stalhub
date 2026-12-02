@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { balanceDiffQueries } from '@/entities/balance'
+import { BalanceView } from '@/features/balance'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { balanceDiffQueries } from '@/queries/balance/balance.queries'
-import BalanceView from '@/views/balance/BalanceView'
 
 export default async function BalancePage() {
 	const queryClient = getQueryClient()

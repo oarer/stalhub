@@ -1,8 +1,8 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 import { notFound } from 'next/navigation'
+import { articleQueries } from '@/entities/article'
+import { BlogEditorView } from '@/features/admin-articles'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { articleQueries } from '@/queries/article/article.queries'
-import BlogEditorView from '@/views/admin/articles/BlogEditorView'
 
 type PageProps = {
 	params: Promise<{ id: string }>

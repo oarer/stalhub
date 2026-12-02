@@ -4,8 +4,8 @@ import { Icon } from '@iconify/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useState } from 'react'
 import { LightBox } from '@/components/ui/LightBox'
+import { articleImageUrl } from '@/entities/article'
 import { cn } from '@/lib/cn'
-import { articleImageUrl } from '@/types/article.type'
 
 export type GalleryImage = string | { src: string; alt?: string }
 

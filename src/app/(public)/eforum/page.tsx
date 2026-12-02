@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { devTrackerQueries } from '@/entities/eforum'
+import { EForumFeed } from '@/features/eforum'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { devTrackerQueries } from '@/queries/eforum/eforum.queries'
-import EForumFeed from '@/views/eforum/EForumFeed'
 
 export default async function DevTrackerPage() {
 	const queryClient = getQueryClient()

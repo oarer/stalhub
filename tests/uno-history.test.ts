@@ -5,8 +5,8 @@ import {
 	getHistorySleeves,
 	getHistoryTotals,
 	sortHistoryItems,
-} from '@/views/uno/components/clan/clan-history.utils'
-import { formatUnoMskDateTime } from '@/views/uno/utils/uno.utils'
+} from '@/features/uno/ui/components/clan/clan-history.utils'
+import { formatUnoMskDateTime } from '@/features/uno/ui/utils/uno.utils'
 
 function reward(overrides: Partial<UnoHistoryReward> = {}): UnoHistoryReward {
 	return {

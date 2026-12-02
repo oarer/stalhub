@@ -1,4 +1,4 @@
-import ClansAdminView from '@/views/admin/clans/ClansAdminView'
+import { ClansAdminView } from '@/features/admin'
 
 export default function AdminClansPage() {
 	return <ClansAdminView />

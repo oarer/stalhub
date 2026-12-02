@@ -1,0 +1,42 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { Divider } from '@/components/ui/Divider'
+import { InfoColor, infoColorMap, type Locale } from '@/entities/items'
+import type { BarterItemResult } from '@/types/barter.type'
+import { formatBarterAmount } from '@/utils/barterUtils'
+import { messageToString } from '@/utils/itemUtils'
+
+type Props = {
+	item: BarterItemResult
+	amount: number
+	locale: Locale
+}
+
+export function BarterItem({ item, amount, locale }: Props) {
+	const color = infoColorMap[item?.color as InfoColor] || InfoColor.DEFAULT
+
+	return (
+		<Link
+			className="group border-primary flex flex-col items-center gap-3 rounded-xl border-2 p-2"
+			href={`/items${item.category}`}
+		>
+			<Image
+				alt={messageToString(item.lines, locale)}
+				className="transition-transform group-hover:scale-110 group-hover:-rotate-5"
+				height={52}
+				src={`https://cdn.stalhub.dev/db/icons${item.category}.png`}
+				width={52}
+			/>
+			<Divider />
+			{item.amount > 1 || amount !== item.amount ? (
+				<p className="font-mono text-xs" style={{ color }}>
+					{formatBarterAmount(amount)}x
+				</p>
+			) : (
+				<p className="truncate font-mono text-xs" style={{ color }}>
+					{messageToString(item.lines, locale)}
+				</p>
+			)}
+		</Link>
+	)
+}

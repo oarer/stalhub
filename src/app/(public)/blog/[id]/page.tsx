@@ -2,13 +2,15 @@ import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
+import {
+	articleImageUrl,
+	articleQueries,
+	articleService,
+} from '@/entities/article'
+import { ArticleView } from '@/features/articles'
 import { extractExcerpt } from '@/lib/blog-cover'
 import { dynamicAlternates, dynamicTwitter } from '@/lib/seo'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { articleQueries } from '@/queries/article/article.queries'
-import { articleService } from '@/services/article/article.service'
-import { articleImageUrl } from '@/types/article.type'
-import ArticleView from '@/views/articles/ArticleView'
 
 type PageProps = {
 	params: Promise<{ id: string }>
@@ -20,8 +22,7 @@ export async function generateMetadata({
 	const { id } = await params
 	const t = await getTranslations()
 
-	const baseUrl =
-		process.env.NEXT_PUBLIC_BASE_URL || 'https://stalhub.dev'
+	const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://stalhub.dev'
 	const ogImageUrl = `${baseUrl}/api/og/${id}`
 
 	try {

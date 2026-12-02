@@ -1,4 +1,4 @@
-import DownloadView from '@/views/download'
+import DownloadView from '@/features/download'
 
 export default function DownloadPage() {
 	return <DownloadView />

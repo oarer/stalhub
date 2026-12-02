@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
-import { LOCALE } from '@/types/item.type'
+import { LOCALE } from '@/entities/items'
 
 const intlMiddleware = createMiddleware({
 	locales: LOCALE,

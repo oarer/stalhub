@@ -2,7 +2,7 @@
 
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
-import { useAuthStore } from '@/stores/useAuth.store'
+import { useAuthStore } from '@/entities/session'
 
 export default function CommissionCacheGuard() {
 	const client = useQueryClient()

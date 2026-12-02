@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { createDebouncedJSONStorage } from '@/shared/lib/persist-storage'
 
 interface UwuState {
 	uwuMode: boolean
@@ -16,6 +17,7 @@ export const useUwuStore = create<UwuState>()(
 		}),
 		{
 			name: 'uwu-mode',
+			storage: createDebouncedJSONStorage(() => localStorage),
 		}
 	)
 )

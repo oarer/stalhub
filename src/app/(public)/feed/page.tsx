@@ -1,8 +1,8 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { feedQueries } from '@/entities/feed'
+import { FeedView } from '@/features/feed'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { feedQueries } from '@/queries/feed/feed.queries'
 import { FEED_CONTENT_TYPES } from '@/types/feed.type'
-import FeedView from '@/views/feed/FeedView'
 
 export default async function FeedPage() {
 	const queryClient = getQueryClient()

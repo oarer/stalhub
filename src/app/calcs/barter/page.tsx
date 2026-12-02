@@ -1,4 +1,4 @@
-import BarterCalcView from '@/views/calcs/barter/BarterCalcView'
+import { BarterCalcView } from '@/features/calcs'
 
 export default function Page() {
 	return <BarterCalcView />

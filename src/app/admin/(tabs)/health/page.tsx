@@ -1,4 +1,4 @@
-import HealthAdminView from '@/views/admin/health/HealthAdminView'
+import { HealthAdminView } from '@/features/admin'
 
 export default function AdminHealthPage() {
 	return <HealthAdminView />

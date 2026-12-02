@@ -1,4 +1,4 @@
-import type { UserBadge } from './user.type'
+import type { UserBadge } from '@/entities/user'
 
 /**
  * Базовый интерфейс автора контента

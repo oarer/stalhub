@@ -1,4 +1,4 @@
-import { RPUView } from '@/views/calcs/rpu/RPUView'
+import { RPUView } from '@/features/calcs'
 
 export default function Page() {
 	return <RPUView />

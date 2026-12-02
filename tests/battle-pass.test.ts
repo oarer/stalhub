@@ -5,7 +5,7 @@ import {
 	simulateBP,
 	simulateXP,
 	toISODate,
-} from '@/views/calcs/bp/utils/bp'
+} from '@/features/calcs/ui/bp/utils/bp'
 
 const input: BPSimInput = {
 	startISO: '2026-01-05',

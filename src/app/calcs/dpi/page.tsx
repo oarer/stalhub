@@ -1,4 +1,4 @@
-import { DPIView } from '@/views/calcs/dpi/DPIView'
+import { DPIView } from '@/features/calcs'
 
 export default function Page() {
 	return <DPIView />

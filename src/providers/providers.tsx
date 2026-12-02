@@ -1,29 +1,35 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useEffect } from 'react'
 import { Toaster } from 'sonner'
+import { useAuthStore } from '@/entities/session'
+import { userService } from '@/entities/user'
+import { BannedView, useBanStore } from '@/features/errors'
 import { UwuProvider } from '@/providers/uwuProvider'
-import { userService } from '@/services/user/user.service'
-import { useAuthStore } from '@/stores/useAuth.store'
-import { useBanStore } from '@/stores/useBan.store'
-import BannedView from '@/views/errors/banned/BannedView'
+import { configureApiClient } from '@/shared/api/client'
 import CommissionCacheGuard from './CommissionCacheGuard'
 import QueryProvider from './QueryProvider'
+
+configureApiClient({
+	onBanned: (reason, expireIn) => {
+		useBanStore.getState().setBanned(true, reason, expireIn)
+	},
+	onUnauthorized: () => {
+		useAuthStore.getState().setUser(null)
+	},
+})
 
 interface Props {
 	children: ReactNode
 }
 
 export default function Providers({ children }: Props) {
-	const [mounted, setMounted] = useState(false)
 	const pathname = usePathname()
 	const isBanned = useBanStore((s) => s.isBanned)
 	const setUser = useAuthStore((s) => s.setUser)
 
 	useEffect(() => {
-		setMounted(true)
-
 		if (pathname.startsWith('/auth')) {
 			setUser(null)
 			return
@@ -52,8 +58,6 @@ export default function Providers({ children }: Props) {
 			controller.abort()
 		}
 	}, [pathname, setUser])
-
-	if (!mounted) return null
 
 	if (isBanned) {
 		return (

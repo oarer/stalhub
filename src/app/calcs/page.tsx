@@ -1,4 +1,4 @@
-import ToolsListView from '@/views/calcs/list/page'
+import { ToolsListView } from '@/features/calcs'
 
 export default function Page() {
 	return <ToolsListView />

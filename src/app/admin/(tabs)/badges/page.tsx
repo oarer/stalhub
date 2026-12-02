@@ -1,4 +1,4 @@
-import BadgesAdminView from '@/views/admin/badges/BadgesAdminView'
+import { BadgesAdminView } from '@/features/admin'
 
 export default function Page() {
 	return <BadgesAdminView />

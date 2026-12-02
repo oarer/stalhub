@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { artQueries } from '@/entities/art'
+import { ArtsView } from '@/features/arts'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { artQueries } from '@/queries/art/art.queries'
-import ArtsView from '@/views/arts/ArtsView'
 
 export default async function ArtsPage() {
 	const queryClient = getQueryClient()

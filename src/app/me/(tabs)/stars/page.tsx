@@ -1,4 +1,4 @@
-import MeStarsView from '@/views/me/MeStarsView'
+import { MeStarsView } from '@/features/me'
 
 export default function Page() {
 	return <MeStarsView />

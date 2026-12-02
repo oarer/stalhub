@@ -6,7 +6,7 @@ import {
 	isAggregateScenario,
 	parseScenarioName,
 	pickBestAmmo,
-} from '@/views/tierlists/utils/tier-ttk'
+} from '@/features/tierlists/ui/utils/tier-ttk'
 import { ammo, weapon } from './fixtures'
 
 test('scenario parses case-insensitive HP/vitality/zone and defaults missing values', () => {

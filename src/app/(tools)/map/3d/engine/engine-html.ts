@@ -14,7 +14,7 @@ const HEADERS = {
 export async function engineHtml(name: string): Promise<Response> {
 	try {
 		const html = await readFile(
-			path.join(process.cwd(), 'public/map3d-engine', name),
+			path.join(process.cwd(), 'public/map3d-engine', name)
 		)
 		return new Response(new Uint8Array(html), { headers: HEADERS })
 	} catch {

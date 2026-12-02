@@ -1,6 +1,6 @@
-import axios from 'axios'
 import { randomUUID } from 'node:crypto'
 import { type NextRequest, NextResponse } from 'next/server'
+import { httpClient } from '@/shared/api/http'
 
 const BOT_TOKEN = process.env.TG_BOT_TOKEN
 const CHAT_ID = process.env.TG_CHAT_ID
@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
 			}
 
 			try {
-				await axios.post(
+				await httpClient.post(
 					`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
 					{ chat_id: CHAT_ID, text, entities },
 					{ timeout: 30000 }

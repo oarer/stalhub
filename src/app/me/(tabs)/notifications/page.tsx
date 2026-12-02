@@ -1,4 +1,4 @@
-import MeNotificationsView from '@/views/me/MeNotificationsView'
+import { MeNotificationsView } from '@/features/me'
 
 export default function Page() {
 	return <MeNotificationsView />

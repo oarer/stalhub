@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { unoQueries } from '@/entities/uno'
+import { UnoGridDetailView } from '@/features/uno'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { unoQueries } from '@/queries/uno/uno.queries'
-import UnoGridDetailView from '@/views/uno/UnoGridDetailView'
 
 type PageProps = { params: Promise<{ gridId: string }> }
 

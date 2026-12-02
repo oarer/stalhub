@@ -1,7 +1,7 @@
 import { Card } from '@/components/ui/Card'
 import { PageTitleSkeleton } from '@/components/ui/PageSkeletons'
 import { Skeleton } from '@/components/ui/Skeleton'
-import { TierListEditSkeletonRows } from '@/views/tierlists/components/TierListEditSkeletonRows'
+import { TierListEditSkeletonRows } from '@/features/tierlists'
 
 export default function LoadingTierListEdit() {
 	return (

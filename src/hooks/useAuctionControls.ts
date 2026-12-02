@@ -1,7 +1,6 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import type { ModuleRarity } from '@/types/module.type'
 import {
 	type AuctionSortDirection,
 	type AuctionSortKey,
@@ -9,7 +8,8 @@ import {
 	type LotRangeFilter,
 	type SortableLot,
 	sortLots,
-} from '@/views/auction/components/auctionSort'
+} from '@/features/auction'
+import type { ModuleRarity } from '@/types/module.type'
 
 export function useAuctionControls<T extends SortableLot>(lots: T[]) {
 	const [sort, setSort] = useState<AuctionSortKey>('default')

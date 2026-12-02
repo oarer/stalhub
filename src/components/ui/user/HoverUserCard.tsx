@@ -1,9 +1,9 @@
 'use client'
 
 import { useQuery } from '@tanstack/react-query'
+import { userQueries } from '@/entities/user'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { userQueries } from '@/queries/user/user.queries'
-import UserCard from '@/views/me/components/UserCard'
+import { UserCard } from '@/features/me'
 import { HoverCard, type HoverCardSide } from '../HoverCard'
 
 type Props =

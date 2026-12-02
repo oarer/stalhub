@@ -3,8 +3,8 @@ import type {
 	InfoElement,
 	Item,
 	MessageTranslation,
-} from '@/types/item.type'
-import { InfoColor } from '@/types/item.type'
+} from '@/entities/items'
+import { InfoColor } from '@/entities/items'
 
 export function translation(key: string): MessageTranslation {
 	return { type: 'translation', key, args: {}, lines: { ru: key, en: key } }

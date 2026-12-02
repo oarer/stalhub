@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { playerQueries } from '@/entities/player'
+import { PlayerSearchView } from '@/features/player-search'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { playerQueries } from '@/queries/player/player.queries'
-import PlayerSearchView from '@/views/player-search'
 
 export default async function PlayerSearchPage() {
 	const queryClient = getQueryClient()

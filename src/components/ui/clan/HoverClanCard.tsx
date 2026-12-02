@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { clanQueries } from '@/queries/clan/clan.queries'
+import { clanQueries } from '@/entities/clan'
 import { HoverCard, type HoverCardSide } from '../HoverCard'
 import ClanCard from './ClanCard'
 

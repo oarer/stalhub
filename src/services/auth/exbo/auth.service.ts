@@ -1,4 +1,4 @@
-import { apiClient } from '@/app/api/interceptors/root.interceptor'
+import { apiClient } from '@/shared/api/client'
 
 class ExboAuthService {
 	async getLoginUrl(): Promise<string> {

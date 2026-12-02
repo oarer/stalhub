@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { createJSONStorage, persist } from 'zustand/middleware'
+import { persist } from 'zustand/middleware'
+import { createDebouncedJSONStorage } from '@/shared/lib/persist-storage'
 
 type SidebarState = {
 	collapsed: boolean
@@ -17,7 +18,7 @@ export const useSidebarStore = create<SidebarState>()(
 		{
 			name: 'stalhub:sidebar',
 			version: 1,
-			storage: createJSONStorage(() => localStorage),
+			storage: createDebouncedJSONStorage(() => localStorage),
 		}
 	)
 )

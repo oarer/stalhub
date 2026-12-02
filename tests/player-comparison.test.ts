@@ -2,18 +2,18 @@ import { describe, expect, test } from 'bun:test'
 import { Regions } from '@/types/api.type'
 import type { PlayerResponse, Stat, StatType } from '@/types/player.type'
 import { Alliance } from '@/types/player.type'
-import { getPlayerStatDirection } from '@/views/player/components/comparison/playerComparisonDirection'
+import { getPlayerStatDirection } from '@/features/player/ui/components/comparison/playerComparisonDirection'
 import {
 	buildPlayerComparisonSections,
 	countPlayerComparisonDifferences,
-} from '@/views/player/components/comparison/playerComparisonStats'
+} from '@/features/player/ui/components/comparison/playerComparisonStats'
 import {
 	MAX_COMPARISON_PLAYERS,
 	parsePlayerComparisonState,
 	parsePlayerRef,
 	serializePlayerComparisonState,
 	toPlayerParam,
-} from '@/views/player/components/comparison/playerComparisonUtils'
+} from '@/features/player/ui/components/comparison/playerComparisonUtils'
 
 const player = (username: string, stats: Stat[]): PlayerResponse =>
 	({

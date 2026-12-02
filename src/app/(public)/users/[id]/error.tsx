@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import ErrorContent from '@/views/errors/shared/ErrorContent'
+import { ErrorContent } from '@/features/errors'
 
 function is404(error: unknown): boolean {
 	if (

@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { articleQueries } from '@/entities/article'
+import BlogView from '@/features/blog'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { articleQueries } from '@/queries/article/article.queries'
-import BlogView from '@/views/blog/BlogView'
 
 export default async function BlogPage() {
 	const queryClient = getQueryClient()

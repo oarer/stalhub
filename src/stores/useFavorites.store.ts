@@ -2,6 +2,7 @@
 
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { createDebouncedJSONStorage } from '@/shared/lib/persist-storage'
 
 export type FavoriteType =
 	| 'artefact'
@@ -95,6 +96,7 @@ export const useFavoritesStore = create<FavoritesState>()(
 		{
 			name: 'favorites-storage',
 			version: 1,
+			storage: createDebouncedJSONStorage(() => localStorage),
 		}
 	)
 )

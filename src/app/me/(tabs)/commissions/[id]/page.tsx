@@ -1,4 +1,4 @@
-import OrderView from '@/views/commissions/OrderView'
+import { OrderView } from '@/features/commissions'
 export default async function Page({
 	params,
 }: {

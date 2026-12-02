@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { hideoutQueries } from '@/queries/calcs/hideout.queries'
-import { HideoutView } from '@/views/calcs/hideout/HideoutView'
+import { hideoutQueries } from '@/entities/calcs'
+import { HideoutView } from '@/features/calcs'
 
 export default async function HideoutPage() {
 	const queryClient = getQueryClient()

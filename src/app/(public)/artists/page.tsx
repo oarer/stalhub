@@ -1,4 +1,4 @@
-import { ArtistsView } from '@/views/commissions/ArtistsView'
+import { ArtistsView } from '@/features/commissions'
 
 export default function Page() {
 	return <ArtistsView />

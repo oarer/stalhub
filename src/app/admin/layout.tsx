@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import { Suspense } from 'react'
-import AdminSidebar from '@/views/admin/AdminSidebar'
+import { AdminSidebar } from '@/features/admin'
 
 export const metadata: Metadata = {
 	robots: { index: false, follow: false },

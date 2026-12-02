@@ -3,12 +3,12 @@ import { test } from 'node:test'
 import {
 	findGameAssets,
 	gameFolderFiles,
-} from '../src/views/map3d/local-folder'
+} from '../src/features/map3d/ui/local-folder'
 import {
 	DEFAULT_EDITOR_SETTINGS,
 	editorLocation,
 	readEditorSettings,
-} from '../src/views/map3d/settings'
+} from '../src/features/map3d/ui/settings'
 
 test('editor settings reject corrupt storage and keep block/object presets independent', () => {
 	const s = { ...DEFAULT_EDITOR_SETTINGS, blocks: 'low', objects: 'high' }
@@ -78,7 +78,7 @@ test('directory lookup reads only texture archive metadata and supports assets r
 import {
 	type Preparation,
 	preparationComplete,
-} from '../src/views/map3d/preparation.ts'
+} from '../src/features/map3d/ui/preparation.ts'
 
 test('prepared means geometry, horizon, objects and first texture ACKs are complete', () => {
 	const p: Preparation = {
@@ -129,7 +129,7 @@ test('prepared means geometry, horizon, objects and first texture ACKs are compl
 	assert.equal(preparationComplete(undefined), false)
 })
 
-import { sumPreparationTraffic } from '../src/views/map3d/preparation.ts'
+import { sumPreparationTraffic } from '../src/features/map3d/ui/preparation.ts'
 
 test('preparation traffic includes earlier destinations and map tiles, without charging cached bodies again', () => {
 	const previous = {

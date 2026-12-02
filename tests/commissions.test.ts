@@ -4,8 +4,8 @@ import es from '../src/locales/commissions/es.json'
 import fr from '../src/locales/commissions/fr.json'
 import ko from '../src/locales/commissions/ko.json'
 import ru from '../src/locales/commissions/ru.json'
-import { safeArtistReturn } from '../src/services/auth/return-to'
-import { parseCommissionMoney } from '../src/types/commission.type'
+import { safeArtistReturn } from '../src/shared/lib/return-to'
+import { parseCommissionMoney } from '../src/entities/commission/model/commission.type'
 
 function keys(value: object, path = ''): string[] {
 	return Object.entries(value)

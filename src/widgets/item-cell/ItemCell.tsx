@@ -1,0 +1,44 @@
+import Link from 'next/link'
+import { type InfoColor, type Item, infoColorMap } from '@/entities/items'
+import { getLocale } from '@/lib/getLocale'
+import { messageToString } from '@/utils/itemUtils'
+
+export const SLEDGEHAMMER_ID = 'y3jp0'
+
+export function ItemCell({ item }: { item: Item | undefined }) {
+	if (!item) {
+		return <span className="text-muted-foreground">—</span>
+	}
+	return (
+		<span
+			className={`flex min-w-0 items-center gap-1 truncate font-mono text-sm font-semibold`}
+		>
+			<span
+				className="truncate"
+				style={{ color: infoColorMap[item.color as InfoColor] }}
+			>
+				{messageToString(item.name, getLocale())}
+			</span>
+		</span>
+	)
+}
+
+export function BuildCell({
+	title,
+	id,
+}: {
+	title: string | undefined
+	id?: string | number
+}) {
+	if (!title) {
+		return <span className="text-muted-foreground">—</span>
+	}
+	return (
+		<Link
+			className="text-primary truncate font-semibold"
+			href={`/calcs/builds/lite?build=${id}`}
+		>
+			{title}
+		</Link>
+	)
+}

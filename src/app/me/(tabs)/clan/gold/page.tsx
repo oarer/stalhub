@@ -1,4 +1,4 @@
-import ClanGoldView from '@/views/clan/ClanGoldView'
+import { ClanGoldView } from '@/features/clan'
 
 export default function ClanGoldPage() {
 	return <ClanGoldView />

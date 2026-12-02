@@ -1,8 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { unoQueries } from '@/entities/uno'
+import { LEADERBOARD_LIMIT, UnoLeaderboardView } from '@/features/uno'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { unoQueries } from '@/queries/uno/uno.queries'
-import { LEADERBOARD_LIMIT } from '@/views/uno/components/leaderboard/leaderboard.const'
-import UnoLeaderboardView from '@/views/uno/UnoLeaderboardView'
 
 export default async function UnoPage({
 	searchParams,

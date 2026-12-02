@@ -1,7 +1,7 @@
 import { GITHUB_RAW_BASE } from '@/constants/github.const'
+import type { Locale } from '@/entities/items'
 import { getItemIcon } from '@/lib/itemIcon'
 import type { ItemListing } from '@/types/api.type'
-import type { Locale } from '@/types/item.type'
 
 const DESCRIPTIONS: Record<Locale, (name: string) => string> = {
 	ru: (name: string) =>

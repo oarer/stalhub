@@ -1,4 +1,4 @@
-import PermissionsAdminView from '@/views/admin/permissions/PermissionsAdminView'
+import { PermissionsAdminView } from '@/features/admin'
 
 export default function AdminPermissionsPage() {
 	return <PermissionsAdminView />

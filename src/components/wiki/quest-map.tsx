@@ -1,7 +1,7 @@
 'use client'
 
 import { QuestMarkerPreview } from '@/components/articles/QuestMarkerPreview'
-import type { QuestMapData } from '@/types/article.type'
+import type { QuestMapData } from '@/entities/article'
 
 export type QuestMapMarker = QuestMapData['markers'][number]
 

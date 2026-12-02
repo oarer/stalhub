@@ -1,4 +1,4 @@
-import MapView from '@/views/maps/map/MapView'
+import { MapView } from '@/features/maps'
 
 export default function MapPage() {
 	return <MapView />

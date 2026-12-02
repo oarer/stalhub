@@ -1,4 +1,4 @@
-import DashboardAdminView from '@/views/admin/dashboard/DashboardAdminView'
+import { DashboardAdminView } from '@/features/admin'
 
 export default function AdminPage() {
 	return <DashboardAdminView />

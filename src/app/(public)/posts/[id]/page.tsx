@@ -1,11 +1,10 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { postQueries, postService } from '@/entities/post'
+import { PostDetailView } from '@/features/feed'
 import { dynamicAlternates, dynamicTwitter } from '@/lib/seo'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { postQueries } from '@/queries/post/post.queries'
-import { postService } from '@/services/post/post.service'
-import PostDetailView from '@/views/feed/PostDetailView'
 
 export async function generateMetadata({
 	params,

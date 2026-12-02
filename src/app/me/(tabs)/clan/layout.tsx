@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { Skeleton } from '@/components/ui/Skeleton'
-import ClanLayout from '@/views/clan/ClanLayout'
+import { ClanLayout } from '@/features/clan'
 
 export default function ClanRootLayout({
 	children,

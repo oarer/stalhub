@@ -1,4 +1,4 @@
-import BuyView from '@/views/calcs/buy/BuyView'
+import { BuyView } from '@/features/calcs'
 
 export default function Page() {
 	return <BuyView />

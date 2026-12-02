@@ -1,4 +1,4 @@
-import AwardsCeremonyAdminView from '@/views/admin/awards/AwardsCeremonyAdminView'
+import { AwardsCeremonyAdminView } from '@/features/admin'
 
 export default async function Page({
 	params,

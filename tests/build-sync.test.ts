@@ -11,8 +11,8 @@ import {
 	type SyncPort,
 	type SyncState,
 	unsyncBuild,
-} from '@/lib/buildSync'
-import type { SavedBuild } from '@/stores/useBuild.store'
+} from '@/entities/build'
+import type { SavedBuild } from '@/entities/build'
 
 const baseBuild = (id: string, name = `Build ${id}`): SavedBuild => ({
 	id,

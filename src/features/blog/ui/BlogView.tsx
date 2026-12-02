@@ -1,0 +1,139 @@
+'use client'
+
+import { Icon } from '@iconify/react'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import Image from 'next/image'
+import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import { useState } from 'react'
+import { mtsExtended } from '@/app/fonts'
+import BlogCover from '@/components/blog/BlogCover'
+import { Pagination } from '@/components/ui/Pagination'
+import { articleQueries } from '@/entities/article'
+import { formatDate } from '@/lib/date'
+
+export default function BlogView() {
+	const t = useTranslations()
+	const [page, setPage] = useState(1)
+	const take = 20
+
+	const { data } = useSuspenseQuery(articleQueries.blogPosts({ take, page }))
+
+	const articles = data?.data ?? []
+	const totalPages = data ? Math.ceil(data.total_count / take) : 1
+
+	return (
+		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+			<div className="flex flex-col gap-2">
+				<h1
+					className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+				>
+					{t('blog.title')}
+				</h1>
+				<p className="text-muted-foreground text-sm font-medium">
+					{t('blog.subtitle', { count: data?.total_count ?? 0 })}
+				</p>
+			</div>
+
+			{articles.length === 0 ? (
+				<div className="flex flex-col items-center gap-3 py-16">
+					<Icon
+						className="text-foreground size-10"
+						icon="lucide:scroll-text"
+					/>
+					<p className="text-foreground text-sm font-medium">
+						{t('blog.empty')}
+					</p>
+				</div>
+			) : (
+				<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+					{articles.map((article) => (
+						<Link
+							className="group flex flex-col gap-3"
+							href={`/blog/${article.id}`}
+							key={article.id}
+						>
+							<div className="border-primary/50 group-hover:border-primary overflow-hidden rounded-lg border-2 transition-colors">
+								{article.image_url ? (
+									<div className="relative aspect-1200/630 w-full">
+										<Image
+											alt={article.title}
+											className="object-cover"
+											fill
+											sizes="(max-width: 768px) 100vw, 600px"
+											src={article.image_url}
+										/>
+									</div>
+								) : (
+									<BlogCover
+										content={article.content}
+										icon={
+											article.cover_config?.icon ?? null
+										}
+										mode={
+											article.cover_config?.mode ?? null
+										}
+										panel={
+											article.cover_config?.panel ?? null
+										}
+										seed={article.id}
+										tags={article.tags}
+										title={article.title}
+									/>
+								)}
+							</div>
+
+							<div className="flex flex-col gap-2 px-1">
+								<div className="flex items-center gap-2">
+									<span className="bg-primary/15 text-primary rounded-md px-1.5 py-0.5 font-mono text-[11px] font-semibold uppercase">
+										stalhub
+									</span>
+									<h2 className="group-hover:text-primary text-lg font-medium transition-colors">
+										{article.title}
+									</h2>
+								</div>
+
+								<div className="text-foreground flex items-center gap-3 text-xs font-medium">
+									<div className="flex items-center gap-1">
+										<Icon icon="lucide:calendar" />
+										{formatDate(article.created_at, 'date')}
+									</div>
+									<div className="flex items-center gap-1">
+										<Icon icon="lucide:eye" />
+										{article.views}
+									</div>
+									{article.stars_count > 0 && (
+										<div className="flex items-center gap-1">
+											<Icon icon="lucide:star" />
+											{article.stars_count}
+										</div>
+									)}
+								</div>
+
+								{article.tags.length > 0 && (
+									<div className="flex flex-wrap gap-1">
+										{article.tags.slice(0, 5).map((tag) => (
+											<span
+												className="bg-border-secondary text-foreground rounded-md px-1.5 py-0.5 text-xs font-medium"
+												key={tag}
+											>
+												{tag}
+											</span>
+										))}
+									</div>
+								)}
+							</div>
+						</Link>
+					))}
+				</div>
+			)}
+
+			<Pagination
+				labelClassName="font-mono text-foreground text-sm"
+				onPageChange={setPage}
+				page={page}
+				totalPages={totalPages}
+			/>
+		</section>
+	)
+}

@@ -1,8 +1,8 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { unoQueries } from '@/entities/uno'
+import { UnoCalendarView } from '@/features/uno'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { unoQueries } from '@/queries/uno/uno.queries'
 import type { UnoDateRangeParams } from '@/types/uno/uno.type'
-import UnoCalendarView from '@/views/uno/UnoCalendarView'
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
 

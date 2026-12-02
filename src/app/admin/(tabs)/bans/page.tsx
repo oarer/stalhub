@@ -1,4 +1,4 @@
-import BansAdminView from '@/views/admin/bans/BansAdminView'
+import { BansAdminView } from '@/features/admin'
 
 export default function AdminBansPage() {
 	return <BansAdminView />

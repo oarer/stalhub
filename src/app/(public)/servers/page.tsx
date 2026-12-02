@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { serverOnlineQueries } from '@/entities/server-online'
+import { ServerStatusView } from '@/features/server-online'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { serverOnlineQueries } from '@/queries/server-online/server-online.queries'
-import ServerStatusView from '@/views/server-status/ServerStatusView'
 
 export default async function ServerStatusPage() {
 	const queryClient = getQueryClient()

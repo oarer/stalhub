@@ -1,4 +1,4 @@
-import ClanInvitesView from '@/views/clan/ClanInvitesView'
+import { ClanInvitesView } from '@/features/clan'
 
 export default function ClanInvitesPage() {
 	return <ClanInvitesView />

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
-import MeLayout from '@/views/me/MeLayout'
+import { MeLayout } from '@/features/me'
 
 export const metadata: Metadata = {
 	robots: { index: false, follow: false },

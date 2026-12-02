@@ -1,8 +1,8 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { buildApiQueries } from '@/entities/build-api'
+import { itemsQueries } from '@/entities/items'
+import { BuildsPublicView } from '@/features/builds'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { buildApiQueries } from '@/queries/build-api/build-api.queries'
-import { itemsQueries } from '@/queries/calcs/items.queries'
-import BuildsPublicView from '@/views/builds/BuildsPublicView'
 
 export default async function BuildsPage() {
 	const queryClient = getQueryClient()

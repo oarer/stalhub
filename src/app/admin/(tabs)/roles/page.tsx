@@ -1,4 +1,4 @@
-import RolesAdminView from '@/views/admin/roles/RolesAdminView'
+import { RolesAdminView } from '@/features/admin'
 
 export default function AdminRolesPage() {
 	return <RolesAdminView />

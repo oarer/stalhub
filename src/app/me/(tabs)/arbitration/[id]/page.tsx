@@ -1,4 +1,4 @@
-import { ArbitrationCaseView } from '@/views/commissions/ArbitrationView'
+import { ArbitrationCaseView } from '@/features/commissions'
 export default async function Page({
 	params,
 }: {

@@ -1,4 +1,4 @@
-import ClanDashboardView from '@/views/clan/ClanDashboardView'
+import { ClanDashboardView } from '@/features/clan'
 
 export default function ClanDashboardPage() {
 	return <ClanDashboardView />

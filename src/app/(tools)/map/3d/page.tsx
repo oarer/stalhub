@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import Map3DView from '@/views/map3d/Map3DView'
+import { Map3DView } from '@/features/map3d'
 
 export default function Map3DPage() {
 	return (

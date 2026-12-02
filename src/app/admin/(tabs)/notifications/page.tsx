@@ -1,4 +1,4 @@
-import NotificationsAdminView from '@/views/admin/notifications/NotificationsAdminView'
+import { NotificationsAdminView } from '@/features/admin'
 
 export default function Page() {
 	return <NotificationsAdminView />

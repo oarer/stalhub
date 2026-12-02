@@ -1,4 +1,4 @@
-import ClanMembersView from '@/views/clan/ClanMembersView'
+import { ClanMembersView } from '@/features/clan'
 
 export default function ClanMembersPage() {
 	return <ClanMembersView />

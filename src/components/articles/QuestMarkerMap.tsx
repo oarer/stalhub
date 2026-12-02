@@ -3,9 +3,8 @@
 import L from 'leaflet'
 import { useEffect } from 'react'
 import { CircleMarker, Popup, useMap } from 'react-leaflet'
+import { BaseMapContainer, SetImageBounds } from '@/features/maps'
 import type { MapConfig } from '@/types/map.type'
-import BaseMapContainer from '@/views/maps/map/components/BaseMapContainer'
-import SetImageBounds from '@/views/maps/map/components/SetImageBounds'
 import '@/shared/styles/map.css'
 
 function Fit({ markers }: { markers: Array<{ x: number; y: number }> }) {

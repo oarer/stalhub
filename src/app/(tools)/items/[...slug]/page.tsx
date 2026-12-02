@@ -3,13 +3,13 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { breadcrumbJsonLd, JsonLd } from '@/components/seo/JsonLd'
 import { SITE_META } from '@/constants/meta'
+import type { Item } from '@/entities/items'
+import { itemQueries } from '@/entities/items'
+import { ItemsView } from '@/features/items'
 import { generateItemMetadata } from '@/lib/generateItemMetadata'
 import { getLocaleServer } from '@/lib/getLocaleServer'
 import { dynamicAlternates, dynamicTwitter } from '@/lib/seo'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { itemQueries } from '@/queries/item/item.queries'
-import type { Item } from '@/types/item.type'
-import ItemsView from '@/views/items'
 
 type PageProps = {
 	params: Promise<{ slug: string[] }>

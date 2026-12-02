@@ -1,4 +1,4 @@
-import type { Message } from '@/types/item.type'
+import type { Message } from '@/entities/items'
 import type { DBStats, Stat, StatCategory, StatType } from '@/types/player.type'
 import dbStatsJson from './stats.json'
 

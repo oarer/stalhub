@@ -1,4 +1,4 @@
-import MeHomeView from '@/views/me/MeHomeView'
+import { MeHomeView } from '@/features/me'
 
 export default function Page() {
 	return <MeHomeView />

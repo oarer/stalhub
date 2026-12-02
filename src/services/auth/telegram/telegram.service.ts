@@ -1,4 +1,4 @@
-import { apiClient } from '@/app/api/interceptors/root.interceptor'
+import { apiClient } from '@/shared/api/client'
 
 class TelegramAuthService {
 	async getLoginUrl(): Promise<string> {

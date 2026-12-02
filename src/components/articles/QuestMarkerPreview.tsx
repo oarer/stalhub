@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { WORLD_MAP } from '@/constants/map.const'
-import type { QuestMapData } from '@/types/article.type'
+import type { QuestMapData } from '@/entities/article'
 
 const PreviewMap = dynamic(() => import('./QuestMarkerMap'), { ssr: false })
 

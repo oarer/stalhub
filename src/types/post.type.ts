@@ -1,4 +1,4 @@
-import type { BuildApi } from './build-api.type'
+import type { BuildApi } from '@/entities/build-api'
 import type { Author } from './common.type'
 import type { TierList } from './tier-list.type'
 

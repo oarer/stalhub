@@ -4,7 +4,7 @@ import {
 	effectiveAmount,
 	evaluateOffer,
 	evaluateStock,
-} from '@/views/calcs/barter/components/calcUtils'
+} from '@/features/calcs/ui/barter/components/calcUtils'
 
 function offer(amount: number, money = 100): BarterRecipeResult {
 	return {

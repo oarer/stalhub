@@ -1,4 +1,4 @@
-import OperationsView from '@/views/operations/OperationsView'
+import { OperationsView } from '@/features/operations'
 
 export default function OperationsPage() {
 	return <OperationsView />

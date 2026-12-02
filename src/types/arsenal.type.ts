@@ -1,4 +1,4 @@
-import type { Message } from './item.type'
+import type { Message } from '@/entities/items'
 
 export interface ArsenalResponse {
 	updatedAt: string

@@ -6,7 +6,7 @@ import {
 	optimalProfile,
 	repNeededForInput,
 	type SessionInput,
-} from '@/views/calcs/sessions/utils/sessions'
+} from '@/features/calcs/ui/sessions/utils/sessions'
 
 const map = {
 	...arcadeMaps[0],

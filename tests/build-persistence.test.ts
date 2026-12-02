@@ -22,7 +22,7 @@ Object.defineProperty(globalThis, 'localStorage', {
 	value: localStorageMock,
 })
 
-const { useBuildStore } = await import('@/stores/useBuild.store')
+const { useBuildStore } = await import('@/entities/build')
 
 Reflect.deleteProperty(globalThis, 'window')
 Reflect.deleteProperty(globalThis, 'localStorage')

@@ -1,4 +1,4 @@
-import { apiClient } from '@/app/api/interceptors/root.interceptor'
+import { apiClient } from '@/shared/api/client'
 
 const INTENT_KEY = 'stalhub.desktop.intent'
 export type DesktopIntent = { desktop_state: string; code_challenge: string }

@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
+import { unoQueries } from '@/entities/uno'
+import { UnoSeasonsView } from '@/features/uno'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { unoQueries } from '@/queries/uno/uno.queries'
-import UnoSeasonsView from '@/views/uno/UnoSeasonsView'
 
 export default async function UnoSeasonsPage() {
 	const queryClient = getQueryClient()

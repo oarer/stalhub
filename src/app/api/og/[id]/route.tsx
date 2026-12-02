@@ -1,6 +1,7 @@
 import { join } from 'node:path'
 import { Resvg } from '@resvg/resvg-js'
 import type { NextRequest } from 'next/server'
+import { articleService } from '@/entities/article'
 import {
 	buildBlogCoverSvg,
 	estimateReadingMinutes,
@@ -11,7 +12,6 @@ import {
 	isBundledCoverIcon,
 	parseIconifyName,
 } from '@/lib/iconify'
-import { articleService } from '@/services/article/article.service'
 
 export const runtime = 'nodejs'
 

@@ -1,4 +1,4 @@
-import MetricsAdminView from '@/views/admin/metrics/MetricsAdminView'
+import { MetricsAdminView } from '@/features/admin'
 
 export default function AdminMetricsPage() {
 	return <MetricsAdminView />

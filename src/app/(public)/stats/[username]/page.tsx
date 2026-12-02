@@ -1,8 +1,8 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 import { notFound } from 'next/navigation'
+import { personalQueries } from '@/entities/personal'
+import { PublicPersonalView } from '@/features/personal'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { personalQueries } from '@/queries/personal/personal.queries'
-import { PublicPersonalView } from '@/views/personal/PublicPersonalView'
 
 type PageProps = {
 	params: Promise<{ username: string }>

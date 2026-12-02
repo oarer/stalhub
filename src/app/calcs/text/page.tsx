@@ -1,4 +1,4 @@
-import TextFormatterView from '@/views/calcs/text/TextFormatterView'
+import { TextFormatterView } from '@/features/calcs'
 
 export default function Page() {
 	return <TextFormatterView />

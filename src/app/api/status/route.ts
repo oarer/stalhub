@@ -1,11 +1,11 @@
 import type { AxiosError } from 'axios'
-import axios from 'axios'
 import { NextResponse } from 'next/server'
-import type { StatusResponse } from '@/types/status.type'
+import type { StatusResponse } from '@/features/service-status'
+import { httpClient } from '@/shared/api/http'
 
 export async function GET(_request: Request) {
 	try {
-		const { data } = await axios.get<StatusResponse>(
+		const { data } = await httpClient.get<StatusResponse>(
 			`https://status.stalhub.dev/dashboard-apis/monitor-bars?tags=stalhub,stalhub_cdn&days=1`,
 			{
 				headers: {

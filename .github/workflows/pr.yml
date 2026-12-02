@@ -58,3 +58,39 @@ jobs:
 
       - name: Biome check
         run: bun run lint
+
+  typecheck-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+
+      - name: Cache Bun dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Architecture check
+        run: bun run arch:check
+
+      - name: Typecheck source
+        run: bun run typecheck
+
+      - name: Typecheck tests
+        run: bun run test:typecheck
+
+      - name: Unit tests
+        run: bun run test

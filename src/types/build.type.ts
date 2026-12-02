@@ -1,4 +1,4 @@
-import type { ArtQuality, Item } from './item.type'
+import type { ArtQuality, Item } from '@/entities/items'
 import type { SicknessKey } from './sickness.type'
 
 export type ItemsParams = {

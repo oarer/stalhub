@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { createDebouncedJSONStorage } from '@/shared/lib/persist-storage'
 
 type Consent = 'accepted' | 'declined' | null
 
@@ -26,6 +27,7 @@ export const useConsentStore = create<ConsentState>()(
 		}),
 		{
 			name: 'cookie-consent',
+			storage: createDebouncedJSONStorage(() => localStorage),
 			partialize: (state) => ({ consent: state.consent }),
 		}
 	)

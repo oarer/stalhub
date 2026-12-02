@@ -1,5 +1,5 @@
 import { headers } from 'next/headers'
-import { type Locale, VALID_LOCALES } from '@/types/item.type'
+import { type Locale, VALID_LOCALES } from '@/entities/items'
 
 export const getLocaleServer = async (): Promise<Locale> => {
 	const headerList = await headers()

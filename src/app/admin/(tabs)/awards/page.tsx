@@ -1,4 +1,4 @@
-import AwardsAdminView from '@/views/admin/awards/AwardsAdminView'
+import { AwardsAdminView } from '@/features/admin'
 
 export default function Page() {
 	return <AwardsAdminView />

@@ -1,5 +1,5 @@
-import type { ArtQuality } from '@/types/item.type'
-import { InfoColor, infoColorMap } from '@/types/item.type'
+import type { ArtQuality } from '@/entities/items'
+import { InfoColor, infoColorMap } from '@/entities/items'
 import type { ModuleAttribute } from '@/types/module.type'
 
 export type ArtifactAdditional = {

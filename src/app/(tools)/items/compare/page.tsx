@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { breadcrumbJsonLd, JsonLd } from '@/components/seo/JsonLd'
 import { SITE_META } from '@/constants/meta'
-import ItemComparisonView from '@/views/items/ItemComparisonView'
+import { ItemComparisonView } from '@/features/items'
 import ComparisonLoading from './loading'
 
 export default function Page() {

@@ -1,4 +1,4 @@
-import FeedCategoriesAdminView from '@/views/admin/feed-categories/FeedCategoriesAdminView'
+import { FeedCategoriesAdminView } from '@/features/admin'
 
 export default function AdminFeedCategoriesPage() {
 	return <FeedCategoriesAdminView />

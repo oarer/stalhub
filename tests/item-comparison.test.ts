@@ -1,13 +1,11 @@
 import { describe, expect, test } from 'bun:test'
-import type { ItemListing } from '@/types/api.type'
-import type { InfoElement, Item, Message } from '@/types/item.type'
-import { InfoColor } from '@/types/item.type'
-import { messageToString } from '@/utils/itemUtils'
-import { getComparisonDirection } from '@/views/items/components/comparison/comparisonDirection'
+import type { InfoElement, Item, Message } from '@/entities/items'
+import { InfoColor } from '@/entities/items'
+import { getComparisonDirection } from '@/features/items/ui/components/comparison/comparisonDirection'
 import {
 	buildComparisonSections,
 	countDifferences,
-} from '@/views/items/components/comparison/comparisonStats'
+} from '@/features/items/ui/components/comparison/comparisonStats'
 import {
 	getCatalogStatus,
 	getComparisonCandidates,
@@ -19,7 +17,9 @@ import {
 	parseListingPath,
 	serializeComparisonState,
 	toComparisonParam,
-} from '@/views/items/components/itemComparisonUtils'
+} from '@/features/items/ui/components/itemComparisonUtils'
+import type { ItemListing } from '@/types/api.type'
+import { messageToString } from '@/utils/itemUtils'
 
 const listing = (data: string, color = InfoColor.DEFAULT): ItemListing => ({
 	data,

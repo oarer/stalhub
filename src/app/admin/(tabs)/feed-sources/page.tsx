@@ -1,4 +1,4 @@
-import FeedSourcesAdminView from '@/views/admin/feed-sources/FeedSourcesAdminView'
+import { FeedSourcesAdminView } from '@/features/admin'
 
 export default function AdminFeedSourcesPage() {
 	return <FeedSourcesAdminView />

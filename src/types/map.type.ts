@@ -1,4 +1,4 @@
-import type { Locale } from './item.type'
+import type { Locale } from '@/entities/items'
 
 export type LatLng = { lat: number; lng: number }
 

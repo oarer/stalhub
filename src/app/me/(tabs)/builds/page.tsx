@@ -1,4 +1,4 @@
-import MeBuildsView from '@/views/me/MeBuildsView'
+import { MeBuildsView } from '@/features/me'
 
 export default function Page() {
 	return <MeBuildsView />

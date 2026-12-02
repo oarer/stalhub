@@ -4,7 +4,7 @@ import axios from 'axios'
 import { usePathname } from 'next/navigation'
 import { NextIntlClientProvider } from 'next-intl'
 import { useEffect, useState } from 'react'
-import GlobalErrorView from '@/views/errors/globalError/GlobalErrorView'
+import { GlobalErrorView } from '@/features/errors'
 
 type GlobalErrorProps = {
 	error: Error & { digest?: string }
