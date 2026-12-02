@@ -26,6 +26,16 @@ export const contacts: AboutMember[] = [
 			},
 		],
 	},
+	{
+		name: 'uwushenka',
+		description: 'about.speaker_role',
+		links: [
+			{
+				href: 'https://t.me/MinusOneHundred',
+				icon: 'basil:telegram-outline',
+			},
+		],
+	},
 ]
 
 export const supportLinks: LinkItem[] = [
