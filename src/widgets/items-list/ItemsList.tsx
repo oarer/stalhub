@@ -41,6 +41,8 @@ type RowProps = {
 	isDark: boolean
 }
 
+const ITEM_HEIGHT = 56
+
 const Row = ({
 	item,
 	locale,
@@ -159,16 +161,24 @@ export function ItemsList({
 		return filteredEntries
 	}, [query, items, filteredEntries, locale, minLength])
 
-	// biome-ignore lint: useExhaustiveDependencies
+	const favoriteIdSet = useMemo(() => {
+		if (!showFavorites || !favoriteType) return null
+		return new Set(
+			favorites
+				.filter((f) => f.type === favoriteType)
+				.map((f) => f.itemId)
+		)
+	}, [favorites, showFavorites, favoriteType])
+
 	const sortedItems = useMemo(() => {
 		if (preserveOrder) {
 			const matches = new Set(searchedItems.map((item) => item.id))
 			return items.filter((item) => matches.has(item.id))
 		}
 		return [...searchedItems].sort((a, b) => {
-			if (showFavorites && favoriteType) {
-				const aFav = isFavorite(favoriteType, a.id)
-				const bFav = isFavorite(favoriteType, b.id)
+			if (favoriteIdSet) {
+				const aFav = favoriteIdSet.has(a.id)
+				const bFav = favoriteIdSet.has(b.id)
 				if (aFav && !bFav) return -1
 				if (!aFav && bFav) return 1
 			}
@@ -179,10 +189,7 @@ export function ItemsList({
 		})
 	}, [
 		searchedItems,
-		showFavorites,
-		favoriteType,
-		isFavorite,
-		favorites,
+		favoriteIdSet,
 		preserveOrder,
 		items,
 	])
@@ -190,7 +197,8 @@ export function ItemsList({
 	const virtualizer = useVirtualizer({
 		count: sortedItems.length,
 		getScrollElement: () => parentRef.current,
-		estimateSize: () => 56,
+		estimateSize: () => ITEM_HEIGHT,
+		getItemKey: (index) => sortedItems[index]?.id ?? index,
 		overscan: 6,
 	})
 
@@ -222,7 +230,6 @@ export function ItemsList({
 								<div
 									data-index={virtualRow.index}
 									key={item.id}
-									ref={virtualizer.measureElement}
 									style={{
 										position: 'absolute',
 										top: 0,

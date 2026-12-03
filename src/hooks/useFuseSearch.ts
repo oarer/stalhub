@@ -102,7 +102,10 @@ export function useFuseSearch<T>(
 		getKeyRef.current = getKey
 	}, [getKey])
 
+	const queryReady = query.trim().length >= minLength
+
 	const preparedEntries = useMemo<PreparedEntry<T>[]>(() => {
+		if (!queryReady) return []
 		if (!entries || entries.length === 0) return []
 
 		return entries.map((entry, index) => {
@@ -121,7 +124,7 @@ export function useFuseSearch<T>(
 				key: getKeyRef.current?.(entry) ?? `${norm}-${index}`,
 			}
 		})
-	}, [entries, useTranslit])
+	}, [entries, useTranslit, queryReady])
 
 	const fuse = useMemo(() => {
 		if (!preparedEntries || preparedEntries.length === 0) return null

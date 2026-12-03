@@ -10,21 +10,21 @@ import { Combobox } from '@/components/ui/Combobox'
 import Input from '@/components/ui/Input'
 import { Modal } from '@/components/ui/Modal'
 import { toast } from '@/components/ui/Toast'
+import { useBuildStore } from '@/entities/build'
 import { InfoColor, infoColorMap, itemsQueries } from '@/entities/items'
+import {
+	buildEffectFilterMap,
+	buildEffectOptions,
+	filterItemsByEffects,
+} from '@/features/calcs'
 import { getLocale } from '@/lib/getLocale'
 import { useVisibleItems } from '@/lib/unoItems'
-import { useBuildStore } from '@/entities/build'
 import type { ModalProps } from '@/types/build.type'
 import {
 	collectListBlocks,
 	findContSizeInBlocks,
 	messageToString,
 } from '@/utils/itemUtils'
-import {
-	buildEffectFilterMap,
-	buildEffectOptions,
-	filterItemsByEffects,
-} from '@/features/calcs'
 import { ListBlock } from '@/widgets/item-blocks'
 import { ItemsList } from '@/widgets/items-list'
 
