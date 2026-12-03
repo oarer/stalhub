@@ -23,6 +23,24 @@ const isAuthRoute = () =>
 	typeof window !== 'undefined' &&
 	window.location.pathname.startsWith('/auth')
 
+const isProtectedRoute = () => {
+	if (typeof window === 'undefined') return false
+	const { pathname } = window.location
+	return (
+		pathname === '/me' ||
+		pathname.startsWith('/me/') ||
+		pathname === '/admin' ||
+		pathname.startsWith('/admin/')
+	)
+}
+
+const redirectToAuth = () => {
+	if (!isProtectedRoute()) return
+	const { pathname, search } = window.location
+	const ref = encodeURIComponent(`${pathname}${search}`)
+	window.location.assign(`/auth?ref=${ref}`)
+}
+
 export const apiClient = axios.create({
 	baseURL: process.env.NEXT_PUBLIC_API,
 	timeout: 10_000,
@@ -60,6 +78,23 @@ export const serverFetchAdapter: AxiosAdapter = async (config) => {
 			if (typeof value === 'string') headers[key] = value
 		}
 
+		// Forward the incoming request cookies so authenticated SSR requests
+		// reach the API as the current user. Responses that depend on cookies
+		// must not be cached, otherwise one user's data could be served to another.
+		let hasForwardedCookies = false
+		if (typeof window === 'undefined') {
+			try {
+				const { cookies } = await import('next/headers')
+				const cookieHeader = (await cookies()).toString()
+				if (cookieHeader) {
+					headers.cookie = cookieHeader
+					hasForwardedCookies = true
+				}
+			} catch {
+				// Outside a request scope (tests, scripts) there are no cookies.
+			}
+		}
+
 		const init: RequestInit & { next?: { revalidate: number } } = {
 			method,
 			headers,
@@ -71,7 +106,7 @@ export const serverFetchAdapter: AxiosAdapter = async (config) => {
 			config.responseType !== 'arraybuffer' &&
 			config.responseType !== 'blob'
 		) {
-			if (config.noServerCache) {
+			if (config.noServerCache || hasForwardedCookies) {
 				init.cache = 'no-store'
 			} else {
 				init.next = { revalidate: SSR_REVALIDATE_SECS }
@@ -188,10 +223,12 @@ apiClient.interceptors.response.use(
 		}
 
 		if (originalRequest.url?.includes('/api/v1/auth/refresh')) {
+			redirectToAuth()
 			return Promise.reject(error)
 		}
 
 		if (originalRequest._retry) {
+			redirectToAuth()
 			return Promise.reject(error)
 		}
 
@@ -207,6 +244,7 @@ apiClient.interceptors.response.use(
 			originalRequest.skipAuthRefresh ||
 			(isAuthRoute() && !originalRequest.allowAuthRefresh)
 		) {
+			redirectToAuth()
 			return Promise.reject(error)
 		}
 
@@ -235,6 +273,7 @@ apiClient.interceptors.response.use(
 			processQueue(refreshError)
 
 			hooks.onUnauthorized?.()
+			redirectToAuth()
 
 			return Promise.reject(refreshError)
 		} finally {

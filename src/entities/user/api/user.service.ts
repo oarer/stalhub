@@ -14,10 +14,12 @@ import type {
 class UserService {
 	async getMe(options?: {
 		skipAuthRefresh?: boolean
+		noServerCache?: boolean
 		signal?: AbortSignal
 	}): Promise<User> {
 		const { data } = await apiClient.get<User>('/api/v1/users/@me', {
 			skipAuthRefresh: options?.skipAuthRefresh,
+			noServerCache: options?.noServerCache,
 			signal: options?.signal,
 		})
 		return data

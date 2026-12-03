@@ -43,7 +43,9 @@ export default function MeError({
 
 	useEffect(() => {
 		if (unauthorized) {
-			router.replace('/auth')
+			const { pathname, search } = window.location
+			const ref = encodeURIComponent(`${pathname}${search}`)
+			router.replace(`/auth?ref=${ref}`)
 		}
 	}, [unauthorized, router])
 
