@@ -15,26 +15,13 @@ export const contacts: AboutMember[] = [
 			},
 		],
 	},
-	// uno made by teamdima
 	{
 		name: 'shnyuvsik',
 		description: 'about.ad_role',
-		links: [
-			{
-				href: 'https://t.me/Shnyuvsik',
-				icon: 'basil:telegram-outline',
-			},
-		],
 	},
 	{
 		name: 'uwushenka',
 		description: 'about.speaker_role',
-		links: [
-			{
-				href: 'https://t.me/MinusOneHundred',
-				icon: 'basil:telegram-outline',
-			},
-		],
 	},
 ]
 
@@ -63,36 +50,14 @@ export const thanks: AboutMember[] = [
 	{
 		name: 'andcoolsystems',
 		description: 'about.andcool_description',
-		links: [
-			{
-				href: 'https://t.me/andcool_channel',
-				icon: 'basil:telegram-outline',
-			},
-			{
-				href: 'https://github.com/Andcool-Systems',
-				icon: 'mdi:github',
-			},
-		],
 	},
 	{
 		name: 'rashingpro',
 		description: 'about.rashing_description',
-		links: [
-			{
-				href: 'https://github.com/RashingPro',
-				icon: 'mdi:github',
-			},
-		],
 	},
 	{
 		name: 'flacee',
 		description: 'about.flacee_description',
-		links: [
-			{
-				href: 'https://t.me/flacee',
-				icon: 'basil:telegram-outline',
-			},
-		],
 	},
 	{
 		name: 'fog',
@@ -101,12 +66,6 @@ export const thanks: AboutMember[] = [
 	{
 		name: 'vrand',
 		description: 'about.support_role',
-		links: [
-			{
-				href: 'https://github.com/vrand1',
-				icon: 'mdi:github',
-			},
-		],
 	},
 ]
 
