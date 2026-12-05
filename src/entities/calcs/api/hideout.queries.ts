@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
-import { hideoutService } from './hideout.service'
 import type { Hideout } from '@/types/hideout.type'
+import { hideoutService } from './hideout.service'
 
 class HideoutQueries {
 	get() {

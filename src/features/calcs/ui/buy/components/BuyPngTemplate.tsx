@@ -4,9 +4,9 @@ import type { useTranslations } from 'next-intl'
 import { forwardRef } from 'react'
 import { mtsExtended } from '@/app/fonts'
 import { GITHUB_RAW_BASE } from '@/constants/github.const'
+import type { BuyListItem } from '@/entities/buy'
 import { infoColorMap, type Locale } from '@/entities/items'
 import { getItemIcon } from '@/lib/itemIcon'
-import type { BuyListItem } from '@/entities/buy'
 import type { ItemListing } from '@/types/api.type'
 
 type BuyPngTemplateProps = {

@@ -4,10 +4,10 @@
 
 We welcome contributions of all kinds, including:
 
-- Bug fixes  
-- Typo corrections  
-- Code formatting improvements  
-- Refactoring that improves code structure without changing functionality  
+- Bug fixes
+- Typo corrections
+- Code formatting improvements
+- Refactoring that improves code structure without changing functionality
 - New features (see below)
 
 ---
@@ -50,13 +50,13 @@ Use the provided `.prettier` or `biome.json` configuration files to format your 
 
 ## 🚫 What Is Not Welcome
 
-- Removing existing features without a clear reason  
-- Adding features or content that violate the rules of platforms relevant to the project (e.g., Twitch, Discord)  
-- Irrelevant content unrelated to the theme of the project  
-- Phishing links, ads, IP loggers, backdoors, or any harmful code  
-- Functionality that bypasses restrictions or accesses private user data  
-- Meaningless commits (e.g. random copy-paste or spam)  
-- Editing global configuration, service, or deployment workflow files without prior discussion  
+- Removing existing features without a clear reason
+- Adding features or content that violate the rules of platforms relevant to the project (e.g., Twitch, Discord)
+- Irrelevant content unrelated to the theme of the project
+- Phishing links, ads, IP loggers, backdoors, or any harmful code
+- Functionality that bypasses restrictions or accesses private user data
+- Meaningless commits (e.g. random copy-paste or spam)
+- Editing global configuration, service, or deployment workflow files without prior discussion
 
 ---
 

@@ -1,10 +1,10 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 import {
 	CARRY,
-	consumableNames as names,
 	type ExternalCapture,
 	installBuildFixtures,
 	LONG_BOOST,
+	consumableNames as names,
 	RADIATION,
 	STAMINA,
 } from './build-effects.fixtures'
@@ -33,7 +33,9 @@ test.beforeEach(async ({ context, page }) => {
 })
 
 test.afterEach(() => {
-	expect([...new Set(capture.unknown)], 'blocked external requests').toEqual([])
+	expect([...new Set(capture.unknown)], 'blocked external requests').toEqual(
+		[]
+	)
 	expect(pageErrors, 'uncaught browser errors').toEqual([])
 })
 
@@ -68,20 +70,18 @@ const star = (page: Page, option: string) =>
 	page.locator(`[aria-label="Favorites: ${option}"]`)
 
 async function dropdownOptions(page: Page): Promise<string[]> {
-	return page
-		.locator('[aria-label^="Favorites: "]')
-		.evaluateAll((buttons) =>
-			buttons
-				.map((button) => ({
-					top: button.parentElement?.getBoundingClientRect().top ?? 0,
-					label: (button.getAttribute('aria-label') ?? '').replace(
-						'Favorites: ',
-						''
-					),
-				}))
-				.sort((a, b) => a.top - b.top)
-				.map((o) => o.label)
-		)
+	return page.locator('[aria-label^="Favorites: "]').evaluateAll((buttons) =>
+		buttons
+			.map((button) => ({
+				top: button.parentElement?.getBoundingClientRect().top ?? 0,
+				label: (button.getAttribute('aria-label') ?? '').replace(
+					'Favorites: ',
+					''
+				),
+			}))
+			.sort((a, b) => a.top - b.top)
+			.map((o) => o.label)
+	)
 }
 
 async function openLiteBoostDialog(page: Page) {
@@ -234,7 +234,9 @@ test('lite effect favorites: keyboard Enter and Space on the star toggle it with
 
 	await page.keyboard.press('Enter')
 	await expect(star(page, 'Stamina')).toHaveAttribute('aria-pressed', 'true')
-	expect(await storedFavoriteKeys(page)).toEqual([`positive-effect:${STAMINA}`])
+	expect(await storedFavoriteKeys(page)).toEqual([
+		`positive-effect:${STAMINA}`,
+	])
 
 	await expect(star(page, 'Stamina')).toBeFocused()
 	await page.keyboard.press('Space')
@@ -268,7 +270,8 @@ test('lite effect favorites and picked boost survive a reload', async ({
 	const trash = page.getByRole('button', { name: 'Delete', exact: true })
 	await expect(trash).toBeVisible()
 	const boost = await page.evaluate(
-		(key) => JSON.parse(localStorage.getItem(key) ?? '{}').state.build.boost,
+		(key) =>
+			JSON.parse(localStorage.getItem(key) ?? '{}').state.build.boost,
 		BUILD_KEY
 	)
 	expect(boost[LONG_BOOST]).toBe('e2e-charlie')
@@ -317,7 +320,10 @@ async function openFullBoostDialog(page: Page) {
 	await expect(async () => {
 		const box = await canvas.boundingBox()
 		if (!box) throw new Error('canvas has no box')
-		await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.4)
+		await page.mouse.click(
+			box.x + box.width * 0.5,
+			box.y + box.height * 0.4
+		)
 		await expect(slots.first()).toBeVisible({ timeout: 2000 })
 	}).toPass({ timeout: 60_000 })
 	await slots.first().click()

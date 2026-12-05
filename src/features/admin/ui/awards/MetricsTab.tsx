@@ -18,10 +18,7 @@ import { Card } from '@/components/ui/Card'
 import { adminAwardsQueries } from '@/entities/admin'
 import { getChartColors } from '@/lib/chart-theme'
 import type { AdminAwardCampaign, AdminAwardMetrics } from '@/types/admin.type'
-import {
-	ChartShell,
-	MetricCard,
-} from '../dashboard/components/Shared'
+import { ChartShell, MetricCard } from '../dashboard/components/Shared'
 
 const numberFmt = new Intl.NumberFormat()
 

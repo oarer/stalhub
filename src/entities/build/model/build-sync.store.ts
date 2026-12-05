@@ -1,11 +1,12 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { SyncConflict, SyncPresence } from '../model/build-sync'
 import { createDebouncedJSONStorage } from '@/shared/lib/persist-storage'
+import type { SyncConflict, SyncPresence } from '../model/build-sync'
 
 export type SyncAccount = {
 	links: Record<string, SyncPresence>
 	conflicts: Record<string, SyncConflict>
+	unlinked: Record<string, true>
 }
 
 type BuildSyncStoreState = {
@@ -25,7 +26,8 @@ export const useBuildSyncStore = create<BuildSyncStoreState>()(
 					if (
 						current &&
 						current.links === account.links &&
-						current.conflicts === account.conflicts
+						current.conflicts === account.conflicts &&
+						current.unlinked === account.unlinked
 					) {
 						return state
 					}

@@ -9,8 +9,6 @@ import { Combobox } from '@/components/ui/Combobox'
 import { Divider } from '@/components/ui/Divider'
 import Input from '@/components/ui/Input'
 import Slider from '@/components/ui/Slider'
-import { cn } from '@/lib/cn'
-import type { ModuleGroupKey, ModuleSlotConfig } from '@/types/module.type'
 import {
 	getGroupModules,
 	getModuleByKey,
@@ -21,6 +19,8 @@ import {
 	QUALITY_MIN,
 	RARITY_COLORS,
 } from '@/features/modules'
+import { cn } from '@/lib/cn'
+import type { ModuleGroupKey, ModuleSlotConfig } from '@/types/module.type'
 
 function formatStat(value: number, _type: string): string {
 	const sign = value > 0 ? '+' : ''

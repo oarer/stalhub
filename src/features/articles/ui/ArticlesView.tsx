@@ -46,52 +46,57 @@ export default function ArticlesView() {
 				</div>
 			) : (
 				<div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-					{articles.map((article) => (
-						<Link
-							className="group border-primary/50 bg-card hover:bg-accent/70 flex flex-col gap-3 rounded-lg border-2 p-4 transition-colors"
-							href={`/articles/${article.id}`}
-							key={article.id}
-						>
-							<h2 className="group-hover:text-primary text-lg font-medium transition-colors">
-								{article.title}
-							</h2>
+					{articles.map((article) => {
+						const tags = Array.isArray(article.tags)
+							? article.tags
+							: []
+						return (
+							<Link
+								className="group border-primary/50 bg-card hover:bg-accent/70 flex flex-col gap-3 rounded-lg border-2 p-4 transition-colors"
+								href={`/articles/${article.id}`}
+								key={article.id}
+							>
+								<h2 className="group-hover:text-primary text-lg font-medium transition-colors">
+									{article.title}
+								</h2>
 
-							<div className="text-foreground flex items-center gap-3 text-xs font-medium">
-								<div className="flex items-center gap-1">
-									<Icon icon="lucide:user" />
-									<Username user={article.author} />
-								</div>
-								<div className="flex items-center gap-1">
-									<Icon icon="lucide:calendar" />
-									{formatDate(article.created_at, 'date')}
-								</div>
-								{article.stars_count > 0 && (
+								<div className="text-foreground flex items-center gap-3 text-xs font-medium">
 									<div className="flex items-center gap-1">
-										<Icon icon="lucide:star" />
-										{article.stars_count}
+										<Icon icon="lucide:user" />
+										<Username user={article.author} />
 									</div>
-								)}
-							</div>
-
-							{article.tags.length > 0 && (
-								<div className="flex flex-wrap gap-1">
-									{article.tags.slice(0, 5).map((tag) => (
-										<span
-											className="bg-border-secondary text-foreground rounded-md px-1.5 py-0.5 text-xs font-medium"
-											key={tag}
-										>
-											{tag}
-										</span>
-									))}
-									{article.tags.length > 5 && (
-										<span className="text-foreground text-xs">
-											+{article.tags.length - 5}
-										</span>
+									<div className="flex items-center gap-1">
+										<Icon icon="lucide:calendar" />
+										{formatDate(article.created_at, 'date')}
+									</div>
+									{article.stars_count > 0 && (
+										<div className="flex items-center gap-1">
+											<Icon icon="lucide:star" />
+											{article.stars_count}
+										</div>
 									)}
 								</div>
-							)}
-						</Link>
-					))}
+
+								{tags.length > 0 && (
+									<div className="flex flex-wrap gap-1">
+										{tags.slice(0, 5).map((tag) => (
+											<span
+												className="bg-border-secondary text-foreground rounded-md px-1.5 py-0.5 text-xs font-medium"
+												key={tag}
+											>
+												{tag}
+											</span>
+										))}
+										{tags.length > 5 && (
+											<span className="text-foreground text-xs">
+												+{tags.length - 5}
+											</span>
+										)}
+									</div>
+								)}
+							</Link>
+						)
+					})}
 				</div>
 			)}
 

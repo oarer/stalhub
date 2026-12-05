@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 import {
+	calcTTKAtDist,
 	getAmmoType,
 	getCompatibleAmmo,
+	getDamageVariant,
+	getDmgPerShot,
 	pickDefaultAmmo,
 } from '@/entities/ttk'
-import { getDmgPerShot } from '@/entities/ttk'
-import { getDamageVariant } from '@/entities/ttk'
 import { buildSeries } from '@/features/calcs/ui/ttk/utils/series'
-import { calcTTKAtDist } from '@/entities/ttk'
 import { ammo, item, plate, translation, weapon } from './fixtures'
 
 describe('ammo selection', () => {

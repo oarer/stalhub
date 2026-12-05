@@ -1,6 +1,5 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { buildSignature } from '../model/build-sync'
 import { createDebouncedJSONStorage } from '@/shared/lib/persist-storage'
 import type {
 	Art,
@@ -10,6 +9,7 @@ import type {
 } from '@/types/build.type'
 import type { SicknessKey } from '@/types/sickness.type'
 import { getQualityByPercent } from '@/utils/artUtils'
+import { buildSignature } from '../model/build-sync'
 
 export type SavedBuild = {
 	id: string

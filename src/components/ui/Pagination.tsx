@@ -14,24 +14,32 @@ export function Pagination({
 	onPageChange: (page: number) => void
 	labelClassName?: string
 }) {
-	if (totalPages <= 1) return null
+	const safeTotalPages =
+		Number.isFinite(totalPages) && totalPages > 0
+			? Math.floor(totalPages)
+			: 1
+	const currentPage = Number.isFinite(page)
+		? Math.min(Math.max(1, Math.floor(page)), safeTotalPages)
+		: 1
+
+	if (safeTotalPages <= 1) return null
 
 	return (
 		<div className="flex items-center justify-center gap-2">
 			<Button
-				disabled={page <= 1}
-				onClick={() => onPageChange(page - 1)}
+				disabled={currentPage <= 1}
+				onClick={() => onPageChange(currentPage - 1)}
 				size="sm"
 				variant="outline"
 			>
 				<Icon icon="lucide:chevron-left" />
 			</Button>
 			<span className={labelClassName}>
-				{page} / {totalPages}
+				{currentPage} / {safeTotalPages}
 			</span>
 			<Button
-				disabled={page >= totalPages}
-				onClick={() => onPageChange(page + 1)}
+				disabled={currentPage >= safeTotalPages}
+				onClick={() => onPageChange(currentPage + 1)}
 				size="sm"
 				variant="outline"
 			>

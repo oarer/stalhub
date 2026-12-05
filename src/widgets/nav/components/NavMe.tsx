@@ -11,12 +11,12 @@ import { mtsWide } from '@/app/fonts'
 import { HoverCard } from '@/components/ui/HoverCard'
 import { CLink } from '@/components/ui/Link'
 import Avatar from '@/components/ui/user/Avatar'
+import { globalNotificationQueries } from '@/entities/global-notification'
 import { userQueries, userService } from '@/entities/user'
 import useClickOutside from '@/hooks/useClickOutside'
 import { formatDate } from '@/lib/date'
 import { getSafeHref, isExternalHref } from '@/lib/safe-href'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { globalNotificationQueries } from '@/entities/global-notification'
 import type {
 	GlobalNotification,
 	GlobalNotificationContent,

@@ -18,12 +18,14 @@ export const STAT_CATEGORIES: StatCategory[] = [
 			'stalker.artefact_properties.factor.stamina_regeneration_bonus',
 			'stalker.artefact_properties.factor.heal_efficiency',
 			'stalker.artefact_properties.factor.artefakt_heal',
+			'stalker.artefact_properties.factor.bullet_dmg_factor',
+			'stalker.artefact_properties.factor.stopping_protection',
+			'stalker.artefact_properties.factor.bleeding_accumulation',
 		],
 	},
 	{
 		key: 'protection',
 		statKeys: [
-			'stalker.artefact_properties.factor.bullet_dmg_factor',
 			'stalker.artefact_properties.factor.tear_dmg_factor',
 			'stalker.artefact_properties.factor.explosion_dmg_factor',
 			'stalker.artefact_properties.factor.electra_dmg_factor',
@@ -32,29 +34,17 @@ export const STAT_CATEGORIES: StatCategory[] = [
 		],
 	},
 	{
-		key: 'contaminationProtection',
+		key: 'accumulation',
 		statKeys: [
 			'stalker.artefact_properties.factor.radiation_protection',
 			'stalker.artefact_properties.factor.thermal_protection',
 			'stalker.artefact_properties.factor.biological_protection',
 			'stalker.artefact_properties.factor.psycho_protection',
 			'stalker.artefact_properties.factor.bleeding_protection',
-			'stalker.artefact_properties.factor.stopping_protection',
-		],
-	},
-	{
-		key: 'accumulation',
-		statKeys: [
 			'stalker.artefact_properties.factor.radiation_accumulation',
 			'stalker.artefact_properties.factor.thermal_accumulation',
 			'stalker.artefact_properties.factor.biological_accumulation',
 			'stalker.artefact_properties.factor.psycho_accumulation',
-		],
-	},
-	{
-		key: 'effects',
-		statKeys: [
-			'stalker.artefact_properties.factor.bleeding_accumulation',
 			'stalker.artefact_properties.factor.frost_accumulation',
 		],
 	},

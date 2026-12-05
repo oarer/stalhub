@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 import { itemsQueries } from '@/entities/items'
-import { getQueryClient } from '@/providers/QueryProvider'
 import { BuildsView } from '@/features/calcs'
+import { getQueryClient } from '@/providers/QueryProvider'
 
 export default async function BuildsPage() {
 	const queryClient = getQueryClient()

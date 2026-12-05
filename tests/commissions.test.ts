@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
+import { parseCommissionMoney } from '../src/entities/commission/model/commission.type'
 import en from '../src/locales/commissions/en.json'
 import es from '../src/locales/commissions/es.json'
 import fr from '../src/locales/commissions/fr.json'
 import ko from '../src/locales/commissions/ko.json'
 import ru from '../src/locales/commissions/ru.json'
 import { safeArtistReturn } from '../src/shared/lib/return-to'
-import { parseCommissionMoney } from '../src/entities/commission/model/commission.type'
 
 function keys(value: object, path = ''): string[] {
 	return Object.entries(value)

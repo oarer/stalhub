@@ -1,9 +1,9 @@
 'use client'
 
 import type { Item, Locale } from '@/entities/items'
-import type { Art, Build } from '@/types/build.type'
 import { computeArtifactStatsFromParsed } from '@/features/calcs/ui/builds/utils/computeArtifactStats'
 import { parseItemStats } from '@/features/calcs/ui/builds/utils/parseArtifact'
+import type { Art, Build } from '@/types/build.type'
 import {
 	getDisplayName,
 	getItemKeys,

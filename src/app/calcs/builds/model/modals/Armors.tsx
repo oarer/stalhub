@@ -7,21 +7,21 @@ import { useMemo, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { toast } from '@/components/ui/Toast'
+import { useBuildStore } from '@/entities/build'
 import { InfoColor, infoColorMap, itemsQueries } from '@/entities/items'
+import {
+	buildEffectFilterMap,
+	buildEffectOptions,
+	filterItemsByEffects,
+} from '@/features/calcs'
 import { getLocale } from '@/lib/getLocale'
 import { useVisibleItems } from '@/lib/unoItems'
-import { useBuildStore } from '@/entities/build'
 import type { ModalProps } from '@/types/build.type'
 import {
 	collectListBlocks,
 	isNumericVariantsBlock,
 	messageToString,
 } from '@/utils/itemUtils'
-import {
-	buildEffectFilterMap,
-	buildEffectOptions,
-	filterItemsByEffects,
-} from '@/features/calcs'
 import { ListBlock, NumericVariantsCard } from '@/widgets/item-blocks'
 import { ItemPickerPanel } from './ItemPickerPanel'
 

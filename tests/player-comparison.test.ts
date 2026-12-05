@@ -1,7 +1,4 @@
 import { describe, expect, test } from 'bun:test'
-import { Regions } from '@/types/api.type'
-import type { PlayerResponse, Stat, StatType } from '@/types/player.type'
-import { Alliance } from '@/types/player.type'
 import { getPlayerStatDirection } from '@/features/player/ui/components/comparison/playerComparisonDirection'
 import {
 	buildPlayerComparisonSections,
@@ -14,6 +11,9 @@ import {
 	serializePlayerComparisonState,
 	toPlayerParam,
 } from '@/features/player/ui/components/comparison/playerComparisonUtils'
+import { Regions } from '@/types/api.type'
+import type { PlayerResponse, Stat, StatType } from '@/types/player.type'
+import { Alliance } from '@/types/player.type'
 
 const player = (username: string, stats: Stat[]): PlayerResponse =>
 	({

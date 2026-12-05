@@ -72,8 +72,7 @@
 }
 
 .winter-lamp-blink {
-	animation: winter-lamp-blink var(--winter-duration, 3s) ease-in-out
-		infinite;
+	animation: winter-lamp-blink var(--winter-duration, 3s) ease-in-out infinite;
 	animation-delay: var(--winter-delay, 0s);
 }
 

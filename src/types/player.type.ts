@@ -1,6 +1,6 @@
+import type { Message } from '@/entities/items'
 import type { Regions } from './api.type'
 import type { ClanHistoryEntry } from './clan/clan.type'
-import type { Message } from '@/entities/items'
 import type { PlayerGearResponse } from './playerGear.type'
 
 export interface PlayerRole {

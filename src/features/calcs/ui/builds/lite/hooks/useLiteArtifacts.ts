@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { toast } from '@/components/ui/Toast'
-import type { ArtQuality, Item, Locale } from '@/entities/items'
 import { useBuildStore } from '@/entities/build'
-import type { Art, Build, BuildDefaults } from '@/types/build.type'
+import type { ArtQuality, Item, Locale } from '@/entities/items'
 import { computeArtifactStatsFromParsed } from '@/features/calcs/ui/builds/utils/computeArtifactStats'
 import { parseItemStats } from '@/features/calcs/ui/builds/utils/parseArtifact'
+import type { Art, Build, BuildDefaults } from '@/types/build.type'
 
 type UseLiteArtifactsParams = {
 	build: Build

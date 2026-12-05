@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
-import type { BarterRecipeResult } from '@/types/barter.type'
 import {
 	effectiveAmount,
 	evaluateOffer,
 	evaluateStock,
 } from '@/features/calcs/ui/barter/components/calcUtils'
+import type { BarterRecipeResult } from '@/types/barter.type'
 
 function offer(amount: number, money = 100): BarterRecipeResult {
 	return {

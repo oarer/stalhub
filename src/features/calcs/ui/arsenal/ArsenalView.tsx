@@ -8,8 +8,8 @@ import { Alert } from '@/components/ui/Alert'
 import Input from '@/components/ui/Input'
 import { useTableSort } from '@/components/ui/Table'
 import { Tabs } from '@/components/ui/Tabs'
-import { getLocale } from '@/lib/getLocale'
 import { arsenalQueries } from '@/entities/calcs'
+import { getLocale } from '@/lib/getLocale'
 import {
 	buildArsenalRows,
 	calculateReputationCoverage,

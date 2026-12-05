@@ -2,9 +2,9 @@
 
 import { useTranslations } from 'next-intl'
 import { Badge } from '@/components/ui/Badge'
+import { STAGE_TYPE_COLORS } from '@/features/clan/ui/clan.const'
 import { formatDate } from '@/lib/date'
 import type { StageSession } from '@/types/clan/clan.type'
-import { STAGE_TYPE_COLORS } from '@/features/clan/ui/clan.const'
 
 export function SessionCard({ session }: { session: StageSession }) {
 	const t = useTranslations()

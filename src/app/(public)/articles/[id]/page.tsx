@@ -66,7 +66,7 @@ export async function generateMetadata({
 				publishedTime: article.created_at,
 				modifiedTime: article.updated_at,
 				authors: [article.author.username],
-				tags: article.tags,
+				tags: article.tags ?? [],
 				images,
 			},
 			twitter: dynamicTwitter({

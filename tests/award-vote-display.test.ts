@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
-import type { AwardResultsNominee } from '@/types/awards.type'
 import {
 	awardVoteDisplay,
 	awardVoteText,
 } from '@/features/awards/ui/utils/award-vote-display'
+import type { AwardResultsNominee } from '@/types/awards.type'
 
 const nominees = (...counts: number[]): AwardResultsNominee[] =>
 	counts.map((votes_count, index) => ({

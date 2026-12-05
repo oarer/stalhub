@@ -561,18 +561,23 @@ export function Combobox(props: ComboboxProps) {
 																		) &&
 																			'text-warning hover:text-warning'
 																	)}
-																	onClick={(event) => {
+																	onClick={(
+																		event
+																	) => {
 																		event.stopPropagation()
 																		toggleFavorite(
 																			favoriteType,
 																			option.value
 																		)
 																	}}
-																	onKeyDown={(event) => {
+																	onKeyDown={(
+																		event
+																	) => {
 																		if (
 																			event.key ===
 																				'Enter' ||
-																			event.key === ' '
+																			event.key ===
+																				' '
 																		) {
 																			event.stopPropagation()
 																		}

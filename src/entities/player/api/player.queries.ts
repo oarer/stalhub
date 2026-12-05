@@ -1,6 +1,4 @@
 import { queryOptions } from '@tanstack/react-query'
-
-import { playerService } from './player.service'
 import type { OperationSessionListing } from '@/types/operations/operation.type'
 import type {
 	PlayerParams,
@@ -8,6 +6,7 @@ import type {
 	PlayerStatsResponse,
 } from '@/types/player.type'
 import type { PlayerGearResponse } from '@/types/playerGear.type'
+import { playerService } from './player.service'
 
 class PlayerQueries {
 	get({ region, character }: PlayerParams) {

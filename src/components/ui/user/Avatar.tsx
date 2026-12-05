@@ -12,7 +12,7 @@ export default function Avatar({
 	className,
 	...props
 }: AvatarCardProps) {
-		return (
+	return (
 		<Image
 			{...props}
 			alt={`${username}'s avatar`}

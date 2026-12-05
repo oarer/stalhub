@@ -2,6 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useMutation } from '@tanstack/react-query'
+import axios from 'axios'
 import type { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
@@ -12,9 +13,9 @@ import Input from '@/components/ui/Input'
 import { Modal } from '@/components/ui/Modal'
 import { toast } from '@/components/ui/Toast'
 import { BUILD_TAGS } from '@/constants/builds.const'
+import type { SavedBuild } from '@/entities/build'
 import { buildApiService } from '@/entities/build-api'
 import { getQueryClient } from '@/providers/QueryProvider'
-import type { SavedBuild } from '@/entities/build'
 import BuildPriceModal from '../../components/BuildPriceModal'
 import BuildSelector from '../../components/BuildSelector'
 import Settings from '../../components/Settings'
@@ -98,16 +99,41 @@ export function BuildLiteHeader({
 	})
 
 	const updateMutation = useMutation({
-		mutationFn: () => {
-			if (!currentBuild?.apiBuildId) return Promise.reject()
-			return buildApiService.update(currentBuild.apiBuildId, {
+		mutationFn: async () => {
+			if (!currentBuild) throw new Error('No build')
+			const payload = {
 				title: currentBuild.name,
 				data: currentBuild.build,
 				tags: selectedTags,
-			})
+			}
+
+			if (currentBuild.apiBuildId) {
+				try {
+					const updated = await buildApiService.update(
+						currentBuild.apiBuildId,
+						payload
+					)
+					return { build: updated, recreated: false }
+				} catch (error) {
+					const isMissing =
+						axios.isAxiosError(error) &&
+						error.response?.status === 404
+					if (!isMissing) throw error
+				}
+			}
+
+			const created = await buildApiService.create(payload)
+			return { build: created, recreated: true }
 		},
-		onSuccess: () => {
-			toast.success(t('buildsLite.updated'))
+		onSuccess: (result) => {
+			if (currentBuildId && result.recreated && result.build.id) {
+				onUpdateBuild(currentBuildId, { apiBuildId: result.build.id })
+			}
+			toast.success(
+				result.recreated
+					? t('build.toast_published')
+					: t('buildsLite.updated')
+			)
 			queryClient.invalidateQueries({ queryKey: ['builds'] })
 		},
 		onError: () => toast.error(t('buildsLite.updateError')),

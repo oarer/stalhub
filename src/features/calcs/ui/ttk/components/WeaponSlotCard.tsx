@@ -10,6 +10,7 @@ import { Combobox } from '@/components/ui/Combobox'
 import Input from '@/components/ui/Input'
 import Slider from '@/components/ui/Slider'
 import { type InfoColor, type Item, infoColorMap } from '@/entities/items'
+import type { WeaponSlot } from '@/entities/ttk'
 import {
 	getModuleByKey,
 	getModuleStatValue,
@@ -22,7 +23,6 @@ import {
 import { cn } from '@/lib/cn'
 import { getLocale } from '@/lib/getLocale'
 import { getItemIcon } from '@/lib/itemIcon'
-import type { WeaponSlot } from '@/entities/ttk'
 import { messageToString, roundNumber } from '@/utils/itemUtils'
 import { ItemPickerModal } from '@/widgets/item-picker'
 import { CUSTOM_ROF_MAP, HOLD_MAX_TIME, isHoldWeapon } from '../constants/ttk'

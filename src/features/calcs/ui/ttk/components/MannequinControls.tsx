@@ -7,11 +7,11 @@ import { mtsWide } from '@/app/fonts'
 import { Card } from '@/components/ui/Card'
 import { Combobox } from '@/components/ui/Combobox'
 import Input from '@/components/ui/Input'
+import { useBuildStore } from '@/entities/build'
 import { itemsQueries } from '@/entities/items'
+import { useTTKStore } from '@/entities/ttk'
 import { getLocale } from '@/lib/getLocale'
 import { useVisibleItems } from '@/lib/unoItems'
-import { useBuildStore } from '@/entities/build'
-import { useTTKStore } from '@/entities/ttk'
 import { messageToString } from '@/utils/itemUtils'
 
 export function MannequinControls({ prime }: { prime: number }) {

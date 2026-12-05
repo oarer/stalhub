@@ -6,10 +6,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
 import { ARTEFACT_META_KEYS } from '@/constants/artefact_meta.const'
 import { MAX_UPGRADE_LEVEL } from '@/constants/upgrade.const'
+import { upgradePricesQueries } from '@/entities/calcs'
 import type { Item } from '@/entities/items'
 import { itemsQueries } from '@/entities/items'
 import { useVisibleItems } from '@/lib/unoItems'
-import { upgradePricesQueries } from '@/entities/calcs'
 import { Regions } from '@/types/api.type'
 import type {
 	UpgradeItemKey,

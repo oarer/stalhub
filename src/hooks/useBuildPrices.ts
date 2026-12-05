@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import { artifactsPricesQueries } from '@/entities/calcs'
 import { useBuildStore } from '@/entities/build'
+import { artifactsPricesQueries } from '@/entities/calcs'
 import { Regions } from '@/types/api.type'
 import type { ArtPriceResult } from '@/types/artifacts.type'
 import { artQualityToQualityIndex } from '@/utils/artUtils'

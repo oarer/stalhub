@@ -1,5 +1,4 @@
 import { expect, test } from 'bun:test'
-import type { UnoHistoryItem, UnoHistoryReward } from '@/types/uno/uno.type'
 import {
 	buildHistoryBreakdown,
 	getHistorySleeves,
@@ -7,6 +6,7 @@ import {
 	sortHistoryItems,
 } from '@/features/uno/ui/components/clan/clan-history.utils'
 import { formatUnoMskDateTime } from '@/features/uno/ui/utils/uno.utils'
+import type { UnoHistoryItem, UnoHistoryReward } from '@/types/uno/uno.type'
 
 function reward(overrides: Partial<UnoHistoryReward> = {}): UnoHistoryReward {
 	return {

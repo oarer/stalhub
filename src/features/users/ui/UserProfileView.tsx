@@ -17,6 +17,7 @@ import { ItemCell } from '@/widgets/item-cell'
 import { ProfileMedia as ProfileMusic } from '@/widgets/profile-media'
 import UserAchievements from './components/UserAchievements'
 import UserComments from './components/UserComments'
+import UserPosts from './components/UserPosts'
 
 interface UserProfileViewProps {
 	id: number | null
@@ -278,6 +279,8 @@ export default function UserProfileView({
 						</div>
 					</section>
 				)}
+
+				<UserPosts posts={user.posts ?? []} />
 
 				{tierLists && tierLists.data.length > 0 && (
 					<section className="flex flex-col gap-3">

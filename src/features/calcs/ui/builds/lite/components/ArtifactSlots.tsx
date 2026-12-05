@@ -11,15 +11,15 @@ import {
 	infoColorMap,
 	type Locale,
 } from '@/entities/items'
-import { getItemIcon } from '@/lib/itemIcon'
-import type { Art } from '@/types/build.type'
-import { messageToString } from '@/utils/itemUtils'
 import { ArtifactSlotRow } from '@/features/calcs/ui/builds/lite/components/ArtifactSlotRow'
 import { ContainerPickerModal } from '@/features/calcs/ui/builds/lite/components/ContainerPickerModal'
 import {
 	buildPositiveNegativeOptions,
 	filterItemsByEffects,
 } from '@/features/calcs/ui/builds/utils/effectFilters'
+import { getItemIcon } from '@/lib/itemIcon'
+import type { Art } from '@/types/build.type'
+import { messageToString } from '@/utils/itemUtils'
 import type { StatFilterGroup } from '@/widgets/item-picker'
 import { ItemPickerModal } from '@/widgets/item-picker'
 

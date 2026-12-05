@@ -95,8 +95,8 @@ export default function AuditAdminView() {
 
 			<Pagination
 				onPageChange={onPageChange}
-				page={data.page}
-				totalPages={Math.ceil(data.total_count / data.take)}
+				page={page}
+				totalPages={Math.ceil(data.total_count / (data.take || 24))}
 			/>
 		</div>
 	)

@@ -1,11 +1,11 @@
 import { expect, test } from 'bun:test'
 import {
 	buildImportUrl,
-	parseImportUrl,
-	encodeLocalData,
-	decodeImportToken,
-	IMPORT_MAX_TOKEN_LENGTH,
 	collectLocalDataEntries,
+	decodeImportToken,
+	encodeLocalData,
+	IMPORT_MAX_TOKEN_LENGTH,
+	parseImportUrl,
 } from '@/lib/localData'
 
 function jsonToken(value: unknown): string {

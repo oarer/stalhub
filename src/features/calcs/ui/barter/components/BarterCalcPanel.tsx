@@ -9,15 +9,15 @@ import { Card } from '@/components/ui/Card'
 import { CheckBox } from '@/components/ui/CheckBox'
 import { Combobox } from '@/components/ui/Combobox'
 import Input from '@/components/ui/Input'
-import { getLocale } from '@/lib/getLocale'
 import {
 	barterCalcQueries,
 	SERUM_ITEM_ID,
 	TOKEN_ITEM_ID,
 } from '@/entities/barter'
+import { DISCOUNTS } from '@/features/items'
+import { getLocale } from '@/lib/getLocale'
 import { applyDiscount } from '@/utils/barterUtils'
 import { messageToString } from '@/utils/itemUtils'
-import { DISCOUNTS } from '@/features/items'
 import { type CalcCurrency, evaluateOffer, evaluateStock } from './calcUtils'
 
 type CalcMode = 'unlimited' | 'stock'
@@ -107,8 +107,7 @@ export default function BarterCalcPanel({
 
 	const bestStockRow =
 		stockEval.rows.find((r) => r.index === stockEval.bestIndex) ?? null
-	const bestStockPick =
-		bestStockRow?.affordable ? bestStockRow : null
+	const bestStockPick = bestStockRow?.affordable ? bestStockRow : null
 	const stockRemainder = bestStockPick ? stockNum - bestStockPick.total : 0
 	const bestStockOffer = bestStockPick
 		? (offers[bestStockPick.index] ?? null)
@@ -307,56 +306,53 @@ export default function BarterCalcPanel({
 					label={t('barterCalc.includeTokens')}
 					onCheckedChange={onIncludeTokensChange}
 				/>
-				{includeTokens && (
-					mode === 'unlimited' ? (
-							<div className="flex items-center justify-between text-sm">
-								<span className="text-foreground">
-									{t('barterCalc.tokensNeed')}
-								</span>
-								<span className="text-primary font-mono font-semibold">
-									{tokenTotal.toLocaleString()}{' '}
-									{t('barterCalc.tokensUnit')}
-								</span>
-							</div>
-						) : (
-							<div className="flex flex-col gap-2">
-								<Input
-									label="barterCalc.tokenStock"
-									onChange={(e) =>
-										setTokenStock(e.target.value)
-									}
-									type="number"
-									value={tokenStock}
-								/>
-								{tokensPerSerum > 0 && (
-									<div className="flex items-center justify-between text-sm">
-										<span className="text-foreground">
-											{t('barterCalc.tokensEnough', {
-												have: tokenAffordable,
-												need: serumNeeded,
+				{includeTokens &&
+					(mode === 'unlimited' ? (
+						<div className="flex items-center justify-between text-sm">
+							<span className="text-foreground">
+								{t('barterCalc.tokensNeed')}
+							</span>
+							<span className="text-primary font-mono font-semibold">
+								{tokenTotal.toLocaleString()}{' '}
+								{t('barterCalc.tokensUnit')}
+							</span>
+						</div>
+					) : (
+						<div className="flex flex-col gap-2">
+							<Input
+								label="barterCalc.tokenStock"
+								onChange={(e) => setTokenStock(e.target.value)}
+								type="number"
+								value={tokenStock}
+							/>
+							{tokensPerSerum > 0 && (
+								<div className="flex items-center justify-between text-sm">
+									<span className="text-foreground">
+										{t('barterCalc.tokensEnough', {
+											have: tokenAffordable,
+											need: serumNeeded,
+										})}
+									</span>
+									{tokenAffordable >= serumNeeded &&
+									serumNeeded > 0 ? (
+										<span className="rounded bg-green-500/20 px-1.5 py-0.5 text-xs font-semibold text-green-400">
+											{t('barterCalc.affordable')}
+										</span>
+									) : (
+										<span className="rounded bg-red-500/20 px-1.5 py-0.5 text-xs font-semibold text-red-400">
+											{t('barterCalc.shortageSerum', {
+												n: Math.max(
+													0,
+													serumNeeded -
+														tokenAffordable
+												),
 											})}
 										</span>
-										{tokenAffordable >= serumNeeded &&
-										serumNeeded > 0 ? (
-											<span className="rounded bg-green-500/20 px-1.5 py-0.5 text-xs font-semibold text-green-400">
-												{t('barterCalc.affordable')}
-											</span>
-										) : (
-											<span className="rounded bg-red-500/20 px-1.5 py-0.5 text-xs font-semibold text-red-400">
-												{t('barterCalc.shortageSerum', {
-													n: Math.max(
-														0,
-														serumNeeded -
-															tokenAffordable
-													),
-												})}
-											</span>
-										)}
-									</div>
-								)}
-							</div>
-						)
-				)}
+									)}
+								</div>
+							)}
+						</div>
+					))}
 			</div>
 		</Card.Root>
 	)

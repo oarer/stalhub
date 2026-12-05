@@ -13,16 +13,15 @@ export default function ToolsListView() {
 
 	return (
 		<section className="mx-auto max-w-7xl space-y-12 px-4 pt-42 pb-12 sm:px-6">
-			
-				<h1
-					className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
-				>
-					{t('toolsList.title')}
-				</h1>
-				<p className="text-muted-foreground text-sm font-medium">
-					{t('toolsList.subtitle')}
-				</p>
-			
+			<h1
+				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+			>
+				{t('toolsList.title')}
+			</h1>
+			<p className="text-muted-foreground text-sm font-medium">
+				{t('toolsList.subtitle')}
+			</p>
+
 			<div className="ring-primary/30 grid max-w-355 grid-cols-1 gap-px overflow-hidden rounded-2xl ring-2 md:grid-cols-2 lg:grid-cols-3">
 				{toolsList.map((tool, index) => (
 					<motion.div

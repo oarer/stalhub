@@ -8,12 +8,12 @@ import {
 import L from 'leaflet'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useMap } from 'react-leaflet'
-import { useMarkerText, useSettlementText } from '@/hooks/useMarkerText'
-import type { AtlasWaypoint } from '@/types/map.type'
 import {
 	waitAtlasMap,
 	waitAtlasSheet,
 } from '@/features/maps/marker-editor/lib/iconAtlas'
+import { useMarkerText, useSettlementText } from '@/hooks/useMarkerText'
+import type { AtlasWaypoint } from '@/types/map.type'
 import {
 	acquirePointerCursor,
 	animatePopupIn,

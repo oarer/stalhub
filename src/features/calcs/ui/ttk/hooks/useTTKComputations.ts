@@ -1,13 +1,13 @@
 'use client'
 
 import { useMemo } from 'react'
+import { useBuildStore } from '@/entities/build'
 import type { InfoColor } from '@/entities/items'
 import { infoColorMap } from '@/entities/items'
-import { getConceptModuleDamageMods, useModulesStore } from '@/features/modules'
-import { useBuildStore } from '@/entities/build'
 import { useTTKStore } from '@/entities/ttk'
-import { messageToString } from '@/utils/itemUtils'
 import { computePrimeFromBuild } from '@/features/calcs/ui/builds/utils/computePrimeFromBuild'
+import { getConceptModuleDamageMods, useModulesStore } from '@/features/modules'
+import { messageToString } from '@/utils/itemUtils'
 import type { TTKSeries } from '../components/TTKChart'
 import { COLORS } from '../constants/ttk'
 import {

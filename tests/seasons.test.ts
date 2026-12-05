@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
-import type { UnoSeason } from '@/types/uno/uno.type'
 import {
 	buildSeasonTimeline,
 	type SeasonEntry,
 } from '@/features/uno/ui/components/seasons/seasons.utils'
+import type { UnoSeason } from '@/types/uno/uno.type'
 
 function season(id: string, period: string[], isCurrent = false): UnoSeason {
 	return {

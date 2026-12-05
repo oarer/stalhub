@@ -6,18 +6,20 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import type { ComboboxOption } from '@/components/ui/Combobox'
+import { useBuildStore } from '@/entities/build'
 import type { ArtQuality, Item } from '@/entities/items'
 import { itemsQueries } from '@/entities/items'
+import {
+	ArtifactSlots,
+	ArtifactStatsPanel,
+	computeArtifactStatsFromParsed,
+	filterItemsByEffects,
+	isDebuffColor,
+	parseItemStats,
+} from '@/features/calcs'
 import { getLocale } from '@/lib/getLocale'
 import { includeItemsById, useVisibleItems } from '@/lib/unoItems'
-import { useBuildStore } from '@/entities/build'
 import type { Art, ModalProps } from '@/types/build.type'
-import { ArtifactStatsPanel } from '@/features/calcs'
-import { ArtifactSlots } from '@/features/calcs'
-import { isDebuffColor } from '@/features/calcs'
-import { computeArtifactStatsFromParsed } from '@/features/calcs'
-import { filterItemsByEffects } from '@/features/calcs'
-import { parseItemStats } from '@/features/calcs'
 import { ItemPickerPanel } from './ItemPickerPanel'
 
 export default function ArtModal({ onClose }: ModalProps) {

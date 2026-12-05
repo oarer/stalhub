@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test'
+import type { SavedBuild } from '@/entities/build'
 import {
+	autoSyncIds,
 	buildSignature,
+	CLOUD_BUILD_LIMIT,
 	cloudOnlyBuilds,
 	emptySyncState,
 	fetchSyncState,
@@ -12,7 +15,6 @@ import {
 	type SyncState,
 	unsyncBuild,
 } from '@/entities/build'
-import type { SavedBuild } from '@/entities/build'
 
 const baseBuild = (id: string, name = `Build ${id}`): SavedBuild => ({
 	id,
@@ -389,6 +391,7 @@ describe('remote reconciliation', () => {
 				[saved.id]: { revision: 1, signature: buildSignature(saved) },
 			},
 			conflicts: { [saved.id]: 'remote' },
+			unlinked: {},
 		}
 		const remote = [{ ...withName(saved, 'Cloud'), revision: 2 }]
 
@@ -455,5 +458,64 @@ describe('account isolation', () => {
 		expect(plan.pulls).toHaveLength(0)
 		expect(plan.state.presence[saved.id].revision).toBe(4)
 		expect(plan.state.conflicts[saved.id]).toBe('remote')
+	})
+})
+
+describe('automatic first-builds sync', () => {
+	const builds = Array.from({ length: 12 }, (_, index) =>
+		baseBuild(`auto-${index}`)
+	)
+
+	test('uploads the first unlinked builds up to the cloud limit', () => {
+		const ids = autoSyncIds({
+			localBuilds: builds,
+			state: emptySyncState(),
+			remoteCount: 0,
+		})
+		expect(ids).toHaveLength(CLOUD_BUILD_LIMIT)
+		expect(ids[0]).toBe(builds[0].id)
+	})
+
+	test('only fills the remaining cloud slots', () => {
+		const ids = autoSyncIds({
+			localBuilds: builds,
+			state: emptySyncState(),
+			remoteCount: 7,
+		})
+		expect(ids).toEqual(
+			builds.slice(0, CLOUD_BUILD_LIMIT - 7).map((b) => b.id)
+		)
+	})
+
+	test('does nothing once the limit is reached', () => {
+		const ids = autoSyncIds({
+			localBuilds: builds,
+			state: emptySyncState(),
+			remoteCount: CLOUD_BUILD_LIMIT,
+		})
+		expect(ids).toEqual([])
+	})
+
+	test('skips linked, conflicting and explicitly unlinked builds', () => {
+		const linked = builds[0]
+		const conflicted = builds[1]
+		const unlinked = builds[2]
+		const state: SyncState = {
+			presence: {
+				[linked.id]: {
+					revision: 1,
+					signature: buildSignature(linked),
+				},
+			},
+			conflicts: { [conflicted.id]: 'remote' },
+			unlinked: { [unlinked.id]: true },
+		}
+
+		const ids = autoSyncIds({
+			localBuilds: builds,
+			state,
+			remoteCount: 1,
+		})
+		expect(ids).toEqual(builds.slice(3).map((b) => b.id))
 	})
 })

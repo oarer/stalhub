@@ -1,5 +1,9 @@
 import { expect, test } from 'bun:test'
-import { calculateRpu, formatRpu, rpuDefaults } from '@/features/calcs/ui/rpu/utils/rpu'
+import {
+	calculateRpu,
+	formatRpu,
+	rpuDefaults,
+} from '@/features/calcs/ui/rpu/utils/rpu'
 
 test('base formula without donation and penalty: R = (t/2 * K) * 1/100', () => {
 	expect(calculateRpu({ hours: 100, kd: 2, fi: 1, donate: 0 })).toBe(1)

@@ -1,6 +1,6 @@
 import { apiClient } from '@/shared/api/client'
-import type { SyncBuildLike } from '../model/build-sync'
 import type { SavedBuild } from '../model/build.store'
+import type { SyncBuildLike } from '../model/build-sync'
 
 export type SyncBuild = SyncBuildLike
 

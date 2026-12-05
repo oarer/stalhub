@@ -15,6 +15,7 @@ export type SyncConflict = 'remote' | 'deleted'
 export type SyncState = {
 	presence: Record<string, SyncPresence>
 	conflicts: Record<string, SyncConflict>
+	unlinked: Record<string, true>
 }
 
 export type SyncPort = {
@@ -36,7 +37,7 @@ export type SyncOutcome = {
 }
 
 export function emptySyncState(): SyncState {
-	return { presence: {}, conflicts: {} }
+	return { presence: {}, conflicts: {}, unlinked: {} }
 }
 
 function stableStringify(value: unknown): string {
@@ -113,6 +114,7 @@ export function planRemoteMerge({
 	const remote = new Map(remoteBuilds.map((build) => [build.id, build]))
 	const presence: Record<string, SyncPresence> = {}
 	const conflicts: Record<string, SyncConflict> = {}
+	const unlinked: Record<string, true> = { ...state.unlinked }
 	const pulls: SyncBuildLike[] = []
 
 	for (const [id, previous] of Object.entries(state.presence)) {
@@ -161,7 +163,7 @@ export function planRemoteMerge({
 	// the same build by uuid, so link it without ever overwriting local edits:
 	// divergence surfaces as a conflict the user resolves explicitly.
 	for (const [id, remoteBuild] of remote) {
-		if (presence[id]) continue
+		if (presence[id] || unlinked[id]) continue
 		const localBuild = local.get(id)
 		if (!localBuild) continue
 
@@ -175,7 +177,7 @@ export function planRemoteMerge({
 		}
 	}
 
-	return { pulls, state: { presence, conflicts } }
+	return { pulls, state: { presence, conflicts, unlinked } }
 }
 
 /** Local builds whose content changed after the last successful sync. */
@@ -186,9 +188,43 @@ export function pendingSyncIds(
 	return localBuilds
 		.filter((build) => {
 			const presence = state.presence[build.id]
-			if (!presence || state.conflicts[build.id]) return false
+			if (
+				!presence ||
+				state.conflicts[build.id] ||
+				state.unlinked[build.id]
+			)
+				return false
 			return buildSignature(build) !== presence.signature
 		})
+		.map((build) => build.id)
+}
+
+/**
+ * Local builds that should be uploaded automatically: the first unlinked
+ * builds, bounded by the remaining cloud slots. Never touches builds that are
+ * already linked or have an unresolved conflict.
+ */
+export function autoSyncIds({
+	localBuilds,
+	state,
+	remoteCount,
+	limit = CLOUD_BUILD_LIMIT,
+}: {
+	localBuilds: SavedBuild[]
+	state: SyncState
+	remoteCount: number
+	limit?: number
+}): string[] {
+	const remaining = Math.max(0, limit - remoteCount)
+	if (remaining === 0) return []
+	return localBuilds
+		.filter(
+			(build) =>
+				!state.presence[build.id] &&
+				!state.conflicts[build.id] &&
+				!state.unlinked[build.id]
+		)
+		.slice(0, remaining)
 		.map((build) => build.id)
 }
 
@@ -266,6 +302,7 @@ export async function pushBuild(
 						},
 					},
 					conflicts: withoutKey(state.conflicts, saved.id),
+					unlinked: withoutKey(state.unlinked, saved.id),
 				},
 				error: null,
 			},
@@ -277,6 +314,7 @@ export async function pushBuild(
 			outcome: {
 				state: {
 					presence: state.presence,
+					unlinked: state.unlinked,
 					conflicts:
 						code === 'conflict'
 							? {
@@ -306,6 +344,7 @@ export async function unsyncBuild(
 			state: {
 				presence: state.presence,
 				conflicts: withoutKey(state.conflicts, id),
+				unlinked: { ...state.unlinked, [id]: true },
 			},
 			error: null,
 		}
@@ -325,6 +364,7 @@ export async function unsyncBuild(
 		state: {
 			presence: withoutKey(state.presence, id),
 			conflicts: withoutKey(state.conflicts, id),
+			unlinked: { ...state.unlinked, [id]: true },
 		},
 		error: null,
 	}
@@ -344,6 +384,7 @@ export async function resolveConflict(
 				state: {
 					presence: withoutKey(state.presence, id),
 					conflicts: withoutKey(state.conflicts, id),
+					unlinked: { ...state.unlinked, [id]: true },
 				},
 				error: null,
 			},
@@ -368,6 +409,7 @@ export async function resolveConflict(
 						},
 					},
 					conflicts: withoutKey(state.conflicts, id),
+					unlinked: withoutKey(state.unlinked, id),
 				},
 				error: null,
 			},
@@ -400,6 +442,7 @@ export async function resolveConflict(
 						},
 					},
 					conflicts: withoutKey(state.conflicts, saved.id),
+					unlinked: withoutKey(state.unlinked, saved.id),
 				},
 				error: null,
 			},

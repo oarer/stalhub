@@ -29,24 +29,24 @@ input[type="number"] {
 html,
 body,
 * {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(128, 128, 128, 0.35) transparent;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(128, 128, 128, 0.35) transparent;
 }
 
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+	width: 6px;
+	height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: transparent;
+	background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(128, 128, 128, 0.35);
-    border-radius: 999px;
+	background: rgba(128, 128, 128, 0.35);
+	border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(128, 128, 128, 0.55);
+	background: rgba(128, 128, 128, 0.55);
 }

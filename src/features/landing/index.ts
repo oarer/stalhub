@@ -1,3 +1,1 @@
-export {
-	default as LandingView,
-} from './ui/LandingView'
+export { default as LandingView } from './ui/LandingView'

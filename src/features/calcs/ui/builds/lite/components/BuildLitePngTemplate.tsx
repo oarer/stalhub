@@ -3,18 +3,19 @@
 import type { useTranslations } from 'next-intl'
 import { forwardRef, useMemo } from 'react'
 import { unbounded } from '@/app/fonts'
+import type { SavedBuild } from '@/entities/build'
 import {
 	InfoColor,
 	type Item,
 	infoColorMap,
 	type Locale,
 } from '@/entities/items'
+import { useBuildStats } from '@/features/calcs/ui/builds/model/components/hooks/useBuildStats'
 import {
 	artPriceKey,
 	formatArtPrice,
 	useBuildPrices,
 } from '@/hooks/useBuildPrices'
-import type { SavedBuild } from '@/entities/build'
 import {
 	BoostButtons,
 	type BoostCategory,
@@ -22,7 +23,6 @@ import {
 } from '@/types/build.type'
 import { artQualityToQualityIndex } from '@/utils/artUtils'
 import { messageToString } from '@/utils/itemUtils'
-import { useBuildStats } from '@/features/calcs/ui/builds/model/components/hooks/useBuildStats'
 import { StatRow } from '../../model/components/stats'
 import { groupStatsByCategory } from '../../model/components/stats/statsCategories'
 

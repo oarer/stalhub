@@ -27,7 +27,7 @@ import {
 } from '@/features/me/ui/components/settings/constants'
 import { OptionDropdown } from '@/features/me/ui/components/settings/OptionDropdown'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { consumeArtistReturn } from '@/shared/lib/return-to'
+import { consumeArtistReturn, consumeAuthReturn } from '@/shared/lib/return-to'
 import { Regions } from '@/types/api.type'
 
 const USERNAME_PATTERN = /^[a-zA-Z0-9_]{3,32}$/
@@ -230,7 +230,9 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 	useEffect(() => {
 		if (user.onboarded && !hasRedirected.current) {
 			hasRedirected.current = true
-			router.replace(consumeArtistReturn() ?? '/me')
+			router.replace(
+				consumeAuthReturn() ?? consumeArtistReturn() ?? '/me'
+			)
 		}
 	}, [user.onboarded, router])
 

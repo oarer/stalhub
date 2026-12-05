@@ -9,14 +9,17 @@ import { Button } from '@/components/ui/Button'
 import { Divider } from '@/components/ui/Divider'
 import { Modal } from '@/components/ui/Modal'
 import { toast } from '@/components/ui/Toast'
+import type { SyncBuild } from '@/entities/build'
+import {
+	CLOUD_BUILD_LIMIT,
+	type SavedBuild,
+	useBuildStore,
+} from '@/entities/build'
 import type { Item } from '@/entities/items'
 import { itemsQueries } from '@/entities/items'
 import { useBuildSync } from '@/hooks/useBuildSync'
-import { CLOUD_BUILD_LIMIT } from '@/entities/build'
 import { cn } from '@/lib/cn'
 import { getItemIcon } from '@/lib/itemIcon'
-import type { SyncBuild } from '@/entities/build'
-import { type SavedBuild, useBuildStore } from '@/entities/build'
 
 const MAX_ROW_ICONS = 5
 

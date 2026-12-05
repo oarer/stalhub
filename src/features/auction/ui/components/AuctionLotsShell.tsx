@@ -9,8 +9,8 @@ import { useModulesData } from '@/features/modules'
 import { useAuctionControls } from '@/hooks/useAuctionControls'
 import { cn } from '@/lib/cn'
 import type { ArtifactAdditional } from '@/utils/artUtils'
-import { AuctionControls } from './AuctionControls'
 import type { SortableLot } from '../../lib/auction-sort'
+import { AuctionControls } from './AuctionControls'
 
 const alignClasses = {
 	left: 'text-left',

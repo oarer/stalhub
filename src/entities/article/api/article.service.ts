@@ -7,6 +7,37 @@ import type {
 	ArticleVersion,
 } from '../model/article.type'
 
+function normalizeTags(tags: unknown): string[] {
+	if (Array.isArray(tags)) {
+		return tags.filter((tag): tag is string => typeof tag === 'string')
+	}
+	if (typeof tags === 'string') {
+		return tags
+			.split(',')
+			.map((tag) => tag.trim())
+			.filter(Boolean)
+	}
+	return []
+}
+
+function normalizeArticle(article: Article): Article {
+	return {
+		...article,
+		tags: normalizeTags((article as { tags?: unknown }).tags),
+	}
+}
+
+function normalizePage(
+	response: PaginatedResponse<Article>
+): PaginatedResponse<Article> {
+	return {
+		...response,
+		data: Array.isArray(response.data)
+			? response.data.map(normalizeArticle)
+			: [],
+	}
+}
+
 class ArticleService {
 	async list({
 		take = 20,
@@ -21,7 +52,7 @@ class ArticleService {
 			'/api/v1/articles',
 			{ params: { take, page, status } }
 		)
-		return data
+		return normalizePage(data)
 	}
 
 	async mine({
@@ -32,7 +63,7 @@ class ArticleService {
 			'/api/v1/articles/mine',
 			{ params: { take, page } }
 		)
-		return data
+		return normalizePage(data)
 	}
 
 	async publicList({
@@ -48,12 +79,12 @@ class ArticleService {
 			'/api/v1/articles/public',
 			{ params: { take, page, type } }
 		)
-		return data
+		return normalizePage(data)
 	}
 
 	async get(id: string): Promise<Article> {
 		const { data } = await apiClient.get<Article>(`/api/v1/articles/${id}`)
-		return data
+		return normalizeArticle(data)
 	}
 
 	async create(article: ArticleCreate): Promise<Article> {
@@ -61,7 +92,7 @@ class ArticleService {
 			'/api/v1/articles',
 			article
 		)
-		return data
+		return normalizeArticle(data)
 	}
 
 	async uploadImage(id: string, file: File): Promise<string> {
@@ -84,7 +115,7 @@ class ArticleService {
 			`/api/v1/articles/${id}`,
 			article
 		)
-		return data
+		return normalizeArticle(data)
 	}
 
 	async delete(id: string): Promise<void> {

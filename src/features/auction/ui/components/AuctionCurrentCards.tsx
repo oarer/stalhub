@@ -3,9 +3,9 @@
 import { useTranslations } from 'next-intl'
 import type { Lot } from '@/entities/items'
 import { formatDate } from '@/lib/date'
+import { getLotPrice } from '../../lib/auction-sort'
 import { formatPrice } from './AuctionChart'
 import { AuctionLotsShell, type LotColumn } from './AuctionLotsShell'
-import { getLotPrice } from '../../lib/auction-sort'
 import {
 	AdditionalDetails,
 	hasAdditionalDetails,

@@ -1,5 +1,5 @@
 export * from './api/build-sync.service'
+export * from './model/boost-sets.store'
+export * from './model/build.store'
 export * from './model/build-sync'
 export * from './model/build-sync.store'
-export * from './model/build.store'
-export * from './model/boost-sets.store'

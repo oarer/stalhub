@@ -1,6 +1,5 @@
 import { create } from 'zustand'
 
-
 interface WinterState {
 	paused: boolean
 	autoPaused: boolean

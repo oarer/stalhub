@@ -30,11 +30,11 @@
 
 .leaflet-safari {
 	.leaflet-tile {
-		    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-    image-rendering: -moz-crisp-edges;
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: optimizeSpeed;
+		image-rendering: pixelated;
+		image-rendering: crisp-edges;
+		image-rendering: -moz-crisp-edges;
+		image-rendering: -webkit-optimize-contrast;
+		image-rendering: optimizeSpeed;
 	}
 
 	/* hack that prevents hw layers "stretching" when loading new tiles */
@@ -99,10 +99,10 @@
 .leaflet-tile {
 	visibility: hidden;
 	image-rendering: pixelated;
-    image-rendering: crisp-edges;
-    image-rendering: -moz-crisp-edges;
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: optimizeSpeed;
+	image-rendering: crisp-edges;
+	image-rendering: -moz-crisp-edges;
+	image-rendering: -webkit-optimize-contrast;
+	image-rendering: optimizeSpeed;
 }
 
 .leaflet-tile-loaded {
@@ -199,7 +199,6 @@
 		margin-left: 10px;
 	}
 }
-
 
 /* zoom and fade animations */
 
@@ -302,7 +301,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	cursor: pointer;
 }
 
-.leaflet-container.map-editor-mode .leaflet-pane > svg path.leaflet-interactive {
+.leaflet-container.map-editor-mode
+	.leaflet-pane
+	> svg
+	path.leaflet-interactive {
 	cursor: pointer;
 }
 
@@ -317,8 +319,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* visual tweaks */
 
 .leaflet-container {
-
-
 	a {
 		color: #0078a8;
 	}
@@ -411,13 +411,15 @@ path.leaflet-interactive:focus:not(:focus-visible) {
 
 .leaflet-control-zoom-in,
 .leaflet-control-zoom-out {
-	font: bold 18px "Lucida Console", Monaco, monospace;
+	font:
+		bold 18px "Lucida Console",
+		Monaco,
+		monospace;
 	text-indent: 1px;
 	.leaflet-touch & {
 		font-size: 22px;
 	}
 }
-
 
 /* layers control */
 
@@ -498,22 +500,22 @@ path.leaflet-interactive:focus:not(:focus-visible) {
 /* attribution and scale controls */
 
 .leaflet-container .leaflet-control-attribution {
-    background: lab(100% 0 0 / 0.6);
+	background: lab(100% 0 0 / 0.6);
 
-    .dark & {
-        background: lab(18.94% 0 0 / 0.5);
-    }
+	.dark & {
+		background: lab(18.94% 0 0 / 0.5);
+	}
 
-    justify-items: center;
-    padding-bottom: 4px;
-    border-radius: 8px;
-    padding-top: 4px;
+	justify-items: center;
+	padding-bottom: 4px;
+	border-radius: 8px;
+	padding-top: 4px;
 }
 
 .leaflet-control-attribution,
 .leaflet-control-scale-line {
-    padding: 0 5px;
-    color: #333;
+	padding: 0 5px;
+	color: #333;
 }
 
 .leaflet-control-attribution a {
@@ -638,7 +640,10 @@ path.leaflet-interactive:focus:not(:focus-visible) {
 	text-align: center;
 	width: 24px;
 	height: 24px;
-	font: 16px/24px Tahoma, Verdana, sans-serif;
+	font:
+		16px / 24px Tahoma,
+		Verdana,
+		sans-serif;
 	color: #757575;
 	text-decoration: none;
 	background: transparent;
@@ -718,7 +723,6 @@ path.leaflet-interactive:focus:not(:focus-visible) {
 	}
 }
 
-
 .leaflet-tooltip-left {
 	margin-left: -6px;
 
@@ -753,9 +757,8 @@ path.leaflet-interactive:focus:not(:focus-visible) {
 	}
 }
 
-
 .leaflet-attribution-flag {
-    visibility: hidden;
+	visibility: hidden;
 }
 .world-marker-badge {
 	background: transparent;
@@ -796,7 +799,9 @@ path.leaflet-interactive:focus:not(:focus-visible) {
 	border: 2px solid color-mix(in oklab, var(--color-primary) 60%, transparent);
 	background: var(--color-card);
 	color: var(--color-card-foreground);
-	box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+	box-shadow:
+		0 4px 6px -1px rgb(0 0 0 / 0.1),
+		0 2px 4px -2px rgb(0 0 0 / 0.1);
 	padding: 1rem;
 }
 

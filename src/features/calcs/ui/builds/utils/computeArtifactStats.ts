@@ -1,5 +1,3 @@
-import type { ParsedItem, StatBreakdown } from '@/types/artifact.type'
-import type { Art } from '@/types/build.type'
 import {
 	applyPotential,
 	calcXfromVPRClamped,
@@ -7,6 +5,8 @@ import {
 	isDebuffColor,
 	roundNumber,
 } from '@/features/calcs/ui/builds/utils/artCalculations'
+import type { ParsedItem, StatBreakdown } from '@/types/artifact.type'
+import type { Art } from '@/types/build.type'
 
 interface StatContext {
 	R: number

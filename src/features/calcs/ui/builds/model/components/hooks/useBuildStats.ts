@@ -5,9 +5,9 @@ import {
 	applySicknessEffects,
 	computeSicknessEffects,
 } from '@/constants/sickness'
+import { useBuildStore } from '@/entities/build'
 import type { Item } from '@/entities/items'
 import { getLocale } from '@/lib/getLocale'
-import { useBuildStore } from '@/entities/build'
 import type { Build } from '@/types/build.type'
 import { REACTION_KEYS } from '@/types/build.type'
 import type { BuildStats } from './buildStatsUtils'

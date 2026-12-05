@@ -74,16 +74,14 @@ export function SessionsView() {
 
 	return (
 		<section className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-32 pb-12 lg:pt-36">
-			
-				<h1
-					className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
-				>
-					{t('sessions.title')}
-				</h1>
-				<p className="text-muted-foreground text-sm font-medium">
-					{t('sessions.sub_title')}
-				</p>
-			
+			<h1
+				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+			>
+				{t('sessions.title')}
+			</h1>
+			<p className="text-muted-foreground text-sm font-medium">
+				{t('sessions.sub_title')}
+			</p>
 
 			<div className="grid items-start gap-6 md:grid-cols-2">
 				<SessionForm

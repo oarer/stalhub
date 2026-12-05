@@ -204,20 +204,12 @@
 	"/calcs/donate": {
 		"title": "Калькулятор доната · StalHub",
 		"description": "Расчёт стоимости перевода валюты за донат валюты Stalzone.",
-		"keywords": [
-			"сталкрафт донат",
-			"stalcraft donate",
-			"донат сталзон"
-		]
+		"keywords": ["сталкрафт донат", "stalcraft donate", "донат сталзон"]
 	},
 	"/about": {
 		"title": "О проекте StalHub",
 		"description": "Информация о проекте StalHub и его участниках: инструменты для игроков StalZone.",
-		"keywords": [
-			"stalhub о проекте",
-			"сталхаб о нас",
-			"stalhub team"
-		]
+		"keywords": ["stalhub о проекте", "сталхаб о нас", "stalhub team"]
 	},
 	"/awards": {
 		"title": "Премия года · StalHub",
@@ -285,11 +277,7 @@
 	"/clans": {
 		"title": "Кланы StalZone · StalHub",
 		"description": "Каталог кланов StalZone: состав, статистика и набор игроков.",
-		"keywords": [
-			"кланы сталкрафт",
-			"stalcraft clans",
-			"клан сталзон"
-		]
+		"keywords": ["кланы сталкрафт", "stalcraft clans", "клан сталзон"]
 	},
 	"/operations": {
 		"title": "Операции StalZone · StalHub",

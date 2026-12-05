@@ -8,10 +8,7 @@
 	"files": {
 		"ignoreUnknown": false,
 		"maxSize": 12582912,
-		"includes": [
-			"**",
-			"!public/**/*.svg"
-		]
+		"includes": ["**", "!public/**/*.svg"]
 	},
 	"formatter": {
 		"enabled": true,
@@ -56,9 +53,7 @@
 	},
 	"overrides": [
 		{
-			"includes": [
-				"**/*.{js,mjs,cjs,ts,jsx,tsx}"
-			],
+			"includes": ["**/*.{js,mjs,cjs,ts,jsx,tsx}"],
 			"javascript": {
 				"globals": [
 					"onanimationend",
@@ -205,12 +200,7 @@
 			}
 		},
 		{
-			"includes": [
-				"**/*.ts",
-				"**/*.tsx",
-				"**/*.mts",
-				"**/*.cts"
-			],
+			"includes": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
 			"linter": {
 				"rules": {
 					"recommended": false,
@@ -247,9 +237,7 @@
 			}
 		},
 		{
-			"includes": [
-				"**/*.css"
-			],
+			"includes": ["**/*.css"],
 			"linter": {
 				"rules": {
 					"correctness": {

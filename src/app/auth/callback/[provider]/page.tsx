@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
 import { toast } from '@/components/ui/Toast'
+import { userService } from '@/entities/user'
 import {
 	clearDesktopIntent,
 	getDesktopIntent,
@@ -13,6 +14,7 @@ import {
 import { discordAuthService } from '@/services/auth/discord/discord.service'
 import { exboAuthService } from '@/services/auth/exbo/auth.service'
 import { telegramAuthService } from '@/services/auth/telegram/telegram.service'
+import { consumeAuthReturn } from '@/shared/lib/return-to'
 
 type Provider = 'discord' | 'telegram' | 'exbo'
 
@@ -72,7 +74,21 @@ export default function CallbackPage() {
 				}
 			}
 			if (cancelled) return
-			window.location.replace('/me/onboarding')
+
+			try {
+				const user = await userService.getMe({ noServerCache: true })
+				if (cancelled) return
+				const isGuest = user.roles?.some((r) => r.name === 'clan_guest')
+				if (!user.onboarded) {
+					window.location.replace('/me/onboarding')
+					return
+				}
+				window.location.replace(
+					isGuest ? '/me/clan' : (consumeAuthReturn() ?? '/me')
+				)
+			} catch {
+				window.location.replace(consumeAuthReturn() ?? '/me/onboarding')
+			}
 		}
 
 		handle().catch(() => {

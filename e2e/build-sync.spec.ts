@@ -496,7 +496,9 @@ test('a different account never reuses another account links or uploads its buil
 	).toBeVisible()
 	// Nothing is uploaded until this account selects the build itself.
 	expect(cloud.calls.filter((call) => call.method === 'PUT')).toHaveLength(1)
-	expect(sessionB.cloud.calls.filter((call) => call.method === 'PUT')).toEqual([])
+	expect(
+		sessionB.cloud.calls.filter((call) => call.method === 'PUT')
+	).toEqual([])
 	expect(await localNames(pageB)).toEqual(['Owner build'])
 
 	await deviceA.close()

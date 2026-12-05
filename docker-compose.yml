@@ -1,39 +1,39 @@
 services:
-  stalhub:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      args:
-        GIT_COMMIT_SHA: ${GIT_COMMIT_SHA}
-        NEXT_PUBLIC_API: ${NEXT_PUBLIC_API}
-        NEXT_PUBLIC_BASE_URL: ${NEXT_PUBLIC_BASE_URL}
-        NEXT_PUBLIC_CDN_URL: ${NEXT_PUBLIC_CDN_URL}
-    image: stalhub_frontend:${GIT_COMMIT_SHA:-latest}
-    environment:
-      NODE_ENV: production
-      PORT: "3000"
-      STALHUB_BACKEND_URL: ${STALHUB_BACKEND_URL:-http://host.docker.internal:8000/api/v1}
-      MAP3D_ACCESS_KEY: ${MAP3D_ACCESS_KEY}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    ports:
-      - "3000:3000"
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "node",
-          "-e",
-          "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
-        ]
-      interval: 30s
-      timeout: 15s
-      retries: 5
-      start_period: 15s
-    deploy:
-      replicas: 2
-      update_config:
-        order: start-first
-        failure_action: rollback
-      restart_policy:
-        condition: on-failure
+    stalhub:
+        build:
+            context: .
+            dockerfile: Dockerfile
+            args:
+                GIT_COMMIT_SHA: ${GIT_COMMIT_SHA}
+                NEXT_PUBLIC_API: ${NEXT_PUBLIC_API}
+                NEXT_PUBLIC_BASE_URL: ${NEXT_PUBLIC_BASE_URL}
+                NEXT_PUBLIC_CDN_URL: ${NEXT_PUBLIC_CDN_URL}
+        image: stalhub_frontend:${GIT_COMMIT_SHA:-latest}
+        environment:
+            NODE_ENV: production
+            PORT: "3000"
+            STALHUB_BACKEND_URL: ${STALHUB_BACKEND_URL:-http://host.docker.internal:8000/api/v1}
+            MAP3D_ACCESS_KEY: ${MAP3D_ACCESS_KEY}
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
+        ports:
+            - "3000:3000"
+        healthcheck:
+            test:
+                [
+                    "CMD",
+                    "node",
+                    "-e",
+                    "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+                ]
+            interval: 30s
+            timeout: 15s
+            retries: 5
+            start_period: 15s
+        deploy:
+            replicas: 2
+            update_config:
+                order: start-first
+                failure_action: rollback
+            restart_policy:
+                condition: on-failure

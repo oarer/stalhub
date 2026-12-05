@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
-import { arsenalService } from './arsenal.service'
 import type { ArsenalResponse } from '@/types/arsenal.type'
+import { arsenalService } from './arsenal.service'
 
 const MSK_OFFSET_MS = 3 * 60 * 60 * 1000
 

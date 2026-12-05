@@ -23,7 +23,7 @@ export async function GET(
 		const build = await buildApiService.get(id)
 		const svg = buildContentOgSvg({
 			title: build.title,
-			description: build.tags.join(' · '),
+			description: (build.tags ?? []).join(' · '),
 			author: build.author.username,
 			stars: build.stars_count,
 			comments: build.comments_count ?? 0,

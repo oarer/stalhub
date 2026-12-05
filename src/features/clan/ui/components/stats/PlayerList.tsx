@@ -36,10 +36,10 @@ import {
 	kdValue,
 } from '@/entities/clan'
 import type { LoadoutData } from '@/entities/loadout'
+import { STAGE_TYPE_COLORS } from '@/features/clan/ui/clan.const'
 import { formatDate, mskDate } from '@/lib/date'
 import { Section } from '@/shared/components/Section'
 import type { ClanMember, GrenadeStagesResponse } from '@/types/clan/clan.type'
-import { STAGE_TYPE_COLORS } from '@/features/clan/ui/clan.const'
 import {
 	ClanMemberGear,
 	ClanMemberHoverCard,

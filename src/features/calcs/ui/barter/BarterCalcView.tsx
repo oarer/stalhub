@@ -9,14 +9,14 @@ import { mtsExtended } from '@/app/fonts'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { CheckBox } from '@/components/ui/CheckBox'
-import type { Locale } from '@/entities/items'
-import { getLocale } from '@/lib/getLocale'
 import {
 	type BarterTreeNode,
 	barterCalcQueries,
 	SERUM_ITEM_ID,
 	TOKEN_ITEM_ID,
 } from '@/entities/barter'
+import type { Locale } from '@/entities/items'
+import { getLocale } from '@/lib/getLocale'
 import { applyDiscount } from '@/utils/barterUtils'
 import { messageToString } from '@/utils/itemUtils'
 import BarterCalcPanel from './components/BarterCalcPanel'

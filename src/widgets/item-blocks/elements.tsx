@@ -1,12 +1,12 @@
 'use client'
 
+import { useBuildStore } from '@/entities/build'
 import type {
 	InfoElement,
 	Locale,
 	NumericVariantsElement,
 } from '@/entities/items'
 import { cn } from '@/lib/cn'
-import { useBuildStore } from '@/entities/build'
 import {
 	getValueColorByRankKey,
 	hasFormatted,

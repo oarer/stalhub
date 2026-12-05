@@ -30,7 +30,12 @@ export function useImageLuminance(
 				const ctx = canvas.getContext('2d')
 				if (!ctx) return
 				ctx.drawImage(img, 0, 0, SAMPLE_SIZE, SAMPLE_SIZE)
-				const { data } = ctx.getImageData(0, 0, SAMPLE_SIZE, SAMPLE_SIZE)
+				const { data } = ctx.getImageData(
+					0,
+					0,
+					SAMPLE_SIZE,
+					SAMPLE_SIZE
+				)
 				let total = 0
 				const count = data.length / 4
 				for (let i = 0; i < data.length; i += 4) {

@@ -187,12 +187,7 @@ export function ItemsList({
 			const bPriority = colorPriority[b.color as InfoColor] ?? 0
 			return bPriority - aPriority
 		})
-	}, [
-		searchedItems,
-		favoriteIdSet,
-		preserveOrder,
-		items,
-	])
+	}, [searchedItems, favoriteIdSet, preserveOrder, items])
 
 	const virtualizer = useVirtualizer({
 		count: sortedItems.length,

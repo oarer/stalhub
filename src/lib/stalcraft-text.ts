@@ -78,15 +78,13 @@ export function buildMultiGradient(text: string, colors: string[]): string {
 	if (chars.length === 0) return ''
 	if (stops.length === 1) return `§${stops[0]}${text}§R`
 	if (chars.length === 1) return `§${stops[0]}${chars[0]}§R`
-	return (
-		`${chars
-			.map((ch, i) => {
-				if (ch === '\n') return '\n'
-				const t = i / (chars.length - 1)
-				return `§${colorAtStops(stops, t)}${ch}`
-			})
-			.join('')}§R`
-	)
+	return `${chars
+		.map((ch, i) => {
+			if (ch === '\n') return '\n'
+			const t = i / (chars.length - 1)
+			return `§${colorAtStops(stops, t)}${ch}`
+		})
+		.join('')}§R`
 }
 
 export function countColorCodes(input: string): number {

@@ -1,8 +1,8 @@
+import { isAxiosError } from 'axios'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
-import { isAxiosError } from 'axios'
 import { userService } from '@/entities/user'
 import { AdminSidebar } from '@/features/admin'
 

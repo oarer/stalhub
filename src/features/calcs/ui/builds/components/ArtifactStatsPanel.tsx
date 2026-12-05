@@ -7,17 +7,17 @@ import { mtsExtended } from '@/app/fonts'
 import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
 import DropdownMenu from '@/components/ui/DropDown'
 import Input from '@/components/ui/Input'
+import { useBuildStore } from '@/entities/build'
 import type { ArtQuality, Locale, Message } from '@/entities/items'
 import { InfoColor, infoColorMap } from '@/entities/items'
-import { useBuildStore } from '@/entities/build'
-import type { ParsedItem, StatBreakdown } from '@/types/artifact.type'
-import { percentButtons, potentialButtons } from '@/types/build.type'
-import type { DropdownItem } from '@/types/ui/dropdown.type'
-import { messageToString } from '@/utils/itemUtils'
 import {
 	getArtQualityCandidates,
 	getMaxaddsFromPotential,
 } from '@/features/calcs/ui/builds/utils/artCalculations'
+import type { ParsedItem, StatBreakdown } from '@/types/artifact.type'
+import { percentButtons, potentialButtons } from '@/types/build.type'
+import type { DropdownItem } from '@/types/ui/dropdown.type'
+import { messageToString } from '@/utils/itemUtils'
 import { roundNumber } from '../model/components/hooks/buildStatsUtils'
 import { BUILD_HIDDEN_STAT_KEYS } from '../model/components/hooks/itemStatsUtils'
 

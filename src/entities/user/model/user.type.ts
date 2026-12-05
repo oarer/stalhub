@@ -3,6 +3,7 @@ import type { BuildApi } from '@/entities/build-api'
 import type { Regions } from '@/types/api.type'
 import type { ClanHistoryEntry, PublicClan } from '@/types/clan/clan.type'
 import { Alliance } from '@/types/player.type'
+import type { Post } from '@/types/post.type'
 
 export interface User {
 	id: number
@@ -131,6 +132,7 @@ export type PublicUser = Pick<
 
 	builds: PublicUserBuild[]
 	articles: PublicUserArticle[]
+	posts: Post[]
 
 	clan: PublicClan | null
 	clan_history: ClanHistoryEntry[]

@@ -5,6 +5,7 @@ import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { toast } from '@/components/ui/Toast'
+import { useBuildStore } from '@/entities/build'
 import { buildApiQueries, buildApiService } from '@/entities/build-api'
 import { getQueryClient } from '@/providers/QueryProvider'
 import { BuildCard } from './components/BuildCard'
@@ -21,7 +22,13 @@ export default function MeBuildsView() {
 
 	const deleteMutation = useMutation({
 		mutationFn: (id: string) => buildApiService.delete(id),
-		onSuccess: () => {
+		onSuccess: (_data, id) => {
+			const { savedBuilds, updateBuild } = useBuildStore.getState()
+			for (const saved of savedBuilds) {
+				if (saved.apiBuildId === id) {
+					updateBuild(saved.id, { apiBuildId: undefined })
+				}
+			}
 			queryClient.invalidateQueries({ queryKey: ['builds'] })
 			toast.success(t('me.builds.toastDeleted'))
 		},

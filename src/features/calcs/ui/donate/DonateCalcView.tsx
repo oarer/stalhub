@@ -10,8 +10,8 @@ import { Card } from '@/components/ui/Card'
 import Input from '@/components/ui/Input'
 import type { ColumnDef } from '@/components/ui/Table'
 import { flexRender, Table, useTableSort } from '@/components/ui/Table'
-import { getLocale } from '@/lib/getLocale'
 import { type DonateItem, donateQueries } from '@/entities/donate'
+import { getLocale } from '@/lib/getLocale'
 import { messageToString } from '@/utils/itemUtils'
 
 type DonateRow = DonateItem & {

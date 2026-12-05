@@ -8,10 +8,10 @@ import { useCallback } from 'react'
 import { Button } from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import { GITHUB_RAW_BASE } from '@/constants/github.const'
+import { useBuyStore } from '@/entities/buy'
 import { infoColorMap } from '@/entities/items'
 import { getLocale } from '@/lib/getLocale'
 import { getItemIcon } from '@/lib/itemIcon'
-import { useBuyStore } from '@/entities/buy'
 
 export function BuyTable() {
 	const t = useTranslations()

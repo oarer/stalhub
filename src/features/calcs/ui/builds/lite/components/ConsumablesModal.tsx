@@ -9,6 +9,11 @@ import { Button } from '@/components/ui/Button'
 import { HoverCard } from '@/components/ui/HoverCard'
 import Input from '@/components/ui/Input'
 import {
+	type BoostSet,
+	useBoostSetsStore,
+	useBuildStore,
+} from '@/entities/build'
+import {
 	InfoColor,
 	type Item,
 	infoColorMap,
@@ -18,8 +23,6 @@ import { cn } from '@/lib/cn'
 import { getLocale } from '@/lib/getLocale'
 import { getItemIcon } from '@/lib/itemIcon'
 import { useVisibleItems } from '@/lib/unoItems'
-import { type BoostSet, useBoostSetsStore } from '@/entities/build'
-import { useBuildStore } from '@/entities/build'
 import { BoostButtons, type BoostCategory } from '@/types/build.type'
 import { collectListBlocks, messageToString } from '@/utils/itemUtils'
 import { ListBlock } from '@/widgets/item-blocks'

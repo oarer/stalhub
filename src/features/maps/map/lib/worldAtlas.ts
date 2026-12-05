@@ -1,5 +1,5 @@
-import type { AtlasMarkersFile, AtlasWaypoint } from '@/types/map.type'
 import type { AtlasMapFrame } from '@/features/maps/marker-editor/constants'
+import type { AtlasMarkersFile, AtlasWaypoint } from '@/types/map.type'
 
 export const WORLD_CELL = 64
 export const WORLD_ICON_PADDING = 6

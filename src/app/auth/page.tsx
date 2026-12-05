@@ -22,7 +22,9 @@ import { exboAuthService } from '@/services/auth/exbo/auth.service'
 import { telegramAuthService } from '@/services/auth/telegram/telegram.service'
 import {
 	consumeArtistReturn,
+	consumeAuthReturn,
 	persistArtistReturn,
+	persistAuthReturn,
 } from '@/shared/lib/return-to'
 import { mtsExtended } from '../fonts'
 
@@ -55,6 +57,7 @@ export default function Page() {
 
 	useEffect(() => {
 		persistArtistReturn()
+		persistAuthReturn()
 		const params = new URLSearchParams(window.location.search)
 		const desktopState = params.get('desktop_state')
 		const codeChallenge = params.get('code_challenge')
@@ -121,7 +124,9 @@ export default function Page() {
 				isGuest
 					? '/me/clan'
 					: user.onboarded
-						? (consumeArtistReturn() ?? '/me')
+						? (consumeAuthReturn() ??
+							consumeArtistReturn() ??
+							'/me')
 						: '/me/onboarding'
 			)
 		} catch (err) {

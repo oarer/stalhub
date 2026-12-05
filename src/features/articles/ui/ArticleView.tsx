@@ -59,6 +59,7 @@ export default function ArticleView({
 	const showToc = headings.length >= MIN_HEADINGS
 	const queryClient = getQueryClient()
 	const user = useAuthStore((s) => s.user)
+	const tags = Array.isArray(article.tags) ? article.tags : []
 
 	const starMutation = useMutation({
 		mutationFn: () => articleService.star(articleId),
@@ -120,7 +121,7 @@ export default function ArticleView({
 						mode={article.cover_config?.mode ?? null}
 						panel={article.cover_config?.panel ?? null}
 						seed={article.id}
-						tags={article.tags}
+						tags={tags}
 						title={article.title}
 					/>
 				)}
@@ -198,9 +199,9 @@ export default function ArticleView({
 					)}
 				</div>
 
-				{article.tags.length > 0 && (
+				{tags.length > 0 && (
 					<div className="flex flex-wrap gap-1.5">
-						{article.tags.map((tag) => (
+						{tags.map((tag) => (
 							<span
 								className="bg-border-secondary text-foreground rounded-md px-2 py-0.5 text-xs font-medium"
 								key={tag}

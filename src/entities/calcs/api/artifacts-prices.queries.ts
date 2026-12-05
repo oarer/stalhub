@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
-import { artifactsPricesService } from './artifacts-prices.service'
 import type { ArtPriceQuery, ArtPricesResponse } from '@/types/artifacts.type'
+import { artifactsPricesService } from './artifacts-prices.service'
 
 class ArtifactsPricesQueries {
 	prices(queries: ArtPriceQuery[], region: string) {

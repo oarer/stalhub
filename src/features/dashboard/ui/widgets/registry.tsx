@@ -3,6 +3,15 @@
 import type { ReactNode } from 'react'
 import { MeArticlesView } from '@/features/articles'
 import {
+	ArsenalView,
+	BPView,
+	BuildsLiteView,
+	DPIView,
+	HideoutView,
+	ModulesView,
+	TTKView,
+} from '@/features/calcs'
+import {
 	ClanAbsenceView,
 	ClanDashboardView,
 	ClanGoldView,
@@ -18,13 +27,6 @@ import {
 	MeNotificationsView,
 	MeStarsView,
 } from '@/features/me'
-import { ArsenalView } from '@/features/calcs'
-import { BPView } from '@/features/calcs'
-import { BuildsLiteView } from '@/features/calcs'
-import { DPIView } from '@/features/calcs'
-import { HideoutView } from '@/features/calcs'
-import { ModulesView } from '@/features/calcs'
-import { TTKView } from '@/features/calcs'
 
 export type WidgetCategory = 'calculators' | 'account'
 

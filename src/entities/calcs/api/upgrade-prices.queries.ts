@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
-import { upgradePricesService } from './upgrade-prices.service'
 import type { UpgradePricesResponse } from '@/types/upgrade.type'
+import { upgradePricesService } from './upgrade-prices.service'
 
 class UpgradePricesQueries {
 	get(region: string) {

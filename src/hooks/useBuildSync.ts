@@ -1,28 +1,29 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useAuthStore } from '@/entities/session'
 import {
+	autoSyncIds,
 	buildSignature,
+	buildSyncService,
+	CLOUD_BUILD_LIMIT,
 	cloudOnlyBuilds,
 	emptySyncState,
 	fetchSyncState,
 	pendingSyncIds,
 	pushBuild,
 	resolveConflict,
+	type SavedBuild,
+	type SyncBuild,
 	type SyncBuildLike,
 	type SyncError,
 	type SyncPort,
 	type SyncPresence,
 	type SyncState,
 	unsyncBuild,
+	useBuildStore,
+	useBuildSyncStore,
 } from '@/entities/build'
-import {
-	buildSyncService,
-	type SyncBuild,
-} from '@/entities/build'
-import { type SavedBuild, useBuildStore } from '@/entities/build'
-import { useBuildSyncStore } from '@/entities/build'
+import { useAuthStore } from '@/entities/session'
 
 const FOCUS_THROTTLE_MS = 30_000
 const PUSH_DEBOUNCE_MS = 1_200
@@ -104,9 +105,10 @@ export function useBuildSync(
 				? {
 						presence: account?.links ?? {},
 						conflicts: account?.conflicts ?? {},
+						unlinked: account?.unlinked ?? {},
 					}
 				: emptySyncState(),
-		[account?.conflicts, account?.links, accountKey]
+		[account?.conflicts, account?.links, account?.unlinked, accountKey]
 	)
 
 	const stateRef = useRef(state)
@@ -125,6 +127,7 @@ export function useBuildSync(
 			updateAccount(Number(accountKey), {
 				links: next.presence,
 				conflicts: next.conflicts,
+				unlinked: next.unlinked,
 			})
 		},
 		[accountKey, updateAccount]
@@ -321,6 +324,32 @@ export function useBuildSync(
 		}, PUSH_DEBOUNCE_MS)
 		return () => clearTimeout(timer)
 	}, [savedBuilds, state, syncOne, userId])
+
+	useEffect(() => {
+		if (userId === null || status === 'loading' || status === 'error')
+			return
+
+		const ids = autoSyncIds({
+			localBuilds: savedBuilds,
+			state,
+			remoteCount: remote.length,
+			limit: CLOUD_BUILD_LIMIT,
+		})
+		if (ids.length === 0) return
+
+		const timer = setTimeout(() => {
+			void (async () => {
+				for (const id of ids) {
+					if (useAuthStore.getState().user?.id !== userId) return
+					const build = useBuildStore
+						.getState()
+						.savedBuilds.find((item) => item.id === id)
+					if (build) await syncOne(build)
+				}
+			})()
+		}, PUSH_DEBOUNCE_MS)
+		return () => clearTimeout(timer)
+	}, [remote.length, savedBuilds, state, status, syncOne, userId])
 
 	useEffect(() => {
 		if (userId === null || options.autoRefresh === false) return

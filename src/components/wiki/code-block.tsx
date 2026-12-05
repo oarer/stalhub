@@ -1,8 +1,8 @@
 'use client'
 
-import { MermaidDiagram } from './mermaid-diagram'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { atomDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
+import { MermaidDiagram } from './mermaid-diagram'
 
 interface CodeBlockProps {
 	children: React.ReactNode
