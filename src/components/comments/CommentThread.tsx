@@ -174,9 +174,7 @@ function CommentItem({
 								withRemoteBadges
 							/>
 						</HoverUserCard>
-						<span
-							className={`text-foreground font-mono text-xs font-semibold`}
-						>
+						<span className="text-foreground font-mono text-xs font-semibold">
 							{formatDate(comment.created_at)}
 						</span>
 					</div>

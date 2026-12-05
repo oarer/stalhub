@@ -529,9 +529,7 @@ export function PlayerList({
 																	)}
 														</span>
 													</div>
-													<span
-														className={`text-foreground font-mono text-xs font-semibold`}
-													>
+													<span className="text-foreground font-mono text-xs font-semibold">
 														{formatDate(
 															s.started_at
 														)}

@@ -278,9 +278,7 @@ export function SessionRow({
 										<p className="text-sm font-semibold">
 											{t('clan.sessions.attendance')}
 										</p>
-										<span
-											className={`text-foreground font-mono text-xs font-semibold`}
-										>
+										<span className="text-foreground font-mono text-xs font-semibold">
 											{t('clan.sessions.presentOf', {
 												present:
 													detail.attendance.filter(

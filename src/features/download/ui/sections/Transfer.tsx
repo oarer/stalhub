@@ -97,9 +97,7 @@ export default function Transfer() {
 							))}
 						</ul>
 					)}
-					<p
-						className={`text-foreground font-mono text-xs font-semibold`}
-					>
+					<p className="text-foreground font-mono text-xs font-semibold">
 						{t('download.total', {
 							count: entriesList.length,
 							size: formatBytes(totalBytes),

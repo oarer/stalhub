@@ -38,9 +38,7 @@ export default function ClanHistoryView({
 								{t(`player.rank.${h.rank}`)} · {h.region}
 							</span>
 						</div>
-						<span
-							className={`text-foreground font-mono text-xs font-semibold`}
-						>
+						<span className="text-foreground font-mono text-xs font-semibold">
 							{formatDate(h.seen_at)}
 						</span>
 					</div>

@@ -163,9 +163,7 @@ export default function MeArtsView() {
 										<Badge variant={'nsfw'}>NSFW</Badge>
 									)}
 								</div>
-								<span
-									className={`text-foreground font-mono text-xs font-semibold`}
-								>
+								<span className="text-foreground font-mono text-xs font-semibold">
 									{formatDate(art.created_at, 'date')}
 								</span>
 								{art.tags.length > 0 && (

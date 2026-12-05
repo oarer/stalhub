@@ -108,9 +108,7 @@ export function MemberNotesButton({ memberId, memberName, note }: Props) {
 									{note.content}
 								</p>
 								<div className="mt-2 flex items-center justify-between">
-									<span
-										className={`text-foreground font-mono text-xs font-semibold`}
-									>
+									<span className="text-foreground font-mono text-xs font-semibold">
 										<Username user={note.author} /> ·{' '}
 										{formatDate(note.created_at)}
 									</span>
@@ -154,9 +152,7 @@ export function MemberNotesButton({ memberId, memberName, note }: Props) {
 								value={content}
 							/>
 						)}
-						<span
-							className={`text-foreground font-mono text-xs font-semibold`}
-						>
+						<span className="text-foreground font-mono text-xs font-semibold">
 							{content.length}/512
 						</span>
 					</div>

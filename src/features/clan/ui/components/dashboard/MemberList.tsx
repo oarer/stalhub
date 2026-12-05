@@ -54,7 +54,7 @@ export function MemberList({ members, isLoading }: MemberListProps) {
 									{member.user && (
 										<HoverUserCard id={member.user.id}>
 											<Link
-												className={`text-foreground font-mono text-xs font-semibold`}
+												className="text-foreground font-mono text-xs font-semibold"
 												href={`/users/${member.user.id}`}
 											>
 												<Username user={member.user} />

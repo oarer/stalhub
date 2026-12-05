@@ -53,18 +53,14 @@ export function SessionsSection({
 							</span>
 						</div>
 						{session.ip && (
-							<p
-								className={`text-foreground font-mono text-xs font-semibold`}
-							>
+							<p className="text-foreground font-mono text-xs font-semibold">
 								IP:{' '}
 								<span className="blur-xs transition-all hover:blur-none">
 									{session.ip}
 								</span>
 							</p>
 						)}
-						<p
-							className={`text-foreground font-mono text-xs font-semibold`}
-						>
+						<p className="text-foreground font-mono text-xs font-semibold">
 							<Tooltip.Root>
 								<Tooltip.Trigger>
 									{dateSince(session.last_accessed, t)}{' '}

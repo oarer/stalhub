@@ -165,9 +165,7 @@ function SquadSlotPng({
 					<p className={`truncate font-mono text-sm font-semibold`}>
 						{member.member.name}
 					</p>
-					<p
-						className={`text-foreground font-mono text-xs font-semibold`}
-					>
+					<p className="text-foreground font-mono text-xs font-semibold">
 						{t(`player.rank.${member.member.rank}`)}
 					</p>
 				</>
