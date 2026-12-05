@@ -60,7 +60,7 @@ export function SessionsSection({
 								</span>
 							</p>
 						)}
-						<p className="text-foreground font-mono text-xs font-semibold">
+						<div className="text-foreground font-mono text-xs font-semibold">
 							<Tooltip.Root>
 								<Tooltip.Trigger>
 									{dateSince(session.last_accessed, t)}{' '}
@@ -70,7 +70,7 @@ export function SessionsSection({
 									{formatDate(session.last_accessed)}
 								</Tooltip.Content>
 							</Tooltip.Root>
-						</p>
+						</div>
 						<Button
 							className="w-full py-1"
 							onClick={() => onDelete(session.id)}
