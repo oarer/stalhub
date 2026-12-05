@@ -66,9 +66,13 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
 					/>
 				)}
 				<Script
+					data-errors="true"
+					data-performance="true"
+					data-release={process.env.NEXT_PUBLIC_GIT_COMMIT_SHA}
 					data-website-id="47f7941c-8d8d-4976-8cf0-690dfe79f522"
 					defer
 					src="https://umami.stalhub.dev/script.js"
+					strategy="afterInteractive"
 				/>
 				<Suspense
 					fallback={
