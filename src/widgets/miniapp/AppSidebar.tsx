@@ -17,7 +17,7 @@ import {
 	type NavItem,
 } from '@/constants/nav.const'
 import { userQueries } from '@/entities/user'
-import { filterTabsByRoles, tabGroups } from '@/features/me'
+import { filterTabsByRoles, tabGroups } from '@/features/me/model/me.types'
 import useSvg from '@/hooks/useSvg'
 import { cn } from '@/lib/cn'
 import { useSidebarStore } from '@/stores/useSidebar.store'

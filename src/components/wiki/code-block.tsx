@@ -1,8 +1,13 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { atomDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
-import { MermaidDiagram } from './mermaid-diagram'
+
+const MermaidDiagram = dynamic(
+	() => import('./mermaid-diagram').then((m) => m.MermaidDiagram),
+	{ ssr: false }
+)
 
 interface CodeBlockProps {
 	children: React.ReactNode

@@ -1,16 +1,25 @@
 'use client'
 
 import type { MDXComponents } from 'mdx/types'
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { createContext, type ReactNode, useContext } from 'react'
 import { cn } from '@/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import { slugify } from '@/lib/toc'
 import { Callout } from './callout'
-import { CodeBlock } from './code-block'
 import { Gallery } from './gallery'
-import { MermaidDiagram } from './mermaid-diagram'
 import { QuestMap } from './quest-map'
+
+const CodeBlock = dynamic(
+	() => import('./code-block').then((m) => m.CodeBlock),
+	{ ssr: false }
+)
+
+const MermaidDiagram = dynamic(
+	() => import('./mermaid-diagram').then((m) => m.MermaidDiagram),
+	{ ssr: false }
+)
 
 const PreCodeContext = createContext(false)
 

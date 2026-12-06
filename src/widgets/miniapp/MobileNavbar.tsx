@@ -13,7 +13,7 @@ import {
 	type NavItem,
 } from '@/constants/nav.const'
 import { userQueries } from '@/entities/user'
-import { filterTabsByRoles, tabGroups } from '@/features/me'
+import { filterTabsByRoles, tabGroups } from '@/features/me/model/me.types'
 import { cn } from '@/lib/cn'
 
 function isHrefActive(pathname: string, href?: string) {

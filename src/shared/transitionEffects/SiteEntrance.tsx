@@ -18,7 +18,7 @@ export default function SiteEntrance({ children }: { children: ReactNode }) {
 	return (
 		<motion.div
 			animate={{ opacity: 1 }}
-			initial={{ opacity: 0 }}
+			initial={false}
 			style={{ width: '100%' }}
 			transition={transition}
 		>
