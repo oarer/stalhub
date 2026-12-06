@@ -53,15 +53,17 @@ export async function generateMetadata({
 			author: article.author.username,
 		})
 		const imageUrls = images.map((img) => img.url)
+		const canonicalPath =
+			article.type === 'STALHUB' ? `/blog/${id}` : `/articles/${id}`
 
 		return {
 			title: `${article.title} · StalHub`,
 			description,
-			alternates: dynamicAlternates(`/articles/${id}`),
+			alternates: dynamicAlternates(canonicalPath),
 			openGraph: {
 				title: `${article.title} · StalHub`,
 				description,
-				url: `/articles/${id}`,
+				url: canonicalPath,
 				type: 'article',
 				publishedTime: article.created_at,
 				modifiedTime: article.updated_at,
@@ -97,6 +99,8 @@ export default async function ArticlePage({ params }: PageProps) {
 	const article = queryClient.getQueryData<
 		Awaited<ReturnType<typeof articleService.get>>
 	>(articleQueries.get(id).queryKey)
+	const isBlogPost = article?.type === 'STALHUB'
+	const canonicalPath = isBlogPost ? `/blog/${id}` : `/articles/${id}`
 
 	return (
 		<HydrationBoundary state={dehydrate(queryClient)}>
@@ -105,7 +109,7 @@ export default async function ArticlePage({ params }: PageProps) {
 					<JsonLd
 						data={articleJsonLd({
 							siteUrl: SITE_META.SITE_URL,
-							path: `/articles/${id}`,
+							path: canonicalPath,
 							headline: article.title,
 							description: article.content?.slice(0, 160),
 							datePublished: article.created_at,
@@ -119,8 +123,11 @@ export default async function ArticlePage({ params }: PageProps) {
 					/>
 					<JsonLd
 						data={breadcrumbJsonLd(SITE_META.SITE_URL, [
-							{ name: 'Статьи', path: '/articles' },
-							{ name: article.title, path: `/articles/${id}` },
+							{
+								name: isBlogPost ? 'Блог' : 'Статьи',
+								path: isBlogPost ? '/blog' : '/articles',
+							},
+							{ name: article.title, path: canonicalPath },
 						])}
 					/>
 				</>

@@ -8,7 +8,7 @@ import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
 import { Pagination } from '@/components/ui/Pagination'
 import Username from '@/components/ui/user/Username'
-import { articleQueries } from '@/entities/article'
+import { ArticleType, articleQueries } from '@/entities/article'
 import { formatDate } from '@/lib/date'
 
 export default function ArticlesView() {
@@ -53,7 +53,11 @@ export default function ArticlesView() {
 						return (
 							<Link
 								className="group border-primary/50 bg-card hover:bg-accent/70 flex flex-col gap-3 rounded-lg border-2 p-4 transition-colors"
-								href={`/articles/${article.id}`}
+								href={
+									article.type === ArticleType.STALHUB
+										? `/blog/${article.id}`
+										: `/articles/${article.id}`
+								}
 								key={article.id}
 							>
 								<h2 className="group-hover:text-primary text-lg font-medium transition-colors">

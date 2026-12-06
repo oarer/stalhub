@@ -28,6 +28,8 @@ export async function generateMetadata({
 	try {
 		const article = await articleService.get(id)
 		const description = extractExcerpt(article.content ?? '', 160)
+		const canonicalPath =
+			article.type === 'STALHUB' ? `/blog/${id}` : `/articles/${id}`
 		const images = article.image_url
 			? [
 					{
@@ -48,11 +50,11 @@ export async function generateMetadata({
 		return {
 			title: `${article.title} · StalHub`,
 			description,
-			alternates: dynamicAlternates(`/blog/${id}`),
+			alternates: dynamicAlternates(canonicalPath),
 			openGraph: {
 				title: `${article.title} · StalHub`,
 				description,
-				url: `/blog/${id}`,
+				url: canonicalPath,
 				type: 'article',
 				publishedTime: article.created_at,
 				modifiedTime: article.updated_at,

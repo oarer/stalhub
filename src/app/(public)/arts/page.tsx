@@ -6,7 +6,9 @@ import { getQueryClient } from '@/providers/QueryProvider'
 export default async function ArtsPage() {
 	const queryClient = getQueryClient()
 
-	await queryClient.fetchQuery(artQueries.publicList({ take: 24, page: 1 }))
+	await queryClient.fetchQuery(
+		artQueries.publicList({ take: 24, page: 1, sort: 'newest' })
+	)
 
 	return (
 		<HydrationBoundary state={dehydrate(queryClient)}>

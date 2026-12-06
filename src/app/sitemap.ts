@@ -45,9 +45,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		priority: route === '/' ? 1 : 0.7,
 	}))
 
-	const [articles, arts, items, tierLists] = await Promise.all([
-		fetchJson<{ data?: Array<{ id: string; updated_at?: string }> }>(
+	const [articles, blog, arts, items, tierLists] = await Promise.all([
+		fetchJson<{
+			data?: Array<{ id: string; updated_at?: string }>
+		}>(
 			`${process.env.NEXT_PUBLIC_API}/api/v1/articles/public?take=100&page=1`
+		),
+		fetchJson<{
+			data?: Array<{ id: string; updated_at?: string }>
+		}>(
+			`${process.env.NEXT_PUBLIC_API}/api/v1/articles/public?take=100&page=1&type=STALHUB`
 		),
 		fetchJson<{ data?: Array<{ id: string; updated_at?: string }> }>(
 			`${process.env.NEXT_PUBLIC_API}/api/v1/arts/public?take=100&page=1`
@@ -67,6 +74,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 			changeFrequency: 'weekly',
 			priority: 0.8,
 		})
+	}
+
+	// Блог — отдельная сущность со своим разделом /blog.
+	for (const a of blog?.data ?? []) {
 		dynamicEntries.push({
 			url: `${SITE_URL}/blog/${a.id}`,
 			lastModified: a.updated_at ? new Date(a.updated_at) : new Date(),
