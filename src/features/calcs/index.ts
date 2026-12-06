@@ -1,5 +1,3 @@
-'use client'
-
 export { ArsenalView } from './ui/arsenal/ArsenalView'
 export { default as BarterCalcView } from './ui/barter/BarterCalcView'
 export { BPView } from './ui/bp/BPView'

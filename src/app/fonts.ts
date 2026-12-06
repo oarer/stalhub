@@ -1,11 +1,5 @@
-import { Montserrat, Raleway, Roboto_Mono, Unbounded } from 'next/font/google'
+import { Montserrat, Unbounded } from 'next/font/google'
 import localFont from 'next/font/local'
-
-export const raleway = Raleway({
-	weight: 'variable',
-	subsets: ['latin', 'cyrillic'],
-	variable: '--font-raleway',
-})
 
 export const unbounded = Unbounded({
 	weight: 'variable',
@@ -18,12 +12,6 @@ export const montserrat = Montserrat({
 	weight: 'variable',
 	subsets: ['latin', 'cyrillic'],
 	variable: '--font-montserrat',
-})
-
-export const mono = Roboto_Mono({
-	weight: 'variable',
-	subsets: ['latin', 'cyrillic'],
-	variable: '--font-roboto-mono',
 })
 
 export const mtsCompact = localFont({

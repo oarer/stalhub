@@ -1,5 +1,3 @@
-'use client'
-
 export { default as AdminSidebar } from './ui/AdminSidebar'
 export { default as AchievementsAdminView } from './ui/achievements/AchievementsAdminView'
 export { default as ArtsAdminView } from './ui/arts/ArtsAdminView'

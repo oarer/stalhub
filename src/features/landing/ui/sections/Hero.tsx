@@ -23,9 +23,8 @@ export default function Hero() {
 	const rise = (delay: number) => ({
 		initial: {
 			y: shouldReduceMotion ? 0 : 22,
-			opacity: 0,
 		},
-		animate: { y: 0, opacity: 1 },
+		animate: { y: 0 },
 		transition: {
 			duration: shouldReduceMotion ? 0.01 : 0.55,
 			delay: shouldReduceMotion ? 0 : delay,
@@ -82,7 +81,7 @@ export default function Hero() {
 					animate={{ opacity: 1, scale: 1 }}
 					className="relative mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none"
 					initial={{
-						opacity: 0,
+						opacity: 1,
 						scale: shouldReduceMotion ? 1 : 0.97,
 					}}
 					transition={{

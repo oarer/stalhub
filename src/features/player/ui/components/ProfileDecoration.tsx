@@ -159,6 +159,8 @@ export default function ProfileDecoration({
 						aria-hidden="true"
 						className="h-full w-full object-cover"
 						draggable={false}
+						fetchPriority="high"
+						loading="eager"
 						src={backgroundUrl}
 					/>
 				</div>
