@@ -1069,6 +1069,9 @@
 		"price_unavailable": "가격을 일시적으로 사용할 수 없습니다",
 		"price_empty": "비용을 계산하려면 아티팩트를 추가하세요",
 		"price_updated": "업데이트:",
+		"price_exclude_hint": "체크를 해제하면 비용에서 아티팩트를 뺍니다",
+		"price_full": "전체 아티팩트:",
+		"price_subtracted": "차감:",
 		"reactions": {
 			"title": "반응",
 			"placeholder": "반응이 선택되지 않음"

@@ -4,8 +4,9 @@ import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Button } from '@/components/ui/Button'
+import { CheckBox } from '@/components/ui/CheckBox'
 import { Divider } from '@/components/ui/Divider'
 import { Modal } from '@/components/ui/Modal'
 import { Tooltip } from '@/components/ui/Tooltip'
@@ -59,7 +60,18 @@ export default function BuildPriceModal() {
 		[arts, itemsMap, priceMap]
 	)
 
-	const total = useMemo(
+	const [excludedIds, setExcludedIds] = useState<Set<string>>(new Set())
+
+	const toggleExcluded = (instanceId: string) => {
+		setExcludedIds((prev) => {
+			const next = new Set(prev)
+			if (next.has(instanceId)) next.delete(instanceId)
+			else next.add(instanceId)
+			return next
+		})
+	}
+
+	const fullTotal = useMemo(
 		() =>
 			rows.reduce(
 				(sum, r) =>
@@ -68,6 +80,20 @@ export default function BuildPriceModal() {
 			),
 		[rows]
 	)
+
+	const excludedTotal = useMemo(
+		() =>
+			rows.reduce(
+				(sum, r) =>
+					excludedIds.has(r.art.instance_id) && r.price?.price != null
+						? sum + r.price.price
+						: sum,
+				0
+			),
+		[rows, excludedIds]
+	)
+
+	const total = fullTotal - excludedTotal
 
 	return (
 		<Modal.Root>
@@ -102,16 +128,34 @@ export default function BuildPriceModal() {
 								const colorHex =
 									infoColorMap[art.quality_class] ??
 									InfoColor.DEFAULT
+								const isExcluded = excludedIds.has(
+									art.instance_id
+								)
 
 								return (
 									<div
-										className="bg-accent/60 flex items-center justify-between gap-3 rounded-lg px-3 py-2"
+										className={`bg-accent/60 flex items-center justify-between gap-3 rounded-lg px-3 py-2 transition-opacity ${
+											isExcluded ? 'opacity-40' : ''
+										}`}
 										key={art.instance_id}
 										style={{
 											backgroundColor: `${colorHex}22`,
 										}}
 									>
 										<div className="flex min-w-0 items-center gap-2">
+											<CheckBox
+												checked={!isExcluded}
+												className="shrink-0"
+												onCheckedChange={() =>
+													toggleExcluded(
+														art.instance_id
+													)
+												}
+												size="sm"
+												title={t(
+													'build.price_exclude_hint'
+												)}
+											/>
 											<Image
 												alt={messageToString(
 													item.name,
@@ -142,30 +186,40 @@ export default function BuildPriceModal() {
 											</div>
 										</div>
 										<div className="flex shrink-0 items-center gap-1">
-											{price?.price != null && (
-												<>
-													{price.source ===
-														'estimate' && (
-														<Tooltip.Root>
-															<Tooltip.Trigger>
-																≈
-															</Tooltip.Trigger>
-															<Tooltip.Content>
-																{t(
-																	'build.price_estimate_hint'
-																)}
-															</Tooltip.Content>
-														</Tooltip.Root>
+											{isExcluded &&
+											price?.price != null ? (
+												<span className="text-muted-foreground font-mono text-sm line-through">
+													{formatArtPrice(
+														price.price
 													)}
-													<span
-														className={`text-primary font-mono text-sm font-semibold`}
-													>
-														{formatArtPrice(
-															price.price
+													₽
+												</span>
+											) : (
+												price?.price != null && (
+													<>
+														{price.source ===
+															'estimate' && (
+															<Tooltip.Root>
+																<Tooltip.Trigger>
+																	≈
+																</Tooltip.Trigger>
+																<Tooltip.Content>
+																	{t(
+																		'build.price_estimate_hint'
+																	)}
+																</Tooltip.Content>
+															</Tooltip.Root>
 														)}
-														₽
-													</span>
-												</>
+														<span
+															className={`text-primary font-mono text-sm font-semibold`}
+														>
+															{formatArtPrice(
+																price.price
+															)}
+															₽
+														</span>
+													</>
+												)
 											)}
 											{price?.price == null && (
 												<span className="text-foreground text-sm">
@@ -183,6 +237,26 @@ export default function BuildPriceModal() {
 					<>
 						<Divider />
 						<div className="flex flex-col gap-2 px-1 py-3">
+							{excludedTotal > 0 && (
+								<>
+									<div className="flex items-center justify-between text-sm">
+										<p className="text-muted-foreground">
+											{t('build.price_full')}
+										</p>
+										<p className="text-muted-foreground font-mono font-medium">
+											{formatArtPrice(fullTotal)}₽
+										</p>
+									</div>
+									<div className="flex items-center justify-between text-sm">
+										<p className="text-muted-foreground">
+											{t('build.price_subtracted')}
+										</p>
+										<p className="font-mono font-medium text-red-400">
+											−{formatArtPrice(excludedTotal)}₽
+										</p>
+									</div>
+								</>
+							)}
 							<div className="flex items-center justify-between">
 								<p className="font-medium">
 									{t('build.price_total')}

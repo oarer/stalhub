@@ -1069,6 +1069,9 @@
 		"price_unavailable": "Prix temporairement indisponibles",
 		"price_empty": "Ajoutez des artefacts pour calculer le coût",
 		"price_updated": "Mis à jour :",
+		"price_exclude_hint": "Décochez pour soustraire l'artefact du coût",
+		"price_full": "Tous les artefacts :",
+		"price_subtracted": "Soustrait :",
 		"reactions": {
 			"title": "Réaction",
 			"placeholder": "Aucune réaction sélectionnée"
