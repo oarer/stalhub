@@ -2,7 +2,6 @@
 
 import { serialize } from 'next-mdx-remote/serialize'
 import remarkBreaks from 'remark-breaks'
-import remarkDirective from 'remark-directive'
 import remarkGfm from 'remark-gfm'
 import { remarkCalloutContainers, remarkCallouts } from '@/lib/remark/callouts'
 
@@ -274,7 +273,6 @@ export async function compileMdx(source: string) {
 	const result = await serialize(safe, {
 		mdxOptions: {
 			remarkPlugins: [
-				remarkDirective,
 				remarkCalloutContainers,
 				remarkGfm,
 				remarkBreaks,

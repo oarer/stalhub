@@ -47,7 +47,9 @@ export default function HeroStats({ data }: { data: PlayerResponse }) {
 				<span>{t('player.stats.last_login')}</span>
 				<Tooltip.Root>
 					<Tooltip.Trigger>
-						{dateSince(data.lastLogin, t)}
+						<span suppressHydrationWarning>
+							{dateSince(data.lastLogin, t)}
+						</span>
 					</Tooltip.Trigger>
 					<Tooltip.Content>
 						{formatDate(data.lastLogin)}

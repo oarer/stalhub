@@ -45,6 +45,7 @@ export function FeedRowHeader({
 			<time
 				className="text-foreground shrink-0"
 				dateTime={createdAt}
+				suppressHydrationWarning
 				title={new Date(createdAt).toLocaleString()}
 			>
 				{relativeDate(createdAt)}

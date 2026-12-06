@@ -151,6 +151,7 @@ export default function FooterLayout() {
 					<div className="flex flex-col gap-3">
 						<h2
 							className={`${mtsWide.className} text-foreground text-[15px] font-semibold`}
+							suppressHydrationWarning
 						>
 							{t('footer.brand', {
 								year: new Date().getFullYear(),
