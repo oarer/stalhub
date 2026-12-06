@@ -1,5 +1,3 @@
-import { Suspense } from 'react'
-
 import '@/shared/styles/index.css'
 import { headers } from 'next/headers'
 import Script from 'next/script'
@@ -74,51 +72,43 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
 					src="https://umami.stalhub.dev/script.js"
 					strategy="afterInteractive"
 				/>
-				<Suspense
-					fallback={
-						<div className="flex min-h-dvh items-center justify-center">
-							<div className="border-primary/20 border-t-primary size-8 animate-spin rounded-full border-2" />
-						</div>
-					}
+				<ThemeProvider
+					attribute="class"
+					disableTransitionOnChange
+					enableSystem
 				>
-					<ThemeProvider
-						attribute="class"
-						disableTransitionOnChange
-						enableSystem
-					>
-						<ThemeApplier />
-						<LocaleProvider locale={locale} messages={messages}>
-							<Providers>
-								<MiniAppProvider>
-									{isCeremony ? (
-										children
-									) : (
-										<SiteEntrance>
-											<MiniAppChrome
-												footer={<Footer />}
-												nav={<Nav />}
+					<ThemeApplier />
+					<LocaleProvider locale={locale} messages={messages}>
+						<Providers>
+							<MiniAppProvider>
+								{isCeremony ? (
+									children
+								) : (
+									<SiteEntrance>
+										<MiniAppChrome
+											footer={<Footer />}
+											nav={<Nav />}
+										>
+											<PageTransitionEffect
+												rootSegments={['/me']}
 											>
-												<PageTransitionEffect
-													rootSegments={['/me']}
-												>
-													{children}
-												</PageTransitionEffect>
-											</MiniAppChrome>
-										</SiteEntrance>
-									)}
-									{!isCeremony && (
-										<>
-											<WinterMotion />
-											<WinterSnowfall />
-										</>
-									)}
-								</MiniAppProvider>
-							</Providers>
-							{!isCeremony && <Hound />}
-							{!isCeremony && <CookieConsent />}
-						</LocaleProvider>
-					</ThemeProvider>
-				</Suspense>
+												{children}
+											</PageTransitionEffect>
+										</MiniAppChrome>
+									</SiteEntrance>
+								)}
+								{!isCeremony && (
+									<>
+										<WinterMotion />
+										<WinterSnowfall />
+									</>
+								)}
+							</MiniAppProvider>
+						</Providers>
+						{!isCeremony && <Hound />}
+						{!isCeremony && <CookieConsent />}
+					</LocaleProvider>
+				</ThemeProvider>
 			</body>
 		</html>
 	)

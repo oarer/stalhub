@@ -1,6 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 import type { AxiosError } from 'axios'
 import type { Metadata } from 'next'
+import { cache } from 'react'
 import { playerQueries, playerService } from '@/entities/player'
 import { PlayerNotFoundView } from '@/features/errors'
 import { PlayerView } from '@/features/player'
@@ -16,6 +17,11 @@ function decodeCharacter(character: string): string {
 	}
 }
 
+const getPlayer = cache(
+	({ region, character }: { region: Regions; character: string }) =>
+		playerService.get({ region, character })
+)
+
 export async function generateMetadata({
 	params,
 }: {
@@ -26,7 +32,7 @@ export async function generateMetadata({
 	const title = `${character} — статистика игрока · StalHub`
 	const description = `Статистика игрока ${character} (${region.toUpperCase()}) в StalZone: клан, операции и прогресс.`
 	try {
-		await playerService.get({
+		await getPlayer({
 			region: region as Regions,
 			character,
 		})
@@ -61,7 +67,7 @@ export default async function PlayerPage({
 	const playerParams = { region: region as Regions, character }
 
 	try {
-		const data = await playerService.get(playerParams)
+		const data = await getPlayer(playerParams)
 		queryClient.setQueryData(playerQueries.get(playerParams).queryKey, data)
 	} catch (e) {
 		const status = (e as AxiosError).response?.status
