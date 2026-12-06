@@ -1,9 +1,6 @@
-import { isAxiosError } from 'axios'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
-import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
-import { userService } from '@/entities/user'
 import { AdminSidebar } from '@/features/admin'
 
 export const metadata: Metadata = {
@@ -20,15 +17,6 @@ export default async function AdminLayout({
 
 	if (pathname.startsWith('/admin/ceremony')) {
 		return <div className="min-h-dvh">{children}</div>
-	}
-
-	try {
-		await userService.getMe({ skipAuthRefresh: true, noServerCache: true })
-	} catch (error) {
-		const status = isAxiosError(error) ? error.response?.status : undefined
-		if (status === 401 || status === 422) {
-			redirect(`/auth?ref=${encodeURIComponent(pathname)}`)
-		}
 	}
 
 	return (

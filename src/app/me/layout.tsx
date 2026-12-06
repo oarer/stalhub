@@ -1,31 +1,16 @@
-import { isAxiosError } from 'axios'
 import type { Metadata } from 'next'
-import { headers } from 'next/headers'
-import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
-import { userService } from '@/entities/user'
 import { MeLayout } from '@/features/me'
 
 export const metadata: Metadata = {
 	robots: { index: false, follow: false },
 }
 
-export default async function RootLayout({
+export default function RootLayout({
 	children,
 }: {
 	children: React.ReactNode
 }) {
-	try {
-		await userService.getMe({ skipAuthRefresh: true, noServerCache: true })
-	} catch (error) {
-		const status = isAxiosError(error) ? error.response?.status : undefined
-		if (status === 401 || status === 422) {
-			const headersList = await headers()
-			const pathname = headersList.get('X-Path') ?? '/me'
-			redirect(`/auth?ref=${encodeURIComponent(pathname)}`)
-		}
-	}
-
 	return (
 		<Suspense
 			fallback={
