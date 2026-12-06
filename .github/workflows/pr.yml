@@ -17,14 +17,15 @@ jobs:
               with:
                   bun-version: latest
 
-            - name: Cache Bun dependencies
+            - name: Cache Bun dependencies and Next.js build
               uses: actions/cache@v4
               with:
                   path: |
                       ~/.bun/install/cache
-                  key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+                      ${{ github.workspace }}/.next/cache
+                  key: ${{ runner.os }}-nextjs-${{ hashFiles('bun.lock') }}-${{ hashFiles('src/**/*.ts', 'src/**/*.tsx') }}
                   restore-keys: |
-                      ${{ runner.os }}-bun-
+                      ${{ runner.os }}-nextjs-${{ hashFiles('bun.lock') }}-
 
             - name: Install dependencies
               run: bun install

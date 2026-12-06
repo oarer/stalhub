@@ -25,7 +25,8 @@ ENV NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL
 ENV NEXT_PUBLIC_CDN_URL=$NEXT_PUBLIC_CDN_URL
 ENV NODE_ENV=production
 
-RUN node_modules/.bin/next build
+RUN --mount=type=cache,target=/app/.next/cache \
+    node_modules/.bin/next build
 
 
 FROM node:22-bookworm-slim AS runner
