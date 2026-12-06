@@ -51,6 +51,7 @@ export default function UnoCalendarView({
 			)}
 
 			<UnoFeedback
+				error={query.error}
 				isError={query.isError}
 				isLoading={query.isPending}
 				onRetry={() => void query.refetch()}

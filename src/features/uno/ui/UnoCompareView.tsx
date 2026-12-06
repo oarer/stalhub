@@ -82,6 +82,7 @@ export default function UnoCompareView({
 				<UnoEmpty>{t('compare.hint')}</UnoEmpty>
 			) : (
 				<UnoFeedback
+					error={comparisonQuery.error}
 					isError={comparisonQuery.isError}
 					isLoading={comparisonQuery.isPending}
 					onRetry={() => void comparisonQuery.refetch()}

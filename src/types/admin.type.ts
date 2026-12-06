@@ -698,22 +698,24 @@ export interface AdminModerationCommentList {
 
 export type AdminNotificationTargetKind = 'all' | 'role' | 'clan' | 'banned'
 
-export interface AdminUnoIpStat {
-	ip: string
+export interface AdminUnoUserStat {
+	user_id: number
+	username: string | null
 	hits: number
 	auto_blocked: boolean
 	manual_banned: boolean
 }
 
-export interface AdminUnoIpStats {
+export interface AdminUnoUserStats {
 	generated_at: string
 	window_hours: number
-	total_ips: number
-	items: AdminUnoIpStat[]
+	total_users: number
+	items: AdminUnoUserStat[]
 }
 
 export interface AdminUnoBan {
-	ip: string
+	user_id: number
+	username: string | null
 	reason: string
 	banned_at: string
 	banned_by: string | null
@@ -724,8 +726,20 @@ export interface AdminUnoBanList {
 }
 
 export interface AdminUnoBanInput {
-	ip: string
+	user_id: number
 	reason?: string
+}
+
+export interface AdminUnoMaintenance {
+	enabled: boolean
+	message: string
+	updated_at: string | null
+	updated_by: number | null
+}
+
+export interface AdminUnoMaintenanceInput {
+	enabled: boolean
+	message?: string
 }
 
 export interface AdminAwardCampaign {

@@ -22,6 +22,7 @@ export default function UnoSeasonsView() {
 				title={t('seasons.title')}
 			/>
 			<UnoFeedback
+				error={query.error}
 				isError={query.isError}
 				isLoading={query.isPending}
 				onRetry={() => void query.refetch()}

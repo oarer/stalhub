@@ -2330,34 +2330,45 @@
 		},
 		"uno": {
 			"title": "UNO API",
-			"subtitle": "UNO API 보호: IP 활동 및 수동 차단",
+			"subtitle": "UNO API 보호: 계정 활동 및 수동 차단",
+			"maintenance": {
+				"title": "점검 모드",
+				"enabled": "점검 모드 활성화",
+				"message": "사용자 안내 메시지 (선택)",
+				"save": "메시지 저장",
+				"updatedAt": "업데이트 {date}",
+				"toast": {
+					"enabled": "점검 모드가 활성화되었습니다",
+					"disabled": "점검 모드가 비활성화되었습니다"
+				}
+			},
 			"bans": {
-				"title": "수동 차단",
-				"empty": "수동 차단 내역이 없습니다",
+				"title": "수동 계정 차단",
+				"empty": "수동 차단이 없습니다",
 				"unban": "차단 해제",
-				"confirmTitle": "IP 차단 해제",
-				"confirmDescription": "{ip}의 수동 차단을 해제할까요?",
+				"confirmTitle": "계정 차단 해제",
+				"confirmDescription": "계정 #{id}의 수동 차단을 해제하시겠습니까?",
 				"table": {
-					"ip": "IP",
+					"account": "계정",
 					"reason": "사유",
 					"date": "날짜",
-					"bannedBy": "차단자"
+					"bannedBy": "처리자"
 				},
 				"form": {
-					"ip": "IP 주소",
+					"userId": "계정 ID",
 					"reason": "사유 (선택)",
 					"submit": "차단",
-					"invalid": "올바른 IP 주소를 입력하세요"
+					"invalid": "유효한 계정 ID를 입력하세요"
 				}
 			},
 			"stats": {
-				"title": "IP 활동 (24시간)",
-				"total": "IP 수: {count}",
+				"title": "계정 활동 (24시간)",
+				"total": "계정: {count}",
 				"updatedAt": "업데이트 {date}",
 				"ban": "차단",
 				"empty": "활동 데이터가 없습니다",
 				"table": {
-					"ip": "IP",
+					"account": "계정",
 					"hits": "요청",
 					"status": "상태"
 				},
@@ -2367,8 +2378,8 @@
 				}
 			},
 			"toast": {
-				"banned": "IP {ip}가 차단되었습니다",
-				"unbanned": "{ip} 차단이 해제되었습니다",
+				"banned": "계정 #{id} 차단됨",
+				"unbanned": "계정 #{id} 차단 해제됨",
 				"error": "UNO API 오류"
 			}
 		},
@@ -4740,6 +4751,15 @@
 			"description": "Public UNO results are not available yet.",
 			"filtered": "No clans match these filters.",
 			"section": "There is no aggregated data for this view."
+		},
+		"maintenance": {
+			"title": "UNO 점검 중",
+			"description": "UNO 서비스가 점검으로 인해 일시적으로 사용할 수 없습니다. 나중에 다시 확인해 주세요."
+		},
+		"authRequired": {
+			"title": "로그인이 필요합니다",
+			"description": "UNO에 접근하려면 로그인해야 합니다.",
+			"login": "로그인"
 		},
 		"error": {
 			"title": "UNO is temporarily unavailable",

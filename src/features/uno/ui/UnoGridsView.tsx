@@ -34,6 +34,7 @@ export default function UnoGridsView({
 			<UnoDateRangeForm action="/uno/grids" params={params} />
 
 			<UnoFeedback
+				error={query.error}
 				isError={query.isError}
 				isLoading={query.isPending}
 				onRetry={() => void query.refetch()}

@@ -3,13 +3,15 @@ import type {
 	AdminUnoBan,
 	AdminUnoBanInput,
 	AdminUnoBanList,
-	AdminUnoIpStats,
+	AdminUnoMaintenance,
+	AdminUnoMaintenanceInput,
+	AdminUnoUserStats,
 } from '@/types/admin.type'
 
 class AdminUnoService {
-	async ipStats(take = 50): Promise<AdminUnoIpStats> {
-		const { data } = await apiClient.get<AdminUnoIpStats>(
-			'/api/v1/admin/uno/ip-stats',
+	async accounts(take = 50): Promise<AdminUnoUserStats> {
+		const { data } = await apiClient.get<AdminUnoUserStats>(
+			'/api/v1/admin/uno/accounts',
 			{ params: { take } }
 		)
 		return data
@@ -22,17 +24,34 @@ class AdminUnoService {
 		return data
 	}
 
-	async ban({ ip, reason }: AdminUnoBanInput): Promise<AdminUnoBan> {
+	async ban({ user_id, reason }: AdminUnoBanInput): Promise<AdminUnoBan> {
 		const { data } = await apiClient.post<AdminUnoBan>(
 			'/api/v1/admin/uno/bans',
-			{ ip, reason }
+			{ user_id, reason }
 		)
 		return data
 	}
 
-	async unban(ip: string): Promise<{ ok: boolean }> {
+	async unban(user_id: number): Promise<{ ok: boolean }> {
 		const { data } = await apiClient.delete<{ ok: boolean }>(
-			`/api/v1/admin/uno/bans/${encodeURIComponent(ip)}`
+			`/api/v1/admin/uno/bans/${user_id}`
+		)
+		return data
+	}
+
+	async maintenance(): Promise<AdminUnoMaintenance> {
+		const { data } = await apiClient.get<AdminUnoMaintenance>(
+			'/api/v1/admin/uno/maintenance'
+		)
+		return data
+	}
+
+	async setMaintenance(
+		input: AdminUnoMaintenanceInput
+	): Promise<AdminUnoMaintenance> {
+		const { data } = await apiClient.put<AdminUnoMaintenance>(
+			'/api/v1/admin/uno/maintenance',
+			input
 		)
 		return data
 	}

@@ -2362,34 +2362,45 @@
 		},
 		"uno": {
 			"title": "UNO API",
-			"subtitle": "UNO API protection: IP activity and manual bans",
+			"subtitle": "UNO API protection: account activity and manual bans",
+			"maintenance": {
+				"title": "Maintenance mode",
+				"enabled": "Maintenance enabled",
+				"message": "User-facing message (optional)",
+				"save": "Save message",
+				"updatedAt": "Updated {date}",
+				"toast": {
+					"enabled": "Maintenance enabled",
+					"disabled": "Maintenance disabled"
+				}
+			},
 			"bans": {
-				"title": "Manual bans",
+				"title": "Manual account bans",
 				"empty": "No manual bans",
 				"unban": "Unban",
-				"confirmTitle": "Unban IP",
-				"confirmDescription": "Remove the manual ban from {ip}?",
+				"confirmTitle": "Unban account",
+				"confirmDescription": "Remove the manual ban from account #{id}?",
 				"table": {
-					"ip": "IP",
+					"account": "Account",
 					"reason": "Reason",
 					"date": "Date",
 					"bannedBy": "Issued by"
 				},
 				"form": {
-					"ip": "IP address",
+					"userId": "Account ID",
 					"reason": "Reason (optional)",
 					"submit": "Ban",
-					"invalid": "Enter a valid IP address"
+					"invalid": "Enter a valid account ID"
 				}
 			},
 			"stats": {
-				"title": "IP activity (24 h)",
-				"total": "IPs: {count}",
+				"title": "Account activity (24 h)",
+				"total": "Accounts: {count}",
 				"updatedAt": "Updated {date}",
 				"ban": "Ban",
 				"empty": "No activity data",
 				"table": {
-					"ip": "IP",
+					"account": "Account",
 					"hits": "Hits",
 					"status": "Status"
 				},
@@ -2399,8 +2410,8 @@
 				}
 			},
 			"toast": {
-				"banned": "IP {ip} banned",
-				"unbanned": "Unbanned {ip}",
+				"banned": "Account #{id} banned",
+				"unbanned": "Unbanned account #{id}",
 				"error": "UNO API error"
 			}
 		},
@@ -4811,6 +4822,15 @@
 			"description": "Public UNO results are not available yet.",
 			"filtered": "No clans match these filters.",
 			"section": "There is no aggregated data for this view."
+		},
+		"maintenance": {
+			"title": "UNO is under maintenance",
+			"description": "The UNO service is temporarily unavailable for maintenance. Please check back later."
+		},
+		"authRequired": {
+			"title": "Authorization required",
+			"description": "You need to sign in to access UNO.",
+			"login": "Sign in"
 		},
 		"error": {
 			"title": "UNO is temporarily unavailable",

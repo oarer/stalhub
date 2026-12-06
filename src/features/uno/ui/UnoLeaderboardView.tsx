@@ -118,6 +118,7 @@ export default function UnoLeaderboardView({ season }: { season?: string }) {
 			/>
 
 			<UnoFeedback
+				error={query.error}
 				isError={query.isError}
 				isLoading={query.isPending}
 				onRetry={() => void query.refetch()}

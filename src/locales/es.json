@@ -2330,34 +2330,45 @@
 		},
 		"uno": {
 			"title": "UNO API",
-			"subtitle": "Protección de la API UNO: actividad de IP y baneos manuales",
+			"subtitle": "Protección de la API UNO: actividad de cuentas y baneos manuales",
+			"maintenance": {
+				"title": "Modo mantenimiento",
+				"enabled": "Mantenimiento activado",
+				"message": "Mensaje para los usuarios (opcional)",
+				"save": "Guardar mensaje",
+				"updatedAt": "Actualizado {date}",
+				"toast": {
+					"enabled": "Mantenimiento activado",
+					"disabled": "Mantenimiento desactivado"
+				}
+			},
 			"bans": {
-				"title": "Baneos manuales",
+				"title": "Baneos manuales de cuentas",
 				"empty": "No hay baneos manuales",
 				"unban": "Desbanear",
-				"confirmTitle": "Desbanear IP",
-				"confirmDescription": "¿Quitar el baneo manual de {ip}?",
+				"confirmTitle": "Desbanear cuenta",
+				"confirmDescription": "¿Quitar el baneo manual de la cuenta #{id}?",
 				"table": {
-					"ip": "IP",
+					"account": "Cuenta",
 					"reason": "Motivo",
 					"date": "Fecha",
 					"bannedBy": "Emitido por"
 				},
 				"form": {
-					"ip": "Dirección IP",
+					"userId": "ID de cuenta",
 					"reason": "Motivo (opcional)",
 					"submit": "Banear",
-					"invalid": "Introduce una dirección IP válida"
+					"invalid": "Introduce un ID de cuenta válido"
 				}
 			},
 			"stats": {
-				"title": "Actividad de IP (24 h)",
-				"total": "IPs: {count}",
+				"title": "Actividad de cuentas (24 h)",
+				"total": "Cuentas: {count}",
 				"updatedAt": "Actualizado {date}",
 				"ban": "Banear",
 				"empty": "Sin datos de actividad",
 				"table": {
-					"ip": "IP",
+					"account": "Cuenta",
 					"hits": "Solicitudes",
 					"status": "Estado"
 				},
@@ -2367,8 +2378,8 @@
 				}
 			},
 			"toast": {
-				"banned": "IP {ip} baneada",
-				"unbanned": "Baneo de {ip} eliminado",
+				"banned": "Cuenta #{id} baneada",
+				"unbanned": "Baneo de la cuenta #{id} eliminado",
 				"error": "Error de la API UNO"
 			}
 		},
@@ -4740,6 +4751,15 @@
 			"description": "Public UNO results are not available yet.",
 			"filtered": "No clans match these filters.",
 			"section": "There is no aggregated data for this view."
+		},
+		"maintenance": {
+			"title": "UNO en mantenimiento",
+			"description": "El servicio UNO no está disponible temporalmente por mantenimiento. Vuelve más tarde."
+		},
+		"authRequired": {
+			"title": "Se requiere iniciar sesión",
+			"description": "Para acceder a UNO debes iniciar sesión.",
+			"login": "Iniciar sesión"
 		},
 		"error": {
 			"title": "UNO is temporarily unavailable",

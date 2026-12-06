@@ -81,6 +81,7 @@ export default function UnoSeasonTiersView({ season }: { season?: string }) {
 			/>
 
 			<UnoFeedback
+				error={query.error}
 				isError={query.isError}
 				isLoading={Boolean(season) && query.isPending}
 				onRetry={() => void query.refetch()}

@@ -48,6 +48,7 @@ export default function UnoGridDetailView({ gridId }: { gridId: string }) {
 	return (
 		<section className="mx-auto max-w-380 px-4 pt-42 pb-12 sm:px-6">
 			<UnoFeedback
+				error={query.error}
 				isError={query.isError}
 				isLoading={query.isPending}
 				onRetry={() => void query.refetch()}
