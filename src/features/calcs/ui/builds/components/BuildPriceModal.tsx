@@ -188,7 +188,7 @@ export default function BuildPriceModal() {
 										<div className="flex shrink-0 items-center gap-1">
 											{isExcluded &&
 											price?.price != null ? (
-												<span className="text-muted-foreground font-mono text-sm line-through">
+												<span className="text-muted-foreground font-mono text-sm font-semibold line-through">
 													{formatArtPrice(
 														price.price
 													)}
