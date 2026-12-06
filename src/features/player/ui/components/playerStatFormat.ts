@@ -1,3 +1,4 @@
+import { SITE_TIME_ZONE } from '@/lib/date'
 import type { Stat } from '@/types/player.type'
 import { decimalConfig } from '@/types/player.type'
 
@@ -38,7 +39,9 @@ export function formatStatValue(
 			const date = value instanceof Date ? value : new Date(value)
 			return Number.isNaN(date.getTime())
 				? String(value)
-				: date.toLocaleDateString(locale)
+				: date.toLocaleDateString(locale, {
+						timeZone: SITE_TIME_ZONE,
+					})
 		}
 		default:
 			return String(value)

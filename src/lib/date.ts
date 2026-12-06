@@ -21,6 +21,8 @@ export const DATE_FORMATS = {
 	},
 } as const
 
+export const SITE_TIME_ZONE = 'Europe/Moscow'
+
 export const formatDate = (
 	date: Date | string | number | null | undefined,
 	format: keyof typeof DATE_FORMATS = 'datetime',
@@ -28,7 +30,10 @@ export const formatDate = (
 	fallback = '—'
 ) => {
 	if (!date) return fallback
-	return new Date(date).toLocaleString(locale, DATE_FORMATS[format])
+	return new Date(date).toLocaleString(locale, {
+		...DATE_FORMATS[format],
+		timeZone: SITE_TIME_ZONE,
+	})
 }
 
 export const MSK_OFFSET_MS = 3 * 60 * 60 * 1000

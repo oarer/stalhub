@@ -8,6 +8,7 @@ import Avatar from '@/components/ui/user/Avatar'
 import HoverUserCard from '@/components/ui/user/HoverUserCard'
 import Username from '@/components/ui/user/Username'
 import type { UserBadge } from '@/entities/user'
+import { formatDate } from '@/lib/date'
 import { relativeDate } from '@/lib/relativeDate'
 import { EditedMark } from './EditedMark'
 
@@ -118,7 +119,7 @@ export function ContentDetailHeader({
 								className="text-foreground shrink-0"
 								dateTime={createdAt}
 								suppressHydrationWarning
-								title={new Date(createdAt).toLocaleString()}
+								title={formatDate(createdAt)}
 							>
 								{relativeDate(createdAt)}
 							</time>

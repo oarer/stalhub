@@ -2,6 +2,7 @@
 
 import HoverUserCard from '@/components/ui/user/HoverUserCard'
 import Username from '@/components/ui/user/Username'
+import { formatDate } from '@/lib/date'
 import { relativeDate } from '@/lib/relativeDate'
 import type { Author } from '@/types/common.type'
 import { EditedMark } from './EditedMark'
@@ -46,7 +47,7 @@ export function FeedRowHeader({
 				className="text-foreground shrink-0"
 				dateTime={createdAt}
 				suppressHydrationWarning
-				title={new Date(createdAt).toLocaleString()}
+				title={formatDate(createdAt)}
 			>
 				{relativeDate(createdAt)}
 			</time>

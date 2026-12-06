@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { formatDate } from '@/lib/date'
 import type { PostRepostOf } from '@/types/post.type'
 
 export function QuotedPost({ repost }: { repost: PostRepostOf }) {
@@ -15,7 +16,7 @@ export function QuotedPost({ repost }: { repost: PostRepostOf }) {
 					className="text-foreground font-mono text-[11px]"
 					dateTime={repost.created_at}
 				>
-					{new Date(repost.created_at).toLocaleDateString()}
+					{formatDate(repost.created_at, 'date')}
 				</time>
 			</span>
 			{repost.title && (
