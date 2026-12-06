@@ -213,7 +213,12 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
 export default function AdminSidebar() {
 	const [isOpen, setIsOpen] = useState(false)
+	const [mounted, setMounted] = useState(false)
 	const t = useTranslations()
+
+	useEffect(() => {
+		setMounted(true)
+	}, [])
 
 	useEffect(() => {
 		if (!isOpen) return
@@ -248,7 +253,7 @@ export default function AdminSidebar() {
 				<p className="font-semibold">{t('me.menu')}</p>
 			</motion.button>
 
-			{typeof document !== 'undefined' &&
+			{mounted &&
 				createPortal(
 					<motion.div
 						animate={{ opacity: isOpen ? 1 : 0 }}
