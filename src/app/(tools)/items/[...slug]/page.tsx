@@ -72,12 +72,6 @@ export default async function ItemsPage({ params }: PageProps) {
 
 	await Promise.allSettled([queryClient.fetchQuery(itemQueries.barter(id))])
 
-	if (item.category.startsWith('weapon/')) {
-		await Promise.allSettled([
-			queryClient.fetchQuery(itemQueries.attachments(id)),
-		])
-	}
-
 	return (
 		<HydrationBoundary state={dehydrate(queryClient)}>
 			<JsonLd
