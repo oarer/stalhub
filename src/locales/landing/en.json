@@ -1,0 +1,214 @@
+{
+	"overview": "Everything in one place",
+	"tools_for": "Tools for",
+	"need": "Everything you need for",
+	"swap": {
+		"tools": "Tools",
+		"calcs": "Calculators",
+		"analytics": "Analytics"
+	},
+	"features": {
+		"items": "Items",
+		"tools": "Tools",
+		"uptime": "Uptime",
+		"price": "Price",
+		"users": "Users",
+		"analytic": "Analytics accuracy"
+	},
+	"start": "Start",
+	"more_details": "More details",
+	"hero": {
+		"title": "<brand>Stalhub</brand> — your assistant in StalZone",
+		"title_accent": "Stalhub",
+		"subtitle": "Build calculators, TTK, arsenal, articles, guides and free clan analytics"
+	},
+	"awards_hero": {
+		"badge": "Year in review is live",
+		"title": "The StalZone year in review has begun",
+		"news": "Voting is open: pick the players, clans and moments that defined the season. Every result lands in one ceremony — no filler, no extra clicks.",
+		"cta": "See the results",
+		"status": "Voting is open",
+		"image_alt": "A night-time school room in the StalZone world, warm lamp light over empty desks",
+		"image_caption": "A frame from the game world"
+	},
+	"footer": {
+		"title": "Action without borders",
+		"subtitle": "Join an active community and contribute to the project",
+		"github": "GitHub"
+	},
+	"tools": {
+		"title": "Tools",
+		"description": "A comprehensive collection of tools",
+		"tool_list": {
+			"builds": {
+				"title": "Builds Calculator",
+				"desc": "Create and save artifact builds, experiment with combinations and compare the effectiveness of different setups with the ability to view models"
+			},
+			"builds_lite": {
+				"title": "Builds Calculator Lite",
+				"desc": "Create and save artifact builds, experiment with combinations and compare the effectiveness of different setups"
+			},
+			"buy": {
+				"title": "Item Buy Price Table",
+				"desc": "Create a table of items you buy with set prices and export it as an image with your Discord contact"
+			},
+			"bp": {
+				"title": "Battle Pass Calculator",
+				"desc": "A convenient tool for calculating battle pass progress"
+			},
+			"sessions": {
+				"title": "Session Battles Calculator",
+				"desc": "Find the optimal map and plan to level up in session battles"
+			},
+			"ttk": {
+				"title": "TTK Calculator",
+				"desc": "Evaluate the TTK for any weapon and armor. Compare weapons and armor to find the optimal choice"
+			},
+			"modules": {
+				"title": "Modules Calculator",
+				"desc": "Assemble weapon modules and see the resulting bonuses and cost"
+			},
+			"dashboard": {
+				"title": "Convenient work with tools",
+				"desc": "Instead of regular pages, we made all the tools into widgets"
+			},
+			"map": {
+				"title": "Interactive map",
+				"desc": "Explore the world with a convenient interactive map: guides for various quests, spots, hideout and much more"
+			},
+			"player_search": {
+				"title": "Player search",
+				"desc": "Find a player by nickname and view their statistics"
+			},
+			"arsenal": {
+				"title": "Arsenal",
+				"desc": "Calculate the required number of items for arsenal reputation"
+			},
+			"upgrade": {
+				"title": "Upgrade Calculator",
+				"desc": "Upgrade chances, attempts and tool costs for artifacts and gear"
+			},
+			"text": {
+				"title": "Formatting",
+				"desc": "§-codes and gradients"
+			},
+			"barter": {
+				"title": "Barter",
+				"desc": "Craft tree"
+			},
+			"donate": {
+				"title": "Donate",
+				"desc": "Best sell value"
+			}
+		}
+	},
+	"tops": {
+		"title": "Top authors",
+		"description": "The most popular authors of the week and month",
+		"week": "Top of the week",
+		"month": "Top of the month",
+		"views": "views",
+		"empty": "No data"
+	},
+	"clan": {
+		"title": "Free <primary>clan analytics</primary>",
+		"subtitle": "Are you a clan leader? Then our solution is perfect for you",
+		"features": {
+			"ai": {
+				"title": "AI analysis",
+				"desc": "We use GPT 6 Sol for sharper stage analysis."
+			},
+			"analytics": {
+				"title": "Analytics",
+				"desc": "The system automatically collects results from every stage and shows them in a convenient view."
+			},
+			"bot": {
+				"title": "Discord bot",
+				"desc": "To save you a trip to the site, we built a handy bot for fast stage uploads."
+			},
+			"grenades": {
+				"title": "Grenades",
+				"desc": "Fast grenade scan after each stage, so you always know if players spend every grenade they were given."
+			}
+		},
+		"stages": {
+			"upload": "Screenshot",
+			"analyze": "AI",
+			"cabinet": "Cabinet"
+		},
+		"demo": {
+			"processing": "Processing",
+			"done": "Done"
+		}
+	},
+	"personal": {
+		"title": "Personal <primary>analytics</primary>",
+		"subtitle": "Link your character and track your progress: stats are collected automatically",
+		"cta": "Open analytics",
+		"features": {
+			"tracking": {
+				"title": "Auto-tracking",
+				"desc": "Stat snapshots are saved automatically every 12 hours — plus one-click manual refresh."
+			},
+			"dynamics": {
+				"title": "Dynamics",
+				"desc": "K/D, accuracy, headshot and playtime charts: you see values and growth over the period."
+			},
+			"stages": {
+				"title": "Stages",
+				"desc": "Personal and clan stages by map: winrate, sessions and appearances, neatly organized."
+			},
+			"sharing": {
+				"title": "Public link",
+				"desc": "Go public in one click and share a beautiful stats page with friends."
+			}
+		},
+		"stages": {
+			"link": "Link",
+			"snapshot": "Snapshot",
+			"dynamics": "Dynamics"
+		},
+		"demo": {
+			"snapshots": "Snapshots: {n}",
+			"growth": "Growth",
+			"forPeriod": "for period",
+			"chartTitle": "K/D — dynamics",
+			"stats": {
+				"kills": "Kills",
+				"kd": "K/D",
+				"accuracy": "Accuracy",
+				"hours": "Playtime"
+			}
+		}
+	},
+	"roadmap": {
+		"title": "<primary>Roadmap</primary>",
+		"description": "From first concepts to the app release — and beyond"
+	},
+	"sz_report": {
+		"title": "STALZONE on Telegram",
+		"subscribe": "Subscribe",
+		"cards": {
+			"promo": {
+				"label": "Promo codes",
+				"title": "Promo Code Bar",
+				"desc": "The most important channel for every player, where game promo codes are posted. Many of them are simply not in the official channel!"
+			},
+			"news": {
+				"label": "News",
+				"title": "Stalzone Overheard",
+				"desc": "A news channel that breaks down everything you need to know about the game's future so you never fall behind."
+			},
+			"trading": {
+				"label": "Trading",
+				"title": "The Trading Bar",
+				"desc": "A classifieds board for in-game trading - a handy thing when you want to buy or sell gear at the best price fast."
+			},
+			"emissions": {
+				"label": "Emissions",
+				"title": "Emission Alerts",
+				"desc": "In-game emission alerts - a great way to be the first to know about an emission, even when you are not playing."
+			}
+		}
+	}
+}

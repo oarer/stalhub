@@ -1,0 +1,56 @@
+{
+	"page": {
+		"weapon": "Weapon",
+		"weapon_add": "Add weapon",
+		"weapon_pick": "Select a weapon",
+		"ammo_pick": "Select ammo",
+		"default_ammo": "Standard ammo",
+		"mannequin": "Mannequin",
+		"bullet_resistance": "Bullet resistance",
+		"vitality": "Vitality",
+		"build": "Build",
+		"plate": "Plate",
+		"prime": "Prime",
+		"modules": "Modules",
+		"modules_open": "Configure modules →",
+		"fire": {
+			"auto": "Auto",
+			"burst": "Burst"
+		},
+		"hold_time": "Hold time",
+		"combobox": {
+			"build": {
+				"placeholder": "— not selected —",
+				"search_placeholder": "Search build..."
+			},
+			"plate": {
+				"placeholder": "— no plate —",
+				"search_placeholder": "Search plate..."
+			}
+		},
+		"charts": {
+			"distance": "Distance:",
+			"damage": "Damage",
+			"dist_meter": "Distance (m):",
+			"dist_damage": "Damage at distance",
+			"shots": "shots"
+		},
+		"table": {
+			"ttk": "TTK",
+			"hits": "Hits"
+		},
+		"module_concept": "Concept module",
+		"module_pick": "Select a module",
+		"module_search": "Search module...",
+		"module_empty": "No modules found",
+		"module_reset": "Reset module"
+	},
+	"hitZones": {
+		"head": "Head",
+		"body": "Body",
+		"limbs": "Limbs"
+	},
+	"weaponStats": {
+		"damagePerShot": "Damage/shot"
+	}
+}

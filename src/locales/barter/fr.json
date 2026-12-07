@@ -1,0 +1,17 @@
+{
+	"lvl_req": "Niveau de base requis",
+	"base": "Bases pour le troc",
+	"recipe": "Recette {number}",
+	"money": "Coût",
+	"used_in": "Utilisé dans",
+	"currency": "Devise",
+	"discount": "Réduction",
+	"currency_options": {
+		"barter": "Troc",
+		"barter_coins": "Monnaies d'échange",
+		"crimson_shell": "Douilles"
+	},
+	"discount_options": {
+		"none": "Sans réduction"
+	}
+}

@@ -1,0 +1,87 @@
+{
+	"kicker": "Fil public",
+	"title": "Nouveaux builds et tier lists",
+	"description": "Les créations de la communauté à découvrir, enregistrer et commenter.",
+	"composer": {
+		"login": "Connectez-vous pour écrire une publication"
+	},
+	"filters": {
+		"title": "Filtres",
+		"label": "Afficher",
+		"build": "Builds",
+		"tier_list": "Tier lists",
+		"post": "Publications",
+		"eforum": "Forum",
+		"art": "Art"
+	},
+	"sort": {
+		"label": "Trier",
+		"new": "Récents",
+		"top": "Populaires"
+	},
+	"types": {
+		"build": "Build",
+		"tier_list": "Tier list",
+		"post": "Publication",
+		"art": "Art"
+	},
+	"share": "Partager",
+	"copyLink": "Copier le lien",
+	"buildPreview": "Aperçu du build",
+	"empty": "Il n’y a encore rien ici.",
+	"error": "Le fil n’a pas pu être chargé.",
+	"comments": {
+		"title": "Commentaires ({count})",
+		"placeholder": "Écrire un commentaire…",
+		"empty": "Aucun commentaire pour le moment.",
+		"reply": "Répondre",
+		"deleteTitle": "Supprimer ce commentaire ?",
+		"cancel": "Annuler",
+		"deleteConfirm": "Supprimer",
+		"toast": {
+			"added": "Commentaire ajouté",
+			"addError": "Impossible d’ajouter le commentaire",
+			"deleted": "Commentaire supprimé",
+			"deleteError": "Impossible de supprimer le commentaire"
+		}
+	},
+	"postUntitled": "Publication sans titre",
+	"artUntitled": "Art sans titre",
+	"contentLabel": "Texte de la publication",
+	"preview": "Aperçu",
+	"rendering": "Rendu…",
+	"attach": {
+		"image": "Image",
+		"uploading": "Envoi…",
+		"remove": "Supprimer",
+		"uploadError": "Impossible d’envoyer l’image",
+		"attachments": "Joindre du contenu",
+		"builds": "Builds",
+		"tierLists": "Tier lists",
+		"search": "Rechercher"
+	},
+	"hide": {
+		"hide": "Masquer du fil",
+		"show": "Afficher dans le fil",
+		"hideSuccess": "Masqué du fil",
+		"showSuccess": "À nouveau visible dans le fil"
+	},
+	"sources": {
+		"USER": "Utilisateurs",
+		"TG": "Telegram",
+		"YOUTUBE": "YouTube",
+		"EFORUM": "EForum"
+	},
+	"attachments": {
+		"build": "build",
+		"tier_list": "tier list"
+	},
+	"copied": "Copié",
+	"noTypes": "Sélectionnez au moins un type de contenu.",
+	"categories": {
+		"label": "Catégories de sources",
+		"placeholder": "Toutes les sources",
+		"search": "Rechercher des catégories",
+		"empty": "Aucune catégorie trouvée"
+	}
+}

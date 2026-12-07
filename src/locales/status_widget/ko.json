@@ -1,0 +1,7 @@
+{
+	"services_down": "서비스 중단됨",
+	"services_up": "서비스 복구됨",
+	"services_ok": "모든 서비스 정상",
+	"services_error": "연결 문제",
+	"services_problem": "서비스에 문제가 있습니다"
+}

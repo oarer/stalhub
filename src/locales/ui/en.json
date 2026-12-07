@@ -1,0 +1,27 @@
+{
+	"combobox": {
+		"default": {
+			"placeholder": "Select",
+			"search": {
+				"button": "Search",
+				"notFound": "Nothing found"
+			}
+		},
+		"addStats": {
+			"placeholder": "Additional stats"
+		}
+	},
+	"input_label": "Enter item name",
+	"input_sharpening": "Sharpening",
+	"copy": "Copy",
+	"all": "All",
+	"cancel": "Cancel",
+	"create": "Create",
+	"delete": "Delete",
+	"download": "Download",
+	"edit": "Edit",
+	"next": "Next",
+	"no": "No",
+	"save": "Save",
+	"yes": "Yes"
+}

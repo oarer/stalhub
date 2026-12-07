@@ -1,0 +1,54 @@
+{
+	"ART_QUALITY_COMMON": "Common",
+	"ART_QUALITY_UNCOMMON": "Uncommon",
+	"ART_QUALITY_SPECIAL": "Special",
+	"ART_QUALITY_RARE": "Rare",
+	"ART_QUALITY_EXCLUSIVE": "Exclusive",
+	"ART_QUALITY_LEGENDARY": "Legendary",
+	"ART_QUALITY_UNIQUE": "Unique",
+	"title": "Art",
+	"total": "total",
+	"search": "Search by tags",
+	"byAuthor": "Art by: ",
+	"description": "Description",
+	"empty": "No art yet",
+	"type": "Type",
+	"all": "All",
+	"author": "Author",
+	"stars": "Stars",
+	"comments": {
+		"title": "Comments ({count})",
+		"aside": "Комментариев",
+		"placeholder": "Write a comment...",
+		"empty": "No comments",
+		"reply": "Reply",
+		"deleteTitle": "Delete comment?",
+		"cancel": "Cancel",
+		"deleteConfirm": "Delete",
+		"toast": {
+			"added": "Comment added",
+			"addError": "Comment add error",
+			"deleted": "Comment deleted",
+			"deleteError": "Comment delete error"
+		}
+	},
+	"publishedAt": "Published",
+	"readComments": "Comments",
+	"notFound": "Art not found",
+	"views": "Просмотры",
+	"nsfwAge": {
+		"title": "Подтверждение возраста",
+		"description": "Данная работа содержит контент для взрослых (18+).",
+		"terms": "Продолжая, вы подтверждаете, что вам исполнилось 18 лет. Подробнее — в",
+		"details": "пользовательском соглашении",
+		"back": "Назад",
+		"confirm": "Мне есть 18"
+	},
+	"regular": "Regular",
+	"sort": {
+		"newest": "New",
+		"oldest": "Old",
+		"views": "By views",
+		"stars": "By stars"
+	}
+}

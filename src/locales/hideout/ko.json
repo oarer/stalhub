@@ -1,0 +1,10 @@
+{
+	"item": "아이템",
+	"perCraft": "제작당",
+	"total": "합계",
+	"pricePerUnit": "가격/개",
+	"totalPrice": "총액",
+	"energy": "에너지",
+	"cost": "비용",
+	"search": "검색..."
+}

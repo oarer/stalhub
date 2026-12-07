@@ -1,0 +1,21 @@
+{
+	"title": "Builds",
+	"total": "{count} au total",
+	"tagsPlaceholder": "Choisir les tags",
+	"price": "Prix",
+	"priceFrom": "De",
+	"priceTo": "À",
+	"sort": "Tri",
+	"sort_newest": "Nouveaux",
+	"sort_stars": "Étoiles",
+	"sort_price": "Prix",
+	"sort_armor": "Armure ↑",
+	"sort_container": "Conteneur ↑",
+	"sort_quality": "Qualité ↑",
+	"filter_armor": "Armure",
+	"filter_container": "Conteneur",
+	"filter_arts": "Artefacts",
+	"quality": "Qualité",
+	"qualityFrom": "De",
+	"qualityTo": "À"
+}

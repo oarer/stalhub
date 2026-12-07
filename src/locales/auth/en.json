@@ -1,0 +1,18 @@
+{
+	"title": "Authorization",
+	"error": "Authorization error",
+	"terms": "By registering on the site, you agree to these",
+	"termsLink": "terms of use",
+	"recommendationTitle": "Recommendation",
+	"recommendationDesc": "Use EXBO to get more functionality",
+	"exboHelp": "EXBO sign-in security",
+	"username": "Username",
+	"password": "Password",
+	"login": "Sign in",
+	"loginByPassword": "By password",
+	"loginError": "Failed to sign in",
+	"back": "Back",
+	"next": "Next",
+	"success": "Authorization complete!",
+	"closePage": "You can close this page"
+}

@@ -1,0 +1,86 @@
+{
+	"title": "Dashboard",
+	"subtitle": "Create a dashboard for yourself from calculators",
+	"addWidget": "Add widget",
+	"addWidgetSubtitle": "Select a widget and it will appear on your dashboard",
+	"search": "Search widget...",
+	"categories": {
+		"calculators": "Calculators",
+		"account": "Personal area"
+	},
+	"customize": "Customize",
+	"done": "Done",
+	"resetView": "To widgets",
+	"reset": "Reset",
+	"resetConfirm": "Remove all widgets from the board?",
+	"emptyTitle": "The dashboard is still empty",
+	"emptySubtitle": "Add the calculators and tabs you use most often",
+	"addFirstWidget": "Add the first widget",
+	"openFull": "Open full version",
+	"removeWidget": "Remove widget",
+	"loginRequired": "Log in to your account to use this widget",
+	"signIn": "Sign in",
+	"widgetError": "Could not load widget",
+	"widgets": {
+		"buildsLite": {
+			"title": "Builds Lite"
+		},
+		"ttk": {
+			"title": "TTK Calculator"
+		},
+		"arsenal": {
+			"title": "Arsenal"
+		},
+		"modules": {
+			"title": "Modules"
+		},
+		"hideout": {
+			"title": "Hideout"
+		},
+		"bp": {
+			"title": "Battle Pass"
+		},
+		"dpi": {
+			"title": "DPI Converter"
+		},
+		"meHome": {
+			"title": "Personal area — Home"
+		},
+		"meBuilds": {
+			"title": "Personal area — Builds"
+		},
+		"meArticles": {
+			"title": "Personal area — Articles"
+		},
+		"meNotifications": {
+			"title": "Personal area — Notifications"
+		},
+		"meStars": {
+			"title": "Personal area — Favorites"
+		},
+		"clan": {
+			"title": "Clan — Summary"
+		},
+		"clanMembers": {
+			"title": "Clan — Members"
+		},
+		"clanSessions": {
+			"title": "Clan — Sessions"
+		},
+		"clanAbsences": {
+			"title": "Clan — Absences"
+		},
+		"clanGold": {
+			"title": "Clan — Gold drops"
+		},
+		"clanGrenades": {
+			"title": "Clan — Grenades"
+		},
+		"clanSquads": {
+			"title": "Clan — Squads"
+		},
+		"clanStats": {
+			"title": "Clan — Statistics"
+		}
+	}
+}

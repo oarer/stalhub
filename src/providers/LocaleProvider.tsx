@@ -18,7 +18,12 @@ export default function LocaleProvider({ children, messages, locale }: Props) {
 			locale={locale}
 			messages={messages}
 			onError={(error) => {
-				if (error.code === 'MISSING_MESSAGE') return
+				if (error.code === 'MISSING_MESSAGE') {
+					if (process.env.NODE_ENV !== 'production') {
+						console.warn('[i18n] missing message', error.message)
+					}
+					return
+				}
 			}}
 		>
 			{children}

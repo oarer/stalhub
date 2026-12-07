@@ -1,0 +1,18 @@
+{
+	"title": "로그인",
+	"error": "로그인 오류",
+	"terms": "사이트에 가입하면 본",
+	"termsLink": "이용 약관에 동의하는 것으로 간주됩니다",
+	"recommendationTitle": "권장 사항",
+	"recommendationDesc": "더 많은 기능을 이용하려면 EXBO를 사용하세요",
+	"exboHelp": "EXBO 로그인 보안",
+	"username": "사용자 이름",
+	"password": "비밀번호",
+	"login": "로그인",
+	"loginByPassword": "비밀번호로",
+	"loginError": "로그인 실패",
+	"back": "뒤로",
+	"next": "다음",
+	"success": "인증이 완료되었습니다!",
+	"closePage": "이 페이지를 닫아도 됩니다"
+}

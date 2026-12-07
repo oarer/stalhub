@@ -1,0 +1,23 @@
+{
+	"notFound": "빌드를 찾을 수 없습니다",
+	"pngCopied": "이미지가 복사되었습니다",
+	"copyError": "복사하지 못했습니다",
+	"pngPreview": "빌드 미리보기",
+	"close": "닫기",
+	"download": "다운로드",
+	"updated": "빌드가 업데이트되었습니다",
+	"updateError": "업데이트 오류",
+	"linkCopied": "링크가 복사되었습니다",
+	"shareTitle": "빌드 공유",
+	"copyPublicLink": "공개 링크 복사",
+	"copyBuildCode": "빌드 코드 복사",
+	"updateServer": "서버에서 업데이트",
+	"publish": "게시",
+	"tagsLabel": "태그",
+	"containerWarnTitle": "컨테이너가 현재 것보다 작음",
+	"containerWarnDesc": "삭제되는 슬롯의 아티팩트는 컨테이너에서 분리됩니다.",
+	"lostSlots": "손실될 점유 슬롯: {count}개",
+	"confirm": "확인",
+	"compare": "비교",
+	"compareStop": "비교 종료"
+}

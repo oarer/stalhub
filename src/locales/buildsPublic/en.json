@@ -1,0 +1,21 @@
+{
+	"title": "Builds",
+	"total": "{count} total",
+	"tagsPlaceholder": "Select tags",
+	"price": "Price",
+	"priceFrom": "From",
+	"priceTo": "To",
+	"sort": "Sort",
+	"sort_newest": "Newest",
+	"sort_stars": "Stars",
+	"sort_price": "Price",
+	"sort_armor": "Armor ↑",
+	"sort_container": "Container ↑",
+	"sort_quality": "Quality ↑",
+	"filter_armor": "Armor",
+	"filter_container": "Container",
+	"filter_arts": "Artifacts",
+	"quality": "Quality",
+	"qualityFrom": "From",
+	"qualityTo": "To"
+}

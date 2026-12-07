@@ -1,0 +1,89 @@
+{
+	"title": "Calculateur d'amélioration",
+	"subtitle": "Calculez l'amélioration des artefacts et de l'équipement : chances, tentatives, énergie et coût en outils",
+	"tabs": {
+		"artefact": "Artefacts",
+		"armor": "Armure et équipement"
+	},
+	"mode": {
+		"luck": "Par chance",
+		"guarantee": "Garanti"
+	},
+	"levels": {
+		"from": "Niveau actuel",
+		"to": "Niveau cible",
+		"to_hint": "Chaque niveau est une nouvelle étape"
+	},
+	"cost": {
+		"title": "Coût",
+		"stub": "Le prix de l'outil (en monnaie) est saisi manuellement",
+		"stub_artefact": "L'énergie d'amélioration vient de la config de l'artefact ; la consommation d'outils est fixe par niveau",
+		"artifact": "Artefact",
+		"artifact_hint": "L'énergie de base et la consommation d'outils sont remplies automatiquement",
+		"artifact_placeholder": "Sélectionnez un artefact",
+		"artifact_search": "Rechercher un artefact…",
+		"artifact_empty": "Aucun artefact trouvé",
+		"artifact_selected": "L'énergie d'amélioration de \"{name}\" est calculée automatiquement",
+		"attempt": "Coût par tentative",
+		"support_item": "Prix de l'outil (par unité)",
+		"amplifier": "Catalyseur",
+		"amplifier_id": "id {id}",
+		"amplifier_desc": "×2 de chance aux niveaux 1–14, mais −5% de durabilité en cas d'échec",
+		"amplifier_price": "Prix du catalyseur par tentative",
+		"use_amplifier": "Utiliser dans le calcul",
+		"energy_price": "Prix de 1 énergie (kr.)",
+		"energy_hint": "Marché (batterie quantique) : {price} kr./unité",
+		"amp_price_hint": "Marché (catalyseur) : {price} kr.",
+		"catalyst_desc": "×2 de chance aux niveaux 1–14, −5% de durabilité en cas d'échec. Marché (min) : {price} kr.",
+		"support_choose": "Objet de soutien (outil/pièce)",
+		"support_selected": "Sélectionné : {name}",
+		"consumables": "Consommables",
+		"consumables_auto": "Sélectionnés automatiquement selon le niveau d'armure"
+	},
+	"items": {
+		"catalyst": "Catalyseur",
+		"quantum_battery": "Batterie quantique",
+		"cheap_tools": "Outils bon marché",
+		"standard_tools": "Outils standard",
+		"advanced_tools": "Outils avancés",
+		"cheap_parts": "Pièces bon marché",
+		"standard_parts": "Pièces standard",
+		"advanced_parts": "Pièces avancées"
+	},
+	"result": {
+		"attempts": "Tentatives au total",
+		"attempts_suffix": "tent.",
+		"energy": "Énergie totale",
+		"energy_suffix": "d'énergie",
+		"money": "Coût",
+		"parts": "Pièces",
+		"parts_suffix": "pcs.",
+		"tools": "Outils",
+		"tools_suffix": "pcs.",
+		"durability": "Durabilité après amélioration",
+		"min_durability": "Plancher de durabilité pour améliorer",
+		"table": {
+			"title": "Détail par niveau",
+			"level": "Niveau",
+			"chance": "Chance",
+			"attempts": "Tentatives",
+			"energy_attempt": "Énergie / tentative",
+			"energy_level": "Énergie du niveau",
+			"per_attempt_cost": "Coût / tentative",
+			"level_cost": "Coût du niveau",
+			"parts": "Pièces",
+			"tools": "Outils",
+			"durability": "Durabilité",
+			"total": "Total"
+		},
+		"note_pity": "Pitié douce : après ~{level} échecs consécutifs dans une tranche de niveaux, la tentative suivante est garantie (calcul basé sur la moyenne de la tranche).",
+		"note_artefact_luck": "La chance de l'artefact augmente après chaque échec. Le calcul par chance en tient compte ; la durabilité inclut les échecs.",
+		"note_energy": "Énergie d'amélioration = énergie de base de l'artefact × coefficient de niveau. Les artefacts courants prennent ~0.5 d'énergie pour 1 kr. (2.5 kr. = 1 énergie).",
+		"cost_stub_note": "Les prix des outils pour l'armure sont un bouchoir temporaire.",
+		"prices": {
+			"title": "Prix du marché (min)",
+			"updated_at": "mis à jour : {date}"
+		}
+	},
+	"empty": "Choisissez un niveau cible supérieur au niveau actuel"
+}

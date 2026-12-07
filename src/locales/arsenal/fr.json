@@ -1,0 +1,43 @@
+{
+	"title": "Calculateur de réputation de l'Arsenal",
+	"sub_title": "Calculez le coût de la réputation de l'arsenal",
+	"input_label": "Réputation",
+	"alert": "Les prix des objets sont mis à jour deux fois par jour — à 00:00 et 12:00 (MSK). Comparez les prix en jeu !",
+	"table": {
+		"item": "Objet",
+		"drop": {
+			"title": "Drop",
+			"true": "Oui",
+			"false": "Non"
+		},
+		"reputation": "Réputation",
+		"weight": "Poids",
+		"currentPrice": "Prix",
+		"limit": "Limite",
+		"neededCount": "Quantité",
+		"totalWeight": "Poids total",
+		"totalPrice": "Total",
+		"maxPerDay": "maximum par jour",
+		"days": {
+			"one": "jour",
+			"few": "jours",
+			"many": "jours"
+		}
+	},
+	"summary": {
+		"covered": "Objectif atteignable : les objets à limite donnent jusqu'à",
+		"coveredEnd": "de réputation par jour.",
+		"limited": "Les objets à limite donneront au maximum",
+		"limitedEnd": "de réputation par jour.",
+		"rest": "Il manque pour l'objectif",
+		"restEnd": "de réputation.",
+		"unlimited": "Complétez avec des objets sans limite."
+	},
+	"tabs": {
+		"calc": "Calculateur",
+		"shop": "Boutique"
+	},
+	"shop": {
+		"pick": "Choisir"
+	}
+}

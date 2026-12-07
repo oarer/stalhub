@@ -1,0 +1,34 @@
+{
+	"second": {
+		"one": "seconde",
+		"few": "secondes",
+		"many": "secondes"
+	},
+	"minute": {
+		"one": "minute",
+		"few": "minutes",
+		"many": "minutes"
+	},
+	"hour": {
+		"one": "heure",
+		"few": "heures",
+		"many": "heures"
+	},
+	"day": {
+		"one": "jour",
+		"few": "jours",
+		"many": "jours"
+	},
+	"month": {
+		"one": "mois",
+		"few": "mois",
+		"many": "mois"
+	},
+	"year": {
+		"one": "an",
+		"few": "ans",
+		"many": "ans"
+	},
+	"and": "et",
+	"back": "il y a"
+}

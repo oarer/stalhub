@@ -1,0 +1,54 @@
+{
+	"ART_QUALITY_COMMON": "Commun",
+	"ART_QUALITY_UNCOMMON": "Peu commun",
+	"ART_QUALITY_SPECIAL": "Spécial",
+	"ART_QUALITY_RARE": "Rare",
+	"ART_QUALITY_EXCLUSIVE": "Exclusif",
+	"ART_QUALITY_LEGENDARY": "Légendaire",
+	"ART_QUALITY_UNIQUE": "Unique",
+	"title": "Art",
+	"total": "total",
+	"search": "Rechercher par tags",
+	"byAuthor": "Œuvre de : ",
+	"description": "Description",
+	"empty": "Aucune œuvre pour le moment",
+	"type": "Type",
+	"all": "Tous",
+	"author": "Auteur",
+	"stars": "Étoiles",
+	"comments": {
+		"title": "Commentaires ({count})",
+		"aside": "Комментариев",
+		"placeholder": "Écrire un commentaire...",
+		"empty": "Aucun commentaire",
+		"reply": "Répondre",
+		"deleteTitle": "Supprimer le commentaire ?",
+		"cancel": "Annuler",
+		"deleteConfirm": "Supprimer",
+		"toast": {
+			"added": "Commentaire ajouté",
+			"addError": "Erreur lors de l'ajout du commentaire",
+			"deleted": "Commentaire supprimé",
+			"deleteError": "Erreur lors de la suppression du commentaire"
+		}
+	},
+	"publishedAt": "Publié le",
+	"readComments": "Commentaires",
+	"notFound": "Œuvre introuvable",
+	"views": "Просмотры",
+	"nsfwAge": {
+		"title": "Подтверждение возраста",
+		"description": "Данная работа содержит контент для взрослых (18+).",
+		"terms": "Продолжая, вы подтверждаете, что вам исполнилось 18 лет. Подробнее — в",
+		"details": "пользовательском соглашении",
+		"back": "Назад",
+		"confirm": "Мне есть 18"
+	},
+	"regular": "Normaux",
+	"sort": {
+		"newest": "Récents",
+		"oldest": "Anciens",
+		"views": "Par vues",
+		"stars": "Par étoiles"
+	}
+}

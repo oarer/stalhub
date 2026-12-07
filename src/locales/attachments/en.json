@@ -1,0 +1,20 @@
+{
+	"title": "Attachments",
+	"suitable": "Compatible attachments",
+	"none": "There are no compatible attachments for this weapon",
+	"summary": "Final modifiers",
+	"total_weight": "Total weight",
+	"remove": "Remove",
+	"empty_slot": "Not selected",
+	"select": "Select",
+	"select_prompt": "Select an attachment",
+	"slot": {
+		"barrel": "Barrel",
+		"mag": "Magazine",
+		"collimator_sights": "Sight",
+		"forend": "Handguard",
+		"other": "Other",
+		"accessory": "Accessory",
+		"pistol_handle": "Grip"
+	}
+}

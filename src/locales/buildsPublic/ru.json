@@ -1,0 +1,21 @@
+{
+	"title": "Сборки",
+	"total": "{count} всего",
+	"tagsPlaceholder": "Выбрать теги",
+	"price": "Цена",
+	"priceFrom": "От",
+	"priceTo": "До",
+	"sort": "Сортировка",
+	"sort_newest": "Новые",
+	"sort_stars": "Звёзды",
+	"sort_price": "Цена",
+	"sort_armor": "Броня ↑",
+	"sort_container": "Контейнер ↑",
+	"sort_quality": "Качество ↑",
+	"filter_armor": "Броня",
+	"filter_container": "Контейнер",
+	"filter_arts": "Артефакты",
+	"quality": "Качество",
+	"qualityFrom": "От",
+	"qualityTo": "До"
+}

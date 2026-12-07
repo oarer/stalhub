@@ -1,0 +1,43 @@
+{
+	"loading": "에디터 로딩 중...",
+	"actions": {
+		"undo": "Ctrl+Z — 실행 취소",
+		"save": "Ctrl+Shift+S — 저장"
+	},
+	"style": {
+		"thickness": "굵기:"
+	},
+	"accordion": {
+		"basePoints": "기지 포인트",
+		"tools": "도구",
+		"markers": "마커",
+		"style": "스타일"
+	},
+	"maps": {
+		"berda": "Berda",
+		"hvoiniy": "Khvoinyi",
+		"kvartals": "Kvartaly",
+		"nizina": "Nizina",
+		"rozeWise": "Roza vetrov"
+	},
+	"markers": {
+		"position": "위치",
+		"base": "기지",
+		"danger": "위험",
+		"loot": "루트",
+		"spawn": "스폰",
+		"extract": "탈출",
+		"sniper": "스나이퍼",
+		"info": "정보"
+	},
+	"tools": {
+		"pan": "이동",
+		"pen": "연필",
+		"line": "선",
+		"arrow": "화살표",
+		"rect": "사각형",
+		"circle": "원",
+		"eraser": "지우개",
+		"marker": "마커"
+	}
+}

@@ -1,0 +1,89 @@
+{
+	"title": "Upgrade Calculator",
+	"subtitle": "Calculate artifact and gear upgrading: chances, attempts, energy and tool costs",
+	"tabs": {
+		"artefact": "Artifacts",
+		"armor": "Armor & gear"
+	},
+	"mode": {
+		"luck": "By luck",
+		"guarantee": "Guarantee"
+	},
+	"levels": {
+		"from": "Current level",
+		"to": "Target level",
+		"to_hint": "Each level is a new upgrade step"
+	},
+	"cost": {
+		"title": "Cost",
+		"stub": "Tool price (in currency) is entered manually",
+		"stub_artefact": "Upgrade energy comes from the artifact config, tool consumption is fixed per level",
+		"artifact": "Artifact",
+		"artifact_hint": "Base energy and tool consumption are filled automatically",
+		"artifact_placeholder": "Select an artifact",
+		"artifact_search": "Search artifact…",
+		"artifact_empty": "No artifact found",
+		"artifact_selected": "Upgrade energy for \"{name}\" is calculated automatically",
+		"attempt": "Cost per attempt",
+		"support_item": "Tool price (per unit)",
+		"amplifier": "Catalyst",
+		"amplifier_id": "id {id}",
+		"amplifier_desc": "×2 chance on levels 1–14, but −5% durability on fail",
+		"amplifier_price": "Catalyst price per attempt",
+		"use_amplifier": "Use in calculation",
+		"energy_price": "Price of 1 energy (kr.)",
+		"energy_hint": "Market (quantum battery): {price} kr./unit",
+		"amp_price_hint": "Market (catalyst): {price} kr.",
+		"catalyst_desc": "×2 chance on levels 1–14, −5% durability on fail. Market (min): {price} kr.",
+		"support_choose": "Support item (tool/parts)",
+		"support_selected": "Selected: {name}",
+		"consumables": "Consumables",
+		"consumables_auto": "Auto-selected by armor level"
+	},
+	"items": {
+		"catalyst": "Catalyst",
+		"quantum_battery": "Quantum battery",
+		"cheap_tools": "Cheap tools",
+		"standard_tools": "Standard tools",
+		"advanced_tools": "Advanced tools",
+		"cheap_parts": "Cheap parts",
+		"standard_parts": "Standard parts",
+		"advanced_parts": "Advanced parts"
+	},
+	"result": {
+		"attempts": "Total attempts",
+		"attempts_suffix": "at.",
+		"energy": "Total energy",
+		"energy_suffix": "energy",
+		"money": "Cost",
+		"parts": "Parts",
+		"parts_suffix": "pcs.",
+		"tools": "Tools",
+		"tools_suffix": "pcs.",
+		"durability": "Durability after upgrading",
+		"min_durability": "Durability floor for upgrading",
+		"table": {
+			"title": "Per-level breakdown",
+			"level": "Level",
+			"chance": "Chance",
+			"attempts": "Attempts",
+			"energy_attempt": "Energy / attempt",
+			"energy_level": "Level energy",
+			"per_attempt_cost": "Cost / attempt",
+			"level_cost": "Level cost",
+			"parts": "Parts",
+			"tools": "Tools",
+			"durability": "Durability",
+			"total": "Total"
+		},
+		"note_pity": "Soft pity: after ~{level} consecutive fails within a level band the next attempt is guaranteed (calculated with band average).",
+		"note_artefact_luck": "Artifact chance increases after each fail. The luck calculation accounts for it; durability is shown including fails.",
+		"note_energy": "Upgrade energy = artifact base energy × level coefficient. Common artifacts take ~0.5 energy per 1 kr. (2.5 kr. = 1 energy).",
+		"cost_stub_note": "Tool prices for armor are a temporary stub.",
+		"prices": {
+			"title": "Market prices (min)",
+			"updated_at": "updated: {date}"
+		}
+	},
+	"empty": "Pick a target level above the current one to calculate"
+}

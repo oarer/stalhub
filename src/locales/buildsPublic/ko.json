@@ -1,0 +1,21 @@
+{
+	"title": "빌드",
+	"total": "총 {count}개",
+	"tagsPlaceholder": "태그 선택",
+	"price": "가격",
+	"priceFrom": "최소",
+	"priceTo": "최대",
+	"sort": "정렬",
+	"sort_newest": "최신순",
+	"sort_stars": "별점순",
+	"sort_price": "가격순",
+	"sort_armor": "방어구 ↑",
+	"sort_container": "컨테이너 ↑",
+	"sort_quality": "품질 ↑",
+	"filter_armor": "방어구",
+	"filter_container": "컨테이너",
+	"filter_arts": "아티팩트",
+	"quality": "품질",
+	"qualityFrom": "최소",
+	"qualityTo": "최대"
+}

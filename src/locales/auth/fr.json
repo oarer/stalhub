@@ -1,0 +1,18 @@
+{
+	"title": "Connexion",
+	"error": "Erreur de connexion",
+	"terms": "En vous inscrivant sur le site, vous acceptez les présentes",
+	"termsLink": "conditions d'utilisation",
+	"recommendationTitle": "Recommandation",
+	"recommendationDesc": "Utilisez EXBO pour profiter de plus de fonctionnalités",
+	"exboHelp": "Sécurité de la connexion EXBO",
+	"username": "Nom d'utilisateur",
+	"password": "Mot de passe",
+	"login": "Se connecter",
+	"loginByPassword": "Par mot de passe",
+	"loginError": "Échec de la connexion",
+	"back": "Retour",
+	"next": "Suivant",
+	"success": "Autorisation terminée !",
+	"closePage": "Tu peux fermer cette page"
+}

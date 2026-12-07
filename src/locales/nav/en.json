@@ -1,0 +1,225 @@
+{
+	"home": "Home",
+	"settings": "Settings",
+	"uno": "UNO items",
+	"winter": {
+		"effects": "Winter effects",
+		"hint": "Garland and snowfall. Motion stops on its own after a few minutes."
+	},
+	"collapse": "Collapse",
+	"expand": "Expand",
+	"articles": "Articles",
+	"arts": "Art",
+	"groups": {
+		"calculators": {
+			"title": "Tools",
+			"categories": {
+				"main": {
+					"title": "Main"
+				},
+				"leveling": {
+					"title": "Progression"
+				},
+				"info": {
+					"title": "Information"
+				},
+				"services": {
+					"title": "Services"
+				}
+			},
+			"items": {
+				"art": {
+					"label": "Builds",
+					"description": "Create a build",
+					"sub_menu": {
+						"lite": "Lite version",
+						"3d": "3D version",
+						"3d_description": "Experimental feature"
+					}
+				},
+				"ttk": {
+					"label": "TTK",
+					"description": "Weapon efficiency"
+				},
+				"buy": {
+					"description": "Creating buyout tables",
+					"label": "Buyout tables"
+				},
+				"arsenal": {
+					"label": "Arsenal",
+					"description": "Arsenal reputation"
+				},
+				"hideout": {
+					"label": "Hideout",
+					"description": "Hideout resource calculation"
+				},
+				"barter": {
+					"label": "Barter coins",
+					"description": "Barter for barter coins"
+				},
+				"donate": {
+					"label": "Donate",
+					"description": "Best sell value"
+				},
+				"text": {
+					"label": "Formatting",
+					"description": "§-codes and gradients"
+				},
+				"bp": {
+					"label": "Season pass",
+					"description": "Level calculation"
+				},
+				"sessions": {
+					"label": "Session battles",
+					"description": "Leveling up"
+				},
+				"upgrade": {
+					"label": "Заточка предметов",
+					"description": "Расчёт предметов для заточки"
+				},
+				"dpi": {
+					"label": "Sensitivity",
+					"description": "DPI settings"
+				},
+				"modules": {
+					"label": "Modules",
+					"description": "Weapon modules calculator"
+				}
+			}
+		},
+		"clans": {
+			"title": "Clans",
+			"items": {
+				"clanMaps": {
+					"label": "Clan wars maps",
+					"description": "Maps for clan wars"
+				},
+				"uno": {
+					"label": "UNO leaderboard",
+					"description": "Public clan analytics"
+				},
+				"unoCalendar": {
+					"label": "UNO calendar"
+				},
+				"unoGrids": {
+					"label": "Tournament grids"
+				},
+				"unoSeasons": {
+					"label": "UNO seasons"
+				},
+				"clans": {
+					"label": "Clan list"
+				},
+				"clanStats": {
+					"label": "Clan stats"
+				}
+			}
+		},
+		"other": {
+			"title": "Other",
+			"items": {
+				"dashboard": {
+					"label": "Dashboard",
+					"description": "Those very widgets"
+				},
+				"maps": {
+					"label": "Interactive map"
+				},
+				"servers": {
+					"label": "Servers",
+					"description": "Server online"
+				},
+				"balance": {
+					"label": "Balance",
+					"description": "Balance changes"
+				},
+				"auction": {
+					"label": "Auction"
+				},
+				"items": {
+					"label": "Item search"
+				},
+				"players": {
+					"label": "Player search"
+				},
+				"models": {
+					"label": "Model viewer"
+				},
+				"operations": {
+					"label": "Operations",
+					"description": "Player operation history"
+				},
+				"download": {
+					"label": "Transfer data to the app",
+					"description": "Pack all local data (builds, buy lists, favorites and more) into a single link and open it in the Stalhub desktop app. The item catalog cache is not included."
+				}
+			}
+		},
+		"community": {
+			"title": "Resources",
+			"categories": {
+				"resources": {
+					"title": "Official resources",
+					"items": {
+						"telegram": {
+							"label": "Telegram",
+							"description": "News, updates and giveaways"
+						},
+						"discord": {
+							"label": "Discord",
+							"description": "Fast technical support"
+						},
+						"github": {
+							"label": "GitHub",
+							"description": "Project repository"
+						},
+						"about": {
+							"label": "About us",
+							"description": "Extended project information"
+						}
+					}
+				}
+			}
+		},
+		"creative": {
+			"title": "Creative",
+			"categories": {
+				"community": {
+					"title": "Community works"
+				}
+			},
+			"items": {
+				"articles": {
+					"label": "Articles",
+					"description": "Quest guides by players"
+				},
+				"builds": {
+					"label": "Builds",
+					"description": "Public builds by players"
+				},
+				"arts": {
+					"label": "Art",
+					"description": "Fan art by artists"
+				},
+				"tierlists": {
+					"label": "Tier Lists",
+					"description": "Tier lists by players"
+				},
+				"blog": {
+					"label": "Blog",
+					"description": "News and updates"
+				}
+			}
+		}
+	},
+	"userMenu": {
+		"profile": "Profile",
+		"logout": "Log out"
+	},
+	"sz_report": {
+		"news": "Stalzone News",
+		"promo": "Stalzone Promocodes",
+		"trading": "Stalzone Trading",
+		"emissions": "Stalzone Emissions"
+	}
+}

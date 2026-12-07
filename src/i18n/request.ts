@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers'
 import { getRequestConfig } from 'next-intl/server'
+import { loadAllMessages } from './messages'
 import { defaultLocale, type Locale } from './settings'
 
 async function getLocaleFromCookie(): Promise<Locale | undefined> {
@@ -22,14 +23,8 @@ async function getLocaleFromCookie(): Promise<Locale | undefined> {
 export default getRequestConfig(async () => {
 	const locale = (await getLocaleFromCookie()) ?? defaultLocale
 
-	const [messages, markers, commissions] = await Promise.all([
-		import(`@/locales/${locale}.json`).then((m) => m.default),
-		import(`@/locales/markers/${locale}.json`).then((m) => m.default),
-		import(`@/locales/commissions/${locale}.json`).then((m) => m.default),
-	])
-
 	return {
 		locale,
-		messages: { ...messages, markers, commissions },
+		messages: await loadAllMessages(locale),
 	}
 })

@@ -1,0 +1,37 @@
+{
+	"oops": "앗...",
+	"support": {
+		"thenContact": "문의해 주세요:",
+		"techSupport": "기술 지원",
+		"whenContacting": "문의 시 다음을 기재해 주세요"
+	},
+	"playerNotFound": {
+		"buttonLabel": "돌아가기",
+		"description": "플레이어를 찾을 수 없습니다"
+	},
+	"banned": {
+		"account": "계정",
+		"blocked": "차단되었습니다",
+		"reasonPrefix": "사유:",
+		"blockedMessage": "계정이 차단되었습니다",
+		"remaining": "남은 시간:",
+		"ifMistake": "차단이 잘못되었다고 생각하시면,",
+		"reasonLabel": "사유",
+		"reasonValuePrefix": "사유"
+	},
+	"notFound": {
+		"buttonLabel": "홈으로",
+		"description": "페이지를 찾을 수 없습니다",
+		"ifUrlCorrect": "URL이 올바르다고 생각하시면,",
+		"playerNotFound": "Пользователь не найден",
+		"userNotFound": "Пользователь не найден"
+	},
+	"globalError": {
+		"buttonLabel": "다시 시도",
+		"description": "클라이언트 오류가 발생했습니다",
+		"ifProblemPersists": "문제가 지속되면 문의해 주세요:"
+	},
+	"routeError": {
+		"description": "오류가 발생했습니다"
+	}
+}

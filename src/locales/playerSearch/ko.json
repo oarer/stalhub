@@ -1,0 +1,12 @@
+{
+	"title": "플레이어 검색",
+	"description": "닉네임으로 플레이어를 찾고 통계를 확인하세요",
+	"region": "지역",
+	"nickname": "닉네임",
+	"nicknamePlaceholder": "플레이어 닉네임을 입력하세요",
+	"search": "검색",
+	"popular_title": "인기 플레이어",
+	"recent_title": "최근 본 항목",
+	"recent_tooltip": "전체 통계, 서버에서 가져옵니다",
+	"compare": "플레이어 비교"
+}

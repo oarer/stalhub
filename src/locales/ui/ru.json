@@ -1,0 +1,27 @@
+{
+	"combobox": {
+		"default": {
+			"placeholder": "Выберите",
+			"search": {
+				"button": "Поиск",
+				"notFound": "Ничего не найдено"
+			}
+		},
+		"addStats": {
+			"placeholder": "Дополнительные свойства"
+		}
+	},
+	"input_label": "Введите название предмета",
+	"input_sharpening": "Заточка",
+	"copy": "Копировать",
+	"all": "Все",
+	"cancel": "Отмена",
+	"create": "Создать",
+	"delete": "Удалить",
+	"download": "Скачать",
+	"edit": "Изменить",
+	"next": "Далее",
+	"no": "Нет",
+	"save": "Сохранить",
+	"yes": "Да"
+}

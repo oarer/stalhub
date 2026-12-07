@@ -1,0 +1,63 @@
+{
+	"builds": {
+		"pick": "Seleccionar",
+		"no_data": "Sin datos",
+		"quality": "Calidad",
+		"potential": "Nivel",
+		"armor": {
+			"toaster_success": "¡Armadura cambiada!",
+			"header": "Selecciona la armadura"
+		},
+		"container": {
+			"toaster_success": "¡Contenedor cambiado!",
+			"header": "Selecciona el contenedor",
+			"warn_modal": {
+				"warn": "Aviso",
+				"new_small": "El nuevo contenedor es más pequeño que el actual.",
+				"cancel": "Cancelar",
+				"confirm": "Continuar",
+				"del_count": "Se eliminará",
+				"success_toast": "Contenedor cambiado. Eliminado",
+				"slots": {
+					"slot": "espacio",
+					"slots": "espacios"
+				}
+			}
+		},
+		"consumables": {
+			"title": "Selección de mejoras",
+			"header": "Selecciona la mejora",
+			"pick_boost": "Selección",
+			"boost_list": "Lista de mejoras",
+			"boost_info": "Información",
+			"sets": {
+				"title": "Conjuntos",
+				"empty": "Aún no hay conjuntos",
+				"save_current": "Guardar conjunto actual",
+				"save": "Guardar",
+				"cancel": "Cancelar",
+				"name_placeholder": "Nombre del conjunto",
+				"default_name": "Conjunto {index}",
+				"apply": "Aplicar",
+				"delete": "Eliminar",
+				"nothing_to_save": "Primero selecciona mejoras"
+			}
+		},
+		"settings": {
+			"title": "Ajustes",
+			"auto_save": "El guardado es automático",
+			"percent": "Porcentaje",
+			"potential": "Potencial",
+			"armor_level": "Mejora de armadura",
+			"sickness_legacy": "Vista clásica de aflicciones"
+		}
+	},
+	"search": {
+		"title": "Buscar en el sitio",
+		"label": "Introduce una consulta",
+		"not_found": "No se encontró nada",
+		"loading": "Cargando...",
+		"pages": "Páginas",
+		"articles": "Artículos"
+	}
+}

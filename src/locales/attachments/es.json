@@ -1,0 +1,20 @@
+{
+	"title": "Accesorios",
+	"suitable": "Accesorios compatibles",
+	"none": "No hay accesorios compatibles para esta arma",
+	"summary": "Modificadores finales",
+	"total_weight": "Peso total",
+	"remove": "Quitar",
+	"empty_slot": "No seleccionado",
+	"select": "Seleccionar",
+	"select_prompt": "Selecciona un accesorio",
+	"slot": {
+		"barrel": "Cañón",
+		"mag": "Cargador",
+		"collimator_sights": "Mira",
+		"forend": "Guardamanos",
+		"other": "Otros",
+		"accessory": "Accesorio",
+		"pistol_handle": "Empuñadura"
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"lvl_req": "Required base level",
+	"base": "Bases for barter",
+	"recipe": "Recipe {number}",
+	"money": "Cost",
+	"used_in": "Used in",
+	"currency": "Currency",
+	"discount": "Discount",
+	"currency_options": {
+		"barter": "Barter",
+		"barter_coins": "Barter coins",
+		"crimson_shell": "Shells"
+	},
+	"discount_options": {
+		"none": "No discount"
+	}
+}

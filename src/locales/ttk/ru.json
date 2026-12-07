@@ -1,0 +1,56 @@
+{
+	"page": {
+		"weapon": "Оружие",
+		"weapon_add": "Добавить оружие",
+		"weapon_pick": "Выберите оружие",
+		"ammo_pick": "Выберите патрон",
+		"default_ammo": "Стандартный патрон",
+		"mannequin": "Манекен",
+		"bullet_resistance": "Пулестойкость",
+		"vitality": "Живучесть",
+		"build": "Сборка",
+		"plate": "Пластина",
+		"prime": "Приведёнка",
+		"modules": "Модули",
+		"modules_open": "Настроить модули →",
+		"fire": {
+			"auto": "Авто",
+			"burst": "Отсечки"
+		},
+		"hold_time": "Время зажатия",
+		"combobox": {
+			"build": {
+				"placeholder": "— не выбрано —",
+				"search_placeholder": "Поиск сборки..."
+			},
+			"plate": {
+				"placeholder": "— без пластины —",
+				"search_placeholder": "Поиск пластины..."
+			}
+		},
+		"charts": {
+			"distance": "Дистанция:",
+			"damage": "Урон",
+			"dist_meter": "Дистанция (м):",
+			"dist_damage": "Урон на дистанции",
+			"shots": "выстр"
+		},
+		"table": {
+			"ttk": "ТТК",
+			"hits": "Попаданий"
+		},
+		"module_concept": "Модуль концепта",
+		"module_pick": "Выберите модуль",
+		"module_search": "Поиск модуля...",
+		"module_empty": "Модули не найдены",
+		"module_reset": "Сбросить модуль"
+	},
+	"hitZones": {
+		"head": "Голова",
+		"body": "Тело",
+		"limbs": "Конечности"
+	},
+	"weaponStats": {
+		"damagePerShot": "Урон/выстрел"
+	}
+}

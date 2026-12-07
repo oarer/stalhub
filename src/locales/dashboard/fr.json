@@ -1,0 +1,86 @@
+{
+	"title": "Tableau de bord",
+	"subtitle": "Créez un tableau de bord à votre image à partir des calculateurs",
+	"addWidget": "Ajouter un widget",
+	"addWidgetSubtitle": "Choisissez un widget et il apparaîtra sur votre tableau de bord",
+	"search": "Recherche de widget...",
+	"categories": {
+		"calculators": "Calculateurs",
+		"account": "Compte personnel"
+	},
+	"customize": "Personnaliser",
+	"done": "Terminé",
+	"resetView": "Vers les widgets",
+	"reset": "Réinitialiser",
+	"resetConfirm": "Supprimer tous les widgets du tableau ?",
+	"emptyTitle": "Le tableau de bord est encore vide",
+	"emptySubtitle": "Ajoutez les calculateurs et onglets que vous utilisez le plus souvent",
+	"addFirstWidget": "Ajouter le premier widget",
+	"openFull": "Ouvrir la version complète",
+	"removeWidget": "Supprimer le widget",
+	"loginRequired": "Connectez-vous pour utiliser ce widget",
+	"signIn": "Se connecter",
+	"widgetError": "Impossible de charger le widget",
+	"widgets": {
+		"buildsLite": {
+			"title": "Builds Lite"
+		},
+		"ttk": {
+			"title": "Calculateur TTK"
+		},
+		"arsenal": {
+			"title": "Arsenal"
+		},
+		"modules": {
+			"title": "Modules"
+		},
+		"hideout": {
+			"title": "Planque"
+		},
+		"bp": {
+			"title": "Passe de combat"
+		},
+		"dpi": {
+			"title": "Convertisseur DPI"
+		},
+		"meHome": {
+			"title": "Compte — Accueil"
+		},
+		"meBuilds": {
+			"title": "Compte — Builds"
+		},
+		"meArticles": {
+			"title": "Compte — Articles"
+		},
+		"meNotifications": {
+			"title": "Compte — Notifications"
+		},
+		"meStars": {
+			"title": "Compte — Favoris"
+		},
+		"clan": {
+			"title": "Clan — Résumé"
+		},
+		"clanMembers": {
+			"title": "Clan — Membres"
+		},
+		"clanSessions": {
+			"title": "Clan — Sessions"
+		},
+		"clanAbsences": {
+			"title": "Clan — Absences"
+		},
+		"clanGold": {
+			"title": "Clan — Drops d'or"
+		},
+		"clanGrenades": {
+			"title": "Clan — Grenades"
+		},
+		"clanSquads": {
+			"title": "Clan — Escouades"
+		},
+		"clanStats": {
+			"title": "Clan — Statistiques"
+		}
+	}
+}

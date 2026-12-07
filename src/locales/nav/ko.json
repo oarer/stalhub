@@ -1,0 +1,225 @@
+{
+	"home": "홈",
+	"settings": "설정",
+	"uno": "UNO 아이템",
+	"winter": {
+		"effects": "겨울 효과",
+		"hint": "가랜드와 눈. 몇 분 뒤 움직임이 자동으로 멈춥니다."
+	},
+	"collapse": "접기",
+	"expand": "펼치기",
+	"articles": "게시글",
+	"arts": "아트",
+	"groups": {
+		"calculators": {
+			"title": "도구",
+			"categories": {
+				"main": {
+					"title": "기본"
+				},
+				"leveling": {
+					"title": "성장"
+				},
+				"info": {
+					"title": "정보"
+				},
+				"services": {
+					"title": "서비스"
+				}
+			},
+			"items": {
+				"art": {
+					"label": "빌드",
+					"description": "빌드 만들기",
+					"sub_menu": {
+						"lite": "Lite 버전",
+						"3d": "3D 버전",
+						"3d_description": "실험 기능"
+					}
+				},
+				"ttk": {
+					"label": "TTK",
+					"description": "무기 효율"
+				},
+				"buy": {
+					"description": "매입 표 만들기",
+					"label": "매입 표"
+				},
+				"arsenal": {
+					"label": "아스널",
+					"description": "아스널 평판"
+				},
+				"hideout": {
+					"label": "은신처",
+					"description": "은신처 자원 계산"
+				},
+				"barter": {
+					"label": "교환 코인",
+					"description": "교환 코인으로 물물교환"
+				},
+				"donate": {
+					"label": "후원",
+					"description": "판매 효율"
+				},
+				"text": {
+					"label": "서식",
+					"description": "§와 그라디언트"
+				},
+				"bp": {
+					"label": "시즌 패스",
+					"description": "레벨 계산"
+				},
+				"sessions": {
+					"label": "세션 전투",
+					"description": "레벨업"
+				},
+				"upgrade": {
+					"label": "Заточка предметов",
+					"description": "Расчёт предметов для заточки"
+				},
+				"dpi": {
+					"label": "감도",
+					"description": "DPI 설정"
+				},
+				"modules": {
+					"label": "모듈",
+					"description": "무기 모듈 계산기"
+				}
+			}
+		},
+		"clans": {
+			"title": "클랜",
+			"items": {
+				"clanMaps": {
+					"label": "CW 맵",
+					"description": "클랜전 맵"
+				},
+				"uno": {
+					"label": "UNO leaderboard",
+					"description": "Public clan analytics"
+				},
+				"unoCalendar": {
+					"label": "UNO calendar"
+				},
+				"unoGrids": {
+					"label": "Tournament grids"
+				},
+				"unoSeasons": {
+					"label": "UNO seasons"
+				},
+				"clans": {
+					"label": "클랜 목록"
+				},
+				"clanStats": {
+					"label": "Clan stats"
+				}
+			}
+		},
+		"other": {
+			"title": "기타",
+			"items": {
+				"dashboard": {
+					"label": "대시보드",
+					"description": "바로 그 위젯들"
+				},
+				"maps": {
+					"label": "인터랙티브 지도"
+				},
+				"servers": {
+					"label": "서버",
+					"description": "서버 온라인"
+				},
+				"balance": {
+					"label": "밸런스",
+					"description": "밸런스 변경"
+				},
+				"auction": {
+					"label": "경매장"
+				},
+				"items": {
+					"label": "아이템 검색"
+				},
+				"players": {
+					"label": "플레이어 검색"
+				},
+				"models": {
+					"label": "모델 보기"
+				},
+				"operations": {
+					"label": "작전",
+					"description": "플레이어 작전 기록"
+				},
+				"download": {
+					"label": "Скачать",
+					"description": "Stalhub в виде программы"
+				}
+			}
+		},
+		"community": {
+			"title": "리소스",
+			"categories": {
+				"resources": {
+					"title": "공식 리소스",
+					"items": {
+						"telegram": {
+							"label": "Telegram",
+							"description": "뉴스, 업데이트 및 이벤트"
+						},
+						"discord": {
+							"label": "Discord",
+							"description": "빠른 기술 지원"
+						},
+						"github": {
+							"label": "GitHub",
+							"description": "프로젝트 저장소"
+						},
+						"about": {
+							"label": "소개",
+							"description": "프로젝트 상세 정보"
+						}
+					}
+				}
+			}
+		},
+		"creative": {
+			"title": "Творчество",
+			"categories": {
+				"community": {
+					"title": "유저 작품"
+				}
+			},
+			"items": {
+				"articles": {
+					"label": "Статьи",
+					"description": "Гайды на квесты от игроков"
+				},
+				"builds": {
+					"label": "Сборки",
+					"description": "Публичные сборки от игроков"
+				},
+				"arts": {
+					"label": "Рисунки",
+					"description": "Рисунки от художников"
+				},
+				"tierlists": {
+					"label": "Тир-листы",
+					"description": "Тир-листы от игроков"
+				},
+				"blog": {
+					"label": "블로그",
+					"description": "소식"
+				}
+			}
+		}
+	},
+	"userMenu": {
+		"profile": "프로필",
+		"logout": "로그아웃"
+	},
+	"sz_report": {
+		"news": "Stalzone 뉴스",
+		"promo": "Stalzone 프로모코드",
+		"trading": "Stalzone 트레이딩",
+		"emissions": "Stalzone 에미션"
+	}
+}

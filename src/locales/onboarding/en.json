@@ -1,0 +1,47 @@
+{
+	"title": "Profile setup",
+	"stepOf": "Step {current} of {total}",
+	"next": "Next",
+	"back": "Back",
+	"finish": "Finish",
+	"uploading": "Uploading banner...",
+	"uploadError": "Error uploading banner",
+	"toastSuccess": "Profile configured!",
+	"toastError": "Error saving",
+	"welcome": {
+		"title": "Welcome!",
+		"subtitle": "Let's set everything up for you",
+		"start": "Start setup"
+	},
+	"step": {
+		"name": {
+			"title": "Your name",
+			"desc": "How other users will see you"
+		},
+		"username": {
+			"title": "Nickname",
+			"desc": "Latin letters, digits and underscore (3-32 characters)"
+		},
+		"region": {
+			"title": "Region",
+			"placeholder": "Select a region",
+			"desc": "The region is used to synchronize the clan and characters"
+		},
+		"layout": {
+			"title": "Profile layout",
+			"desc": "Choose how your profile will look"
+		},
+		"banner": {
+			"title": "Banner",
+			"desc": "Configure your profile banner"
+		},
+		"card": {
+			"title": "Profile card",
+			"desc": "Choose the card design"
+		},
+		"finish": {
+			"title": "Done!",
+			"desc": "Check the entered data and complete the setup"
+		}
+	}
+}

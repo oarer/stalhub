@@ -1,0 +1,43 @@
+{
+	"title": "아스널 평판 계산기",
+	"sub_title": "아스널 평판 비용을 계산하세요",
+	"input_label": "평판",
+	"alert": "아이템 가격은 하루 두 번(00:00, 12:00 MSK) 업데이트됩니다. 게임 내에서 가격을 비교해 보세요!",
+	"table": {
+		"item": "아이템",
+		"drop": {
+			"title": "드랍 여부",
+			"true": "예",
+			"false": "아니요"
+		},
+		"reputation": "평판",
+		"weight": "무게",
+		"currentPrice": "가격",
+		"limit": "한도",
+		"neededCount": "수량",
+		"totalWeight": "총 무게",
+		"totalPrice": "합계",
+		"maxPerDay": "하루 최대",
+		"days": {
+			"one": "일",
+			"few": "일",
+			"many": "일"
+		}
+	},
+	"summary": {
+		"covered": "목표 달성 가능: 한도가 있는 아이템은 하루 최대",
+		"coveredEnd": "평판을 제공합니다.",
+		"limited": "한도가 있는 아이템은 최대",
+		"limitedEnd": "평판을 제공합니다.",
+		"rest": "목표 달성에 부족한 평판:",
+		"restEnd": "",
+		"unlimited": "한도가 없는 아이템으로 채우세요."
+	},
+	"tabs": {
+		"calc": "계산기",
+		"shop": "상점"
+	},
+	"shop": {
+		"pick": "선택"
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"combobox": {
+		"default": {
+			"placeholder": "Seleccionar",
+			"search": {
+				"button": "Buscar",
+				"notFound": "No se encontró nada"
+			}
+		},
+		"addStats": {
+			"placeholder": "Propiedades adicionales"
+		}
+	},
+	"input_label": "Introduce el nombre del objeto",
+	"input_sharpening": "Mejora",
+	"copy": "Copiar",
+	"all": "Todos",
+	"cancel": "Cancelar",
+	"create": "Crear",
+	"delete": "Eliminar",
+	"download": "Descargar",
+	"edit": "Editar",
+	"next": "Siguiente",
+	"no": "No",
+	"save": "Guardar",
+	"yes": "Sí"
+}

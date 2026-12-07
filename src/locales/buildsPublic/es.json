@@ -1,0 +1,21 @@
+{
+	"title": "Builds",
+	"total": "{count} en total",
+	"tagsPlaceholder": "Seleccionar etiquetas",
+	"price": "Precio",
+	"priceFrom": "Desde",
+	"priceTo": "Hasta",
+	"sort": "Ordenar",
+	"sort_newest": "Nuevos",
+	"sort_stars": "Estrellas",
+	"sort_price": "Precio",
+	"sort_armor": "Armadura ↑",
+	"sort_container": "Contenedor ↑",
+	"sort_quality": "Calidad ↑",
+	"filter_armor": "Armadura",
+	"filter_container": "Contenedor",
+	"filter_arts": "Artefactos",
+	"quality": "Calidad",
+	"qualityFrom": "Desde",
+	"qualityTo": "Hasta"
+}

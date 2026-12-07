@@ -1,0 +1,17 @@
+{
+	"lvl_req": "Nivel de base requerido",
+	"base": "Bases para el trueque",
+	"recipe": "Receta {number}",
+	"money": "Coste",
+	"used_in": "Se usa en",
+	"currency": "Moneda",
+	"discount": "Descuento",
+	"currency_options": {
+		"barter": "Trueque",
+		"barter_coins": "Monedas de intercambio",
+		"crimson_shell": "Vainas"
+	},
+	"discount_options": {
+		"none": "Sin descuento"
+	}
+}

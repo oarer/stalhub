@@ -1,0 +1,57 @@
+{
+	"title": "Статьи",
+	"allArticles": "← Все статьи",
+	"publishedCount": "{count} опубликованных статей",
+	"empty": "Нет опубликованных статей",
+	"loading": "Загрузка...",
+	"loadError": "Ошибка загрузки статьи",
+	"metaTitle": "Статьи · StalHub",
+	"metaDescription": "Публичные статьи сообщества StalHub",
+	"byAuthor": "Статья от {author}",
+	"notFound": "Статья не найдена",
+	"toc": {
+		"title": "Содержание",
+		"collapse": "Свернуть"
+	},
+	"comments": {
+		"title": "Комментарии ({count})",
+		"placeholder": "Написать комментарий...",
+		"empty": "Нет комментариев",
+		"reply": "Ответить",
+		"deleteTitle": "Удалить комментарий?",
+		"cancel": "Отмена",
+		"deleteConfirm": "Удалить",
+		"toast": {
+			"added": "Комментарий добавлен",
+			"addError": "Ошибка добавления комментария",
+			"deleted": "Комментарий удалён",
+			"deleteError": "Ошибка удаления комментария"
+		}
+	},
+	"status": {
+		"PENDING": "Черновик",
+		"REVIEW": "На рассмотрении",
+		"DENIED": "Отклонено",
+		"BANNED": "Заблокировано",
+		"APPROVED": "Одобрено"
+	},
+	"quest": {
+		"details": "Детали квеста",
+		"name": "Название квеста",
+		"type": "Тип квеста",
+		"story": "Сюжетный",
+		"side": "Побочный",
+		"map": "Карта",
+		"selectMap": "Выберите карту",
+		"money": "Деньги",
+		"rewardText": "Награды",
+		"markers": "Метки",
+		"markerLabel": "Подпись",
+		"addMarker": "Добавить метку",
+		"gallery": "Галерея",
+		"faction": "Фракция",
+		"bandits": "Бандиты",
+		"stalkers": "Сталкеры",
+		"all": "Все фракции"
+	}
+}

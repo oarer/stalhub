@@ -1,0 +1,23 @@
+{
+	"notFound": "Build introuvable",
+	"pngCopied": "Image copiée",
+	"copyError": "Impossible de copier",
+	"pngPreview": "Aperçu de la build",
+	"close": "Fermer",
+	"download": "Télécharger",
+	"updated": "Build mise à jour",
+	"updateError": "Erreur de mise à jour",
+	"linkCopied": "Lien copié",
+	"shareTitle": "Partager la build",
+	"copyPublicLink": "Copier le lien public",
+	"copyBuildCode": "Copier le code de la build",
+	"updateServer": "Mettre à jour sur le serveur",
+	"publish": "Publier",
+	"tagsLabel": "Tags",
+	"containerWarnTitle": "Le conteneur est plus petit que l'actuel",
+	"containerWarnDesc": "Les artefacts des emplacements supprimés seront dissociés du conteneur.",
+	"lostSlots": "Emplacements occupés perdus : {count}",
+	"confirm": "Confirmer",
+	"compare": "Comparer",
+	"compareStop": "Quitter la comparaison"
+}

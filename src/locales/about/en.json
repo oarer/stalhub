@@ -1,0 +1,40 @@
+{
+	"contacts_title": "Contacts",
+	"thanks_title": "Special thanks",
+	"developer_role": "Lead developer",
+	"old_designer_role": "Designer",
+	"contact_us": "Contact us",
+	"useful_links": "Useful links",
+	"contact_links": {
+		"support": {
+			"label": "Technical support",
+			"description": "If you have a problem with the site"
+		},
+		"cooperation": {
+			"label": "Cooperation",
+			"description": "Sponsorship, contribution to the project"
+		},
+		"advertising": {
+			"label": "Advertising",
+			"description": "Advertising on the site or on social media"
+		}
+	},
+	"support_links": {
+		"donate": {
+			"label": "Support the project",
+			"description": "Financial support for the project's development"
+		},
+		"telegram": {
+			"label": "Telegram channel",
+			"description": "News, updates and announcements"
+		},
+		"github": {
+			"label": "GitHub repository",
+			"description": "Source code and bug reports"
+		}
+	},
+	"andcool_description": "Code snippets",
+	"rashing_description": "UI/UX improvement<br></br>tips",
+	"flacee_description": "help with formulas",
+	"insideJoke": "ебал рот айсана"
+}

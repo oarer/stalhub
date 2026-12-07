@@ -1,0 +1,8 @@
+{
+	"title": "Operations",
+	"description": "Player operations in StalZone: map, difficulty, participants and rewards.",
+	"nickname": "Character nickname",
+	"search": "Show operations",
+	"prompt": "Pick a region and enter a character nickname to see its operations.",
+	"loadMore": "Load more"
+}

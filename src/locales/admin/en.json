@@ -1,0 +1,1199 @@
+{
+	"metrics": {
+		"title": "Metrics",
+		"updatedAt": "Updated at {date}",
+		"autoRefresh": "auto-refresh every 30s",
+		"refresh": "Refresh",
+		"requestsTotal": "HTTP requests",
+		"fiveXX": "of which 5xx: {count}",
+		"errorRate": "5xx error rate",
+		"unoRequests": "UNO upstream requests",
+		"upstreamErrors": "errors: {count}",
+		"unoErrors": "UNO upstream errors",
+		"ipBlocks": "IP blocks",
+		"search": "Search metrics…",
+		"raw": "Raw text",
+		"familiesTitle": "Metric families",
+		"samplesCount": "Samples: {count}",
+		"sum": "Sum",
+		"count": "Count",
+		"avg": "Average",
+		"showAll": "Show all ({count})",
+		"empty": "No metrics found",
+		"loadError": "Failed to load metrics",
+		"retry": "Retry",
+		"type": {
+			"counter": "Counter",
+			"gauge": "Gauge",
+			"histogram": "Histogram",
+			"summary": "Summary",
+			"untyped": "Untyped"
+		},
+		"filter": {
+			"all": "All",
+			"counter": "Counters",
+			"gauge": "Gauges",
+			"histogram": "Histograms"
+		}
+	},
+	"permissions": {
+		"title": "Permissions",
+		"total": "total",
+		"create": "Create permission",
+		"name": "Name",
+		"description": "Description",
+		"createBtn": "Create",
+		"edit": "Edit permission",
+		"deleteTitle": "Delete permission?",
+		"deleteDescription": "Permission <strong>{name}</strong> will be deleted forever.",
+		"deleteConfirm": "Delete",
+		"cancel": "Cancel",
+		"save": "Save",
+		"toast": {
+			"created": "Permission created",
+			"createError": "Creation error",
+			"updated": "Permission updated",
+			"updateError": "Update error",
+			"deleted": "Permission deleted",
+			"deleteError": "Delete error"
+		}
+	},
+	"achievements": {
+		"title": "Achievements",
+		"create": "Create achievement",
+		"edit": "Edit achievement",
+		"slug": "Slug",
+		"description": "Description",
+		"icon": "Icon",
+		"rarity": "Rarity",
+		"hidden": "Hidden",
+		"hiddenHint": "Hidden until unlocked",
+		"grant": "Grant",
+		"revoke": "Revoke",
+		"grantUser": "Grant to user",
+		"selectAchievement": "Select achievement",
+		"userId": "User ID",
+		"userCount": "Users",
+		"empty": "No achievements",
+		"confirmDelete": "Delete this achievement?",
+		"toast": {
+			"created": "Achievement created",
+			"createError": "Creation error",
+			"updated": "Achievement updated",
+			"updateError": "Update error",
+			"deleted": "Achievement deleted",
+			"deleteError": "Delete error",
+			"granted": "Achievement granted",
+			"grantError": "Grant error",
+			"revoked": "Achievement revoked",
+			"revokeError": "Revoke error"
+		}
+	},
+	"users": {
+		"title": "Users",
+		"total": "total",
+		"search": "Search...",
+		"table": {
+			"username": "Username",
+			"name": "Name",
+			"roles": "Roles",
+			"status": "Status"
+		},
+		"status": {
+			"banned": "Banned",
+			"active": "Active"
+		},
+		"deleteTitle": "Delete user?",
+		"deleteDescription": "User <strong>{name}</strong> will be deleted forever.",
+		"deleteConfirm": "Delete",
+		"cancel": "Cancel",
+		"toast": {
+			"deleted": "User deleted",
+			"deleteError": "Delete error"
+		}
+	},
+	"userDetail": {
+		"tabs": {
+			"info": "Info",
+			"sessions": "Sessions",
+			"roles": "Roles",
+			"badges": "Badges",
+			"customization": "Customization",
+			"links": "Accounts"
+		},
+		"editing": "Editing",
+		"username": "Username",
+		"name": "Name",
+		"save": "Save",
+		"onboarded": "Onboarding completed",
+		"publicProfile": "Public profile",
+		"socialLinks": "Social links",
+		"socialLinksPlaceholder": "https://...",
+		"socialLinksSave": "Save links",
+		"linkedAccounts": "Linked accounts",
+		"notConnected": "Not connected",
+		"providers": {
+			"discord": "Discord",
+			"telegram": "Telegram",
+			"exbo": "Exbo (Stalzone)"
+		},
+		"customization": {
+			"title": "Profile customization",
+			"layout": "Layout",
+			"layoutClassic": "Classic",
+			"layoutModern": "Modern",
+			"layoutCompact": "Compact",
+			"cardBackground": "Card background",
+			"cardBackgroundColor": "Color",
+			"cardBackgroundAvatar": "Avatar",
+			"cardColor": "Card color",
+			"avatar": "Avatar",
+			"avatarNone": "None",
+			"avatarDiscord": "Discord",
+			"avatarTelegram": "Telegram"
+		},
+		"ban": {
+			"title": "Ban",
+			"banned": "User is banned",
+			"unban": "Unban",
+			"reason": "Ban reason",
+			"duration": "Duration (hours)",
+			"confirm": "Ban"
+		},
+		"delete": {
+			"title": "Delete",
+			"trigger": "Delete user",
+			"confirmTitle": "Delete user?",
+			"description": "User <strong>{name}</strong> will be deleted forever. This action cannot be undone.",
+			"confirm": "Delete"
+		},
+		"sessions": {
+			"device": "Device",
+			"created": "Created",
+			"active": "Active",
+			"revokeTitle": "Revoke session?",
+			"revokeConfirm": "Revoke"
+		},
+		"roles": {
+			"title": "User roles",
+			"add": "Add role",
+			"removeTitle": "Remove role?",
+			"removeDescription": "Role <strong>{name}</strong> will be removed from the user.",
+			"removeConfirm": "Remove",
+			"empty": "No assigned roles"
+		},
+		"badges": {
+			"title": "User badges",
+			"add": "Add badge",
+			"removeTitle": "Remove badge?",
+			"removeDescription": "Badge <strong>{name}</strong> will be removed from the user.",
+			"removeConfirm": "Remove",
+			"empty": "No assigned badges"
+		},
+		"banner": {
+			"title": "Profile banner",
+			"noBanner": "Banner disabled",
+			"mode": "Mode",
+			"modeNone": "Disabled",
+			"modeColor": "Color",
+			"modeImage": "Image",
+			"type": "Placement",
+			"typeHeader": "Header",
+			"typeBackground": "Background",
+			"color": "Banner color",
+			"imageUrl": "Image URL",
+			"upload": "Upload file",
+			"save": "Save"
+		},
+		"builds": {
+			"title": "Builds",
+			"trigger": "Delete all builds",
+			"confirmTitle": "Delete all builds?",
+			"description": "All <strong>{count}</strong> builds by this user will be deleted forever. This action cannot be undone.",
+			"confirm": "Delete all"
+		},
+		"toast": {
+			"updated": "User updated",
+			"updateError": "Update error",
+			"banned": "User banned",
+			"banError": "Ban error",
+			"unbanned": "Ban lifted",
+			"unbanError": "Unban error",
+			"sessionRevoked": "Session revoked",
+			"sessionRevokeError": "Session revoke error",
+			"roleAssigned": "Role assigned",
+			"roleAssignError": "Role assign error",
+			"roleRemoved": "Role removed",
+			"roleRemoveError": "Role remove error",
+			"badgeAssigned": "Badge assigned",
+			"badgeAssignError": "Badge assign error",
+			"badgeRemoved": "Badge removed",
+			"badgeRemoveError": "Badge remove error",
+			"bannerUpdated": "Banner updated",
+			"bannerUpdateError": "Banner update error",
+			"bannerUploaded": "Banner uploaded",
+			"bannerUploadError": "Banner upload error",
+			"linksUpdated": "Links updated",
+			"linksUpdateError": "Links update error",
+			"customizationUpdated": "Customization updated",
+			"customizationUpdateError": "Customization update error",
+			"buildsDeleted": "{count} builds deleted",
+			"buildsDeleteError": "Builds delete error",
+			"deleted": "User deleted",
+			"deleteError": "Delete error"
+		},
+		"cancel": "Cancel",
+		"close": "Close"
+	},
+	"sidebar": {
+		"title": "Admin",
+		"users": "Users",
+		"roles": "Roles",
+		"permissions": "Permissions",
+		"badges": "Badges",
+		"achievements": "Achievements",
+		"clans": "Clans",
+		"notifications": "Notifications",
+		"players": "Players",
+		"articles": "Articles",
+		"builds": "Builds",
+		"arts": "Art",
+		"bans": "Bans",
+		"scNodes": "SC Nodes",
+		"feedSources": "Feed sources",
+		"dashboard": "Dashboard",
+		"group": {
+			"overview": "Overview",
+			"users": "Users",
+			"content": "Content",
+			"game": "Game",
+			"system": "System"
+		},
+		"moderation": "Moderation",
+		"audit": "Audit Log",
+		"health": "Health",
+		"metrics": "Metrics",
+		"uno": "UNO API",
+		"disputes": "Disputes",
+		"feedCategories": "Feed categories",
+		"hotAuction": "Hot auction"
+	},
+	"dashboard": {
+		"title": "Dashboard",
+		"generatedAt": "Updated: {date}",
+		"range": "{n} days",
+		"users": {
+			"total": "Total users",
+			"newToday": "New in 24h",
+			"newPeriod": "+{count} in {days} days",
+			"activeSessions": "Active sessions (24h)",
+			"banned": "Banned",
+			"autoBannedShort": "Auto-bans: {count}",
+			"autoWarnedShort": "Auto-warnings: {count}",
+			"onboarded": "Onboarded",
+			"dau": "Active (DAU)",
+			"wau": "{count} this week"
+		},
+		"content": {
+			"builds": "Builds",
+			"articles": "Articles",
+			"arts": "Art",
+			"tierLists": "Tier lists",
+			"comments": "Comments",
+			"stars": "Stars",
+			"new7d": "+{count} in 7 days"
+		},
+		"viewsShort": "{count} views",
+		"labels": {
+			"registrations": "Registrations",
+			"builds": "Builds",
+			"articles": "Articles",
+			"arts": "Art"
+		},
+		"clans": {
+			"title": "Clans",
+			"total": "Total clans",
+			"members": "Total members",
+			"recruiting": "Recruiting",
+			"blocked": "Blocked"
+		},
+		"moderation": {
+			"title": "Moderation",
+			"banLogs": "Ban log entries",
+			"bans7d": "Bans in 7 days",
+			"warnings7d": "Warnings in 7 days",
+			"byRule": "Hits by rule"
+		},
+		"players": {
+			"title": "Players",
+			"popular": "Popular players",
+			"blacklist": "Blacklist",
+			"notes": "Notes"
+		},
+		"system": {
+			"title": "System",
+			"roles": "Roles",
+			"permissions": "Permissions",
+			"badges": "Badges",
+			"notifications": "Notifications"
+		},
+		"status": {
+			"pending": "Pending",
+			"approved": "Approved",
+			"review": "Review",
+			"denied": "Denied",
+			"banned": "Banned"
+		},
+		"top": {
+			"untitled": "Untitled",
+			"title": "Top by views"
+		},
+		"empty": "No data"
+	},
+	"roles": {
+		"title": "Roles",
+		"create": "Create role",
+		"edit": "Edit role",
+		"permissions": "Permissions",
+		"permissionsTitle": "Permissions — {name}",
+		"deleteTitle": "Delete role?",
+		"deleteDescription": "Role <strong>{name}</strong> will be deleted forever.",
+		"toast": {
+			"created": "Role created",
+			"updated": "Role updated",
+			"deleted": "Role deleted",
+			"permissionsUpdated": "Permissions updated",
+			"permissionsUpdateError": "Permissions update error"
+		}
+	},
+	"badges": {
+		"title": "Badges",
+		"create": "Create badge",
+		"edit": "Edit badge",
+		"type": "Type",
+		"icon": "Icon",
+		"image": "Image",
+		"imageUrl": "Image URL",
+		"uploadImage": "Upload image",
+		"dropImage": "Drop here",
+		"imageHint": "PNG, JPG, WEBP or GIF",
+		"replaceImage": "Replace image",
+		"uploadingImage": "Uploading image...",
+		"uploadError": "Upload failed",
+		"color": "Color",
+		"preview": "Preview:",
+		"defaultName": "Badge",
+		"deleteTitle": "Delete badge?",
+		"deleteDescription": "Badge <strong>{name}</strong> will be deleted forever.",
+		"empty": "No badges",
+		"toast": {
+			"created": "Badge created",
+			"updated": "Badge updated",
+			"deleted": "Badge deleted"
+		}
+	},
+	"clans": {
+		"title": "Clans",
+		"total": "total",
+		"search": "Search...",
+		"table": {
+			"name": "Name",
+			"tag": "Tag",
+			"alliance": "Alliance",
+			"members": "Members",
+			"status": "Status",
+			"public": "Public"
+		},
+		"status": {
+			"active": "Active",
+			"frozen": "Frozen",
+			"blocked": "Blocked"
+		},
+		"detail": {
+			"tabs": {
+				"info": "Info",
+				"members": "Members",
+				"stages": "Stages"
+			},
+			"editTitle": "Editing",
+			"name": "Name",
+			"tag": "Tag",
+			"region": "Region",
+			"description": "Description",
+			"status": "Status",
+			"isPublic": "Public in catalog",
+			"recruiting": "Recruiting members",
+			"brawlsPerWeek": "Brawl/week",
+			"brawlsMandatory": "Brawls are mandatory",
+			"level": "Level",
+			"levelPoints": "Level points",
+			"leader": "Leader",
+			"alliance": "Alliance",
+			"save": "Save",
+			"sync": "Synchronize",
+			"block": {
+				"title": "Block",
+				"reasonLabel": "Block reason",
+				"reason": "Reason",
+				"confirm": "Block",
+				"unblock": "Unblock"
+			},
+			"delete": {
+				"title": "Delete",
+				"trigger": "Delete clan",
+				"confirmTitle": "Delete clan?",
+				"description": "Clan <strong>{name}</strong> will be deleted forever. This action cannot be undone.",
+				"confirm": "Delete"
+			},
+			"members": {
+				"name": "Name",
+				"rank": "Rank",
+				"joined": "Joined",
+				"user": "User"
+			},
+			"cancel": "Cancel"
+		},
+		"toast": {
+			"updated": "Clan updated",
+			"updateError": "Update error",
+			"synced": "Clan synchronized: {count} members",
+			"syncError": "Synchronization error",
+			"blocked": "Clan blocked",
+			"blockError": "Block error",
+			"unblocked": "Block lifted",
+			"unblockError": "Unblock error",
+			"deleted": "Clan deleted",
+			"deleteError": "Delete error"
+		},
+		"stages": {
+			"title": "Stages",
+			"empty": "The clan has no stages",
+			"table": {
+				"id": "ID",
+				"map": "Map",
+				"type": "Type",
+				"stage": "Stage",
+				"date": "Date",
+				"endDate": "End",
+				"screenshots": "Screenshots",
+				"attendance": "Attendance",
+				"actions": ""
+			},
+			"edit": "Edit",
+			"editTitle": "Edit stage #{id}",
+			"mapName": "Map name",
+			"stageNumber": "Stage number",
+			"startedAt": "Start date",
+			"endedAt": "End date (optional)",
+			"save": "Save",
+			"cancel": "Cancel",
+			"deleteTitle": "Delete stage?",
+			"deleteDescription": "Stage <strong>{map} · {date}</strong> and all its screenshots will be permanently deleted.",
+			"delete": "Delete",
+			"type": {
+				"TOURNAMENT": "Tournament",
+				"BRAWL": "Brawl",
+				"BASE_CAPTURE": "Base capture"
+			},
+			"toast": {
+				"updated": "Stage updated",
+				"updateError": "Stage update error",
+				"deleted": "Stage deleted",
+				"deleteError": "Stage delete error"
+			}
+		}
+	},
+	"players": {
+		"title": "Player management",
+		"add": "Add player",
+		"addBtn": "Add",
+		"role": "Role",
+		"rolesTitle": "Player roles",
+		"blacklist": "Blacklist",
+		"empty": "No players",
+		"toast": {
+			"added": "Player added",
+			"addError": "Add error",
+			"blacklisted": "Player added to blacklist",
+			"blacklistAddError": "Blacklist add error",
+			"blacklistRemoved": "Player removed from blacklist",
+			"blacklistRemoveError": "Blacklist remove error"
+		}
+	},
+	"articles": {
+		"title": "Articles",
+		"all": "All",
+		"author": "Author",
+		"stars": "Stars",
+		"created": "Created",
+		"statusTitle": "Status — {title}",
+		"deleteTitle": "Delete article?",
+		"deleteDescription": "Article <strong>{title}</strong> will be deleted forever.",
+		"empty": "No articles",
+		"toast": {
+			"statusUpdated": "Status updated",
+			"statusUpdateError": "Status update error",
+			"deleted": "Article deleted"
+		}
+	},
+	"builds": {
+		"title": "Builds",
+		"deleteTitle": "Delete build?",
+		"deleteDescription": "Build <strong>{title}</strong> will be deleted forever.",
+		"empty": "No builds",
+		"toast": {
+			"deleted": "Build deleted"
+		}
+	},
+	"arts": {
+		"title": "Art",
+		"all": "All",
+		"type": "Type",
+		"stars": "Stars",
+		"comments": "Comments",
+		"created": "Created",
+		"deleteTitle": "Delete art?",
+		"deleteDescription": "Art <strong>{title}</strong> will be deleted forever.",
+		"empty": "No art",
+		"create": "Create",
+		"createTitle": "New art",
+		"editTitle": "Edit art",
+		"toast": {
+			"deleted": "Art deleted",
+			"deleteError": "Delete error",
+			"created": "Art published",
+			"createError": "Create error",
+			"updated": "Art updated",
+			"updateError": "Update error"
+		},
+		"form": {
+			"name": "Name",
+			"namePlaceholder": "Enter art title",
+			"type": "Art type",
+			"default": "Regular",
+			"nsfw": "NSFW",
+			"image": "Image",
+			"tags": "Tags",
+			"tagsPlaceholder": "Tags, comma separated",
+			"description": "Описание",
+			"descriptionPlaceholder": "Введите описание (необязательно)",
+			"author": "Author",
+			"authorGuest": "Off-site",
+			"authorUser": "Site user",
+			"authorNamePlaceholder": "Author name",
+			"authorSearchPlaceholder": "Search user...",
+			"authorNotFound": "No users found",
+			"socialUrlPlaceholder": "https://...",
+			"create": "Publish",
+			"save": "Save"
+		}
+	},
+	"notifications": {
+		"title": "Notifications",
+		"sendTitle": "Send notification",
+		"broadcast": "To all users",
+		"toUser": "To a specific user",
+		"searchUser": "Search user",
+		"notFound": "Not found",
+		"change": "Change",
+		"titleLabel": "Title",
+		"contentLabel": "Message",
+		"contentPlaceholder": "Notification text...",
+		"linkLabel": "Link (optional)",
+		"sendAll": "Send to all",
+		"sendToUser": "Send to user",
+		"toast": {
+			"broadcastSent": "Notification sent to {count, plural, one {# user} few {# users} many {# users} other {# users}}",
+			"sent": "Notification sent",
+			"sendError": "Send error"
+		},
+		"target": "By filter",
+		"sendToTarget": "Send to group",
+		"selectRole": "Select a role…",
+		"selectClan": "Select a clan…",
+		"recipients": "Recipients: {count}",
+		"targetKind": {
+			"banned": "Banned",
+			"all": "Everyone",
+			"role": "Role",
+			"clan": "Clan"
+		},
+		"global": {
+			"mode": "Global announcements",
+			"title": "Global announcements",
+			"description": "Persistent announcements visible to every visitor.",
+			"back": "Back to notifications",
+			"createTitle": "Create global announcement",
+			"editTitle": "Edit global announcement",
+			"titleLabel": "Announcement title",
+			"typeLabel": "Severity",
+			"types": {
+				"info": "Info",
+				"warning": "Warning",
+				"danger": "Danger"
+			},
+			"startsAt": "Starts at",
+			"expiresAt": "Expires at (optional)",
+			"active": "Active",
+			"inactive": "Inactive",
+			"contentTitle": "Announcement content",
+			"contentDescription": "Parts stay in order, so links can sit between text blocks.",
+			"addText": "Add text",
+			"addLink": "Add link",
+			"partType": {
+				"text": "Text",
+				"link": "Link"
+			},
+			"moveUp": "Move part up",
+			"moveDown": "Move part down",
+			"removePart": "Remove part",
+			"textPart": "Text part",
+			"textPlaceholder": "Write announcement text...",
+			"linkText": "Link text",
+			"linkHref": "Link URL",
+			"create": "Create announcement",
+			"save": "Save changes",
+			"cancel": "Cancel",
+			"listTitle": "Existing announcements",
+			"loadError": "Could not load global announcements.",
+			"empty": "No global announcements yet.",
+			"edit": "Edit announcement",
+			"delete": "Delete announcement",
+			"schedule": "From {starts} to {expires}",
+			"confirmDelete": "Delete “{title}”?",
+			"toast": {
+				"created": "Global announcement created",
+				"updated": "Global announcement updated",
+				"deleted": "Global announcement deleted",
+				"saveError": "Could not save global announcement",
+				"deleteError": "Could not delete global announcement"
+			}
+		}
+	},
+	"bans": {
+		"title": "Bans",
+		"search": "Search by username...",
+		"empty": "No bans found",
+		"stats": {
+			"warnings": "Warnings",
+			"bans": "Bans",
+			"autoBanned": "Auto-banned",
+			"autoWarned": "Auto-warned",
+			"byRule": "By rule"
+		},
+		"filter": {
+			"all": "All",
+			"auto": "Auto",
+			"manual": "Manual",
+			"allRules": "All rules"
+		},
+		"table": {
+			"user": "User",
+			"rule": "Rule",
+			"severity": "Severity",
+			"type": "Type",
+			"reason": "Reason",
+			"date": "Date"
+		},
+		"type": {
+			"auto": "Auto",
+			"manual": "Manual"
+		}
+	},
+	"scNodes": {
+		"title": "SC Nodes",
+		"autoRefresh": "Auto-refresh every 15s",
+		"stats": {
+			"nodesUp": "Nodes up",
+			"tokensUp": "Tokens up",
+			"quotaPerMin": "Quota / min",
+			"costs": "Default / Auction"
+		},
+		"nodes": {
+			"title": "Nodes",
+			"name": "Name",
+			"baseUrl": "Base URL",
+			"apiKey": "API key (node secret)",
+			"priority": "Priority",
+			"add": "Add node",
+			"empty": "No nodes yet",
+			"status": "Status",
+			"ping": "Ping",
+			"on": "On",
+			"off": "Off",
+			"deleteTitle": "Delete node?"
+		},
+		"tokens": {
+			"title": "Tokens",
+			"label": "Label",
+			"token": "Token",
+			"add": "Add token",
+			"bulk": "Bulk upload",
+			"bulkPlaceholder": "Paste tokens: space, comma or newline separated…",
+			"bulkButton": "Upload bulk",
+			"empty": "No tokens yet",
+			"usage": "Used",
+			"resetIn": "Reset in",
+			"deleteTitle": "Delete token?"
+		},
+		"toast": {
+			"error": "Something went wrong",
+			"updated": "Saved",
+			"nodeCreated": "Node added",
+			"nodeDeleted": "Node deleted",
+			"tokenCreated": "Token added",
+			"tokenDeleted": "Token deleted",
+			"bulkLoaded": "Loaded: {created}, skipped: {skipped}",
+			"pingFailed": "Node is not responding"
+		}
+	},
+	"feedSources": {
+		"title": "Feed sources",
+		"count": "{count} sources",
+		"form": {
+			"title": "Add source",
+			"description": "Connect a Telegram channel or YouTube channel to the feed.",
+			"type": "Type",
+			"externalId": "External ID",
+			"externalIdHintTG": "@username or numeric Telegram ID",
+			"externalIdHintYOUTUBE": "YouTube channel URL or UC… channel ID",
+			"label": "Label (optional)",
+			"add": "Add source"
+		},
+		"types": {
+			"TG": "Telegram",
+			"YOUTUBE": "YouTube"
+		},
+		"table": {
+			"type": "Type",
+			"externalId": "External ID",
+			"label": "Label",
+			"enabled": "Enabled",
+			"lastSynced": "Last synced",
+			"createdAt": "Created",
+			"toggle": "Toggle {label}",
+			"on": "On",
+			"off": "Off",
+			"never": "Never",
+			"sync": "Sync source",
+			"delete": "Delete source"
+		},
+		"empty": "No feed sources yet.",
+		"delete": {
+			"title": "Delete source?",
+			"confirm": "Delete"
+		},
+		"toast": {
+			"error": "Something went wrong",
+			"created": "Source added",
+			"deleted": "Source deleted",
+			"synced": "Synced {count} posts",
+			"syncError": "Could not sync source"
+		}
+	},
+	"health": {
+		"title": "System Health",
+		"generatedAt": "Updated at {date}",
+		"requestsTotal": "HTTP requests",
+		"sinceStart": "since startup",
+		"errorRate": "5xx errors",
+		"fiveXX": "{count} total",
+		"p95": "p95 latency",
+		"scNodes": "SC nodes",
+		"scHealthy": "healthy: {count}/{total}",
+		"dau": "Active (DAU)",
+		"wau": "{count} this week",
+		"runtime": "Runtime",
+		"uptime": "Uptime",
+		"memHeap": "Heap memory",
+		"dbSize": "DB size",
+		"onlineTitle": "Online by region",
+		"topServers": "Top servers",
+		"unresolved": "Unresolved",
+		"bans7d": "Bans, 7d",
+		"autoBanned": "Auto-banned",
+		"queuePending": "Articles in queue",
+		"byStatus": "Response statuses",
+		"cronsTitle": "Background jobs",
+		"cron": {
+			"ok": "OK",
+			"error": "Failed",
+			"unknown": "Never ran"
+		},
+		"scTitle": "SC nodes",
+		"scLastSeen": "Last successful check",
+		"nodeOk": "OK",
+		"nodeError": "Error"
+	},
+	"audit": {
+		"title": "Admin Audit Log",
+		"total": "Total entries: {count}",
+		"search": "Search route, admin…",
+		"all": "All sections",
+		"status": "HTTP status",
+		"empty": "No entries found"
+	},
+	"moderation": {
+		"title": "Moderation",
+		"open": "Open",
+		"error": "Action failed",
+		"empty": "Nothing found",
+		"tabs": {
+			"articles": "Articles",
+			"autoBans": "Auto-bans",
+			"multiaccounts": "Multi-accounts",
+			"comments": "Comments"
+		},
+		"autoBansHint": "Users over inventory/balance threshold in 24h: {count}. Auto-ban is applied automatically, this button removes the flag.",
+		"autoBanCleared": "Auto-ban flag cleared",
+		"autoWarned": "Auto-warned",
+		"clearAutoBan": "Clear flag",
+		"autoBansEmpty": "No auto-bans in 24h",
+		"multiaccountsHint": "Accounts sharing an IP (last {count} days).",
+		"multiaccountsEmpty": "No matches",
+		"searchComments": "Search text or author…",
+		"commentDeleted": "Comment deleted"
+	},
+	"uno": {
+		"title": "UNO API",
+		"subtitle": "UNO API protection: account activity and manual bans",
+		"maintenance": {
+			"title": "Maintenance mode",
+			"enabled": "Maintenance enabled",
+			"message": "User-facing message (optional)",
+			"save": "Save message",
+			"updatedAt": "Updated {date}",
+			"toast": {
+				"enabled": "Maintenance enabled",
+				"disabled": "Maintenance disabled"
+			}
+		},
+		"bans": {
+			"title": "Manual account bans",
+			"empty": "No manual bans",
+			"unban": "Unban",
+			"confirmTitle": "Unban account",
+			"confirmDescription": "Remove the manual ban from account #{id}?",
+			"table": {
+				"account": "Account",
+				"reason": "Reason",
+				"date": "Date",
+				"bannedBy": "Issued by"
+			},
+			"form": {
+				"userId": "Account ID",
+				"reason": "Reason (optional)",
+				"submit": "Ban",
+				"invalid": "Enter a valid account ID"
+			}
+		},
+		"stats": {
+			"title": "Account activity (24 h)",
+			"total": "Accounts: {count}",
+			"updatedAt": "Updated {date}",
+			"ban": "Ban",
+			"empty": "No activity data",
+			"table": {
+				"account": "Account",
+				"hits": "Hits",
+				"status": "Status"
+			},
+			"badge": {
+				"manual": "Manual ban",
+				"auto": "Auto block"
+			}
+		},
+		"toast": {
+			"banned": "Account #{id} banned",
+			"unbanned": "Unbanned account #{id}",
+			"error": "UNO API error"
+		}
+	},
+	"disputes": {
+		"title": "Order disputes",
+		"search": "Search by order, participant or reason",
+		"empty": "No disputes found",
+		"open": "Open",
+		"unassigned": "Unassigned",
+		"openedBy": "Opened by",
+		"arbiter": "Arbiter",
+		"order": "Order",
+		"decisions": "Decisions",
+		"upfront": "Upfront",
+		"claimHint": "This dispute is unassigned. Claim it to issue a decision.",
+		"assignedHint": "This dispute is already claimed by another arbiter. You can view it, but only the assigned arbiter can act.",
+		"actionError": "The action could not be completed. Refresh and try again.",
+		"stats": {
+			"open": "Open",
+			"resolved": "Resolved",
+			"unassigned": "Unassigned",
+			"assignedToMe": "Assigned to me"
+		},
+		"filter": {
+			"allKinds": "All kinds",
+			"allStatuses": "All statuses",
+			"all": "All",
+			"unassigned": "Unassigned",
+			"me": "Mine"
+		},
+		"kind": {
+			"order": "Order",
+			"review": "Review"
+		},
+		"status": {
+			"open": "Open",
+			"resolved": "Resolved"
+		},
+		"table": {
+			"order": "Order",
+			"kind": "Kind",
+			"status": "Status",
+			"arbiter": "Arbiter",
+			"created": "Created"
+		},
+		"conflictHint": "You are a participant in this order, so you cannot claim the dispute or issue a decision.",
+		"takeOver": "Take over",
+		"takeOverHint": "This dispute is already assigned to another arbiter. You can take it over and issue a decision."
+	},
+	"feedCategories": {
+		"title": "Feed categories",
+		"count": "{count} categories",
+		"form": {
+			"title": "Add category",
+			"description": "Create a category and bind feed sources to it.",
+			"name": "Name",
+			"position": "Position",
+			"enabled": "Enabled",
+			"sources": "Sources",
+			"sourcesEmpty": "Add feed sources first.",
+			"sourcesPlaceholder": "Select sources",
+			"sourcesSearch": "Search sources",
+			"add": "Add category"
+		},
+		"table": {
+			"name": "Name",
+			"position": "Position",
+			"sources": "Sources",
+			"enabled": "Enabled",
+			"createdAt": "Created",
+			"toggle": "Toggle {name}",
+			"on": "On",
+			"off": "Off",
+			"edit": "Edit category",
+			"delete": "Delete category"
+		},
+		"empty": "No feed categories yet.",
+		"edit": {
+			"title": "Edit category",
+			"save": "Save"
+		},
+		"delete": {
+			"title": "Delete category?",
+			"confirm": "Delete"
+		},
+		"toast": {
+			"error": "Something went wrong",
+			"created": "Category created",
+			"updated": "Category updated",
+			"deleted": "Category deleted"
+		}
+	},
+	"awards": {
+		"title": "Awards",
+		"metrics": {
+			"title": "Metrics",
+			"summary": "Summary",
+			"totalVotes": "Total votes",
+			"uniqueVoters": "Unique voters",
+			"exboUsers": "EXBO users",
+			"turnout": "Turnout",
+			"excludedVotes": "Excluded votes",
+			"excluded": "excluded",
+			"timeline": "Vote dynamics",
+			"byHour": "By hour",
+			"byDay": "By day",
+			"votes": "votes",
+			"loading": "Loading...",
+			"noData": "No data"
+		},
+		"campaigns": "Campaigns",
+		"campaignContext": "Campaign context",
+		"campaignTitle": "Campaign title",
+		"campaignYear": "Year",
+		"campaignStatus": "Status",
+		"createCampaign": "Create campaign",
+		"editCampaign": "Edit campaign",
+		"selectCampaign": "Select campaign",
+		"categories": "Categories",
+		"selectCategory": "Select category",
+		"nominees": "Nominees",
+		"nominee": "Nominee",
+		"select": "Select",
+		"name": "Name",
+		"description": "Description",
+		"image": "Image",
+		"imageRequired": "Image is required",
+		"avatar": "Avatar",
+		"uploadError": "Upload error",
+		"kind": "Type",
+		"user": "User",
+		"clan": "Clan",
+		"clanMembers": "Clan members",
+		"date": "Date",
+		"created": "Created",
+		"createdAt": "Created at",
+		"endsAt": "Ends at",
+		"saved": "Saved",
+		"votes": "Votes",
+		"noVotes": "No votes",
+		"results": "Results",
+		"position": "Position",
+		"place": "Place",
+		"manualPlaceInvalid": "Invalid place value",
+		"saveError": "Failed to save places",
+		"publishError": "Failed to publish results",
+		"tie": "Tie",
+		"excluded": "Excluded",
+		"excludeVote": "Exclude vote",
+		"restoreVote": "Restore vote",
+		"reason": "Reason",
+		"nominatedBy": "Nominated by",
+		"publish": "Publish",
+		"publishConfirm": "Publish results?",
+		"publishSuccess": "Results published",
+		"publishBlockedTie": "Cannot publish: there are ties in results",
+		"readOnlyAfterPublish": "Read-only after publish",
+		"additionalSettings": "Additional settings",
+		"optional": "Optional",
+		"otherLocales": "Other locales",
+		"titleLocale": {
+			"ru": "Title (RU)"
+		},
+		"slugHint": "URL identifier",
+		"socialLinks": "Social links",
+		"addSocial": "Add link",
+		"patchUrl": "Patch URL",
+		"invalidUrl": "Invalid URL",
+		"finishVoting": "Finish voting",
+		"startVoting": "Start voting",
+		"resumeVoting": "Resume voting",
+		"replaceImage": "Replace image",
+		"uploadImage": "Upload image",
+		"dropImage": "Drop here",
+		"imageHint": "PNG, JPG, WEBP or GIF",
+		"uploadingImage": "Uploading image...",
+		"manualPlace": "Manual place",
+		"socialLabel": "Label",
+		"socialUrl": "URL",
+		"slug": "Slug",
+		"testCampaign": "Test campaign",
+		"testCampaignHint": "Allows multiple campaigns in one year. Never shown publicly.",
+		"testBadge": "TEST",
+		"allowSuggestions": "Allow player suggestions",
+		"status": "Status",
+		"statusAll": "All",
+		"statusPending": "Pending",
+		"statusApproved": "Approved",
+		"statusRejected": "Rejected",
+		"approve": "Approve",
+		"reject": "Reject",
+		"importJson": "Import JSON",
+		"importJsonHint": "Upload JSON with base64 avatars. Nominees are added to categories matching by slug or title.",
+		"importJsonProgress": "Importing {current} of {total}",
+		"importJsonSuccess": "Import finished: created {created}, updated {updated}, skipped {skipped}, failed {failed}",
+		"importJsonError": "Failed to read JSON",
+		"importJsonEmpty": "No nominees in JSON",
+		"importJsonMissingCategories": "Categories not found: {slugs}",
+		"exportJson": "Export JSON",
+		"exportJsonHint": "Download all nominees in the import format (JSON with base64 avatars).",
+		"exportJsonProgress": "Exporting {current} of {total}",
+		"exportJsonSuccess": "Exported nominees: {count}",
+		"exportJsonEmpty": "No nominees to export",
+		"exportJsonError": "Export failed"
+	},
+	"hotAuction": {
+		"title": "Hot auction",
+		"subtitle": "Live connection monitoring and hot-auction channel settings",
+		"enabled": "Channel enabled",
+		"disabled": "Channel disabled",
+		"limits": "Limits",
+		"regionsTitle": "Regions & access",
+		"health": {
+			"title": "Errors & drops"
+		},
+		"stats": {
+			"connections": "Connections",
+			"uniqueUsers": "{count} unique users",
+			"channels": "Active channels",
+			"limit": "limit: {count}",
+			"upstreamRpm": "UNO requests per minute",
+			"avgLatency": "avg latency: {ms} ms",
+			"cacheHitRate": "Cache hits",
+			"cacheCounts": "{hits} / {misses}",
+			"errors": "Upstream errors",
+			"dropped": "Dropped (backpressure)"
+		},
+		"filters": {
+			"allRegions": "All regions"
+		},
+		"config": {
+			"title": "Channel settings",
+			"enabled": "Enabled",
+			"auth": "Authorized users only",
+			"authOn": "yes",
+			"authOff": "no",
+			"ttl": "TTL, ms",
+			"jitter": "Jitter",
+			"jitterMin": "Jitter min, ms",
+			"jitterMax": "Jitter max, ms",
+			"maxItems": "Items per connection",
+			"maxConnsPerUser": "Connections per user",
+			"maxConnections": "Total connections",
+			"maxChannels": "Channels (0 = unlimited)",
+			"allowedItems": "Allowed catalog IDs (empty = all)",
+			"regions": "Allowed regions",
+			"regionsPlaceholder": "Regions",
+			"updated": "Updated",
+			"hint": "Changes apply immediately and restart channel polling",
+			"save": "Save",
+			"reset": "Reset"
+		},
+		"validation": {
+			"ttl": "TTL must be between 1000 and 120000 ms",
+			"jitterMin": "Minimum jitter must be ≥ 0",
+			"jitterMax": "Maximum jitter must be ≥ 0",
+			"jitterRange": "Minimum jitter cannot exceed maximum",
+			"maxChannels": "Enter a channel limit from 0 to 100,000",
+			"allowedItems": "Enter up to 1,000 valid catalog IDs",
+			"maxItems": "Items limit must be between 1 and 50",
+			"regions": "Select at least one region"
+		},
+		"connections": {
+			"topic": "Topic",
+			"region": "Region",
+			"user": "User ID",
+			"id": "ID",
+			"subscriptions": "Subscriptions",
+			"connectedAt": "Connected",
+			"lastMessage": "Last message",
+			"messages": "Messages",
+			"empty": "No active connections",
+			"total": "Total: {count}",
+			"kick": "Disconnect",
+			"kickTitle": "Disconnect connection",
+			"kickDescription": "Connection {id} will be closed with code 4403.",
+			"kickReason": "Reason (for audit log)",
+			"kickReasonPlaceholder": "e.g. suspicious activity",
+			"cancel": "Cancel"
+		},
+		"toast": {
+			"saved": "Settings saved",
+			"kicked": "Connection closed",
+			"error": "Action failed"
+		},
+		"unavailable": {
+			"forbidden": "No access to live connections",
+			"backend": "Hot-auction endpoints are not responding — make sure the backend is updated"
+		}
+	}
+}

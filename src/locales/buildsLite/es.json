@@ -1,0 +1,23 @@
+{
+	"notFound": "Build no encontrada",
+	"pngCopied": "Imagen copiada",
+	"copyError": "No se pudo copiar",
+	"pngPreview": "Vista previa de la build",
+	"close": "Cerrar",
+	"download": "Descargar",
+	"updated": "Build actualizada",
+	"updateError": "Error al actualizar",
+	"linkCopied": "Enlace copiado",
+	"shareTitle": "Compartir build",
+	"copyPublicLink": "Copiar enlace público",
+	"copyBuildCode": "Copiar código de la build",
+	"updateServer": "Actualizar en el servidor",
+	"publish": "Publicar",
+	"tagsLabel": "Etiquetas",
+	"containerWarnTitle": "El contenedor es más pequeño que el actual",
+	"containerWarnDesc": "Los artefactos de los slots eliminados se desvincularán del contenedor.",
+	"lostSlots": "Se perderán slots ocupados: {count}",
+	"confirm": "Confirmar",
+	"compare": "Comparar",
+	"compareStop": "Salir de la comparación"
+}

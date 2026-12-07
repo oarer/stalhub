@@ -1,0 +1,13 @@
+{
+	"title": "후원 계산기",
+	"subtitle": "스탈코인 입력",
+	"input": "스탈코인",
+	"hint": "코인당 가격순.",
+	"item": "아이템",
+	"coins": "코인",
+	"price": "가격",
+	"perCoin": "₽/코인",
+	"count": "개수",
+	"total": "합계",
+	"missing": "DB 없음"
+}

@@ -1,0 +1,11 @@
+{
+	"system": "시스템",
+	"dark": "다크",
+	"light": "라이트",
+	"add": "추가",
+	"addCustom": "사용자 지정 테마 추가",
+	"load": "테마 로드",
+	"import": "가져오기",
+	"hint": "tweakcn.com 테마 URL 또는 JSON을 붙여넣으세요. 테마가 로컬에 저장됩니다.",
+	"colorThemes": "색상 테마"
+}

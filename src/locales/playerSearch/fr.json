@@ -1,0 +1,12 @@
+{
+	"title": "Recherche de joueurs",
+	"description": "Trouvez un joueur par son pseudo et consultez ses statistiques",
+	"region": "Région",
+	"nickname": "Pseudo",
+	"nicknamePlaceholder": "Entrez le pseudo du joueur",
+	"search": "Rechercher",
+	"popular_title": "Joueurs populaires",
+	"recent_title": "Récemment consultés",
+	"recent_tooltip": "Statistiques générales, provenant du serveur",
+	"compare": "Comparer les joueurs"
+}

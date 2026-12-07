@@ -1,0 +1,87 @@
+{
+	"kicker": "Public feed",
+	"title": "New builds and tier lists",
+	"description": "Community work worth opening, saving, and discussing.",
+	"composer": {
+		"login": "Sign in to write a post"
+	},
+	"filters": {
+		"title": "Filters",
+		"label": "Show",
+		"build": "Builds",
+		"tier_list": "Tier lists",
+		"post": "Posts",
+		"eforum": "Forum",
+		"art": "Art"
+	},
+	"sort": {
+		"label": "Sort",
+		"new": "New",
+		"top": "Top"
+	},
+	"types": {
+		"build": "Build",
+		"tier_list": "Tier list",
+		"post": "Post",
+		"art": "Art"
+	},
+	"share": "Share",
+	"copyLink": "Copy link",
+	"buildPreview": "Build preview",
+	"empty": "Nothing here yet.",
+	"error": "The feed could not be loaded.",
+	"comments": {
+		"title": "Comments ({count})",
+		"placeholder": "Write a comment…",
+		"empty": "No comments yet.",
+		"reply": "Reply",
+		"deleteTitle": "Delete this comment?",
+		"cancel": "Cancel",
+		"deleteConfirm": "Delete",
+		"toast": {
+			"added": "Comment added",
+			"addError": "Could not add the comment",
+			"deleted": "Comment deleted",
+			"deleteError": "Could not delete the comment"
+		}
+	},
+	"postUntitled": "Untitled post",
+	"artUntitled": "Untitled art",
+	"contentLabel": "Post text",
+	"preview": "Preview",
+	"rendering": "Rendering…",
+	"attach": {
+		"image": "Image",
+		"uploading": "Uploading…",
+		"remove": "Remove",
+		"uploadError": "Could not upload the image",
+		"attachments": "Attach content",
+		"builds": "Builds",
+		"tierLists": "Tier lists",
+		"search": "Search"
+	},
+	"hide": {
+		"hide": "Hide from feed",
+		"show": "Show in feed",
+		"hideSuccess": "Hidden from feed",
+		"showSuccess": "Visible in feed again"
+	},
+	"sources": {
+		"USER": "Users",
+		"TG": "Telegram",
+		"YOUTUBE": "YouTube",
+		"EFORUM": "EForum"
+	},
+	"attachments": {
+		"build": "build",
+		"tier_list": "tier list"
+	},
+	"copied": "Copied",
+	"noTypes": "Select at least one content type.",
+	"categories": {
+		"label": "Source categories",
+		"placeholder": "All sources",
+		"search": "Search categories",
+		"empty": "No categories found"
+	}
+}

@@ -1,0 +1,86 @@
+{
+	"title": "Дашборд",
+	"subtitle": "Создайте дашборд под себя из калькуляторов",
+	"addWidget": "Добавить виджет",
+	"addWidgetSubtitle": "Выберите виджет, и он появится на вашем дашборде",
+	"search": "Поиск виджета...",
+	"categories": {
+		"calculators": "Калькуляторы",
+		"account": "Личный кабинет"
+	},
+	"customize": "Настроить",
+	"done": "Готово",
+	"resetView": "К виджетам",
+	"reset": "Сбросить",
+	"resetConfirm": "Удалить все виджеты с доски?",
+	"emptyTitle": "Дашборд пока пуст",
+	"emptySubtitle": "Добавьте калькуляторы и вкладки, которыми пользуетесь чаще всего",
+	"addFirstWidget": "Добавить первый виджет",
+	"openFull": "Открыть полную версию",
+	"removeWidget": "Удалить виджет",
+	"loginRequired": "Войдите в аккаунт, чтобы использовать этот виджет",
+	"signIn": "Войти",
+	"widgetError": "Не удалось загрузить виджет",
+	"widgets": {
+		"buildsLite": {
+			"title": "Сборки Lite"
+		},
+		"ttk": {
+			"title": "Калькулятор ТТК"
+		},
+		"arsenal": {
+			"title": "Арсенал"
+		},
+		"modules": {
+			"title": "Модули"
+		},
+		"hideout": {
+			"title": "Убежище"
+		},
+		"bp": {
+			"title": "Боевой пропуск"
+		},
+		"dpi": {
+			"title": "Конвертер DPI"
+		},
+		"meHome": {
+			"title": "ЛК — Главная"
+		},
+		"meBuilds": {
+			"title": "ЛК — Сборки"
+		},
+		"meArticles": {
+			"title": "ЛК — Статьи"
+		},
+		"meNotifications": {
+			"title": "ЛК — Уведомления"
+		},
+		"meStars": {
+			"title": "ЛК — Избранное"
+		},
+		"clan": {
+			"title": "Клан — Сводка"
+		},
+		"clanMembers": {
+			"title": "Клан — Участники"
+		},
+		"clanSessions": {
+			"title": "Клан — Сессии"
+		},
+		"clanAbsences": {
+			"title": "Клан — Отписки"
+		},
+		"clanGold": {
+			"title": "Клан — Голд дропы"
+		},
+		"clanGrenades": {
+			"title": "Клан — Гранаты"
+		},
+		"clanSquads": {
+			"title": "Клан — Отряды"
+		},
+		"clanStats": {
+			"title": "Клан — Статистика"
+		}
+	}
+}

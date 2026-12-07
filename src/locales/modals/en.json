@@ -1,0 +1,63 @@
+{
+	"builds": {
+		"pick": "Select",
+		"no_data": "No data",
+		"quality": "Quality",
+		"potential": "Level",
+		"armor": {
+			"toaster_success": "Armor changed!",
+			"header": "Select armor"
+		},
+		"container": {
+			"toaster_success": "Container changed!",
+			"header": "Select a container",
+			"warn_modal": {
+				"warn": "Warning",
+				"new_small": "The new container is smaller than the current one.",
+				"cancel": "Cancel",
+				"confirm": "Continue",
+				"del_count": "Will be removed",
+				"success_toast": "Container changed. Removed",
+				"slots": {
+					"slot": "slot",
+					"slots": "slots"
+				}
+			}
+		},
+		"consumables": {
+			"title": "Boost selection",
+			"header": "Select a boost",
+			"pick_boost": "Select",
+			"boost_list": "Boost list",
+			"boost_info": "Information",
+			"sets": {
+				"title": "Sets",
+				"empty": "No sets yet",
+				"save_current": "Save current set",
+				"save": "Save",
+				"cancel": "Cancel",
+				"name_placeholder": "Set name",
+				"default_name": "Set {index}",
+				"apply": "Apply",
+				"delete": "Delete",
+				"nothing_to_save": "Select boosts first"
+			}
+		},
+		"settings": {
+			"title": "Settings",
+			"auto_save": "Saving happens automatically",
+			"percent": "Percent",
+			"potential": "Potential",
+			"armor_level": "Armor sharpening",
+			"sickness_legacy": "Legacy sickness display"
+		}
+	},
+	"search": {
+		"title": "Site search",
+		"label": "Enter a query",
+		"not_found": "Nothing found",
+		"loading": "Loading...",
+		"pages": "Pages",
+		"articles": "Articles"
+	}
+}

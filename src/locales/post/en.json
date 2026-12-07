@@ -1,0 +1,55 @@
+{
+	"write": "Write a post",
+	"createTitle": "New post",
+	"editTitle": "Edit post",
+	"titlePlaceholder": "Title (optional)",
+	"contentPlaceholder": "What would you like to share?",
+	"publish": "Publish",
+	"save": "Save",
+	"cancel": "Cancel",
+	"edit": "Edit",
+	"delete": "Delete",
+	"actions": "More actions",
+	"deleteConfirm": "Delete this post?",
+	"untitled": "Untitled post",
+	"contentLabel": "Post text",
+	"preview": "Preview",
+	"rendering": "Rendering…",
+	"attach": {
+		"image": "Image",
+		"uploading": "Uploading…",
+		"remove": "Remove",
+		"uploadError": "Could not upload the image",
+		"attachments": "Attach content",
+		"builds": "Builds",
+		"tierLists": "Tier lists",
+		"search": "Search"
+	},
+	"poll": {
+		"add": "Add poll",
+		"question": "Poll question",
+		"single": "Single choice",
+		"multiple": "Multiple choice",
+		"option": "Option {number}",
+		"addOption": "Add option",
+		"votes": "Votes: {count}",
+		"vote": "Vote",
+		"retract": "Retract vote"
+	},
+	"repost": {
+		"title": "Repost",
+		"placeholder": "Add a comment (optional)",
+		"action": "Repost",
+		"toast": "Repost published",
+		"error": "Could not repost"
+	},
+	"toast": {
+		"created": "Post published",
+		"createError": "Could not publish the post",
+		"updated": "Post updated",
+		"updateError": "Could not update the post",
+		"deleted": "Post deleted",
+		"deleteError": "Could not delete the post"
+	},
+	"editedBy": "edited by @{username}"
+}

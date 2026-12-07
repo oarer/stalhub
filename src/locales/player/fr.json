@@ -1,0 +1,172 @@
+{
+	"hero": {
+		"ach": "Succès",
+		"ach_points": "Points de succès :"
+	},
+	"music": {
+		"label": "Musique du profil",
+		"play": "Lire",
+		"pause": "Pause",
+		"open": "Ouvrir la source",
+		"untitled": "Sans titre"
+	},
+	"gear": {
+		"title": "Équipement",
+		"description": "Équipement et accessoires actuels du joueur depuis",
+		"upgrade": "Amélioration",
+		"failed_attempts": "Tentatives échouées : {count}",
+		"potential": "Potentiel",
+		"percent": "Pourcentage",
+		"quality": "Qualité",
+		"bonus": "Bonus",
+		"attachments": "Accessoires",
+		"empty": "Aucun équipement trouvé",
+		"empty_hint": "Ce joueur n'a pas d'équipement public ou les données sont indisponibles.",
+		"error": "Impossible de charger l'équipement",
+		"error_hint": "Le service est temporairement indisponible. Réessayez plus tard.",
+		"retry": "Réessayer",
+		"slots": {
+			"armor": "Armure",
+			"skin": "Apparence",
+			"primary_weapon": "Arme principale",
+			"secondary_weapon": "Arme secondaire",
+			"backpack": "Conteneur",
+			"melee": "Corps à corps"
+		}
+	},
+	"stats": {
+		"title": "Statistiques",
+		"reg": "En zone :",
+		"hours": "En jeu :",
+		"last_login": "Dernière connexion :",
+		"description": "Parcourez toutes les statistiques disponibles par catégorie.",
+		"shown": "{shown} sur {total}",
+		"search": "Rechercher par nom ou identifiant",
+		"category_filter": "Catégorie de statistiques",
+		"all": "Toutes",
+		"empty": "Aucune statistique trouvée",
+		"empty_hint": "Essayez de modifier la recherche ou la catégorie.",
+		"reset": "Réinitialiser les filtres"
+	},
+	"rank": {
+		"LEADER": "Leader",
+		"COLONEL": "Colonel",
+		"OFFICER": "Officier",
+		"SERGEANT": "Sergent",
+		"SOLDIER": "Soldat",
+		"COMMONER": "Remplaçant",
+		"RECRUIT": "Recrue"
+	},
+	"alliance": {
+		"merc": "Mercenaire",
+		"covenant": "Covenant",
+		"freedom": "Aube",
+		"duty": "Devoir",
+		"bandits": "Bandit",
+		"stalkers": "Stalker"
+	},
+	"category": {
+		"EXPLORATION": "Exploration",
+		"SURVIVAL": "Survie",
+		"HIDEOUT": "Planque",
+		"SESSION_MODES": "Modes de session",
+		"ECONOMY": "Économie",
+		"COMBAT": "Combat",
+		"NONE": "Autres"
+	},
+	"clan": {
+		"title": "Clan",
+		"name": "Nom du clan",
+		"rank": "Rang",
+		"level": "Niveau du clan",
+		"members": "Membres",
+		"leader": "Leader",
+		"join_at": "Rejoint le"
+	},
+	"combat": {
+		"kd": "K/D :",
+		"deaths": "Morts :",
+		"kills": "Éliminations :",
+		"kil_ser": "Série d'éliminations maximale :",
+		"accuracy": "Précision :",
+		"shots": "Tirs :",
+		"hits": "Impacts :",
+		"accuracy_head": "Précision à la tête :"
+	},
+	"note": {
+		"stalhub": "STALHUB",
+		"stalhub_desc": "Le joueur fait partie de l'équipe du projet STALHUB",
+		"exbo": "EXBO",
+		"exbo_desc": "Le joueur fait partie de l'équipe EXBO EAST (STALZONE)",
+		"media": "Partenaire média",
+		"media_desc": "Le joueur est une personnalité médiatique du projet Stalzone",
+		"scammer": "Arnaqueur",
+		"scammer_desc": "Ce joueur est un arnaqueur",
+		"more": "Description plus détaillée"
+	},
+	"ban": {
+		"title": "Banni",
+		"active": "Le profil du joueur est banni"
+	},
+	"clanHistory": {
+		"title": "Historique des clans"
+	},
+	"operations": {
+		"title": "Opérations",
+		"difficulty": "Difficulté",
+		"participants": "Participants : {count}",
+		"empty": "Aucune opération trouvée",
+		"error": "Impossible de charger les opérations",
+		"type": {
+			"big_cleanup": "Большая уборка",
+			"shock_therapy": "Фокусировка",
+			"sea_alienation": "Море отчуждения"
+		}
+	},
+	"summary": {
+		"title": "Résumé",
+		"kd": "K/D",
+		"pvp": "PvP",
+		"pve": "PvE",
+		"mutants": "mutants",
+		"sessionKd": "K/D sessions",
+		"colosseumKd": "K/D Colisée",
+		"games": "matchs"
+	},
+	"comparison": {
+		"button": "Comparer",
+		"title": "Comparaison de joueurs",
+		"addPlayer": "Choisir un joueur",
+		"removePlayer": "Retirer le joueur",
+		"openPlayer": "Ouvrir le profil",
+		"change": "Modifier",
+		"retry": "Réessayer",
+		"clear": "Réinitialiser",
+		"pickTitle": "Choisissez un joueur",
+		"pickSearch": "Pseudo du joueur",
+		"pickHint": "Indiquez la région et le pseudo exact du joueur.",
+		"pickAction": "Ajouter le joueur",
+		"notFound": "Joueur introuvable",
+		"loadError": "Impossible de charger le joueur",
+		"alreadyAdded": "Ce joueur est déjà ajouté",
+		"selectFirst": "Choisissez le premier joueur",
+		"selectSecond": "Ajoutez un autre joueur à comparer",
+		"playerError": "Impossible de charger le joueur",
+		"noStats": "Aucune statistique à comparer trouvée",
+		"noDifferences": "Toutes les statistiques correspondent",
+		"onlyDifferences": "Différences uniquement",
+		"slotLabel": "Joueur {index}",
+		"statsTitle": "Statistiques",
+		"deltaHint": "Différence avec les autres joueurs",
+		"better": "mieux",
+		"worse": "moins bien",
+		"best": "Meilleur",
+		"worst": "Pire",
+		"summary": "Résumé",
+		"kd": "K/D",
+		"sessionKd": "K/D sessions",
+		"colosseumKd": "K/D Colisée",
+		"accuracy": "Précision",
+		"headshotAccuracy": "Précision à la tête"
+	}
+}

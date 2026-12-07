@@ -1,7 +1,7 @@
 import '@/shared/styles/index.css'
 import { headers } from 'next/headers'
 import Script from 'next/script'
-import { getLocale, getMessages } from 'next-intl/server'
+import { getLocale } from 'next-intl/server'
 import { ThemeProvider } from 'next-themes'
 import { montserrat, unbounded } from '@/app/fonts'
 import { CookieConsent } from '@/components/cookies/CookieConsent'
@@ -11,6 +11,9 @@ import {
 	websiteJsonLd,
 } from '@/components/seo/JsonLd'
 import { getMetadataByPath, SITE_META } from '@/constants/meta'
+import { resolveLocale } from '@/i18n/settings'
+import { loadNamespaces, namespaceNames } from '@/i18n/messages'
+import { globalNamespaces } from '@/i18n/routes.generated'
 import LocaleProvider from '@/providers/LocaleProvider'
 import MiniAppProvider from '@/providers/MiniAppProvider'
 import Providers from '@/providers/providers'
@@ -34,8 +37,11 @@ export const generateMetadata = async () => {
 }
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
-	const locale = await getLocale()
-	const messages = await getMessages()
+	const locale = resolveLocale(await getLocale())
+	const messages = await loadNamespaces(
+		locale,
+		globalNamespaces === 'all' ? namespaceNames : globalNamespaces
+	)
 	const siteUrl = SITE_META.SITE_URL
 	const headersList = await headers()
 	const pathname = headersList.get('X-Path')?.split('?')[0] ?? ''

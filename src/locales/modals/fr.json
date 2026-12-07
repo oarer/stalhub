@@ -1,0 +1,63 @@
+{
+	"builds": {
+		"pick": "Choisir",
+		"no_data": "Aucune donnée",
+		"quality": "Qualité",
+		"potential": "Niveau",
+		"armor": {
+			"toaster_success": "Armure modifiée !",
+			"header": "Choisissez une armure"
+		},
+		"container": {
+			"toaster_success": "Conteneur modifié !",
+			"header": "Choisissez un conteneur",
+			"warn_modal": {
+				"warn": "Avertissement",
+				"new_small": "Le nouveau conteneur est plus petit que l'actuel.",
+				"cancel": "Annuler",
+				"confirm": "Continuer",
+				"del_count": "Seront supprimés",
+				"success_toast": "Conteneur modifié. Supprimé",
+				"slots": {
+					"slot": "emplacement",
+					"slots": "emplacements"
+				}
+			}
+		},
+		"consumables": {
+			"title": "Choix des renforts",
+			"header": "Choisissez un renfort",
+			"pick_boost": "Choix",
+			"boost_list": "Liste des renforts",
+			"boost_info": "Informations",
+			"sets": {
+				"title": "Ensembles",
+				"empty": "Aucun ensemble pour le moment",
+				"save_current": "Enregistrer l'ensemble actuel",
+				"save": "Enregistrer",
+				"cancel": "Annuler",
+				"name_placeholder": "Nom de l'ensemble",
+				"default_name": "Ensemble {index}",
+				"apply": "Appliquer",
+				"delete": "Supprimer",
+				"nothing_to_save": "Sélectionnez d'abord des renforts"
+			}
+		},
+		"settings": {
+			"title": "Paramètres",
+			"auto_save": "La sauvegarde est automatique",
+			"percent": "Pourcentage",
+			"potential": "Potentiel",
+			"armor_level": "Amélioration d'armure",
+			"sickness_legacy": "Affichage classique des afflictions"
+		}
+	},
+	"search": {
+		"title": "Recherche sur le site",
+		"label": "Entrez votre requête",
+		"not_found": "Rien trouvé",
+		"loading": "Chargement...",
+		"pages": "Pages",
+		"articles": "Articles"
+	}
+}

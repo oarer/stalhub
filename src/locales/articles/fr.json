@@ -1,0 +1,57 @@
+{
+	"title": "Articles",
+	"allArticles": "← Tous les articles",
+	"publishedCount": "{count} articles publiés",
+	"empty": "Aucun article publié",
+	"loading": "Chargement...",
+	"loadError": "Erreur de chargement de l'article",
+	"metaTitle": "Articles · StalHub",
+	"metaDescription": "Articles publics de la communauté StalHub",
+	"byAuthor": "Article de {author}",
+	"notFound": "Article introuvable",
+	"toc": {
+		"title": "Sommaire",
+		"collapse": "Réduire"
+	},
+	"comments": {
+		"title": "Commentaires ({count})",
+		"placeholder": "Écrire un commentaire...",
+		"empty": "Aucun commentaire",
+		"reply": "Répondre",
+		"deleteTitle": "Supprimer le commentaire ?",
+		"cancel": "Annuler",
+		"deleteConfirm": "Supprimer",
+		"toast": {
+			"added": "Commentaire ajouté",
+			"addError": "Erreur d'ajout du commentaire",
+			"deleted": "Commentaire supprimé",
+			"deleteError": "Erreur de suppression du commentaire"
+		}
+	},
+	"status": {
+		"PENDING": "Brouillon",
+		"REVIEW": "En examen",
+		"DENIED": "Refusé",
+		"BANNED": "Bloqué",
+		"APPROVED": "Approuvé"
+	},
+	"quest": {
+		"details": "Détails de la quête",
+		"name": "Nom de la quête",
+		"type": "Type de quête",
+		"story": "Principale",
+		"side": "Secondaire",
+		"map": "Carte",
+		"selectMap": "Sélectionner une carte",
+		"money": "Argent",
+		"rewardText": "Description de la récompense",
+		"markers": "Marqueurs",
+		"markerLabel": "Libellé",
+		"addMarker": "Ajouter un marqueur",
+		"gallery": "Galerie",
+		"faction": "Faction",
+		"bandits": "Bandits",
+		"stalkers": "Stalkers",
+		"all": "Toutes les factions"
+	}
+}

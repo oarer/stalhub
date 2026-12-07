@@ -1,0 +1,47 @@
+{
+	"title": "Configuration du profil",
+	"stepOf": "Étape {current} sur {total}",
+	"next": "Suivant",
+	"back": "Retour",
+	"finish": "Terminer",
+	"uploading": "Chargement de la bannière...",
+	"uploadError": "Erreur lors du chargement de la bannière",
+	"toastSuccess": "Profil configuré !",
+	"toastError": "Erreur lors de l'enregistrement",
+	"welcome": {
+		"title": "Bienvenue !",
+		"subtitle": "Configurons tout pour vous",
+		"start": "Commencer la configuration"
+	},
+	"step": {
+		"name": {
+			"title": "Votre nom",
+			"desc": "Comment les autres utilisateurs vous verront"
+		},
+		"username": {
+			"title": "Pseudo",
+			"desc": "Lettres latines, chiffres et trait de soulignement (3-32 caractères)"
+		},
+		"region": {
+			"title": "Région",
+			"placeholder": "Choisissez une région",
+			"desc": "La région est utilisée pour la synchronisation du clan et des personnages"
+		},
+		"layout": {
+			"title": "Style de profil",
+			"desc": "Choisissez à quoi ressemblera votre profil"
+		},
+		"banner": {
+			"title": "Bannière",
+			"desc": "Configurez la bannière de votre profil"
+		},
+		"card": {
+			"title": "Carte de profil",
+			"desc": "Choisissez le style de la carte"
+		},
+		"finish": {
+			"title": "Terminé !",
+			"desc": "Vérifiez les données saisies et terminez la configuration"
+		}
+	}
+}

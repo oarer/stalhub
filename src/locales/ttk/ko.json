@@ -1,0 +1,56 @@
+{
+	"page": {
+		"weapon": "무기",
+		"weapon_add": "무기 추가",
+		"weapon_pick": "무기 선택",
+		"ammo_pick": "탄약 선택",
+		"default_ammo": "표준 탄약",
+		"mannequin": "마네킹",
+		"bullet_resistance": "탄환 저항",
+		"vitality": "생존력",
+		"build": "빌드",
+		"plate": "플레이트",
+		"prime": "프라임",
+		"modules": "모듈",
+		"modules_open": "모듈 설정 →",
+		"fire": {
+			"auto": "자동",
+			"burst": "점사"
+		},
+		"hold_time": "홀드 시간",
+		"combobox": {
+			"build": {
+				"placeholder": "— 선택 안 됨 —",
+				"search_placeholder": "빌드 검색..."
+			},
+			"plate": {
+				"placeholder": "— 플레이트 없음 —",
+				"search_placeholder": "플레이트 검색..."
+			}
+		},
+		"charts": {
+			"distance": "거리:",
+			"damage": "피해",
+			"dist_meter": "거리 (m):",
+			"dist_damage": "거리별 피해",
+			"shots": "발"
+		},
+		"table": {
+			"ttk": "TTK",
+			"hits": "명중"
+		},
+		"module_concept": "컨셉 모듈",
+		"module_pick": "모듈 선택",
+		"module_search": "모듈 검색...",
+		"module_empty": "모듈을 찾을 수 없습니다",
+		"module_reset": "모듈 초기화"
+	},
+	"hitZones": {
+		"head": "머리",
+		"body": "몸",
+		"limbs": "사지"
+	},
+	"weaponStats": {
+		"damagePerShot": "피해/발사"
+	}
+}

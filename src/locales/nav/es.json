@@ -1,0 +1,225 @@
+{
+	"home": "Inicio",
+	"settings": "Ajustes",
+	"uno": "Objetos UNO",
+	"winter": {
+		"effects": "Efectos de invierno",
+		"hint": "Guirnalda y nieve. El movimiento se detiene solo tras unos minutos."
+	},
+	"collapse": "Contraer",
+	"expand": "Expandir",
+	"articles": "Artículos",
+	"arts": "Arte",
+	"groups": {
+		"calculators": {
+			"title": "Herramientas",
+			"categories": {
+				"main": {
+					"title": "Principal"
+				},
+				"leveling": {
+					"title": "Progresión"
+				},
+				"info": {
+					"title": "Información"
+				},
+				"services": {
+					"title": "Servicios"
+				}
+			},
+			"items": {
+				"art": {
+					"label": "Builds",
+					"description": "Crea una build",
+					"sub_menu": {
+						"lite": "Versión Lite",
+						"3d": "Versión 3D",
+						"3d_description": "Función experimental"
+					}
+				},
+				"ttk": {
+					"label": "TTK",
+					"description": "Eficacia del arma"
+				},
+				"buy": {
+					"description": "Creación de tablas de compra",
+					"label": "Tablas de compra"
+				},
+				"arsenal": {
+					"label": "Arsenal",
+					"description": "Reputación del Arsenal"
+				},
+				"hideout": {
+					"label": "Escondite",
+					"description": "Cálculo de recursos del escondite"
+				},
+				"barter": {
+					"label": "Monedas de intercambio",
+					"description": "Trueque por monedas de intercambio"
+				},
+				"donate": {
+					"label": "Donación",
+					"description": "Mejor valor"
+				},
+				"text": {
+					"label": "Formato",
+					"description": "§ y degradados"
+				},
+				"bp": {
+					"label": "Pase de temporada",
+					"description": "Cálculo de niveles"
+				},
+				"sessions": {
+					"label": "Combates de sesión",
+					"description": "Subida de nivel"
+				},
+				"upgrade": {
+					"label": "Заточка предметов",
+					"description": "Расчёт предметов для заточки"
+				},
+				"dpi": {
+					"label": "Sensibilidad",
+					"description": "Configuración de DPI"
+				},
+				"modules": {
+					"label": "Módulos",
+					"description": "Calculadora de módulos de armas"
+				}
+			}
+		},
+		"clans": {
+			"title": "Clanes",
+			"items": {
+				"clanMaps": {
+					"label": "Mapas de guerras de clanes",
+					"description": "Mapas para guerras de clanes"
+				},
+				"uno": {
+					"label": "UNO leaderboard",
+					"description": "Public clan analytics"
+				},
+				"unoCalendar": {
+					"label": "UNO calendar"
+				},
+				"unoGrids": {
+					"label": "Tournament grids"
+				},
+				"unoSeasons": {
+					"label": "UNO seasons"
+				},
+				"clans": {
+					"label": "Lista de clanes"
+				},
+				"clanStats": {
+					"label": "Clan stats"
+				}
+			}
+		},
+		"other": {
+			"title": "Otros",
+			"items": {
+				"dashboard": {
+					"label": "Panel",
+					"description": "Esos widgets"
+				},
+				"maps": {
+					"label": "Mapa interactivo"
+				},
+				"servers": {
+					"label": "Серверы",
+					"description": "Онлайн серверов"
+				},
+				"balance": {
+					"label": "Balance",
+					"description": "Cambios de balance"
+				},
+				"auction": {
+					"label": "Subasta"
+				},
+				"items": {
+					"label": "Búsqueda de objetos"
+				},
+				"players": {
+					"label": "Búsqueda de jugadores"
+				},
+				"models": {
+					"label": "Ver modelos"
+				},
+				"operations": {
+					"label": "Operaciones",
+					"description": "Historial de operaciones del jugador"
+				},
+				"download": {
+					"label": "Скачать",
+					"description": "Stalhub в виде программы"
+				}
+			}
+		},
+		"community": {
+			"title": "Recursos",
+			"categories": {
+				"resources": {
+					"title": "Recursos oficiales",
+					"items": {
+						"telegram": {
+							"label": "Telegram",
+							"description": "Noticias, actualizaciones y sorteos"
+						},
+						"discord": {
+							"label": "Discord",
+							"description": "Soporte técnico rápido"
+						},
+						"github": {
+							"label": "GitHub",
+							"description": "Repositorio del proyecto"
+						},
+						"about": {
+							"label": "Nosotros",
+							"description": "Información ampliada sobre el proyecto"
+						}
+					}
+				}
+			}
+		},
+		"creative": {
+			"title": "Творчество",
+			"categories": {
+				"community": {
+					"title": "Trabajos de la comunidad"
+				}
+			},
+			"items": {
+				"articles": {
+					"label": "Статьи",
+					"description": "Гайды на квесты от игроков"
+				},
+				"builds": {
+					"label": "Сборки",
+					"description": "Публичные сборки от игроков"
+				},
+				"arts": {
+					"label": "Рисунки",
+					"description": "Рисунки от художников"
+				},
+				"tierlists": {
+					"label": "Тир-листы",
+					"description": "Тир-листы от игроков"
+				},
+				"blog": {
+					"label": "Blog",
+					"description": "Noticias"
+				}
+			}
+		}
+	},
+	"userMenu": {
+		"profile": "Perfil",
+		"logout": "Cerrar sesión"
+	},
+	"sz_report": {
+		"news": "Noticias de Stalzone",
+		"promo": "Promocodes de Stalzone",
+		"trading": "Comercio de Stalzone",
+		"emissions": "Emisiones de Stalzone"
+	}
+}

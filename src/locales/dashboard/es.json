@@ -1,0 +1,86 @@
+{
+	"title": "Panel",
+	"subtitle": "Crea un panel a tu medida a partir de calculadoras",
+	"addWidget": "Añadir widget",
+	"addWidgetSubtitle": "Elige un widget y aparecerá en tu panel",
+	"search": "Buscar widget...",
+	"categories": {
+		"calculators": "Calculadoras",
+		"account": "Cuenta personal"
+	},
+	"customize": "Personalizar",
+	"done": "Listo",
+	"resetView": "Volver a los widgets",
+	"reset": "Restablecer",
+	"resetConfirm": "¿Eliminar todos los widgets del panel?",
+	"emptyTitle": "El panel está vacío",
+	"emptySubtitle": "Añade las calculadoras y pestañas que más usas",
+	"addFirstWidget": "Añadir el primer widget",
+	"openFull": "Abrir la versión completa",
+	"removeWidget": "Eliminar widget",
+	"loginRequired": "Inicia sesión para usar este widget",
+	"signIn": "Iniciar sesión",
+	"widgetError": "No se pudo cargar el widget",
+	"widgets": {
+		"buildsLite": {
+			"title": "Builds Lite"
+		},
+		"ttk": {
+			"title": "Calculadora TTK"
+		},
+		"arsenal": {
+			"title": "Arsenal"
+		},
+		"modules": {
+			"title": "Módulos"
+		},
+		"hideout": {
+			"title": "Escondite"
+		},
+		"bp": {
+			"title": "Pase de batalla"
+		},
+		"dpi": {
+			"title": "Convertidor DPI"
+		},
+		"meHome": {
+			"title": "Cuenta — Inicio"
+		},
+		"meBuilds": {
+			"title": "Cuenta — Builds"
+		},
+		"meArticles": {
+			"title": "Cuenta — Artículos"
+		},
+		"meNotifications": {
+			"title": "Cuenta — Notificaciones"
+		},
+		"meStars": {
+			"title": "Cuenta — Favoritos"
+		},
+		"clan": {
+			"title": "Clan — Resumen"
+		},
+		"clanMembers": {
+			"title": "Clan — Miembros"
+		},
+		"clanSessions": {
+			"title": "Clan — Juegos"
+		},
+		"clanAbsences": {
+			"title": "Clan — Ausencias"
+		},
+		"clanGold": {
+			"title": "Clan — Drops de oro"
+		},
+		"clanGrenades": {
+			"title": "Clan — Granadas"
+		},
+		"clanSquads": {
+			"title": "Clan — Escuadras"
+		},
+		"clanStats": {
+			"title": "Clan — Estadísticas"
+		}
+	}
+}

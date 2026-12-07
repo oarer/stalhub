@@ -1,0 +1,20 @@
+{
+	"title": "부착물",
+	"suitable": "호환 부착물",
+	"none": "이 무기에 호환되는 부착물이 없습니다",
+	"summary": "최종 수정치",
+	"total_weight": "총 무게",
+	"remove": "제거",
+	"empty_slot": "선택 안 됨",
+	"select": "선택",
+	"select_prompt": "부착물 선택",
+	"slot": {
+		"barrel": "총열",
+		"mag": "탄창",
+		"collimator_sights": "조준기",
+		"forend": "핸드가드",
+		"other": "기타",
+		"accessory": "악세서리",
+		"pistol_handle": "손잡이"
+	}
+}

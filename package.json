@@ -10,6 +10,8 @@
 		"lint": "bunx biome lint",
 		"typecheck": "tsc --noEmit -p tsconfig.json",
 		"arch:check": "bun tools/check-architecture.ts",
+		"i18n:generate": "bun tools/generate-i18n.ts",
+		"i18n:locales": "bun tools/split-locales.ts",
 		"test": "bun --no-env-file test ./tests",
 		"test:watch": "bun --no-env-file test --watch ./tests",
 		"test:coverage": "bun --no-env-file test --coverage ./tests",

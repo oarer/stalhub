@@ -1,0 +1,7 @@
+{
+	"services_down": "Servicios caídos",
+	"services_up": "Servicios restablecidos",
+	"services_ok": "Todos los servicios funcionan",
+	"services_error": "Problemas de conexión",
+	"services_problem": "Problemas con los servicios"
+}

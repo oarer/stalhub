@@ -1,0 +1,11 @@
+{
+	"system": "System",
+	"dark": "Dark",
+	"light": "Light",
+	"add": "Add",
+	"addCustom": "Add Custom Theme",
+	"load": "Load Theme",
+	"import": "Import",
+	"hint": "Paste a tweakcn.com theme URL or raw JSON. The theme will be saved locally.",
+	"colorThemes": "Color themes"
+}

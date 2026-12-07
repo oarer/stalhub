@@ -1,0 +1,9 @@
+{
+	"title": "Sensitivity calculator",
+	"sub_title": "Convert sensitivity from one game to another",
+	"from_game": "From game",
+	"to_game": "To game",
+	"pick_game": "Select a game",
+	"sens": "Sensitivity",
+	"result": "Result"
+}

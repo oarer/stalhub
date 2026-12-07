@@ -1,0 +1,13 @@
+{
+	"title": "Encyclopédie",
+	"description": "Bienvenue dans notre encyclopédie StalZone. Vous y trouverez des guides détaillés sur les mécaniques et les quêtes du jeu.",
+	"total_pages": "Articles au total :",
+	"recently_updated": "Récemment mis à jour",
+	"navTitle": "Wiki",
+	"edit": "Modifier",
+	"page": {
+		"page_section": "Pages de cette section",
+		"update_at": "Mis à jour :",
+		"authors": "Auteurs de l'article"
+	}
+}

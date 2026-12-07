@@ -1,0 +1,17 @@
+{
+	"lvl_req": "필요 기지 레벨",
+	"base": "물물교환 기지",
+	"recipe": "레시피 {number}",
+	"money": "비용",
+	"used_in": "사용처",
+	"currency": "화폐",
+	"discount": "할인",
+	"currency_options": {
+		"barter": "물물교환",
+		"barter_coins": "교환 코인",
+		"crimson_shell": "탄피"
+	},
+	"discount_options": {
+		"none": "할인 없음"
+	}
+}

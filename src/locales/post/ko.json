@@ -1,0 +1,55 @@
+{
+	"write": "게시글 작성",
+	"createTitle": "새 게시글",
+	"editTitle": "게시글 수정",
+	"titlePlaceholder": "제목 (선택 사항)",
+	"contentPlaceholder": "무엇을 공유하고 싶나요?",
+	"publish": "게시",
+	"save": "저장",
+	"cancel": "취소",
+	"edit": "수정",
+	"delete": "삭제",
+	"actions": "추가 작업",
+	"deleteConfirm": "이 게시글을 삭제할까요?",
+	"untitled": "제목 없는 게시글",
+	"contentLabel": "게시글 내용",
+	"preview": "미리보기",
+	"rendering": "렌더링 중…",
+	"attach": {
+		"image": "이미지",
+		"uploading": "업로드 중…",
+		"remove": "삭제",
+		"uploadError": "이미지를 업로드하지 못했습니다",
+		"attachments": "콘텐츠 첨부",
+		"builds": "빌드",
+		"tierLists": "티어 리스트",
+		"search": "검색"
+	},
+	"poll": {
+		"add": "투표 추가",
+		"question": "투표 질문",
+		"single": "단일 선택",
+		"multiple": "복수 선택",
+		"option": "옵션 {number}",
+		"addOption": "옵션 추가",
+		"votes": "투표 수: {count}",
+		"vote": "투표",
+		"retract": "투표 취소"
+	},
+	"repost": {
+		"title": "리포스트",
+		"placeholder": "댓글 추가 (선택 사항)",
+		"action": "리포스트",
+		"toast": "리포스트가 게시되었습니다",
+		"error": "리포스트하지 못했습니다"
+	},
+	"toast": {
+		"created": "게시글이 게시되었습니다",
+		"createError": "게시글을 게시하지 못했습니다",
+		"updated": "게시글이 수정되었습니다",
+		"updateError": "게시글을 수정하지 못했습니다",
+		"deleted": "게시글이 삭제되었습니다",
+		"deleteError": "게시글을 삭제하지 못했습니다"
+	},
+	"editedBy": "@{username}이(가) 수정함"
+}

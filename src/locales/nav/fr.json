@@ -1,0 +1,225 @@
+{
+	"home": "Accueil",
+	"settings": "Paramètres",
+	"uno": "Objets UNO",
+	"winter": {
+		"effects": "Effets d’hiver",
+		"hint": "Guirlande et neige. Le mouvement s’arrête seul après quelques minutes."
+	},
+	"collapse": "Réduire",
+	"expand": "Développer",
+	"articles": "Articles",
+	"arts": "Art",
+	"groups": {
+		"calculators": {
+			"title": "Outils",
+			"categories": {
+				"main": {
+					"title": "Principal"
+				},
+				"leveling": {
+					"title": "Progression"
+				},
+				"info": {
+					"title": "Informations"
+				},
+				"services": {
+					"title": "Services"
+				}
+			},
+			"items": {
+				"art": {
+					"label": "Builds",
+					"description": "Créez une build",
+					"sub_menu": {
+						"lite": "Version Lite",
+						"3d": "Version 3D",
+						"3d_description": "Fonctionnalité expérimentale"
+					}
+				},
+				"ttk": {
+					"label": "TTK",
+					"description": "Efficacité des armes"
+				},
+				"buy": {
+					"description": "Création de tableaux de rachat",
+					"label": "Tableaux de rachat"
+				},
+				"arsenal": {
+					"label": "Arsenal",
+					"description": "Réputation de l'Arsenal"
+				},
+				"hideout": {
+					"label": "Planque",
+					"description": "Calcul des ressources de la planque"
+				},
+				"barter": {
+					"label": "Monnaies d'échange",
+					"description": "Troc en monnaies d'échange"
+				},
+				"donate": {
+					"label": "Don",
+					"description": "Meilleure valeur"
+				},
+				"text": {
+					"label": "Formatage",
+					"description": "§ et dégradés"
+				},
+				"bp": {
+					"label": "Passe saisonnier",
+					"description": "Calcul des niveaux"
+				},
+				"sessions": {
+					"label": "Combats de session",
+					"description": "Montée de niveau"
+				},
+				"upgrade": {
+					"label": "Заточка предметов",
+					"description": "Расчёт предметов для заточки"
+				},
+				"dpi": {
+					"label": "Sensibilité",
+					"description": "Réglage du DPI"
+				},
+				"modules": {
+					"label": "Modules",
+					"description": "Calculateur de modules d'armes"
+				}
+			}
+		},
+		"clans": {
+			"title": "Clans",
+			"items": {
+				"clanMaps": {
+					"label": "Cartes des guerres de clans",
+					"description": "Cartes pour les guerres de clans"
+				},
+				"uno": {
+					"label": "UNO leaderboard",
+					"description": "Public clan analytics"
+				},
+				"unoCalendar": {
+					"label": "UNO calendar"
+				},
+				"unoGrids": {
+					"label": "Tournament grids"
+				},
+				"unoSeasons": {
+					"label": "UNO seasons"
+				},
+				"clans": {
+					"label": "Liste des clans"
+				},
+				"clanStats": {
+					"label": "Clan stats"
+				}
+			}
+		},
+		"other": {
+			"title": "Autre",
+			"items": {
+				"dashboard": {
+					"label": "Tableau de bord",
+					"description": "Ces fameux widgets"
+				},
+				"maps": {
+					"label": "Carte interactive"
+				},
+				"servers": {
+					"label": "Серверы",
+					"description": "Онлайн серверов"
+				},
+				"balance": {
+					"label": "Équilibre",
+					"description": "Changements d'équilibre"
+				},
+				"auction": {
+					"label": "Enchères"
+				},
+				"items": {
+					"label": "Recherche d'objets"
+				},
+				"players": {
+					"label": "Recherche de joueurs"
+				},
+				"models": {
+					"label": "Visualisation des modèles"
+				},
+				"operations": {
+					"label": "Opérations",
+					"description": "Historique des opérations du joueur"
+				},
+				"download": {
+					"label": "Transférer les données vers l'application",
+					"description": "Regroupe toutes les données locales (builds, listes d'achat, favoris et plus) dans un seul lien et ouvre-le dans l'application de bureau Stalhub. Le cache du catalogue d'objets n'est pas inclus."
+				}
+			}
+		},
+		"community": {
+			"title": "Ressources",
+			"categories": {
+				"resources": {
+					"title": "Ressources officielles",
+					"items": {
+						"telegram": {
+							"label": "Telegram",
+							"description": "Actualités, mises à jour et concours"
+						},
+						"discord": {
+							"label": "Discord",
+							"description": "Assistance technique rapide"
+						},
+						"github": {
+							"label": "GitHub",
+							"description": "Dépôt du projet"
+						},
+						"about": {
+							"label": "À propos",
+							"description": "Informations détaillées sur le projet"
+						}
+					}
+				}
+			}
+		},
+		"creative": {
+			"title": "Творчество",
+			"categories": {
+				"community": {
+					"title": "Créations de la communauté"
+				}
+			},
+			"items": {
+				"articles": {
+					"label": "Статьи",
+					"description": "Гайды на квесты от игроков"
+				},
+				"builds": {
+					"label": "Сборки",
+					"description": "Публичные сборки от игроков"
+				},
+				"arts": {
+					"label": "Рисунки",
+					"description": "Рисунки от художников"
+				},
+				"tierlists": {
+					"label": "Тир-листы",
+					"description": "Тир-листы от игроков"
+				},
+				"blog": {
+					"label": "Blog",
+					"description": "Actus"
+				}
+			}
+		}
+	},
+	"userMenu": {
+		"profile": "Profil",
+		"logout": "Se déconnecter"
+	},
+	"sz_report": {
+		"news": "Actualités Stalzone",
+		"promo": "Codes promo Stalzone",
+		"trading": "Commerce Stalzone",
+		"emissions": "Émissions Stalzone"
+	}
+}

@@ -1,0 +1,38 @@
+{
+	"made_by": "사이트 제작: ",
+	"and": " · ",
+	"links": {
+		"bug_report": "GitHub에 버그 신고",
+		"telegram": "Telegram 채널",
+		"discord": "우리 Discord",
+		"about": "소개",
+		"status": "상태 페이지"
+	},
+	"project": {
+		"with": "프로젝트는 ",
+		"open_source": "오픈소스로 제공됩니다",
+		"license": "라이선스: "
+	},
+	"titles": {
+		"brand": "프로젝트",
+		"links": "링크",
+		"tools": "도구",
+		"docs": "문서"
+	},
+	"brand": {
+		"description": "StalZone용 빌드, TTK, 아스널 계산기와 가이드"
+	},
+	"docs": {
+		"tos": "이용약관",
+		"terms": "이용약관",
+		"privacy": "개인정보처리방침",
+		"contacts": "연락처",
+		"disclaimer": "Disclaimer"
+	},
+	"tools": {
+		"builds": "빌드",
+		"ttk": "TTK",
+		"map": "지도",
+		"servers": "서버"
+	}
+}

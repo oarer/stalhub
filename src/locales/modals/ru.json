@@ -1,0 +1,63 @@
+{
+	"builds": {
+		"pick": "Выбрать",
+		"no_data": "Нет данных",
+		"quality": "Качество",
+		"potential": "Уровень",
+		"armor": {
+			"toaster_success": "Броня изменена!",
+			"header": "Выберите броню"
+		},
+		"container": {
+			"toaster_success": "Контейнер изменён!",
+			"header": "Выберите контейнер",
+			"warn_modal": {
+				"warn": "Предупреждение",
+				"new_small": "Новый контейнер меньше текущего.",
+				"cancel": "Отмена",
+				"confirm": "Продолжить",
+				"del_count": "Будет удалено",
+				"success_toast": "Контейнер изменён. Удалено",
+				"slots": {
+					"slot": "слот",
+					"slots": "слотов"
+				}
+			}
+		},
+		"consumables": {
+			"title": "Выбор усилений",
+			"header": "Выберите усиление",
+			"pick_boost": "Выбор",
+			"boost_list": "Список бустов",
+			"boost_info": "Информация",
+			"sets": {
+				"title": "Наборы",
+				"empty": "Наборов пока нет",
+				"save_current": "Сохранить набор",
+				"save": "Сохранить",
+				"cancel": "Отмена",
+				"name_placeholder": "Название набора",
+				"default_name": "Набор {index}",
+				"apply": "Применить",
+				"delete": "Удалить",
+				"nothing_to_save": "Сначала выберите бусты"
+			}
+		},
+		"settings": {
+			"title": "Настройки",
+			"auto_save": "Сохранение происходит автоматический",
+			"percent": "Процент",
+			"potential": "Потенциал",
+			"armor_level": "Заточка брони",
+			"sickness_legacy": "Старый вид заражений"
+		}
+	},
+	"search": {
+		"title": "Поиск по сайту",
+		"label": "Введите запрос",
+		"not_found": "Ничего не найдено",
+		"loading": "Загрузка...",
+		"pages": "Страницы",
+		"articles": "Статьи"
+	}
+}

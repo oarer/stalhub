@@ -1,0 +1,28 @@
+{
+	"notFound": "User not found",
+	"profileDescription": "Profile of user {username}",
+	"secondaryWeapon": "Secondary weapon",
+	"bioArmor": "Bio armor",
+	"fatBuild": "Heavy build",
+	"speedBuild": "Fast build",
+	"achievements": {
+		"title": "Achievements",
+		"empty": "No achievements yet",
+		"locked": "Locked"
+	},
+	"comments": {
+		"title": "Comments ({count})",
+		"placeholder": "Write a comment...",
+		"empty": "No comments",
+		"reply": "Reply",
+		"deleteTitle": "Delete comment?",
+		"cancel": "Cancel",
+		"deleteConfirm": "Delete",
+		"toast": {
+			"added": "Comment added",
+			"addError": "Error adding comment",
+			"deleted": "Comment deleted",
+			"deleteError": "Error deleting comment"
+		}
+	}
+}

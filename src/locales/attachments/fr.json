@@ -1,0 +1,20 @@
+{
+	"title": "Accessoires",
+	"suitable": "Accessoires compatibles",
+	"none": "Aucun accessoire compatible pour cette arme",
+	"summary": "Modificateurs finaux",
+	"total_weight": "Poids total",
+	"remove": "Retirer",
+	"empty_slot": "Non sélectionné",
+	"select": "Choisir",
+	"select_prompt": "Choisissez un accessoire",
+	"slot": {
+		"barrel": "Canon",
+		"mag": "Chargeur",
+		"collimator_sights": "Viseur",
+		"forend": "Garde-main",
+		"other": "Autre",
+		"accessory": "Accessoire",
+		"pistol_handle": "Poignée"
+	}
+}

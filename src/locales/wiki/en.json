@@ -1,0 +1,13 @@
+{
+	"title": "Wiki",
+	"description": "Welcome to our StalZone wiki. Here you will find detailed guides on the game's mechanics and quests.",
+	"total_pages": "Total articles:",
+	"recently_updated": "Recently updated",
+	"navTitle": "Wiki",
+	"edit": "Edit",
+	"page": {
+		"page_section": "Pages in this section",
+		"update_at": "Updated:",
+		"authors": "Article authors"
+	}
+}

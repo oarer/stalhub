@@ -1,0 +1,9 @@
+{
+	"title": "Calculadora de sensibilidad",
+	"sub_title": "Convierte la sensibilidad de un juego a otro",
+	"from_game": "De juego",
+	"to_game": "Al juego",
+	"pick_game": "Selecciona un juego",
+	"sens": "Sensibilidad",
+	"result": "Resultado"
+}

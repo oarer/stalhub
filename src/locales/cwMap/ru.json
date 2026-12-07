@@ -1,0 +1,43 @@
+{
+	"loading": "Загрузка редактора...",
+	"actions": {
+		"undo": "Ctrl+Z — отмена",
+		"save": "Ctrl+Shift+S — сохранить"
+	},
+	"style": {
+		"thickness": "Толщина:"
+	},
+	"accordion": {
+		"basePoints": "Базовые точки",
+		"tools": "Инструменты",
+		"markers": "Метки",
+		"style": "Стиль"
+	},
+	"maps": {
+		"berda": "Берда",
+		"hvoiniy": "Хвойный",
+		"kvartals": "Кварталы",
+		"nizina": "Низина",
+		"rozeWise": "Роза ветров"
+	},
+	"markers": {
+		"position": "Позиция",
+		"base": "База",
+		"danger": "Опасность",
+		"loot": "Лут",
+		"spawn": "Спавн",
+		"extract": "Выход",
+		"sniper": "Снайпер",
+		"info": "Инфо"
+	},
+	"tools": {
+		"pan": "Рука",
+		"pen": "Карандаш",
+		"line": "Линия",
+		"arrow": "Стрелка",
+		"rect": "Прямоуг.",
+		"circle": "Круг",
+		"eraser": "Ластик",
+		"marker": "Метка"
+	}
+}

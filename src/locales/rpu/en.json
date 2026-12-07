@@ -1,0 +1,9 @@
+{
+	"title": "RPU calculator",
+	"sub_title": "Calculate your RPU value from hours, K/D, exhibition penalties and donations",
+	"hours": "Hours",
+	"kd": "Total K/D",
+	"fi": "Penalty)",
+	"donate": "Monthly donations",
+	"result": "RPU value"
+}

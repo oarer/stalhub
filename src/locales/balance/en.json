@@ -1,0 +1,21 @@
+{
+	"title": "Balance",
+	"description": "Balance changes since the latest patch.",
+	"refresh": "Refresh",
+	"refreshSuccess": "Balance refreshed",
+	"refreshError": "Failed to refresh balance",
+	"fresh": "Up to date",
+	"empty": "No balance changes yet",
+	"backToLatest": "Back to latest changes",
+	"archived": "Archive",
+	"categories": {
+		"weapon": "Weapons",
+		"armor": "Armor",
+		"artefact": "Artifacts",
+		"attachment": "Attachments",
+		"bag": "Backpacks and containers",
+		"boost": "Boosts",
+		"bullet": "Bullets",
+		"grenade": "Grenades"
+	}
+}

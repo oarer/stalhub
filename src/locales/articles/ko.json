@@ -1,0 +1,57 @@
+{
+	"title": "게시글",
+	"allArticles": "← 전체 게시글",
+	"publishedCount": "게시글 {count}개",
+	"empty": "게시된 게시글이 없습니다",
+	"loading": "로딩 중...",
+	"loadError": "게시글 로딩 오류",
+	"metaTitle": "게시글 · StalHub",
+	"metaDescription": "StalHub 커뮤니티 공개 게시글",
+	"byAuthor": "{author}님의 게시글",
+	"notFound": "게시글을 찾을 수 없습니다",
+	"toc": {
+		"title": "목차",
+		"collapse": "접기"
+	},
+	"comments": {
+		"title": "댓글 ({count})",
+		"placeholder": "댓글 작성...",
+		"empty": "댓글 없음",
+		"reply": "답글",
+		"deleteTitle": "댓글을 삭제할까요?",
+		"cancel": "취소",
+		"deleteConfirm": "삭제",
+		"toast": {
+			"added": "댓글이 추가되었습니다",
+			"addError": "댓글 추가 오류",
+			"deleted": "댓글이 삭제되었습니다",
+			"deleteError": "댓글 삭제 오류"
+		}
+	},
+	"status": {
+		"PENDING": "초안",
+		"REVIEW": "검토 중",
+		"DENIED": "거부됨",
+		"BANNED": "차단됨",
+		"APPROVED": "승인됨"
+	},
+	"quest": {
+		"details": "퀘스트 세부 정보",
+		"name": "퀘스트 이름",
+		"type": "퀘스트 유형",
+		"story": "스토리",
+		"side": "사이드",
+		"map": "지도",
+		"selectMap": "지도 선택",
+		"money": "돈",
+		"rewardText": "보상 설명",
+		"markers": "마커",
+		"markerLabel": "라벨",
+		"addMarker": "마커 추가",
+		"gallery": "갤러리",
+		"faction": "진영",
+		"bandits": "산적",
+		"stalkers": "스토커",
+		"all": "모든 진영"
+	}
+}

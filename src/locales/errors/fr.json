@@ -1,0 +1,37 @@
+{
+	"oops": "Oups...",
+	"support": {
+		"thenContact": "alors contactez le",
+		"techSupport": "support technique",
+		"whenContacting": "Lors de la prise de contact, indiquez"
+	},
+	"playerNotFound": {
+		"buttonLabel": "Revenir en arrière",
+		"description": "Joueur introuvable"
+	},
+	"banned": {
+		"account": "Compte",
+		"blocked": "bloqué",
+		"reasonPrefix": "Raison :",
+		"blockedMessage": "Votre compte a été bloqué",
+		"remaining": "Reste :",
+		"ifMistake": "Si vous pensez que le blocage est erroné,",
+		"reasonLabel": "La raison",
+		"reasonValuePrefix": "Raison"
+	},
+	"notFound": {
+		"buttonLabel": "Aller à l'accueil",
+		"description": "Page introuvable",
+		"ifUrlCorrect": "Si vous pensez que l'URL est correcte,",
+		"playerNotFound": "Пользователь не найден",
+		"userNotFound": "Пользователь не найден"
+	},
+	"globalError": {
+		"buttonLabel": "Réessayer",
+		"description": "Une erreur client s'est produite",
+		"ifProblemPersists": "Si le problème persiste, contactez le"
+	},
+	"routeError": {
+		"description": "Une erreur s'est produite"
+	}
+}

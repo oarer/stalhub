@@ -1,0 +1,56 @@
+{
+	"page": {
+		"weapon": "Arma",
+		"weapon_add": "Añadir arma",
+		"weapon_pick": "Selecciona un arma",
+		"ammo_pick": "Selecciona la munición",
+		"default_ammo": "Munición estándar",
+		"mannequin": "Maniquí",
+		"bullet_resistance": "Resistencia a balas",
+		"vitality": "Vitalidad",
+		"build": "Build",
+		"plate": "Placa",
+		"prime": "Prime",
+		"modules": "Módulos",
+		"modules_open": "Configurar módulos →",
+		"fire": {
+			"auto": "Automático",
+			"burst": "Ráfagas"
+		},
+		"hold_time": "Tiempo de retención",
+		"combobox": {
+			"build": {
+				"placeholder": "— no seleccionado —",
+				"search_placeholder": "Buscar build..."
+			},
+			"plate": {
+				"placeholder": "— sin placa —",
+				"search_placeholder": "Buscar placa..."
+			}
+		},
+		"charts": {
+			"distance": "Distancia:",
+			"damage": "Daño",
+			"dist_meter": "Distancia (m):",
+			"dist_damage": "Daño según la distancia",
+			"shots": "disp"
+		},
+		"table": {
+			"ttk": "TTK",
+			"hits": "Aciertos"
+		},
+		"module_concept": "Módulo de concepto",
+		"module_pick": "Seleccionar módulo",
+		"module_search": "Buscar módulo...",
+		"module_empty": "No se encontraron módulos",
+		"module_reset": "Restablecer módulo"
+	},
+	"hitZones": {
+		"head": "Cabeza",
+		"body": "Cuerpo",
+		"limbs": "Extremidades"
+	},
+	"weaponStats": {
+		"damagePerShot": "Daño/disparo"
+	}
+}

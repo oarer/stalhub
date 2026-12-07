@@ -1,0 +1,17 @@
+{
+	"title": "Serveurs en ligne",
+	"description": "En ligne sur les régions et serveurs StalZone.",
+	"online": "En ligne",
+	"charts": "Graphiques de connexion",
+	"emissions": "Émissions",
+	"emissionCurrent": "Actuelle",
+	"emissionPrev": "Précédente",
+	"emissionActive": "Émission en cours",
+	"emissionInactive": "Aucune émission",
+	"emissionStarted": "Début",
+	"emissionEnded": "Fin",
+	"peaks": "Pic quotidien",
+	"peakDate": "Date",
+	"peakRegion": "Région",
+	"peakOnline": "Pic"
+}

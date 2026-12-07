@@ -1,0 +1,23 @@
+{
+	"notFound": "Usuario no encontrado",
+	"profileDescription": "Perfil del usuario {username}",
+	"secondaryWeapon": "Arma secundaria",
+	"bioArmor": "Bio-armadura",
+	"fatBuild": "Build pesada",
+	"speedBuild": "Build rápida",
+	"comments": {
+		"title": "Комментарии ({count})",
+		"placeholder": "Написать комментарий...",
+		"empty": "Нет комментариев",
+		"reply": "Ответить",
+		"deleteTitle": "Удалить комментарий?",
+		"cancel": "Отмена",
+		"deleteConfirm": "Удалить",
+		"toast": {
+			"added": "Комментарий добавлен",
+			"addError": "Ошибка добавления комментария",
+			"deleted": "Комментарий удалён",
+			"deleteError": "Ошибка удаления комментария"
+		}
+	}
+}

@@ -1,0 +1,47 @@
+{
+	"title": "Configuración del perfil",
+	"stepOf": "Paso {current} de {total}",
+	"next": "Siguiente",
+	"back": "Atrás",
+	"finish": "Terminar",
+	"uploading": "Subiendo el banner...",
+	"uploadError": "Error al subir el banner",
+	"toastSuccess": "¡Perfil configurado!",
+	"toastError": "Error al guardar",
+	"welcome": {
+		"title": "¡Bienvenido!",
+		"subtitle": "Vamos a configurarlo todo para ti",
+		"start": "Comenzar la configuración"
+	},
+	"step": {
+		"name": {
+			"title": "Tu nombre",
+			"desc": "Cómo te verán otros usuarios"
+		},
+		"username": {
+			"title": "Nick",
+			"desc": "Letras latinas, números y guion bajo (3-32 caracteres)"
+		},
+		"region": {
+			"title": "Región",
+			"placeholder": "Elige una región",
+			"desc": "La región se usa para sincronizar el clan y los personajes"
+		},
+		"layout": {
+			"title": "Diseño del perfil",
+			"desc": "Elige cómo se verá tu perfil"
+		},
+		"banner": {
+			"title": "Banner",
+			"desc": "Configura el banner de tu perfil"
+		},
+		"card": {
+			"title": "Tarjeta del perfil",
+			"desc": "Elige el estilo de la tarjeta"
+		},
+		"finish": {
+			"title": "¡Listo!",
+			"desc": "Revisa los datos introducidos y termina la configuración"
+		}
+	}
+}

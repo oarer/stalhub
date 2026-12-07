@@ -1,0 +1,22 @@
+{
+	"genesis": {
+		"title": "Nacimiento del proyecto",
+		"description": "Inicio del desarrollo y formación de la idea principal. Creación de los primeros conceptos y de la estructura."
+	},
+	"cbt": {
+		"title": "CBT",
+		"description": "Beta cerrada. Pruebas del funcionamiento del sitio y recopilación de informes de errores."
+	},
+	"obt": {
+		"title": "OBT",
+		"description": "Beta abierta. Preparación para el lanzamiento, corrección de errores y actualización de la infraestructura."
+	},
+	"release": {
+		"title": "Lanzamiento del proyecto",
+		"description": "Lanzamiento completo del proyecto y soporte continuo."
+	},
+	"app_release": {
+		"title": "Релиз приложения",
+		"description": "Запуск приложения со всем функционалом, с возможностью оффлайн работы и «трейд-мастера»"
+	}
+}

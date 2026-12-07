@@ -1,0 +1,172 @@
+{
+	"hero": {
+		"ach": "업적",
+		"ach_points": "업적 포인트:"
+	},
+	"music": {
+		"label": "프로필 음악",
+		"play": "재생",
+		"pause": "일시정지",
+		"open": "소스 열기",
+		"untitled": "제목 없음"
+	},
+	"gear": {
+		"title": "장비",
+		"description": "에서 제공하는 현재 플레이어 장비 및 부착물 (RU 전용)",
+		"upgrade": "강화",
+		"failed_attempts": "실패 시도: {count}",
+		"potential": "잠재력",
+		"percent": "퍼센트",
+		"quality": "품질",
+		"bonus": "보너스",
+		"attachments": "부착물",
+		"empty": "장비를 찾을 수 없습니다",
+		"empty_hint": "플레이어의 공개 장비가 없거나 데이터를 사용할 수 없습니다.",
+		"error": "장비를 불러오지 못했습니다",
+		"error_hint": "서비스를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하세요.",
+		"retry": "다시 시도",
+		"slots": {
+			"armor": "방어구",
+			"skin": "스킨",
+			"primary_weapon": "주 무기",
+			"secondary_weapon": "보조 무기",
+			"backpack": "컨테이너",
+			"melee": "근접"
+		}
+	},
+	"stats": {
+		"title": "통계",
+		"reg": "구역 내:",
+		"hours": "게임 시간:",
+		"last_login": "마지막 접속:",
+		"description": "카테고리별로 모든 플레이어 통계를 확인하세요.",
+		"shown": "{total}개 중 {shown}개",
+		"search": "이름 또는 ID로 통계 검색",
+		"category_filter": "통계 카테고리",
+		"all": "전체",
+		"empty": "통계를 찾을 수 없습니다",
+		"empty_hint": "검색어나 카테고리를 변경해 보세요.",
+		"reset": "필터 초기화"
+	},
+	"rank": {
+		"LEADER": "리더",
+		"COLONEL": "대령",
+		"OFFICER": "장교",
+		"SERGEANT": "하사",
+		"SOLDIER": "전사",
+		"COMMONER": "예비군",
+		"RECRUIT": "이등병"
+	},
+	"alliance": {
+		"merc": "용병",
+		"covenant": "서약",
+		"freedom": "새벽",
+		"duty": "의무",
+		"bandits": "도적",
+		"stalkers": "스토커"
+	},
+	"category": {
+		"EXPLORATION": "탐사",
+		"SURVIVAL": "생존",
+		"HIDEOUT": "은신처",
+		"SESSION_MODES": "세션 모드",
+		"ECONOMY": "경제",
+		"COMBAT": "전투",
+		"NONE": "기타"
+	},
+	"clan": {
+		"title": "클랜",
+		"name": "클랜 이름",
+		"rank": "등급",
+		"level": "클랜 레벨",
+		"members": "참가자",
+		"leader": "리더",
+		"join_at": "가입일"
+	},
+	"combat": {
+		"kd": "K/D:",
+		"deaths": "사망:",
+		"kills": "처치:",
+		"kil_ser": "최대 연속 처치:",
+		"accuracy": "정확도:",
+		"shots": "발사 수:",
+		"hits": "명중:",
+		"accuracy_head": "헤드샷 정확도:"
+	},
+	"note": {
+		"stalhub": "STALHUB",
+		"stalhub_desc": "STALHUB 프로젝트 팀 소속 플레이어",
+		"exbo": "EXBO",
+		"exbo_desc": "EXBO EAST (STALZONE) 팀 소속 플레이어",
+		"media": "미디어 파트너",
+		"media_desc": "Stalzone 프로젝트의 미디어 인물",
+		"scammer": "사기꾼",
+		"scammer_desc": "이 플레이어는 사기꾼입니다",
+		"more": "자세한 설명"
+	},
+	"ban": {
+		"title": "차단됨",
+		"active": "플레이어 프로필이 차단되었습니다"
+	},
+	"clanHistory": {
+		"title": "클랜 이력"
+	},
+	"operations": {
+		"title": "작전",
+		"difficulty": "난이도",
+		"participants": "참가자: {count}",
+		"empty": "작전을 찾을 수 없습니다",
+		"error": "작전을 불러오지 못했습니다",
+		"type": {
+			"big_cleanup": "Большая уборка",
+			"shock_therapy": "Фокусировка",
+			"sea_alienation": "Море отчуждения"
+		}
+	},
+	"summary": {
+		"title": "요약",
+		"kd": "K/D",
+		"pvp": "PvP",
+		"pve": "PvE",
+		"mutants": "돌연변이",
+		"sessionKd": "세션 K/D",
+		"colosseumKd": "콜로세움 K/D",
+		"games": "게임"
+	},
+	"comparison": {
+		"button": "비교",
+		"title": "플레이어 비교",
+		"addPlayer": "플레이어 선택",
+		"removePlayer": "플레이어 제거",
+		"openPlayer": "프로필 열기",
+		"change": "변경",
+		"retry": "다시 시도",
+		"clear": "초기화",
+		"pickTitle": "플레이어 선택",
+		"pickSearch": "플레이어 닉네임",
+		"pickHint": "지역과 정확한 플레이어 닉네임을 입력하세요.",
+		"pickAction": "플레이어 추가",
+		"notFound": "플레이어를 찾을 수 없습니다",
+		"loadError": "플레이어를 불러오지 못했습니다",
+		"alreadyAdded": "이미 추가된 플레이어입니다",
+		"selectFirst": "첫 번째 플레이어를 선택하세요",
+		"selectSecond": "비교할 플레이어를 한 명 더 추가하세요",
+		"playerError": "플레이어를 불러오지 못했습니다",
+		"noStats": "비교할 통계를 찾을 수 없습니다",
+		"noDifferences": "모든 통계가 일치합니다",
+		"onlyDifferences": "차이점만",
+		"slotLabel": "플레이어 {index}",
+		"statsTitle": "통계",
+		"deltaHint": "다른 플레이어와의 차이",
+		"better": "더 좋음",
+		"worse": "더 나쁨",
+		"best": "최고",
+		"worst": "최저",
+		"summary": "요약",
+		"kd": "K/D",
+		"sessionKd": "세션 K/D",
+		"colosseumKd": "콜로세움 K/D",
+		"accuracy": "정확도",
+		"headshotAccuracy": "헤드샷 정확도"
+	}
+}

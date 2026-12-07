@@ -1,0 +1,23 @@
+{
+	"notFound": "Build not found",
+	"pngCopied": "Image copied",
+	"copyError": "Could not copy",
+	"pngPreview": "Build preview",
+	"close": "Close",
+	"download": "Download",
+	"updated": "Build updated",
+	"updateError": "Update error",
+	"linkCopied": "Link copied",
+	"shareTitle": "Share build",
+	"copyPublicLink": "Copy public link",
+	"copyBuildCode": "Copy build code",
+	"updateServer": "Update on server",
+	"publish": "Publish",
+	"tagsLabel": "Tags",
+	"containerWarnTitle": "Container is smaller than the current one",
+	"containerWarnDesc": "Artifacts in the removed slots will be detached from the container.",
+	"lostSlots": "Occupied slots to be lost: {count}",
+	"confirm": "Confirm",
+	"compare": "Compare",
+	"compareStop": "Exit comparison"
+}

@@ -1,0 +1,52 @@
+{
+	"title": "Listas de niveles",
+	"create": "Crear lista de niveles",
+	"all": "Todos",
+	"allItems": "Todos los objetos",
+	"weapons": "Armas",
+	"armor": "Armadura",
+	"system": "Sistema",
+	"user": "Usuario",
+	"auto": "Auto",
+	"empty": "Vacío",
+	"exportPng": "Exportar PNG",
+	"pngPreview": "Vista previa de imagen",
+	"copyPng": "Copiar",
+	"downloadPng": "Descargar",
+	"pngCopied": "Imagen copiada",
+	"pngError": "No se pudo crear la imagen",
+	"copyError": "No se pudo copiar",
+	"notFound": "Lista de niveles no encontrada",
+	"edit": "Editar",
+	"deleted": "Lista de niveles eliminada",
+	"saved": "Lista de niveles guardada",
+	"saveError": "Error al guardar",
+	"viewAll": "Todas las listas",
+	"editor": {
+		"create": "Nueva lista de niveles",
+		"edit": "Editar lista de niveles",
+		"title": "Título",
+		"description": "Descripción",
+		"category": "Categoría",
+		"categoryPlaceholder": "Selecciona una categoría",
+		"addItem": "Añadir objeto",
+		"pickItem": "Elegir objeto",
+		"searchItems": "Buscar objetos",
+		"save": "Guardar"
+	},
+	"allCategories": "Todas las categorías",
+	"categories": {
+		"general": "General",
+		"assault_rifle": "Rifles de asalto",
+		"sniper_rifle": "Rifles de francotirador",
+		"shotgun_rifle": "Escopetas",
+		"submachine_gun": "Subfusiles",
+		"machine_gun": "Ametralladoras",
+		"pistol": "Pistolas",
+		"heavy": "Pesado"
+	},
+	"info": {
+		"title": "Cómo se calcula el TTK",
+		"aggregate": "El rango se basa en el TTK medio: para cada arma se toman ~400 configuraciones aleatorias (HP 400–800, vitalidad 1.0–1.3), impactos en la cabeza, afinado 15 y mejor munición AP. Los rangos S–E se asignan según el TTK medio relativo a la mejor arma de la categoría con un paso de 0,05 s."
+	}
+}

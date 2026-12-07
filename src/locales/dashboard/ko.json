@@ -1,0 +1,86 @@
+{
+	"title": "대시보드",
+	"subtitle": "계산기로 나만의 대시보드를 만들어 보세요",
+	"addWidget": "위젯 추가",
+	"addWidgetSubtitle": "위젯을 선택하면 대시보드에 추가됩니다",
+	"search": "위젯 검색...",
+	"categories": {
+		"calculators": "계산기",
+		"account": "마이페이지"
+	},
+	"customize": "사용자 지정",
+	"done": "완료",
+	"resetView": "위젯 보기",
+	"reset": "초기화",
+	"resetConfirm": "보드에서 모든 위젯을 삭제할까요?",
+	"emptyTitle": "아직 대시보드가 비어 있습니다",
+	"emptySubtitle": "자주 사용하는 계산기와 탭을 추가하세요",
+	"addFirstWidget": "첫 위젯 추가",
+	"openFull": "전체 버전 열기",
+	"removeWidget": "위젯 삭제",
+	"loginRequired": "이 위젯을 사용하려면 로그인하세요",
+	"signIn": "로그인",
+	"widgetError": "위젯을 불러오지 못했습니다",
+	"widgets": {
+		"buildsLite": {
+			"title": "빌드 Lite"
+		},
+		"ttk": {
+			"title": "TTK 계산기"
+		},
+		"arsenal": {
+			"title": "아스널"
+		},
+		"modules": {
+			"title": "모듈"
+		},
+		"hideout": {
+			"title": "은신처"
+		},
+		"bp": {
+			"title": "배틀 패스"
+		},
+		"dpi": {
+			"title": "DPI 변환기"
+		},
+		"meHome": {
+			"title": "마이페이지 — 홈"
+		},
+		"meBuilds": {
+			"title": "마이페이지 — 빌드"
+		},
+		"meArticles": {
+			"title": "마이페이지 — 게시글"
+		},
+		"meNotifications": {
+			"title": "마이페이지 — 알림"
+		},
+		"meStars": {
+			"title": "마이페이지 — 즐겨찾기"
+		},
+		"clan": {
+			"title": "클랜 — 요약"
+		},
+		"clanMembers": {
+			"title": "클랜 — 참가자"
+		},
+		"clanSessions": {
+			"title": "클랜 — 게임"
+		},
+		"clanAbsences": {
+			"title": "클랜 — 불참"
+		},
+		"clanGold": {
+			"title": "클랜 — 골드 드롭"
+		},
+		"clanGrenades": {
+			"title": "클랜 — 수류탄"
+		},
+		"clanSquads": {
+			"title": "클랜 — 분대"
+		},
+		"clanStats": {
+			"title": "클랜 — 통계"
+		}
+	}
+}

@@ -1,0 +1,214 @@
+{
+	"overview": "Tout au même endroit",
+	"tools_for": "Outils pour",
+	"need": "Tout le nécessaire pour",
+	"swap": {
+		"tools": "Outils",
+		"calcs": "Calculateurs",
+		"analytics": "Analytique"
+	},
+	"features": {
+		"items": "Objets",
+		"tools": "Outils",
+		"uptime": "Disponibilité",
+		"price": "Стоимость",
+		"users": "Пользователей",
+		"analytic": "точность аналитики"
+	},
+	"start": "Commencer",
+	"more_details": "En savoir plus",
+	"hero": {
+		"title": "<brand>Stalhub</brand>, votre assistant dans StalZone",
+		"title_accent": "Stalhub",
+		"subtitle": "Calculateurs de builds, TTK, arsenal, articles, guides et analyses de clan gratuites"
+	},
+	"awards_hero": {
+		"badge": "Les résultats de l’année sont là",
+		"title": "Les résultats de l’année StalZone ont commencé",
+		"news": "Le vote est ouvert : choisissez les meilleurs joueurs, clans et moments de la saison. Tous les résultats réunis en une seule cérémonie, sans remplissage.",
+		"cta": "Voir les résultats",
+		"status": "Vote ouvert",
+		"image_alt": "Salle de classe nocturne du monde de StalZone, lumière chaude sur des tables vides",
+		"image_caption": "Image tirée du monde du jeu"
+	},
+	"footer": {
+		"title": "L'action sans frontières",
+		"subtitle": "Rejoignez une communauté active et contribuez au projet",
+		"github": "GitHub"
+	},
+	"tools": {
+		"title": "Outils",
+		"description": "Une vaste collection d'outils",
+		"tool_list": {
+			"builds": {
+				"title": "Calculateur de builds",
+				"desc": "Créez et enregistrez des builds d'artefacts, expérimentez avec les combinaisons et comparez l'efficacité des différents setups avec la possibilité de visualiser les modèles"
+			},
+			"builds_lite": {
+				"title": "Calculateur de builds Lite",
+				"desc": "Créez et enregistrez des builds d'artefacts, expérimentez avec les combinaisons et comparez l'efficacité des différents setups"
+			},
+			"buy": {
+				"title": "Tableau de prix d'achat",
+				"desc": "Créez un tableau des objets que vous achetez avec des prix définis et exportez-le en image avec votre contact Discord"
+			},
+			"bp": {
+				"title": "Calculateur de Passe de combat",
+				"desc": "Un outil pratique pour compter la progression du passe de combat"
+			},
+			"sessions": {
+				"title": "Calculateur de combats de session",
+				"desc": "Calculez la carte optimale et le plan pour monter de niveau dans les combats de session"
+			},
+			"ttk": {
+				"title": "Calculateur TTK",
+				"desc": "Évaluez le TTK de n'importe quelle arme et armure. Comparez les armes et les armures pour trouver l'option optimale"
+			},
+			"modules": {
+				"title": "Calculateur de modules",
+				"desc": "Assemblez les modules d'armes et consultez les bonus finaux et le coût"
+			},
+			"dashboard": {
+				"title": "Des outils faciles à utiliser",
+				"desc": "Au lieu de pages classiques, nous avons fait de tous les outils des widgets"
+			},
+			"map": {
+				"title": "Carte interactive",
+				"desc": "Explorez le monde avec une carte interactive pratique : guide des différentes quêtes, spots, planque et bien plus encore"
+			},
+			"player_search": {
+				"title": "Recherche de joueurs",
+				"desc": "Trouvez un joueur par son pseudo et consultez ses statistiques"
+			},
+			"arsenal": {
+				"title": "Arsenal",
+				"desc": "Calculez la quantité d'objets nécessaire pour la réputation de l'arsenal"
+			},
+			"upgrade": {
+				"title": "Calculateur d'amélioration",
+				"desc": "Chances, tentatives et coût en outils pour artefacts et équipement"
+			},
+			"text": {
+				"title": "Formatage",
+				"desc": "§ et dégradés"
+			},
+			"barter": {
+				"title": "Troc",
+				"desc": "Arbre"
+			},
+			"donate": {
+				"title": "Don",
+				"desc": "Meilleure valeur"
+			}
+		}
+	},
+	"tops": {
+		"title": "Meilleurs auteurs",
+		"description": "Les auteurs les plus populaires de la semaine et du mois",
+		"week": "Top de la semaine",
+		"month": "Top du mois",
+		"views": "vues",
+		"empty": "Aucune donnée"
+	},
+	"clan": {
+		"title": "Analytique de clan <primary>gratuite</primary>",
+		"subtitle": "Vous êtes chef de clan ? Alors notre solution est faite pour vous",
+		"features": {
+			"ai": {
+				"title": "Analyse IA",
+				"desc": "Nous utilisons GPT 6 Sol pour une analyse plus précise des étapes."
+			},
+			"analytics": {
+				"title": "Analytique",
+				"desc": "Le système collecte automatiquement les résultats de toutes les étapes et les affiche clairement."
+			},
+			"bot": {
+				"title": "Bot Discord",
+				"desc": "Pour éviter de passer par le site, nous avons créé un bot pratique pour envoyer les étapes rapidement."
+			},
+			"grenades": {
+				"title": "Grenades",
+				"desc": "Scan rapide des grenades après chaque étape, pour toujours savoir si les joueurs dépensent toutes les grenades reçues."
+			}
+		},
+		"stages": {
+			"upload": "Capture",
+			"analyze": "IA",
+			"cabinet": "Cabinet"
+		},
+		"demo": {
+			"processing": "Traitement",
+			"done": "Réussi"
+		}
+	},
+	"personal": {
+		"title": "Analyse <primary>personnelle</primary>",
+		"subtitle": "Liez votre personnage et suivez votre progression : les stats sont collectées automatiquement",
+		"cta": "Ouvrir l'analyse",
+		"features": {
+			"tracking": {
+				"title": "Suivi auto",
+				"desc": "Les instantanés de stats sont enregistrés automatiquement toutes les 12 heures, avec actualisation manuelle en un clic."
+			},
+			"dynamics": {
+				"title": "Dynamique",
+				"desc": "Graphiques K/D, précision, headshots et temps de jeu : valeur et progression sur la période."
+			},
+			"stages": {
+				"title": "Étapes",
+				"desc": "Étapes personnelles et de clan par carte : winrate, sessions et apparitions, bien organisées."
+			},
+			"sharing": {
+				"title": "Lien public",
+				"desc": "Devenez public en un clic et partagez une belle page de stats avec vos amis."
+			}
+		},
+		"stages": {
+			"link": "Lien",
+			"snapshot": "Instantané",
+			"dynamics": "Dynamique"
+		},
+		"demo": {
+			"snapshots": "Instantanés : {n}",
+			"growth": "Croissance",
+			"forPeriod": "sur la période",
+			"chartTitle": "K/D — dynamique",
+			"stats": {
+				"kills": "Éliminations",
+				"kd": "K/D",
+				"accuracy": "Précision",
+				"hours": "En jeu"
+			}
+		}
+	},
+	"roadmap": {
+		"title": "<primary>Feuille de route</primary>",
+		"description": "Des premiers concepts à la sortie de l'app — et au-delà"
+	},
+	"sz_report": {
+		"title": "STALZONE sur Telegram",
+		"subscribe": "S'abonner",
+		"cards": {
+			"promo": {
+				"label": "Codes promo",
+				"title": "Bar des Promocodes",
+				"desc": "Le canal le plus important pour chaque joueur, où sont publiés les codes promo du jeu. Beaucoup sont tout simplement absents du canal officiel !"
+			},
+			"news": {
+				"label": "Actualités",
+				"title": "Échos de Stalzone",
+				"desc": "Une chaîne d'actualités qui décortique tout ce qu'il faut savoir sur l'avenir du jeu pour ne pas rester en arrière."
+			},
+			"trading": {
+				"label": "Commerce",
+				"title": "Bar « Commercial »",
+				"desc": "Un tableau d'annonces pour le commerce en jeu - pratique pour acheter ou vendre du matériel rapidement au meilleur prix."
+			},
+			"emissions": {
+				"label": "Émissions",
+				"title": "Alertes aux émissions",
+				"desc": "Alertes d'émissions en jeu - le moyen d'être le premier à être prévenu, même quand vous n'êtes pas en jeu."
+			}
+		}
+	}
+}

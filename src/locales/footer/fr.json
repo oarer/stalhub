@@ -1,0 +1,38 @@
+{
+	"made_by": "Site réalisé par ",
+	"and": " et ",
+	"links": {
+		"bug_report": "Signaler un bug sur GitHub",
+		"telegram": "Canal Telegram",
+		"discord": "Notre Discord",
+		"about": "À propos",
+		"status": "Page de statut"
+	},
+	"project": {
+		"with": "Projet ",
+		"open_source": "open source",
+		"license": "Licence "
+	},
+	"titles": {
+		"brand": "Projet",
+		"links": "Liens",
+		"tools": "Outils",
+		"docs": "Documents"
+	},
+	"brand": {
+		"description": "Calculateurs de builds, TTK et arsenal, articles et guides pour StalZone"
+	},
+	"docs": {
+		"tos": "Conditions d'utilisation",
+		"terms": "Conditions d'utilisation",
+		"privacy": "Confidentialité",
+		"contacts": "Contacts",
+		"disclaimer": "Disclaimer"
+	},
+	"tools": {
+		"builds": "Builds",
+		"ttk": "TTK",
+		"map": "Carte",
+		"servers": "Serveurs"
+	}
+}

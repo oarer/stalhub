@@ -1,0 +1,8 @@
+{
+	"title": "Opérations",
+	"description": "Opérations des joueurs dans StalZone : carte, difficulté, participants et récompenses.",
+	"nickname": "Pseudo du personnage",
+	"search": "Afficher les opérations",
+	"prompt": "Choisissez une région et saisissez le pseudo du personnage pour voir ses opérations.",
+	"loadMore": "Charger plus"
+}

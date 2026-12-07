@@ -1,0 +1,13 @@
+{
+	"title": "Calculateur de don",
+	"subtitle": "Entrez les stalcoins",
+	"input": "Stalcoins",
+	"hint": "Par prix/pièce.",
+	"item": "Objet",
+	"coins": "Pièces",
+	"price": "Prix",
+	"perCoin": "₽/pièce",
+	"count": "Qté",
+	"total": "Total",
+	"missing": "Manquants"
+}

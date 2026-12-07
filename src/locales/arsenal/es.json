@@ -1,0 +1,43 @@
+{
+	"title": "Calculadora de reputación del Arsenal",
+	"sub_title": "Calcula el coste de la reputación del arsenal",
+	"input_label": "Reputación",
+	"alert": "Los precios de los objetos se actualizan dos veces al día, a las 00:00 y a las 12:00 (hora de Moscú). ¡Compara los precios en el juego!",
+	"table": {
+		"item": "Objeto",
+		"drop": {
+			"title": "Cae",
+			"true": "Sí",
+			"false": "No"
+		},
+		"reputation": "Reputación",
+		"weight": "Peso",
+		"currentPrice": "Precio",
+		"limit": "Límite",
+		"neededCount": "Cant.",
+		"totalWeight": "Peso total",
+		"totalPrice": "Total",
+		"maxPerDay": "máximo al día",
+		"days": {
+			"one": "día",
+			"few": "días",
+			"many": "días"
+		}
+	},
+	"summary": {
+		"covered": "La meta es alcanzable: los objetos con límite dan hasta",
+		"coveredEnd": "de reputación al día.",
+		"limited": "Los objetos con límite darán como máximo",
+		"limitedEnd": "de reputación al día.",
+		"rest": "Faltan para la meta",
+		"restEnd": "de reputación.",
+		"unlimited": "Completa con objetos sin límite."
+	},
+	"tabs": {
+		"calc": "Calculadora",
+		"shop": "Tienda"
+	},
+	"shop": {
+		"pick": "Elegir"
+	}
+}

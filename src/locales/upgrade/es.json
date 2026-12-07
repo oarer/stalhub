@@ -1,0 +1,89 @@
+{
+	"title": "Calculadora de afinado",
+	"subtitle": "Calcula el afinado de artefactos y equipo: probabilidades, intentos, energía y coste de herramientas",
+	"tabs": {
+		"artefact": "Artefactos",
+		"armor": "Armadura y equipo"
+	},
+	"mode": {
+		"luck": "Por suerte",
+		"guarantee": "Garantía"
+	},
+	"levels": {
+		"from": "Nivel actual",
+		"to": "Nivel objetivo",
+		"to_hint": "Cada nivel es un nuevo paso de mejora"
+	},
+	"cost": {
+		"title": "Coste",
+		"stub": "El precio de la herramienta (en moneda) se introduce manualmente",
+		"stub_artefact": "La energía de afinado proviene de la configuración del artefacto; el consumo de herramientas es fijo por nivel",
+		"artifact": "Artefacto",
+		"artifact_hint": "La energía base y el consumo de herramientas se rellenan automáticamente",
+		"artifact_placeholder": "Selecciona un artefacto",
+		"artifact_search": "Buscar artefacto…",
+		"artifact_empty": "No se encontró ninguno",
+		"artifact_selected": "La energía de afinado de \"{name}\" se calcula automáticamente",
+		"attempt": "Coste por intento",
+		"support_item": "Precio de la herramienta (por unidad)",
+		"amplifier": "Catalizador",
+		"amplifier_id": "id {id}",
+		"amplifier_desc": "×2 de probabilidad en niveles 1–14, pero −5% de durabilidad al fallar",
+		"amplifier_price": "Precio del catalizador por intento",
+		"use_amplifier": "Usar en el cálculo",
+		"energy_price": "Precio de 1 energía (kr.)",
+		"energy_hint": "Mercado (batería cuántica): {price} kr./un.",
+		"amp_price_hint": "Mercado (catalizador): {price} kr.",
+		"catalyst_desc": "×2 de probabilidad en niveles 1–14, −5% de durabilidad al fallar. Mercado (mín.): {price} kr.",
+		"support_choose": "Objeto de soporte (herramienta/repuesto)",
+		"support_selected": "Seleccionado: {name}",
+		"consumables": "Consumibles",
+		"consumables_auto": "Seleccionados automáticamente por nivel de armadura"
+	},
+	"items": {
+		"catalyst": "Catalizador",
+		"quantum_battery": "Batería cuántica",
+		"cheap_tools": "Herramientas baratas",
+		"standard_tools": "Herramientas estándar",
+		"advanced_tools": "Herramientas avanzadas",
+		"cheap_parts": "Repuestos baratos",
+		"standard_parts": "Repuestos estándar",
+		"advanced_parts": "Repuestos avanzados"
+	},
+	"result": {
+		"attempts": "Intentos totales",
+		"attempts_suffix": "int.",
+		"energy": "Energía total",
+		"energy_suffix": "de energía",
+		"money": "Coste",
+		"parts": "Repuestos",
+		"parts_suffix": "uds.",
+		"tools": "Herramientas",
+		"tools_suffix": "uds.",
+		"durability": "Durabilidad tras el afinado",
+		"min_durability": "Mínimo de durabilidad para mejorar",
+		"table": {
+			"title": "Desglose por nivel",
+			"level": "Nivel",
+			"chance": "Probabilidad",
+			"attempts": "Intentos",
+			"energy_attempt": "Energía / intento",
+			"energy_level": "Energía del nivel",
+			"per_attempt_cost": "Coste / intento",
+			"level_cost": "Coste del nivel",
+			"parts": "Repuestos",
+			"tools": "Herramientas",
+			"durability": "Durabilidad",
+			"total": "Total"
+		},
+		"note_pity": "Garantía blanda: tras ~{level} fallos seguidos en un rango de niveles, el siguiente intento es seguro (calculado con el promedio del rango).",
+		"note_artefact_luck": "La probabilidad del artefacto aumenta tras cada fallo. El cálculo por suerte lo tiene en cuenta; la durabilidad se muestra incluyendo fallos.",
+		"note_energy": "Energía de afinado = energía base del artefacto × coeficiente de nivel. Los artefactos comunes toman ~0.5 de energía por cada 1 kr. (2.5 kr. = 1 energía).",
+		"cost_stub_note": "Los precios de las herramientas para la armadura son un marcador temporal.",
+		"prices": {
+			"title": "Precios de mercado (mín.)",
+			"updated_at": "actualizado: {date}"
+		}
+	},
+	"empty": "Elige un nivel objetivo superior al actual para calcular"
+}

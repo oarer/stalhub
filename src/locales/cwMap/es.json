@@ -1,0 +1,43 @@
+{
+	"loading": "Cargando el editor...",
+	"actions": {
+		"undo": "Ctrl+Z — deshacer",
+		"save": "Ctrl+Shift+S — guardar"
+	},
+	"style": {
+		"thickness": "Grosor:"
+	},
+	"accordion": {
+		"basePoints": "Puntos base",
+		"tools": "Herramientas",
+		"markers": "Marcadores",
+		"style": "Estilo"
+	},
+	"maps": {
+		"berda": "Berda",
+		"hvoiniy": "Khvoinyi",
+		"kvartals": "Kvartaly",
+		"nizina": "Nizina",
+		"rozeWise": "Roza vetrov"
+	},
+	"markers": {
+		"position": "Posición",
+		"base": "Base",
+		"danger": "Peligro",
+		"loot": "Botín",
+		"spawn": "Aparición",
+		"extract": "Salida",
+		"sniper": "Francotirador",
+		"info": "Info"
+	},
+	"tools": {
+		"pan": "Mano",
+		"pen": "Lápiz",
+		"line": "Línea",
+		"arrow": "Flecha",
+		"rect": "Rect.",
+		"circle": "Círculo",
+		"eraser": "Borrador",
+		"marker": "Marcador"
+	}
+}

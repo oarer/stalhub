@@ -1,0 +1,7 @@
+{
+	"services_down": "Services are down",
+	"services_up": "Services are restored",
+	"services_ok": "All services are operational",
+	"services_error": "Connection problems",
+	"services_problem": "Service problems"
+}

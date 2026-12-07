@@ -1,0 +1,27 @@
+{
+	"combobox": {
+		"default": {
+			"placeholder": "선택",
+			"search": {
+				"button": "검색",
+				"notFound": "결과 없음"
+			}
+		},
+		"addStats": {
+			"placeholder": "추가 속성"
+		}
+	},
+	"input_label": "아이템 이름을 입력하세요",
+	"input_sharpening": "강화",
+	"copy": "복사",
+	"all": "전체",
+	"cancel": "취소",
+	"create": "생성",
+	"delete": "삭제",
+	"download": "다운로드",
+	"edit": "수정",
+	"next": "다음",
+	"no": "아니오",
+	"save": "저장",
+	"yes": "예"
+}

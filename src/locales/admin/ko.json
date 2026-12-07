@@ -1,0 +1,1167 @@
+{
+	"metrics": {
+		"title": "메트릭",
+		"updatedAt": "업데이트: {date}",
+		"autoRefresh": "30초마다 자동 새로고침",
+		"refresh": "새로고침",
+		"requestsTotal": "HTTP 요청 수",
+		"fiveXX": "이 중 5xx: {count}",
+		"errorRate": "5xx 오류율",
+		"unoRequests": "UNO 업스트림 요청",
+		"upstreamErrors": "오류: {count}",
+		"unoErrors": "UNO 업스트림 오류",
+		"ipBlocks": "IP 차단",
+		"search": "메트릭 검색…",
+		"raw": "원본 텍스트",
+		"familiesTitle": "메트릭 패밀리",
+		"samplesCount": "샘플: {count}",
+		"sum": "합계",
+		"count": "개수",
+		"avg": "평균",
+		"showAll": "모두 표시 ({count})",
+		"empty": "메트릭을 찾을 수 없습니다",
+		"loadError": "메트릭을 불러오지 못했습니다",
+		"retry": "다시 시도",
+		"type": {
+			"counter": "카운터",
+			"gauge": "게이지",
+			"histogram": "히스토그램",
+			"summary": "서머리",
+			"untyped": "타입 없음"
+		},
+		"filter": {
+			"all": "전체",
+			"counter": "카운터",
+			"gauge": "게이지",
+			"histogram": "히스토그램"
+		}
+	},
+	"permissions": {
+		"title": "권한",
+		"total": "전체",
+		"create": "권한 생성",
+		"name": "이름",
+		"description": "설명",
+		"createBtn": "생성",
+		"edit": "권한 수정",
+		"deleteTitle": "권한을 삭제할까요?",
+		"deleteDescription": "권한 <strong>{name}</strong>이(가) 영구 삭제됩니다.",
+		"deleteConfirm": "삭제",
+		"cancel": "취소",
+		"save": "저장",
+		"toast": {
+			"created": "권한이 생성되었습니다",
+			"createError": "생성 오류",
+			"updated": "권한이 업데이트되었습니다",
+			"updateError": "업데이트 오류",
+			"deleted": "권한이 삭제되었습니다",
+			"deleteError": "삭제 오류"
+		}
+	},
+	"users": {
+		"title": "사용자",
+		"total": "전체",
+		"search": "검색...",
+		"table": {
+			"username": "사용자 이름",
+			"name": "이름",
+			"roles": "역할",
+			"status": "상태"
+		},
+		"status": {
+			"banned": "차단됨",
+			"active": "활성"
+		},
+		"deleteTitle": "사용자를 삭제할까요?",
+		"deleteDescription": "사용자 <strong>{name}</strong>이(가) 영구 삭제됩니다.",
+		"deleteConfirm": "삭제",
+		"cancel": "취소",
+		"toast": {
+			"deleted": "사용자가 삭제되었습니다",
+			"deleteError": "삭제 중 오류 발생"
+		}
+	},
+	"userDetail": {
+		"tabs": {
+			"info": "정보",
+			"sessions": "세션",
+			"roles": "역할",
+			"badges": "배지",
+			"customization": "사용자 지정",
+			"links": "계정"
+		},
+		"editing": "수정 중",
+		"username": "사용자 이름",
+		"name": "이름",
+		"save": "저장",
+		"onboarded": "온보딩 완료",
+		"publicProfile": "공개 프로필",
+		"socialLinks": "소셜 링크",
+		"socialLinksPlaceholder": "https://...",
+		"socialLinksSave": "링크 저장",
+		"linkedAccounts": "연결된 계정",
+		"notConnected": "연결되지 않음",
+		"providers": {
+			"discord": "디스코드",
+			"telegram": "텔레그램",
+			"exbo": "엑스보 (Stalzone)"
+		},
+		"customization": {
+			"title": "프로필 사용자 지정",
+			"layout": "레이아웃",
+			"layoutClassic": "클래식",
+			"layoutModern": "모던",
+			"layoutCompact": "컴팩트",
+			"cardBackground": "카드 배경",
+			"cardBackgroundColor": "색상",
+			"cardBackgroundAvatar": "아바타",
+			"cardColor": "카드 색상",
+			"avatar": "아바타",
+			"avatarNone": "없음",
+			"avatarDiscord": "디스코드",
+			"avatarTelegram": "텔레그램"
+		},
+		"ban": {
+			"title": "차단",
+			"banned": "사용자가 차단되었습니다",
+			"unban": "차단 해제",
+			"reason": "차단 사유",
+			"duration": "기간 (시간)",
+			"confirm": "차단"
+		},
+		"delete": {
+			"title": "삭제",
+			"trigger": "사용자 삭제",
+			"confirmTitle": "사용자를 삭제할까요?",
+			"description": "사용자 <strong>{name}</strong>이(가) 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+			"confirm": "삭제"
+		},
+		"sessions": {
+			"device": "기기",
+			"created": "생성일",
+			"active": "활성",
+			"revokeTitle": "세션을 해지할까요?",
+			"revokeConfirm": "해지"
+		},
+		"roles": {
+			"title": "사용자 역할",
+			"add": "역할 추가",
+			"removeTitle": "역할을 해제할까요?",
+			"removeDescription": "사용자에게서 역할 <strong>{name}</strong>이(가) 해제됩니다.",
+			"removeConfirm": "해제",
+			"empty": "지정된 역할 없음"
+		},
+		"badges": {
+			"title": "사용자 배지",
+			"add": "배지 추가",
+			"removeTitle": "배지를 해제할까요?",
+			"removeDescription": "사용자에게서 배지 <strong>{name}</strong>이(가) 해제됩니다.",
+			"removeConfirm": "해제",
+			"empty": "지정된 배지 없음"
+		},
+		"banner": {
+			"title": "프로필 배너",
+			"noBanner": "배너 비활성화",
+			"mode": "모드",
+			"modeNone": "비활성화",
+			"modeColor": "색상",
+			"modeImage": "이미지",
+			"type": "위치",
+			"typeHeader": "헤더",
+			"typeBackground": "배경",
+			"color": "배너 색상",
+			"imageUrl": "이미지 URL",
+			"upload": "파일 업로드",
+			"save": "저장"
+		},
+		"builds": {
+			"title": "빌드",
+			"trigger": "모든 빌드 삭제",
+			"confirmTitle": "모든 빌드를 삭제하시겠습니까?",
+			"description": "이 사용자의 <strong>{count}</strong>개의 빌드가 모두 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+			"confirm": "모두 삭제"
+		},
+		"toast": {
+			"updated": "사용자가 업데이트되었습니다",
+			"updateError": "업데이트 오류",
+			"banned": "사용자가 차단되었습니다",
+			"banError": "차단 오류",
+			"unbanned": "차단이 해제되었습니다",
+			"unbanError": "차단 해제 오류",
+			"sessionRevoked": "세션이 해지되었습니다",
+			"sessionRevokeError": "세션 해지 오류",
+			"roleAssigned": "역할이 지정되었습니다",
+			"roleAssignError": "역할 지정 오류",
+			"roleRemoved": "역할이 해제되었습니다",
+			"roleRemoveError": "역할 해제 오류",
+			"badgeAssigned": "배지가 지정되었습니다",
+			"badgeAssignError": "배지 지정 오류",
+			"badgeRemoved": "배지가 해제되었습니다",
+			"badgeRemoveError": "배지 해제 오류",
+			"bannerUpdated": "배너가 업데이트되었습니다",
+			"bannerUpdateError": "배너 업데이트 오류",
+			"bannerUploaded": "배너가 업로드되었습니다",
+			"bannerUploadError": "배너 업로드 오류",
+			"linksUpdated": "링크 업데이트됨",
+			"linksUpdateError": "링크 업데이트 오류",
+			"customizationUpdated": "사용자 지정 업데이트됨",
+			"customizationUpdateError": "사용자 지정 업데이트 오류",
+			"buildsDeleted": "빌드 {count}개가 삭제되었습니다",
+			"buildsDeleteError": "빌드 삭제 오류",
+			"deleted": "사용자가 삭제되었습니다",
+			"deleteError": "삭제 오류"
+		},
+		"cancel": "취소",
+		"close": "닫기"
+	},
+	"sidebar": {
+		"title": "관리자",
+		"users": "사용자",
+		"roles": "역할",
+		"permissions": "권한",
+		"badges": "배지",
+		"clans": "클랜",
+		"notifications": "알림",
+		"players": "플레이어",
+		"articles": "게시글",
+		"builds": "빌드",
+		"arts": "아트",
+		"bans": "차단",
+		"scNodes": "SC 노드",
+		"feedSources": "피드 소스",
+		"dashboard": "대시보드",
+		"group": {
+			"overview": "개요",
+			"users": "사용자",
+			"content": "콘텐츠",
+			"game": "게임",
+			"system": "시스템"
+		},
+		"moderation": "모더레이션",
+		"audit": "감사 로그",
+		"health": "상태",
+		"metrics": "메트릭",
+		"uno": "UNO API",
+		"disputes": "분쟁",
+		"feedCategories": "피드 카테고리",
+		"hotAuction": "핫 경매"
+	},
+	"dashboard": {
+		"title": "대시보드",
+		"generatedAt": "업데이트: {date}",
+		"range": "{n}일",
+		"users": {
+			"total": "전체 사용자",
+			"newToday": "최근 24시간 신규",
+			"newPeriod": "{days}일간 +{count}",
+			"activeSessions": "활성 세션 (24시간)",
+			"banned": "차단됨",
+			"autoBannedShort": "자동 차단: {count}",
+			"autoWarnedShort": "자동 경고: {count}",
+			"onboarded": "온보딩 완료",
+			"dau": "활성 (DAU)",
+			"wau": "주간 {count}"
+		},
+		"content": {
+			"builds": "빌드",
+			"articles": "게시글",
+			"arts": "아트",
+			"tierLists": "티어 리스트",
+			"comments": "댓글",
+			"stars": "별점",
+			"new7d": "7일간 +{count}"
+		},
+		"viewsShort": "조회수 {count}",
+		"labels": {
+			"registrations": "가입",
+			"builds": "빌드",
+			"articles": "게시글",
+			"arts": "아트"
+		},
+		"clans": {
+			"title": "클랜",
+			"total": "전체 클랜",
+			"members": "전체 멤버",
+			"recruiting": "모집 중",
+			"blocked": "차단됨"
+		},
+		"moderation": {
+			"title": "관리",
+			"banLogs": "차단 로그",
+			"bans7d": "7일간 차단",
+			"warnings7d": "7일간 경고",
+			"byRule": "규칙별 발생"
+		},
+		"players": {
+			"title": "플레이어",
+			"popular": "인기 플레이어",
+			"blacklist": "블랙리스트",
+			"notes": "메모"
+		},
+		"system": {
+			"title": "시스템",
+			"roles": "역할",
+			"permissions": "권한",
+			"badges": "배지",
+			"notifications": "알림"
+		},
+		"status": {
+			"pending": "대기 중",
+			"approved": "승인됨",
+			"review": "검토",
+			"denied": "거부됨",
+			"banned": "차단됨"
+		},
+		"top": {
+			"untitled": "제목 없음",
+			"title": "조회수 상위"
+		},
+		"empty": "데이터 없음"
+	},
+	"roles": {
+		"title": "역할",
+		"create": "역할 생성",
+		"edit": "역할 수정",
+		"permissions": "권한",
+		"permissionsTitle": "권한 — {name}",
+		"deleteTitle": "역할을 삭제할까요?",
+		"deleteDescription": "역할 <strong>{name}</strong>이(가) 영구 삭제됩니다.",
+		"toast": {
+			"created": "역할이 생성되었습니다",
+			"updated": "역할이 업데이트되었습니다",
+			"deleted": "역할이 삭제되었습니다",
+			"permissionsUpdated": "권한이 업데이트되었습니다",
+			"permissionsUpdateError": "권한 업데이트 오류"
+		}
+	},
+	"badges": {
+		"title": "배지",
+		"create": "배지 생성",
+		"edit": "배지 수정",
+		"type": "유형",
+		"icon": "아이콘",
+		"image": "이미지",
+		"imageUrl": "이미지 URL",
+		"uploadImage": "이미지 업로드",
+		"dropImage": "여기에 놓기",
+		"imageHint": "PNG, JPG, WEBP 또는 GIF",
+		"replaceImage": "이미지 교체",
+		"uploadingImage": "이미지 업로드 중...",
+		"uploadError": "업로드 실패",
+		"color": "색상",
+		"preview": "미리보기:",
+		"defaultName": "배지",
+		"deleteTitle": "배지를 삭제할까요?",
+		"deleteDescription": "배지 <strong>{name}</strong>이(가) 영구 삭제됩니다.",
+		"empty": "배지 없음",
+		"toast": {
+			"created": "배지가 생성되었습니다",
+			"updated": "배지가 업데이트되었습니다",
+			"deleted": "배지가 삭제되었습니다"
+		}
+	},
+	"clans": {
+		"title": "클랜",
+		"total": "전체",
+		"search": "검색...",
+		"table": {
+			"name": "이름",
+			"tag": "태그",
+			"alliance": "진영",
+			"members": "참가자",
+			"status": "상태",
+			"public": "공개"
+		},
+		"status": {
+			"active": "활성",
+			"frozen": "동결",
+			"blocked": "차단됨"
+		},
+		"detail": {
+			"tabs": {
+				"info": "정보",
+				"members": "참가자",
+				"stages": "단계"
+			},
+			"editTitle": "수정",
+			"name": "이름",
+			"tag": "태그",
+			"region": "지역",
+			"description": "설명",
+			"status": "상태",
+			"isPublic": "카탈로그에 공개",
+			"recruiting": "모집 중",
+			"brawlsPerWeek": "주당 난투",
+			"brawlsMandatory": "난투 필수",
+			"level": "레벨",
+			"levelPoints": "레벨 포인트",
+			"leader": "리더",
+			"alliance": "진영",
+			"save": "저장",
+			"sync": "동기화",
+			"block": {
+				"title": "차단",
+				"reasonLabel": "차단 사유",
+				"reason": "사유",
+				"confirm": "차단",
+				"unblock": "차단 해제"
+			},
+			"delete": {
+				"title": "삭제",
+				"trigger": "클랜 삭제",
+				"confirmTitle": "클랜을 삭제할까요?",
+				"description": "클랜 <strong>{name}</strong>이(가) 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+				"confirm": "삭제"
+			},
+			"members": {
+				"name": "이름",
+				"rank": "등급",
+				"joined": "가입일",
+				"user": "사용자"
+			},
+			"cancel": "취소"
+		},
+		"toast": {
+			"updated": "클랜이 업데이트되었습니다",
+			"updateError": "업데이트 오류",
+			"synced": "클랜 동기화 완료: 참가자 {count}명",
+			"syncError": "동기화 오류",
+			"blocked": "클랜이 차단되었습니다",
+			"blockError": "차단 오류",
+			"unblocked": "차단이 해제되었습니다",
+			"unblockError": "차단 해제 오류",
+			"deleted": "클랜이 삭제되었습니다",
+			"deleteError": "삭제 오류"
+		},
+		"stages": {
+			"title": "단계",
+			"empty": "클랜에 단계가 없습니다",
+			"table": {
+				"id": "ID",
+				"map": "맵",
+				"type": "유형",
+				"stage": "단계",
+				"date": "날짜",
+				"endDate": "종료",
+				"screenshots": "스크린샷",
+				"attendance": "출석",
+				"actions": ""
+			},
+			"edit": "수정",
+			"editTitle": "단계 #{id} 수정",
+			"mapName": "맵 이름",
+			"stageNumber": "단계 번호",
+			"startedAt": "시작일",
+			"endedAt": "종료일 (선택 사항)",
+			"save": "저장",
+			"cancel": "취소",
+			"deleteTitle": "단계를 삭제할까요?",
+			"deleteDescription": "단계 <strong>{map} · {date}</strong>와(과) 모든 스크린샷이 영구 삭제됩니다.",
+			"delete": "삭제",
+			"type": {
+				"TOURNAMENT": "토너먼트",
+				"BRAWL": "난투",
+				"BASE_CAPTURE": "기지 점령"
+			},
+			"toast": {
+				"updated": "단계가 업데이트되었습니다",
+				"updateError": "단계 업데이트 오류",
+				"deleted": "단계가 삭제되었습니다",
+				"deleteError": "단계 삭제 오류"
+			}
+		}
+	},
+	"players": {
+		"title": "플레이어 관리",
+		"add": "플레이어 추가",
+		"addBtn": "추가",
+		"role": "역할",
+		"rolesTitle": "플레이어 역할",
+		"blacklist": "블랙리스트",
+		"empty": "플레이어 없음",
+		"toast": {
+			"added": "플레이어가 추가되었습니다",
+			"addError": "추가 오류",
+			"blacklisted": "플레이어가 블랙리스트에 추가되었습니다",
+			"blacklistAddError": "블랙리스트 추가 오류",
+			"blacklistRemoved": "플레이어가 블랙리스트에서 제거되었습니다",
+			"blacklistRemoveError": "블랙리스트 제거 오류"
+		}
+	},
+	"articles": {
+		"title": "게시글",
+		"all": "전체",
+		"author": "작성자",
+		"stars": "별",
+		"created": "작성일",
+		"statusTitle": "상태 — {title}",
+		"deleteTitle": "게시글을 삭제할까요?",
+		"deleteDescription": "게시글 <strong>{title}</strong>이(가) 영구 삭제됩니다.",
+		"empty": "게시글 없음",
+		"toast": {
+			"statusUpdated": "상태가 업데이트되었습니다",
+			"statusUpdateError": "상태 업데이트 오류",
+			"deleted": "게시글이 삭제되었습니다"
+		}
+	},
+	"builds": {
+		"title": "빌드",
+		"deleteTitle": "빌드를 삭제할까요?",
+		"deleteDescription": "빌드 <strong>{title}</strong>이(가) 영구 삭제됩니다.",
+		"empty": "빌드 없음",
+		"toast": {
+			"deleted": "빌드가 삭제되었습니다"
+		}
+	},
+	"arts": {
+		"title": "아트",
+		"all": "전체",
+		"type": "유형",
+		"stars": "별점",
+		"comments": "댓글",
+		"created": "생성일",
+		"deleteTitle": "작품을 삭제할까요?",
+		"deleteDescription": "작품 <strong>{title}</strong>이(가) 영구 삭제됩니다.",
+		"empty": "작품 없음",
+		"create": "만들기",
+		"createTitle": "새 작품",
+		"editTitle": "작품 편집",
+		"toast": {
+			"deleted": "작품이 삭제되었습니다",
+			"deleteError": "삭제 오류",
+			"created": "작품이 게시되었습니다",
+			"createError": "만들기 오류",
+			"updated": "작품이 업데이트되었습니다",
+			"updateError": "업데이트 오류"
+		},
+		"form": {
+			"name": "이름",
+			"namePlaceholder": "작품 이름 입력",
+			"type": "작품 유형",
+			"default": "일반",
+			"nsfw": "NSFW",
+			"image": "이미지",
+			"tags": "태그",
+			"tagsPlaceholder": "태그는 쉼표로 구분",
+			"description": "설명",
+			"descriptionPlaceholder": "설명을 입력하세요 (선택사항)",
+			"author": "작가",
+			"authorGuest": "사이트 외",
+			"authorUser": "사이트 사용자",
+			"authorNamePlaceholder": "작가 이름",
+			"authorSearchPlaceholder": "사용자 검색...",
+			"authorNotFound": "사용자를 찾을 수 없습니다",
+			"socialUrlPlaceholder": "https://...",
+			"create": "게시",
+			"save": "저장"
+		}
+	},
+	"notifications": {
+		"title": "알림",
+		"sendTitle": "알림 보내기",
+		"broadcast": "모든 사용자",
+		"toUser": "특정 사용자",
+		"searchUser": "사용자 검색",
+		"notFound": "찾을 수 없음",
+		"change": "변경",
+		"titleLabel": "제목",
+		"contentLabel": "내용",
+		"contentPlaceholder": "알림 내용...",
+		"linkLabel": "링크 (선택 사항)",
+		"sendAll": "모두에게 보내기",
+		"sendToUser": "사용자에게 보내기",
+		"toast": {
+			"broadcastSent": "{count, plural, one {사용자 #명에게} few {사용자 #명에게} many {사용자 #명에게} other {사용자 #명에게}}",
+			"sent": "알림이 전송되었습니다",
+			"sendError": "전송 오류"
+		},
+		"target": "필터별",
+		"sendToTarget": "그룹 전송",
+		"selectRole": "역할 선택…",
+		"selectClan": "클랜 선택…",
+		"recipients": "수신자: {count}",
+		"targetKind": {
+			"banned": "차단됨",
+			"all": "전체",
+			"role": "역할",
+			"clan": "클랜"
+		},
+		"global": {
+			"mode": "전체 공지",
+			"title": "전체 공지",
+			"description": "모든 방문자에게 표시되는 고정 공지입니다.",
+			"back": "알림으로 돌아가기",
+			"createTitle": "전체 공지 만들기",
+			"editTitle": "전체 공지 수정",
+			"titleLabel": "공지 제목",
+			"typeLabel": "중요도",
+			"types": {
+				"info": "정보",
+				"warning": "경고",
+				"danger": "위험"
+			},
+			"startsAt": "시작 시간",
+			"expiresAt": "종료 시간 (선택 사항)",
+			"active": "활성",
+			"inactive": "비활성",
+			"contentTitle": "공지 내용",
+			"contentDescription": "파트 순서를 유지하므로 텍스트 사이에 링크를 넣을 수 있습니다.",
+			"addText": "텍스트 추가",
+			"addLink": "링크 추가",
+			"partType": {
+				"text": "텍스트",
+				"link": "링크"
+			},
+			"moveUp": "파트 위로 이동",
+			"moveDown": "파트 아래로 이동",
+			"removePart": "파트 삭제",
+			"textPart": "텍스트 파트",
+			"textPlaceholder": "공지 내용을 입력하세요...",
+			"linkText": "링크 텍스트",
+			"linkHref": "링크 URL",
+			"create": "공지 만들기",
+			"save": "변경 사항 저장",
+			"cancel": "취소",
+			"listTitle": "기존 공지",
+			"loadError": "전체 공지를 불러올 수 없습니다.",
+			"empty": "아직 전체 공지가 없습니다.",
+			"edit": "공지 수정",
+			"delete": "공지 삭제",
+			"schedule": "{starts}부터 {expires}까지",
+			"confirmDelete": "‘{title}’ 공지를 삭제할까요?",
+			"toast": {
+				"created": "전체 공지가 생성되었습니다",
+				"updated": "전체 공지가 수정되었습니다",
+				"deleted": "전체 공지가 삭제되었습니다",
+				"saveError": "전체 공지를 저장할 수 없습니다",
+				"deleteError": "전체 공지를 삭제할 수 없습니다"
+			}
+		}
+	},
+	"bans": {
+		"title": "차단",
+		"search": "닉네임 검색...",
+		"empty": "차단 내역이 없습니다",
+		"stats": {
+			"warnings": "경고",
+			"bans": "차단",
+			"autoBanned": "자동 차단",
+			"autoWarned": "자동 경고",
+			"byRule": "규칙별"
+		},
+		"filter": {
+			"all": "전체",
+			"auto": "자동",
+			"manual": "수동",
+			"allRules": "모든 규칙"
+		},
+		"table": {
+			"user": "사용자",
+			"rule": "규칙",
+			"severity": "심각도",
+			"type": "유형",
+			"reason": "사유",
+			"date": "날짜"
+		},
+		"type": {
+			"auto": "자동",
+			"manual": "수동"
+		}
+	},
+	"scNodes": {
+		"title": "SC 노드",
+		"autoRefresh": "15초마다 자동 새로고침",
+		"stats": {
+			"nodesUp": "활성 노드",
+			"tokensUp": "활성 토큰",
+			"quotaPerMin": "분당 할당량",
+			"costs": "일반 / 옥션"
+		},
+		"nodes": {
+			"title": "노드",
+			"name": "이름",
+			"baseUrl": "Base URL",
+			"apiKey": "API 키 (노드 시크릿)",
+			"priority": "우선순위",
+			"add": "노드 추가",
+			"empty": "노드 없음",
+			"status": "상태",
+			"ping": "Ping",
+			"on": "켬",
+			"off": "끔",
+			"deleteTitle": "노드를 삭제할까요?"
+		},
+		"tokens": {
+			"title": "토큰",
+			"label": "라벨",
+			"token": "토큰",
+			"add": "토큰 추가",
+			"bulk": "대량 업로드",
+			"bulkPlaceholder": "토큰 붙여넣기: 공백, 쉼표 또는 줄바꿈으로 구분…",
+			"bulkButton": "대량 업로드",
+			"empty": "토큰 없음",
+			"usage": "사용량",
+			"resetIn": "리셋까지",
+			"deleteTitle": "토큰을 삭제할까요?"
+		},
+		"toast": {
+			"error": "오류가 발생했습니다",
+			"updated": "저장됨",
+			"nodeCreated": "노드 추가됨",
+			"nodeDeleted": "노드 삭제됨",
+			"tokenCreated": "토큰 추가됨",
+			"tokenDeleted": "토큰 삭제됨",
+			"bulkLoaded": "로드됨: {created}, 건너뜀: {skipped}",
+			"pingFailed": "노드가 응답하지 않습니다"
+		}
+	},
+	"feedSources": {
+		"title": "피드 소스",
+		"count": "소스 {count}개",
+		"form": {
+			"title": "소스 추가",
+			"description": "Telegram 또는 YouTube 채널을 피드에 연결합니다.",
+			"type": "유형",
+			"externalId": "외부 ID",
+			"externalIdHintTG": "@username 또는 숫자 Telegram ID",
+			"externalIdHintYOUTUBE": "YouTube 채널 URL 또는 UC… 채널 ID",
+			"label": "라벨 (선택 사항)",
+			"add": "소스 추가"
+		},
+		"types": {
+			"TG": "Telegram",
+			"YOUTUBE": "YouTube"
+		},
+		"table": {
+			"type": "유형",
+			"externalId": "외부 ID",
+			"label": "라벨",
+			"enabled": "활성화",
+			"lastSynced": "최근 동기화",
+			"createdAt": "생성일",
+			"toggle": "{label} 전환",
+			"on": "켬",
+			"off": "끔",
+			"never": "없음",
+			"sync": "소스 동기화",
+			"delete": "소스 삭제"
+		},
+		"empty": "피드 소스가 없습니다.",
+		"delete": {
+			"title": "소스를 삭제할까요?",
+			"confirm": "삭제"
+		},
+		"toast": {
+			"error": "오류가 발생했습니다",
+			"created": "소스가 추가되었습니다",
+			"deleted": "소스가 삭제되었습니다",
+			"synced": "게시물 {count}개 동기화됨",
+			"syncError": "소스를 동기화할 수 없습니다"
+		}
+	},
+	"health": {
+		"title": "시스템 상태",
+		"generatedAt": "{date} 기준",
+		"requestsTotal": "HTTP 요청",
+		"sinceStart": "시작 이후",
+		"errorRate": "5xx 오류",
+		"fiveXX": "총 {count}",
+		"p95": "p95 지연",
+		"scNodes": "SC 노드",
+		"scHealthy": "정상: {count}/{total}",
+		"dau": "활성 (DAU)",
+		"wau": "주간 {count}",
+		"runtime": "런타임",
+		"uptime": "가동 시간",
+		"memHeap": "메모리(heap)",
+		"dbSize": "DB 크기",
+		"onlineTitle": "지역별 온라인",
+		"topServers": "상위 서버",
+		"unresolved": "미처리",
+		"bans7d": "7일 차단",
+		"autoBanned": "자동 차단",
+		"queuePending": "대기 중 글",
+		"byStatus": "응답 상태",
+		"cronsTitle": "백그라운드 작업",
+		"cron": {
+			"ok": "정상",
+			"error": "오류",
+			"unknown": "실행 없음"
+		},
+		"scTitle": "SC 노드",
+		"scLastSeen": "마지막 성공 확인",
+		"nodeOk": "정상",
+		"nodeError": "오류"
+	},
+	"audit": {
+		"title": "관리자 감사 로그",
+		"total": "총 {count}건",
+		"search": "경로/관리자 검색…",
+		"all": "전체 섹션",
+		"status": "HTTP 상태",
+		"empty": "기록 없음"
+	},
+	"moderation": {
+		"title": "모더레이션",
+		"open": "열기",
+		"error": "작업 실패",
+		"empty": "결과 없음",
+		"tabs": {
+			"articles": "게시글",
+			"autoBans": "자동 차단",
+			"multiaccounts": "멀티 계정",
+			"comments": "댓글"
+		},
+		"autoBansHint": "24시간 내 임계치 초과 사용자: {count}. 자동 차단이 적용되며, 이 버튼은 표시를 해제합니다.",
+		"autoBanCleared": "자동 차단 해제됨",
+		"autoWarned": "자동 경고됨",
+		"clearAutoBan": "표시 해제",
+		"autoBansEmpty": "24시간 내 자동 차단 없음",
+		"multiaccountsHint": "IP가 겹치는 계정 (최근 {count}일).",
+		"multiaccountsEmpty": "일치 없음",
+		"searchComments": "본문/작성자 검색…",
+		"commentDeleted": "댓글 삭제됨"
+	},
+	"uno": {
+		"title": "UNO API",
+		"subtitle": "UNO API 보호: 계정 활동 및 수동 차단",
+		"maintenance": {
+			"title": "점검 모드",
+			"enabled": "점검 모드 활성화",
+			"message": "사용자 안내 메시지 (선택)",
+			"save": "메시지 저장",
+			"updatedAt": "업데이트 {date}",
+			"toast": {
+				"enabled": "점검 모드가 활성화되었습니다",
+				"disabled": "점검 모드가 비활성화되었습니다"
+			}
+		},
+		"bans": {
+			"title": "수동 계정 차단",
+			"empty": "수동 차단이 없습니다",
+			"unban": "차단 해제",
+			"confirmTitle": "계정 차단 해제",
+			"confirmDescription": "계정 #{id}의 수동 차단을 해제하시겠습니까?",
+			"table": {
+				"account": "계정",
+				"reason": "사유",
+				"date": "날짜",
+				"bannedBy": "처리자"
+			},
+			"form": {
+				"userId": "계정 ID",
+				"reason": "사유 (선택)",
+				"submit": "차단",
+				"invalid": "유효한 계정 ID를 입력하세요"
+			}
+		},
+		"stats": {
+			"title": "계정 활동 (24시간)",
+			"total": "계정: {count}",
+			"updatedAt": "업데이트 {date}",
+			"ban": "차단",
+			"empty": "활동 데이터가 없습니다",
+			"table": {
+				"account": "계정",
+				"hits": "요청",
+				"status": "상태"
+			},
+			"badge": {
+				"manual": "수동 차단",
+				"auto": "자동 차단"
+			}
+		},
+		"toast": {
+			"banned": "계정 #{id} 차단됨",
+			"unbanned": "계정 #{id} 차단 해제됨",
+			"error": "UNO API 오류"
+		}
+	},
+	"disputes": {
+		"title": "주문 분쟁",
+		"search": "주문, 참여자 또는 사유로 검색",
+		"empty": "분쟁이 없습니다",
+		"open": "열기",
+		"unassigned": "미배정",
+		"openedBy": "개설자",
+		"arbiter": "중재자",
+		"order": "주문",
+		"decisions": "결정",
+		"upfront": "선금",
+		"claimHint": "배정되지 않은 분쟁입니다. 결정을 내리려면 분쟁을 맡으세요.",
+		"assignedHint": "다른 중재자가 이미 이 분쟁을 맡았습니다. 볼 수는 있지만, 배정된 중재자만 조치할 수 있습니다.",
+		"actionError": "작업을 완료할 수 없습니다. 새로고침 후 다시 시도하세요.",
+		"stats": {
+			"open": "열림",
+			"resolved": "해결됨",
+			"unassigned": "미배정",
+			"assignedToMe": "내 분쟁"
+		},
+		"filter": {
+			"allKinds": "모든 유형",
+			"allStatuses": "모든 상태",
+			"all": "전체",
+			"unassigned": "미배정",
+			"me": "내 것"
+		},
+		"kind": {
+			"order": "주문",
+			"review": "리뷰"
+		},
+		"status": {
+			"open": "열림",
+			"resolved": "해결됨"
+		},
+		"table": {
+			"order": "주문",
+			"kind": "유형",
+			"status": "상태",
+			"arbiter": "중재자",
+			"created": "생성일"
+		},
+		"conflictHint": "이 주문의 참여자이므로 분쟁을 맡거나 결정을 내릴 수 없습니다.",
+		"takeOver": "인계받기",
+		"takeOverHint": "이 분쟁은 이미 다른 중재자에게 배정되어 있습니다. 인계받아 결정을 내릴 수 있습니다."
+	},
+	"feedCategories": {
+		"title": "피드 카테고리",
+		"count": "카테고리 {count}개",
+		"form": {
+			"title": "카테고리 추가",
+			"description": "카테고리를 만들고 피드 소스를 연결하세요.",
+			"name": "이름",
+			"position": "순서",
+			"enabled": "활성",
+			"sources": "소스",
+			"sourcesEmpty": "먼저 피드 소스를 추가하세요.",
+			"sourcesPlaceholder": "소스 선택",
+			"sourcesSearch": "소스 검색",
+			"add": "카테고리 추가"
+		},
+		"table": {
+			"name": "이름",
+			"position": "순서",
+			"sources": "소스",
+			"enabled": "활성",
+			"createdAt": "생성일",
+			"toggle": "{name} 전환",
+			"on": "켜짐",
+			"off": "꺼짐",
+			"edit": "카테고리 편집",
+			"delete": "카테고리 삭제"
+		},
+		"empty": "아직 피드 카테고리가 없습니다.",
+		"edit": {
+			"title": "카테고리 편집",
+			"save": "저장"
+		},
+		"delete": {
+			"title": "카테고리를 삭제할까요?",
+			"confirm": "삭제"
+		},
+		"toast": {
+			"error": "문제가 발생했습니다",
+			"created": "카테고리가 생성되었습니다",
+			"updated": "카테고리가 업데이트되었습니다",
+			"deleted": "카테고리가 삭제되었습니다"
+		}
+	},
+	"awards": {
+		"title": "어워드",
+		"metrics": {
+			"title": "지표",
+			"summary": "요약",
+			"totalVotes": "총 투표수",
+			"uniqueVoters": "고유 투표자",
+			"exboUsers": "EXBO 사용자",
+			"turnout": "투표율",
+			"excludedVotes": "제외된 투표",
+			"excluded": "제외",
+			"timeline": "투표 추이",
+			"byHour": "시간별",
+			"byDay": "일별",
+			"votes": "표",
+			"loading": "불러오는 중...",
+			"noData": "데이터 없음"
+		},
+		"campaigns": "캠페인",
+		"campaignContext": "캠페인 컨텍스트",
+		"campaignTitle": "캠페인 제목",
+		"campaignYear": "연도",
+		"campaignStatus": "상태",
+		"createCampaign": "캠페인 만들기",
+		"editCampaign": "캠페인 수정",
+		"selectCampaign": "캠페인 선택",
+		"categories": "카테고리",
+		"selectCategory": "카테고리 선택",
+		"nominees": "후보자",
+		"nominee": "후보",
+		"select": "선택",
+		"name": "이름",
+		"description": "설명",
+		"image": "이미지",
+		"imageRequired": "이미지는 필수입니다",
+		"avatar": "아바타",
+		"uploadError": "업로드 오류",
+		"kind": "유형",
+		"user": "사용자",
+		"clan": "클랜",
+		"clanMembers": "클랜 멤버",
+		"date": "날짜",
+		"created": "생성됨",
+		"createdAt": "생성 날짜",
+		"endsAt": "종료 날짜",
+		"saved": "저장됨",
+		"votes": "투표",
+		"noVotes": "투표 없음",
+		"results": "결과",
+		"position": "위치",
+		"place": "장소",
+		"manualPlaceInvalid": "잘못된 장소 값",
+		"saveError": "순위를 저장하지 못했습니다",
+		"publishError": "결과를 게시하지 못했습니다",
+		"tie": "무승부",
+		"excluded": "제외됨",
+		"excludeVote": "투표 제외",
+		"restoreVote": "투표 복원",
+		"reason": "이유",
+		"nominatedBy": "지명자",
+		"publish": "게시",
+		"publishConfirm": "결과를 게시하시겠습니까?",
+		"publishSuccess": "결과 게시됨",
+		"publishBlockedTie": "게시할 수 없음: 결과에 무승부가 있습니다",
+		"readOnlyAfterPublish": "게시 후 읽기 전용",
+		"additionalSettings": "추가 설정",
+		"optional": "선택 사항",
+		"otherLocales": "다른 언어",
+		"titleLocale": {
+			"ru": "제목 (RU)"
+		},
+		"slugHint": "URL 식별자",
+		"socialLinks": "소셜 링크",
+		"addSocial": "링크 추가",
+		"patchUrl": "패치 URL",
+		"invalidUrl": "잘못된 URL",
+		"finishVoting": "투표 종료",
+		"startVoting": "투표 시작",
+		"resumeVoting": "투표 재개",
+		"replaceImage": "이미지 교체",
+		"uploadImage": "이미지 업로드",
+		"dropImage": "여기에 놓기",
+		"imageHint": "PNG, JPG, WEBP 또는 GIF",
+		"uploadingImage": "이미지 업로드 중...",
+		"manualPlace": "수동 순위",
+		"socialLabel": "라벨",
+		"socialUrl": "URL",
+		"slug": "슬러그",
+		"testCampaign": "테스트 캠페인",
+		"testCampaignHint": "한 해에 여러 캠페인을 만들 수 있습니다. 공개되지 않습니다.",
+		"testBadge": "테스트",
+		"allowSuggestions": "플레이어 추천 허용",
+		"status": "상태",
+		"statusAll": "전체",
+		"statusPending": "대기",
+		"statusApproved": "승인됨",
+		"statusRejected": "거부됨",
+		"approve": "승인",
+		"reject": "거부",
+		"importJson": "JSON 가져오기",
+		"importJsonHint": "base64 아바타가 포함된 JSON을 업로드하세요. 후보자는 slug 또는 제목이 일치하는 카테고리에 추가됩니다.",
+		"importJsonProgress": "{total}개 중 {current}개 가져오는 중",
+		"importJsonSuccess": "가져오기 완료: 생성 {created}, 업데이트 {updated}, 건너뜀 {skipped}, 실패 {failed}",
+		"importJsonError": "JSON을 읽을 수 없습니다",
+		"importJsonEmpty": "JSON에 후보자가 없습니다",
+		"importJsonMissingCategories": "카테고리를 찾을 수 없음: {slugs}",
+		"exportJson": "JSON 내보내기",
+		"exportJsonHint": "가져오기 형식(JSON, base64 아바타 포함)으로 모든 후보자를 다운로드합니다.",
+		"exportJsonProgress": "{total}개 중 {current}개 내보내는 중",
+		"exportJsonSuccess": "내보낸 후보자: {count}",
+		"exportJsonEmpty": "내보낼 후보자가 없습니다",
+		"exportJsonError": "내보내기에 실패했습니다"
+	},
+	"hotAuction": {
+		"title": "핫 경매",
+		"subtitle": "라이브 연결 모니터링 및 hot-auction 채널 설정",
+		"enabled": "채널 활성화",
+		"disabled": "채널 비활성화",
+		"limits": "제한",
+		"regionsTitle": "지역 및 접근",
+		"health": {
+			"title": "오류 및 드롭"
+		},
+		"stats": {
+			"connections": "연결",
+			"uniqueUsers": "고유 사용자 {count}명",
+			"channels": "활성 채널",
+			"limit": "한도: {count}",
+			"upstreamRpm": "분당 UNO 요청",
+			"avgLatency": "평균 지연: {ms} ms",
+			"cacheHitRate": "캐시 적중률",
+			"cacheCounts": "{hits} / {misses}",
+			"errors": "업스트림 오류",
+			"dropped": "드롭됨 (backpressure)"
+		},
+		"filters": {
+			"allRegions": "모든 지역"
+		},
+		"config": {
+			"title": "채널 설정",
+			"enabled": "활성화",
+			"auth": "인증 사용자만",
+			"authOn": "예",
+			"authOff": "아니오",
+			"ttl": "TTL, ms",
+			"jitter": "지터",
+			"jitterMin": "지터 최소, ms",
+			"jitterMax": "지터 최대, ms",
+			"maxItems": "연결당 아이템",
+			"maxConnsPerUser": "사용자당 연결",
+			"maxConnections": "총 연결",
+			"maxChannels": "채널 (0 = 무제한)",
+			"allowedItems": "허용할 카탈로그 ID (비워 두면 모두 허용)",
+			"regions": "허용 지역",
+			"regionsPlaceholder": "지역",
+			"updated": "업데이트",
+			"hint": "변경 사항은 즉시 적용되며 채널 폴링이 재시작됩니다",
+			"save": "저장",
+			"reset": "초기화"
+		},
+		"validation": {
+			"ttl": "TTL은 1000~120000 ms 여야 합니다",
+			"jitterMin": "최소 지터는 0 이상이어야 합니다",
+			"jitterMax": "최대 지터는 0 이상이어야 합니다",
+			"jitterRange": "최소 지터는 최대 지터보다 클 수 없습니다",
+			"maxChannels": "채널 제한을 0~100,000 사이로 입력하세요",
+			"allowedItems": "유효한 카탈로그 ID를 최대 1,000개 입력하세요",
+			"maxItems": "아이템 한도는 1~50 이어야 합니다",
+			"regions": "지역을 하나 이상 선택하세요"
+		},
+		"connections": {
+			"topic": "토픽",
+			"region": "지역",
+			"user": "사용자 ID",
+			"id": "ID",
+			"subscriptions": "구독",
+			"connectedAt": "연결 시간",
+			"lastMessage": "마지막 메시지",
+			"messages": "메시지",
+			"empty": "활성 연결이 없습니다",
+			"total": "총 {count}",
+			"kick": "연결 해제",
+			"kickTitle": "연결 해제",
+			"kickDescription": "연결 {id}이(가) 코드 4403으로 닫힙니다.",
+			"kickReason": "사유 (감사 로그)",
+			"kickReasonPlaceholder": "예: 의심스러운 활동",
+			"cancel": "취소"
+		},
+		"toast": {
+			"saved": "설정이 저장되었습니다",
+			"kicked": "연결이 해제되었습니다",
+			"error": "작업을 완료할 수 없습니다"
+		},
+		"unavailable": {
+			"forbidden": "라이브 연결에 접근할 수 없습니다",
+			"backend": "hot-auction 엔드포인트가 응답하지 않습니다 — 백엔드가 업데이트되었는지 확인하세요"
+		}
+	}
+}

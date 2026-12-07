@@ -1,0 +1,13 @@
+{
+	"title": "Enciclopedia",
+	"description": "Bienvenido a nuestra enciclopedia de StalZone. Aquí encontrarás guías detalladas sobre las mecánicas y misiones del juego.",
+	"total_pages": "Total de artículos:",
+	"recently_updated": "Actualizado recientemente",
+	"navTitle": "Wiki",
+	"edit": "Editar",
+	"page": {
+		"page_section": "Páginas en esta sección",
+		"update_at": "Actualizado:",
+		"authors": "Autores del artículo"
+	}
+}

@@ -1,0 +1,1198 @@
+{
+	"metrics": {
+		"title": "Метрики",
+		"updatedAt": "Обновлено: {date}",
+		"autoRefresh": "автообновление каждые 30 с",
+		"refresh": "Обновить",
+		"requestsTotal": "HTTP-запросов",
+		"fiveXX": "из них 5xx: {count}",
+		"errorRate": "Доля ошибок 5xx",
+		"unoRequests": "Запросов к UNO",
+		"upstreamErrors": "ошибок: {count}",
+		"unoErrors": "Ошибок UNO",
+		"ipBlocks": "Блокировок IP",
+		"search": "Поиск по метрикам…",
+		"raw": "Исходный текст",
+		"familiesTitle": "Семейства метрик",
+		"samplesCount": "Выборок: {count}",
+		"sum": "Сумма",
+		"count": "Количество",
+		"avg": "Среднее",
+		"showAll": "Показать все ({count})",
+		"empty": "Метрики не найдены",
+		"loadError": "Не удалось загрузить метрики",
+		"retry": "Повторить",
+		"type": {
+			"counter": "Счётчик",
+			"gauge": "Датчик",
+			"histogram": "Гистограмма",
+			"summary": "Сводка",
+			"untyped": "Без типа"
+		},
+		"filter": {
+			"all": "Все",
+			"counter": "Счётчики",
+			"gauge": "Датчики",
+			"histogram": "Гистограммы"
+		}
+	},
+	"permissions": {
+		"title": "Разрешения",
+		"total": "всего",
+		"create": "Создать разрешение",
+		"name": "Название",
+		"description": "Описание",
+		"createBtn": "Создать",
+		"edit": "Редактировать разрешение",
+		"deleteTitle": "Удалить разрешение?",
+		"deleteDescription": "Разрешение <strong>{name}</strong> будет удалено навсегда.",
+		"deleteConfirm": "Удалить",
+		"cancel": "Отмена",
+		"save": "Сохранить",
+		"toast": {
+			"created": "Разрешение создано",
+			"createError": "Ошибка создания",
+			"updated": "Разрешение обновлено",
+			"updateError": "Ошибка обновления",
+			"deleted": "Разрешение удалено",
+			"deleteError": "Ошибка удаления"
+		}
+	},
+	"achievements": {
+		"title": "Достижения",
+		"create": "Создать достижение",
+		"edit": "Редактировать достижение",
+		"slug": "Slug",
+		"description": "Описание",
+		"icon": "Иконка",
+		"rarity": "Редкость",
+		"hidden": "Скрытое",
+		"hiddenHint": "Скрыто до получения",
+		"grant": "Выдать",
+		"revoke": "Отозвать",
+		"grantUser": "Выдать пользователю",
+		"selectAchievement": "Выберите достижение",
+		"userId": "ID пользователя",
+		"userCount": "Пользователи",
+		"empty": "Нет достижений",
+		"confirmDelete": "Удалить это достижение?",
+		"toast": {
+			"created": "Достижение создано",
+			"createError": "Ошибка создания",
+			"updated": "Достижение обновлено",
+			"updateError": "Ошибка обновления",
+			"deleted": "Достижение удалено",
+			"deleteError": "Ошибка удаления",
+			"granted": "Достижение выдано",
+			"grantError": "Ошибка выдачи",
+			"revoked": "Достижение отозвано",
+			"revokeError": "Ошибка отзыва"
+		}
+	},
+	"users": {
+		"title": "Пользователи",
+		"total": "всего",
+		"search": "Поиск...",
+		"table": {
+			"username": "Имя пользователя",
+			"name": "Имя",
+			"roles": "Роли",
+			"status": "Статус"
+		},
+		"status": {
+			"banned": "Забанен",
+			"active": "Активен"
+		},
+		"deleteTitle": "Удалить пользователя?",
+		"deleteDescription": "Пользователь <strong>{name}</strong> будет удалён навсегда.",
+		"deleteConfirm": "Удалить",
+		"cancel": "Отмена",
+		"toast": {
+			"deleted": "Пользователь удалён",
+			"deleteError": "Ошибка при удалении"
+		}
+	},
+	"userDetail": {
+		"tabs": {
+			"info": "Информация",
+			"sessions": "Сессии",
+			"roles": "Роли",
+			"badges": "Бейджи",
+			"customization": "Кастомизация",
+			"links": "Аккаунты"
+		},
+		"editing": "Редактирование",
+		"username": "Имя пользователя",
+		"name": "Имя",
+		"save": "Сохранить",
+		"onboarded": "Онбординг пройден",
+		"publicProfile": "Публичный профиль",
+		"socialLinks": "Социальные ссылки",
+		"socialLinksPlaceholder": "https://...",
+		"socialLinksSave": "Сохранить ссылки",
+		"linkedAccounts": "Связанные аккаунты",
+		"notConnected": "Не подключено",
+		"providers": {
+			"discord": "Discord",
+			"telegram": "Telegram",
+			"exbo": "Exbo"
+		},
+		"customization": {
+			"title": "Кастомизация профиля",
+			"layout": "Макет",
+			"layoutClassic": "Классический",
+			"layoutModern": "Современный",
+			"layoutCompact": "Компактный",
+			"cardBackground": "Фон карточки",
+			"cardBackgroundColor": "Цвет",
+			"cardBackgroundAvatar": "Аватар",
+			"cardColor": "Цвет карточки",
+			"avatar": "Аватар",
+			"avatarNone": "Нет",
+			"avatarDiscord": "Discord",
+			"avatarTelegram": "Telegram"
+		},
+		"ban": {
+			"title": "Бан",
+			"banned": "Пользователь забанен",
+			"unban": "Снять бан",
+			"reason": "Причина бана",
+			"duration": "Длительность (часы)",
+			"confirm": "Забанить"
+		},
+		"delete": {
+			"title": "Удаление",
+			"trigger": "Удалить пользователя",
+			"confirmTitle": "Удалить пользователя?",
+			"description": "Пользователь <strong>{name}</strong> будет удалён навсегда. Это действие нельзя отменить.",
+			"confirm": "Удалить"
+		},
+		"sessions": {
+			"device": "Устройство",
+			"created": "Создана",
+			"active": "Активна",
+			"revokeTitle": "Отозвать сессию?",
+			"revokeConfirm": "Отозвать"
+		},
+		"roles": {
+			"title": "Роли пользователя",
+			"add": "Добавить роль",
+			"removeTitle": "Снять роль?",
+			"removeDescription": "Роль <strong>{name}</strong> будет снята с пользователя.",
+			"removeConfirm": "Снять",
+			"empty": "Нет назначенных ролей"
+		},
+		"badges": {
+			"title": "Бейджи пользователя",
+			"add": "Добавить бейдж",
+			"removeTitle": "Снять бейдж?",
+			"removeDescription": "Бейдж <strong>{name}</strong> будет снят с пользователя.",
+			"removeConfirm": "Снять",
+			"empty": "Нет назначенных бейджей"
+		},
+		"banner": {
+			"title": "Баннер профиля",
+			"noBanner": "Баннер отключён",
+			"mode": "Режим",
+			"modeNone": "Отключён",
+			"modeColor": "Цвет",
+			"modeImage": "Картинка",
+			"type": "Расположение",
+			"typeHeader": "Шапка",
+			"typeBackground": "Фон",
+			"color": "Цвет баннера",
+			"imageUrl": "URL картинки",
+			"upload": "Загрузить файл",
+			"save": "Сохранить"
+		},
+		"builds": {
+			"title": "Сборки",
+			"trigger": "Удалить все сборки",
+			"confirmTitle": "Удалить все сборки?",
+			"description": "Все <strong>{count}</strong> сборок этого пользователя будут удалены навсегда. Это действие нельзя отменить.",
+			"confirm": "Удалить все"
+		},
+		"toast": {
+			"updated": "Пользователь обновлён",
+			"updateError": "Ошибка обновления",
+			"banned": "Пользователь забанен",
+			"banError": "Ошибка бана",
+			"unbanned": "Бан снят",
+			"unbanError": "Ошибка снятия бана",
+			"sessionRevoked": "Сессия отозвана",
+			"sessionRevokeError": "Ошибка отзыва сессии",
+			"roleAssigned": "Роль назначена",
+			"roleAssignError": "Ошибка назначения роли",
+			"roleRemoved": "Роль снята",
+			"roleRemoveError": "Ошибка снятия роли",
+			"badgeAssigned": "Бейдж назначен",
+			"badgeAssignError": "Ошибка назначения бейджа",
+			"badgeRemoved": "Бейдж снят",
+			"badgeRemoveError": "Ошибка снятия бейджа",
+			"bannerUpdated": "Баннер обновлён",
+			"bannerUpdateError": "Ошибка обновления баннера",
+			"bannerUploaded": "Баннер загружен",
+			"bannerUploadError": "Ошибка загрузки баннера",
+			"linksUpdated": "Ссылки обновлены",
+			"linksUpdateError": "Ошибка обновления ссылок",
+			"customizationUpdated": "Кастомизация обновлена",
+			"customizationUpdateError": "Ошибка обновления кастомизации",
+			"buildsDeleted": "Сборок удалено: {count}",
+			"buildsDeleteError": "Ошибка удаления сборок",
+			"deleted": "Пользователь удалён",
+			"deleteError": "Ошибка удаления"
+		},
+		"cancel": "Отмена",
+		"close": "Закрыть"
+	},
+	"sidebar": {
+		"title": "Админка",
+		"users": "Пользователи",
+		"roles": "Роли",
+		"permissions": "Разрешения",
+		"badges": "Бейджи",
+		"achievements": "Достижения",
+		"clans": "Кланы",
+		"notifications": "Уведомления",
+		"players": "Игроки",
+		"articles": "Статьи",
+		"builds": "Сборки",
+		"arts": "Творчество",
+		"bans": "Баны",
+		"scNodes": "SC-ноды",
+		"feedSources": "Источники ленты",
+		"dashboard": "Дашборд",
+		"group": {
+			"overview": "Обзор",
+			"users": "Пользователи",
+			"content": "Контент",
+			"game": "Игровое",
+			"system": "Система"
+		},
+		"moderation": "Модерация",
+		"audit": "Журнал",
+		"health": "Статус",
+		"metrics": "Метрики",
+		"uno": "UNO API",
+		"disputes": "Споры",
+		"feedCategories": "Категории ленты",
+		"awards": "Итоги года",
+		"hotAuction": "Hot-аукцион"
+	},
+	"dashboard": {
+		"title": "Дашборд",
+		"generatedAt": "Обновлено: {date}",
+		"range": "{n} дн.",
+		"users": {
+			"total": "Пользователей",
+			"newToday": "Новых за 24ч",
+			"newPeriod": "+{count} за {days} дн.",
+			"activeSessions": "Активных сессий (24ч)",
+			"banned": "В блокировке",
+			"autoBannedShort": "Автобан: {count}",
+			"autoWarnedShort": "Автопредупреждений: {count}",
+			"onboarded": "Завершили онбординг",
+			"dau": "Активных (DAU)",
+			"wau": "{count} за неделю"
+		},
+		"content": {
+			"builds": "Сборки",
+			"articles": "Статьи",
+			"arts": "Арты",
+			"tierLists": "Тир-листы",
+			"comments": "Комментарии",
+			"stars": "Лайки",
+			"new7d": "+{count} за 7 дн."
+		},
+		"viewsShort": "{count} просмотров",
+		"labels": {
+			"registrations": "Регистрации",
+			"builds": "Сборки",
+			"articles": "Статьи",
+			"arts": "Арты"
+		},
+		"clans": {
+			"title": "Кланы",
+			"total": "Всего кланов",
+			"members": "Участников всего",
+			"recruiting": "Набор открыт",
+			"blocked": "Заблокировано"
+		},
+		"moderation": {
+			"title": "Модерация",
+			"banLogs": "Записей в бан-логе",
+			"bans7d": "Банов за 7 дней",
+			"warnings7d": "Предупреждений за 7 дней",
+			"byRule": "Срабатывания по правилам"
+		},
+		"players": {
+			"title": "Игроки",
+			"popular": "Популярные игроки",
+			"blacklist": "Чёрный список",
+			"notes": "Заметки"
+		},
+		"system": {
+			"title": "Система",
+			"roles": "Ролей",
+			"permissions": "Разрешений",
+			"badges": "Бейджей",
+			"notifications": "Уведомлений"
+		},
+		"status": {
+			"pending": "На рассмотрении",
+			"approved": "Одобрено",
+			"review": "Ревью",
+			"denied": "Отклонено",
+			"banned": "Забанено"
+		},
+		"top": {
+			"untitled": "Без названия",
+			"title": "Топ по просмотрам"
+		},
+		"empty": "Нет данных"
+	},
+	"roles": {
+		"title": "Роли",
+		"create": "Создать роль",
+		"edit": "Редактировать роль",
+		"permissions": "Разрешения",
+		"permissionsTitle": "Разрешения — {name}",
+		"deleteTitle": "Удалить роль?",
+		"deleteDescription": "Роль <strong>{name}</strong> будет удалена навсегда.",
+		"toast": {
+			"created": "Роль создана",
+			"updated": "Роль обновлена",
+			"deleted": "Роль удалена",
+			"permissionsUpdated": "Разрешения обновлены",
+			"permissionsUpdateError": "Ошибка обновления разрешений"
+		}
+	},
+	"badges": {
+		"title": "Бейджи",
+		"create": "Создать бейдж",
+		"edit": "Редактировать бейдж",
+		"type": "Тип",
+		"icon": "Иконка",
+		"image": "Картинка",
+		"imageUrl": "URL картинки",
+		"uploadImage": "Загрузить картинку",
+		"dropImage": "Перетащите сюда",
+		"imageHint": "PNG, JPG, WEBP или GIF",
+		"replaceImage": "Заменить картинку",
+		"uploadingImage": "Загрузка картинки...",
+		"uploadError": "Ошибка загрузки",
+		"color": "Цвет",
+		"preview": "Превью:",
+		"defaultName": "Бейдж",
+		"deleteTitle": "Удалить бейдж?",
+		"deleteDescription": "Бейдж <strong>{name}</strong> будет удалён навсегда.",
+		"empty": "Нет бейджей",
+		"toast": {
+			"created": "Бейдж создан",
+			"updated": "Бейдж обновлён",
+			"deleted": "Бейдж удалён"
+		}
+	},
+	"clans": {
+		"title": "Кланы",
+		"total": "всего",
+		"search": "Поиск...",
+		"table": {
+			"name": "Название",
+			"tag": "Тег",
+			"alliance": "Фракция",
+			"members": "Участники",
+			"status": "Статус",
+			"public": "Публичный"
+		},
+		"status": {
+			"active": "Активен",
+			"frozen": "Заморожен",
+			"blocked": "Заблокирован"
+		},
+		"detail": {
+			"tabs": {
+				"info": "Информация",
+				"members": "Участники",
+				"stages": "Этапы"
+			},
+			"editTitle": "Редактирование",
+			"name": "Название",
+			"tag": "Тег",
+			"region": "Регион",
+			"description": "Описание",
+			"status": "Статус",
+			"isPublic": "Публичный в каталоге",
+			"recruiting": "Набор участников",
+			"brawlsPerWeek": "Потасовка/неделя",
+			"brawlsMandatory": "Потасовки обязательны",
+			"level": "Уровень",
+			"levelPoints": "Очки уровня",
+			"leader": "Лидер",
+			"alliance": "Фракция",
+			"save": "Сохранить",
+			"sync": "Синхронизировать",
+			"block": {
+				"title": "Блокировка",
+				"reasonLabel": "Причина блокировки",
+				"reason": "Причина",
+				"confirm": "Заблокировать",
+				"unblock": "Разблокировать"
+			},
+			"delete": {
+				"title": "Удаление",
+				"trigger": "Удалить клан",
+				"confirmTitle": "Удалить клан?",
+				"description": "Клан <strong>{name}</strong> будет удалён навсегда. Это действие нельзя отменить.",
+				"confirm": "Удалить"
+			},
+			"members": {
+				"name": "Имя",
+				"rank": "Ранг",
+				"joined": "Вступил",
+				"user": "Пользователь"
+			},
+			"cancel": "Отмена"
+		},
+		"toast": {
+			"updated": "Клан обновлён",
+			"updateError": "Ошибка обновления",
+			"synced": "Клан синхронизирован: {count} участников",
+			"syncError": "Ошибка синхронизации",
+			"blocked": "Клан заблокирован",
+			"blockError": "Ошибка блокировки",
+			"unblocked": "Блокировка снята",
+			"unblockError": "Ошибка снятия блокировки",
+			"deleted": "Клан удалён",
+			"deleteError": "Ошибка удаления"
+		},
+		"stages": {
+			"title": "Этапы",
+			"empty": "У клана нет этапов",
+			"table": {
+				"id": "ID",
+				"map": "Карта",
+				"type": "Тип",
+				"stage": "Этап",
+				"date": "Дата",
+				"endDate": "Конец",
+				"screenshots": "Скриншоты",
+				"attendance": "Посещаемость",
+				"actions": ""
+			},
+			"edit": "Редактировать",
+			"editTitle": "Редактировать этап #{id}",
+			"mapName": "Название карты",
+			"stageNumber": "Номер этапа",
+			"startedAt": "Дата начала",
+			"endedAt": "Дата окончания (необязательно)",
+			"save": "Сохранить",
+			"cancel": "Отмена",
+			"deleteTitle": "Удалить этап?",
+			"deleteDescription": "Этап <strong>{map} · {date}</strong> и все его скриншоты будут удалены безвозвратно.",
+			"delete": "Удалить",
+			"type": {
+				"TOURNAMENT": "Турнир",
+				"BRAWL": "Потасовка",
+				"BASE_CAPTURE": "Захват базы"
+			},
+			"toast": {
+				"updated": "Этап обновлён",
+				"updateError": "Ошибка обновления этапа",
+				"deleted": "Этап удалён",
+				"deleteError": "Ошибка удаления этапа"
+			}
+		}
+	},
+	"players": {
+		"title": "Управление игроками",
+		"add": "Добавить игрока",
+		"addBtn": "Добавить",
+		"role": "Роль",
+		"rolesTitle": "Роли игроков",
+		"blacklist": "Чёрный список",
+		"empty": "Нет игроков",
+		"toast": {
+			"added": "Игрок добавлен",
+			"addError": "Ошибка добавления",
+			"blacklisted": "Игрок добавлен в чёрный список",
+			"blacklistAddError": "Ошибка добавления в чёрный список",
+			"blacklistRemoved": "Игрок удалён из чёрного списка",
+			"blacklistRemoveError": "Ошибка удаления из чёрного списка"
+		}
+	},
+	"articles": {
+		"title": "Статьи",
+		"all": "Все",
+		"author": "Автор",
+		"stars": "Звёзды",
+		"created": "Создана",
+		"statusTitle": "Статус — {title}",
+		"deleteTitle": "Удалить статью?",
+		"deleteDescription": "Статья <strong>{title}</strong> будет удалена навсегда.",
+		"empty": "Нет статей",
+		"toast": {
+			"statusUpdated": "Статус обновлён",
+			"statusUpdateError": "Ошибка обновления статуса",
+			"deleted": "Статья удалена"
+		}
+	},
+	"builds": {
+		"title": "Сборки",
+		"deleteTitle": "Удалить сборку?",
+		"deleteDescription": "Сборка <strong>{title}</strong> будет удалена навсегда.",
+		"empty": "Нет сборок",
+		"toast": {
+			"deleted": "Сборка удалена"
+		}
+	},
+	"arts": {
+		"title": "Творчество",
+		"all": "Все",
+		"type": "Тип",
+		"stars": "Звёзды",
+		"comments": "Комментарии",
+		"created": "Создана",
+		"deleteTitle": "Удалить работу?",
+		"deleteDescription": "Работа <strong>{title}</strong> будет удалена навсегда.",
+		"empty": "Нет работ",
+		"create": "Создать",
+		"createTitle": "Новая работа",
+		"editTitle": "Редактировать работу",
+		"toast": {
+			"deleted": "Работа удалена",
+			"deleteError": "Ошибка удаления",
+			"created": "Работа опубликована",
+			"createError": "Ошибка при создании",
+			"updated": "Работа обновлена",
+			"updateError": "Ошибка при обновлении"
+		},
+		"form": {
+			"name": "Название",
+			"namePlaceholder": "Введите название работы",
+			"type": "Тип работы",
+			"default": "Обычная",
+			"nsfw": "NSFW",
+			"image": "Изображение",
+			"tags": "Теги",
+			"tagsPlaceholder": "Теги через запятую",
+			"description": "Описание",
+			"descriptionPlaceholder": "Введите описание (необязательно)",
+			"author": "Автор",
+			"authorGuest": "Вне сайта",
+			"authorUser": "Пользователь сайта",
+			"authorNamePlaceholder": "Имя автора",
+			"authorSearchPlaceholder": "Поиск пользователя...",
+			"authorNotFound": "Пользователи не найдены",
+			"socialUrlPlaceholder": "https://...",
+			"create": "Опубликовать",
+			"save": "Сохранить"
+		}
+	},
+	"notifications": {
+		"title": "Уведомления",
+		"sendTitle": "Отправить уведомление",
+		"broadcast": "Всем пользователям",
+		"toUser": "Конкретному пользователю",
+		"searchUser": "Поиск пользователя",
+		"notFound": "Не найдено",
+		"change": "Сменить",
+		"titleLabel": "Заголовок",
+		"contentLabel": "Сообщение",
+		"contentPlaceholder": "Текст уведомления...",
+		"linkLabel": "Ссылка (необязательно)",
+		"sendAll": "Отправить всем",
+		"sendToUser": "Отправить пользователю",
+		"toast": {
+			"broadcastSent": "Уведомление отправлено {count, plural, one {# пользователю} few {# пользователям} many {# пользователям} other {# пользователям}}",
+			"sent": "Уведомление отправлено",
+			"sendError": "Ошибка отправки"
+		},
+		"target": "По фильтру",
+		"sendToTarget": "Отправить группе",
+		"selectRole": "Выберите роль…",
+		"selectClan": "Выберите клан…",
+		"recipients": "Получателей: {count}",
+		"targetKind": {
+			"banned": "Заблокированные",
+			"all": "Все",
+			"role": "Роль",
+			"clan": "Клан"
+		},
+		"global": {
+			"mode": "Глобальные объявления",
+			"title": "Глобальные объявления",
+			"description": "Постоянные объявления, видимые всем посетителям.",
+			"back": "Назад к уведомлениям",
+			"createTitle": "Создать глобальное объявление",
+			"editTitle": "Редактировать глобальное объявление",
+			"titleLabel": "Заголовок объявления",
+			"typeLabel": "Важность",
+			"types": {
+				"info": "Информация",
+				"warning": "Предупреждение",
+				"danger": "Опасность"
+			},
+			"startsAt": "Начинается",
+			"expiresAt": "Заканчивается (необязательно)",
+			"active": "Активно",
+			"inactive": "Неактивно",
+			"contentTitle": "Содержимое объявления",
+			"contentDescription": "Части сохраняются по порядку — ссылки можно вставлять между текстовыми блоками.",
+			"addText": "Добавить текст",
+			"addLink": "Добавить ссылку",
+			"partType": {
+				"text": "Текст",
+				"link": "Ссылка"
+			},
+			"moveUp": "Переместить часть вверх",
+			"moveDown": "Переместить часть вниз",
+			"removePart": "Удалить часть",
+			"textPart": "Текстовая часть",
+			"textPlaceholder": "Введите текст объявления...",
+			"linkText": "Текст ссылки",
+			"linkHref": "URL ссылки",
+			"create": "Создать объявление",
+			"save": "Сохранить изменения",
+			"cancel": "Отмена",
+			"listTitle": "Существующие объявления",
+			"loadError": "Не удалось загрузить глобальные объявления.",
+			"empty": "Глобальных объявлений пока нет.",
+			"edit": "Редактировать объявление",
+			"delete": "Удалить объявление",
+			"schedule": "С {starts} до {expires}",
+			"confirmDelete": "Удалить объявление «{title}»?",
+			"toast": {
+				"created": "Глобальное объявление создано",
+				"updated": "Глобальное объявление обновлено",
+				"deleted": "Глобальное объявление удалено",
+				"saveError": "Не удалось сохранить глобальное объявление",
+				"deleteError": "Не удалось удалить глобальное объявление"
+			}
+		}
+	},
+	"bans": {
+		"title": "Баны",
+		"search": "Поиск по никнейму...",
+		"empty": "Банов не найдено",
+		"stats": {
+			"warnings": "Предупреждения",
+			"bans": "Баны",
+			"autoBanned": "Авто-бан",
+			"autoWarned": "Авто-варн",
+			"byRule": "По правилам"
+		},
+		"filter": {
+			"all": "Все",
+			"auto": "Авто",
+			"manual": "Вручную",
+			"allRules": "Все правила"
+		},
+		"table": {
+			"user": "Пользователь",
+			"rule": "Правило",
+			"severity": "Строгость",
+			"type": "Тип",
+			"reason": "Причина",
+			"date": "Дата"
+		},
+		"type": {
+			"auto": "Авто",
+			"manual": "Вручную"
+		}
+	},
+	"scNodes": {
+		"title": "SC-ноды",
+		"autoRefresh": "Автообновление каждые 15 сек",
+		"stats": {
+			"nodesUp": "Нод активно",
+			"tokensUp": "Токенов активно",
+			"quotaPerMin": "Квота / мин",
+			"costs": "Обычный / Auction"
+		},
+		"nodes": {
+			"title": "Ноды",
+			"name": "Название",
+			"baseUrl": "Base URL",
+			"apiKey": "API-ключ (секрет ноды)",
+			"priority": "Приоритет",
+			"add": "Добавить ноду",
+			"empty": "Ноды не добавлены",
+			"status": "Статус",
+			"ping": "Ping",
+			"on": "Вкл",
+			"off": "Выкл",
+			"deleteTitle": "Удалить ноду?"
+		},
+		"tokens": {
+			"title": "Токены",
+			"label": "Метка",
+			"token": "Токен",
+			"add": "Добавить токен",
+			"bulk": "Пакетная загрузка",
+			"bulkPlaceholder": "Вставь токены: через пробел, запятую или с новой строки…",
+			"bulkButton": "Загрузить пачкой",
+			"empty": "Токены не добавлены",
+			"usage": "Использовано",
+			"resetIn": "До сброса",
+			"deleteTitle": "Удалить токен?"
+		},
+		"toast": {
+			"error": "Что-то пошло не так",
+			"updated": "Сохранено",
+			"nodeCreated": "Нода добавлена",
+			"nodeDeleted": "Нода удалена",
+			"tokenCreated": "Токен добавлен",
+			"tokenDeleted": "Токен удалён",
+			"bulkLoaded": "Загружено: {created}, пропущено: {skipped}",
+			"pingFailed": "Нода не отвечает"
+		}
+	},
+	"feedSources": {
+		"title": "Источники ленты",
+		"count": "Источников: {count}",
+		"form": {
+			"title": "Добавить источник",
+			"description": "Подключите Telegram- или YouTube-канал к ленте.",
+			"type": "Тип",
+			"externalId": "Внешний ID",
+			"externalIdHintTG": "@username или числовой ID Telegram",
+			"externalIdHintYOUTUBE": "URL YouTube-канала или ID канала UC…",
+			"label": "Метка (необязательно)",
+			"add": "Добавить источник"
+		},
+		"types": {
+			"TG": "Telegram",
+			"YOUTUBE": "YouTube"
+		},
+		"table": {
+			"type": "Тип",
+			"externalId": "Внешний ID",
+			"label": "Метка",
+			"enabled": "Включён",
+			"lastSynced": "Последняя синхронизация",
+			"createdAt": "Добавлен",
+			"toggle": "Переключить {label}",
+			"on": "Вкл",
+			"off": "Выкл",
+			"never": "Нет данных",
+			"sync": "Синхронизировать источник",
+			"delete": "Удалить источник"
+		},
+		"empty": "Источники ленты ещё не добавлены.",
+		"delete": {
+			"title": "Удалить источник?",
+			"confirm": "Удалить"
+		},
+		"toast": {
+			"error": "Что-то пошло не так",
+			"created": "Источник добавлен",
+			"deleted": "Источник удалён",
+			"synced": "Синхронизировано постов: {count}",
+			"syncError": "Не удалось синхронизировать источник"
+		}
+	},
+	"health": {
+		"title": "Статус системы",
+		"generatedAt": "Актуально на {date}",
+		"requestsTotal": "HTTP-запросов",
+		"sinceStart": "с момента запуска",
+		"errorRate": "Ошибок 5xx",
+		"fiveXX": "{count} за всё время",
+		"p95": "p95 задержки",
+		"scNodes": "SC-ноды",
+		"scHealthy": "здоровых: {count}/{total}",
+		"dau": "Активных (DAU)",
+		"wau": "{count} за неделю",
+		"runtime": "Среда",
+		"uptime": "Uptime",
+		"memHeap": "Память (heap)",
+		"dbSize": "Размер БД",
+		"unresolved": "Незакрытое",
+		"bans7d": "Банов за 7 дн.",
+		"autoBanned": "Автобанов",
+		"queuePending": "Статей в очереди",
+		"byStatus": "Статусы ответов",
+		"cronsTitle": "Фоновые задачи",
+		"cron": {
+			"ok": "ОК",
+			"error": "Ошибка",
+			"unknown": "Не запускался"
+		},
+		"scTitle": "SC-ноды",
+		"scLastSeen": "Последняя успешная проверка",
+		"nodeOk": "ОК",
+		"nodeError": "Ошибка"
+	},
+	"audit": {
+		"title": "Журнал админ-действий",
+		"total": "Всего записей: {count}",
+		"search": "Поиск по маршруту, админу…",
+		"all": "Все разделы",
+		"status": "HTTP-статус",
+		"empty": "Записей не найдено"
+	},
+	"moderation": {
+		"title": "Модерация",
+		"open": "Открыть",
+		"error": "Не удалось выполнить действие",
+		"empty": "Ничего не найдено",
+		"tabs": {
+			"articles": "Статьи",
+			"autoBans": "Автобаны",
+			"multiaccounts": "Мультиаккаунты",
+			"comments": "Комментарии"
+		},
+		"autoBansHint": "Пользователи, поразившие порог инвентов/баланса за 24ч: {count}. Автобан применяется автоматически, кнопка снимает метку.",
+		"autoBanCleared": "Метка автобана снята",
+		"autoWarned": "Автопредупреждён",
+		"clearAutoBan": "Снять метку",
+		"autoBansEmpty": "Ни одного автобана за сутки",
+		"multiaccountsHint": "Аккаунты, совпадающие по IP (последние {count} дней).",
+		"multiaccountsEmpty": "Совпадений нет",
+		"searchComments": "Поиск по тексту или автору…",
+		"commentDeleted": "Комментарий удалён"
+	},
+	"uno": {
+		"title": "UNO API",
+		"subtitle": "Защита UNO API: активность аккаунтов и ручные баны",
+		"maintenance": {
+			"title": "Режим тех.работ",
+			"enabled": "Тех.работы включены",
+			"message": "Сообщение для пользователей (необязательно)",
+			"save": "Сохранить сообщение",
+			"updatedAt": "Обновлено {date}",
+			"toast": {
+				"enabled": "Тех.работы включены",
+				"disabled": "Тех.работы выключены"
+			}
+		},
+		"bans": {
+			"title": "Ручные баны аккаунтов",
+			"empty": "Ручных банов нет",
+			"unban": "Разбанить",
+			"confirmTitle": "Разбанить аккаунт",
+			"confirmDescription": "Снять ручной бан с аккаунта #{id}?",
+			"table": {
+				"account": "Аккаунт",
+				"reason": "Причина",
+				"date": "Дата",
+				"bannedBy": "Кем выдан"
+			},
+			"form": {
+				"userId": "ID аккаунта",
+				"reason": "Причина (необязательно)",
+				"submit": "Забанить",
+				"invalid": "Введите корректный ID аккаунта"
+			}
+		},
+		"stats": {
+			"title": "Активность аккаунтов (24 ч)",
+			"total": "Аккаунтов: {count}",
+			"updatedAt": "Обновлено {date}",
+			"ban": "Бан",
+			"empty": "Нет данных об активности",
+			"table": {
+				"account": "Аккаунт",
+				"hits": "Запросы",
+				"status": "Статус"
+			},
+			"badge": {
+				"manual": "Ручной бан",
+				"auto": "Автоблок"
+			}
+		},
+		"toast": {
+			"banned": "Аккаунт #{id} забанен",
+			"unbanned": "Бан с аккаунта #{id} снят",
+			"error": "Ошибка UNO API"
+		}
+	},
+	"disputes": {
+		"title": "Споры заказов",
+		"search": "Поиск по заказу, участнику или причине",
+		"empty": "Споров не найдено",
+		"open": "Открыть",
+		"unassigned": "Не назначен",
+		"openedBy": "Открыл",
+		"arbiter": "Арбитр",
+		"order": "Заказ",
+		"decisions": "Решения",
+		"upfront": "Предоплата",
+		"claimHint": "Спор не назначен. Возьмите его в работу, чтобы вынести решение.",
+		"assignedHint": "Спор уже взят другим арбитром. Просмотр доступен, действия — только назначенному арбитру.",
+		"actionError": "Не удалось выполнить действие. Обновите данные и попробуйте снова.",
+		"stats": {
+			"open": "Открыто",
+			"resolved": "Решено",
+			"unassigned": "Без арбитра",
+			"assignedToMe": "Мои споры"
+		},
+		"filter": {
+			"allKinds": "Все типы",
+			"allStatuses": "Все статусы",
+			"all": "Все",
+			"unassigned": "Без арбитра",
+			"me": "Мои"
+		},
+		"kind": {
+			"order": "Заказ",
+			"review": "Отзыв"
+		},
+		"status": {
+			"open": "Открыт",
+			"resolved": "Решён"
+		},
+		"table": {
+			"order": "Заказ",
+			"kind": "Тип",
+			"status": "Статус",
+			"arbiter": "Арбитр",
+			"created": "Создан"
+		},
+		"conflictHint": "Вы участник этого заказа, поэтому не можете брать спор в работу или выносить решение.",
+		"takeOver": "Перехватить",
+		"takeOverHint": "Спор уже назначен на другого арбитра. Вы можете перехватить его и вынести решение."
+	},
+	"feedCategories": {
+		"title": "Категории ленты",
+		"count": "{count} категорий",
+		"form": {
+			"title": "Добавить категорию",
+			"description": "Создайте категорию и привяжите к ней источники ленты.",
+			"name": "Название",
+			"position": "Порядок",
+			"enabled": "Активна",
+			"sources": "Источники",
+			"sourcesEmpty": "Сначала добавьте источники ленты.",
+			"sourcesPlaceholder": "Выберите источники",
+			"sourcesSearch": "Поиск источников",
+			"add": "Добавить категорию"
+		},
+		"table": {
+			"name": "Название",
+			"position": "Порядок",
+			"sources": "Источники",
+			"enabled": "Активна",
+			"createdAt": "Создана",
+			"toggle": "Переключить {name}",
+			"on": "Вкл",
+			"off": "Выкл",
+			"edit": "Изменить категорию",
+			"delete": "Удалить категорию"
+		},
+		"empty": "Пока нет категорий ленты.",
+		"edit": {
+			"title": "Редактировать категорию",
+			"save": "Сохранить"
+		},
+		"delete": {
+			"title": "Удалить категорию?",
+			"confirm": "Удалить"
+		},
+		"toast": {
+			"error": "Что-то пошло не так",
+			"created": "Категория создана",
+			"updated": "Категория обновлена",
+			"deleted": "Категория удалена"
+		}
+	},
+	"awards": {
+		"title": "Награды",
+		"metrics": {
+			"title": "Метрики",
+			"summary": "Сводка",
+			"totalVotes": "Всего голосов",
+			"uniqueVoters": "Уникальных голосующих",
+			"exboUsers": "EXBO-пользователей",
+			"turnout": "Явка",
+			"excludedVotes": "Исключено голосов",
+			"excluded": "исключено",
+			"timeline": "Динамика голосов",
+			"byHour": "По часам",
+			"byDay": "По дням",
+			"votes": "голосов",
+			"loading": "Загрузка...",
+			"noData": "Нет данных"
+		},
+		"campaigns": "Кампании",
+		"campaignContext": "Контекст кампании",
+		"campaignTitle": "Название кампании",
+		"campaignYear": "Год",
+		"campaignStatus": "Статус",
+		"createCampaign": "Создать кампанию",
+		"editCampaign": "Редактировать кампанию",
+		"selectCampaign": "Выберите кампанию",
+		"categories": "Категории",
+		"selectCategory": "Выберите категорию",
+		"nominees": "Номинанты",
+		"nominee": "Номинант",
+		"select": "Выбрать",
+		"name": "Имя",
+		"description": "Описание",
+		"image": "Изображение",
+		"imageRequired": "Изображение обязательно",
+		"avatar": "Аватар",
+		"uploadError": "Ошибка загрузки",
+		"kind": "Тип",
+		"user": "Пользователь",
+		"clan": "Клан",
+		"clanMembers": "Участники клана",
+		"date": "Дата",
+		"created": "Создано",
+		"createdAt": "Дата создания",
+		"endsAt": "Дата окончания",
+		"saved": "Сохранено",
+		"votes": "Голоса",
+		"noVotes": "Нет голосов",
+		"results": "Результаты",
+		"position": "Позиция",
+		"place": "Место",
+		"manualPlaceInvalid": "Некорректное значение места",
+		"saveError": "Не удалось сохранить места",
+		"publishError": "Не удалось опубликовать результаты",
+		"tie": "Ничья",
+		"excluded": "Исключён",
+		"excludeVote": "Исключить голос",
+		"restoreVote": "Восстановить голос",
+		"reason": "Причина",
+		"nominatedBy": "Номинирован",
+		"publish": "Опубликовать",
+		"publishConfirm": "Опубликовать результаты?",
+		"publishSuccess": "Результаты опубликованы",
+		"publishBlockedTie": "Невозможно опубликовать: есть ничьи в результатах",
+		"readOnlyAfterPublish": "Только чтение после публикации",
+		"additionalSettings": "Дополнительные настройки",
+		"optional": "Опционально",
+		"otherLocales": "Другие языки",
+		"titleLocale": {
+			"ru": "Название (RU)"
+		},
+		"slugHint": "URL-идентификатор",
+		"socialLinks": "Социальные сети",
+		"addSocial": "Добавить ссылку",
+		"patchUrl": "URL патча",
+		"invalidUrl": "Некорректный URL",
+		"finishVoting": "Завершить голосование",
+		"startVoting": "Начать голосование",
+		"resumeVoting": "Возобновить голосование",
+		"replaceImage": "Заменить изображение",
+		"uploadImage": "Загрузить изображение",
+		"dropImage": "Перетащите сюда",
+		"imageHint": "PNG, JPG, WEBP или GIF",
+		"uploadingImage": "Загрузка изображения...",
+		"manualPlace": "Место вручную",
+		"socialLabel": "Название",
+		"socialUrl": "Ссылка",
+		"slug": "Slug",
+		"testCampaign": "Тестовая кампания",
+		"testCampaignHint": "Разрешает несколько кампаний за один год. Не отображается публично.",
+		"testBadge": "ТЕСТ",
+		"allowSuggestions": "Разрешить предложения игроков",
+		"status": "Статус",
+		"statusAll": "Все",
+		"statusPending": "На модерации",
+		"statusApproved": "Одобрен",
+		"statusRejected": "Отклонён",
+		"approve": "Одобрить",
+		"reject": "Отклонить",
+		"importJson": "Импорт JSON",
+		"importJsonHint": "Загрузите JSON с аватарками (base64). Номинанты добавятся в категории с совпадающим slug или названием.",
+		"importJsonProgress": "Импорт {current} из {total}",
+		"importJsonSuccess": "Импорт завершён: создано {created}, обновлено {updated}, пропущено {skipped}, ошибок {failed}",
+		"importJsonError": "Не удалось прочитать JSON",
+		"importJsonEmpty": "В JSON нет номинантов",
+		"importJsonMissingCategories": "Категории не найдены: {slugs}",
+		"exportJson": "Экспорт JSON",
+		"exportJsonHint": "Скачать всех номинантов в формате для импорта (JSON с аватарками в base64).",
+		"exportJsonProgress": "Экспорт {current} из {total}",
+		"exportJsonSuccess": "Экспортировано номинантов: {count}",
+		"exportJsonEmpty": "Нет номинантов для экспорта",
+		"exportJsonError": "Не удалось выполнить экспорт"
+	},
+	"hotAuction": {
+		"title": "Hot-аукцион",
+		"subtitle": "Мониторинг live-соединений и настройки канала hot-auction",
+		"enabled": "Канал включён",
+		"disabled": "Канал выключен",
+		"limits": "Лимиты",
+		"regionsTitle": "Регионы и доступ",
+		"health": {
+			"title": "Ошибки и дропы"
+		},
+		"stats": {
+			"connections": "Соединения",
+			"uniqueUsers": "{count} уникальных пользователей",
+			"channels": "Активные каналы",
+			"limit": "лимит: {count}",
+			"upstreamRpm": "Запросы к UNO, в минуту",
+			"avgLatency": "средняя задержка: {ms} мс",
+			"cacheHitRate": "Кэш-хиты",
+			"cacheCounts": "{hits} / {misses}",
+			"errors": "Ошибки upstream",
+			"dropped": "Отброшено (backpressure)"
+		},
+		"filters": {
+			"allRegions": "Все регионы"
+		},
+		"config": {
+			"title": "Настройки канала",
+			"enabled": "Включено",
+			"auth": "Только для авторизованных",
+			"authOn": "да",
+			"authOff": "нет",
+			"ttl": "TTL, мс",
+			"jitter": "Джиттер",
+			"jitterMin": "Джиттер min, мс",
+			"jitterMax": "Джиттер max, мс",
+			"maxItems": "Предметов на соединение",
+			"maxConnsPerUser": "Соединений на пользователя",
+			"maxConnections": "Всего соединений",
+			"maxChannels": "Каналы (0 = без лимита)",
+			"allowedItems": "Разрешённые ID каталога (пусто = все)",
+			"regions": "Разрешённые регионы",
+			"regionsPlaceholder": "Регионы",
+			"updated": "Обновлено",
+			"hint": "Изменения применяются сразу и перезапускают опрос каналов",
+			"save": "Сохранить",
+			"reset": "Сбросить"
+		},
+		"validation": {
+			"ttl": "TTL должен быть от 1000 до 120000 мс",
+			"jitterMin": "Минимальный джиттер должен быть ≥ 0",
+			"jitterMax": "Максимальный джиттер должен быть ≥ 0",
+			"jitterRange": "Минимальный джиттер не может быть больше максимального",
+			"maxChannels": "Введите лимит от 0 до 100 000 каналов",
+			"allowedItems": "Введите не более 1 000 корректных ID каталога",
+			"maxItems": "Лимит предметов — от 1 до 50",
+			"regions": "Выберите хотя бы один регион"
+		},
+		"connections": {
+			"topic": "Топик",
+			"region": "Регион",
+			"user": "ID пользователя",
+			"id": "ID",
+			"subscriptions": "Подписки",
+			"connectedAt": "Подключено",
+			"lastMessage": "Последнее сообщение",
+			"messages": "Сообщений",
+			"empty": "Нет активных соединений",
+			"total": "Всего: {count}",
+			"kick": "Отключить",
+			"kickTitle": "Отключить соединение",
+			"kickDescription": "Соединение {id} будет закрыто с кодом 4403.",
+			"kickReason": "Причина (в журнал)",
+			"kickReasonPlaceholder": "Например: подозрительная активность",
+			"cancel": "Отмена"
+		},
+		"toast": {
+			"saved": "Настройки сохранены",
+			"kicked": "Соединение отключено",
+			"error": "Не удалось выполнить действие"
+		},
+		"unavailable": {
+			"forbidden": "Нет доступа к live-соединениям",
+			"backend": "Эндпоинты hot-auction ещё не отвечают — проверьте, что бэкенд обновлён"
+		}
+	}
+}

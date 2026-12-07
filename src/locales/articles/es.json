@@ -1,0 +1,57 @@
+{
+	"title": "Artículos",
+	"allArticles": "← Todos los artículos",
+	"publishedCount": "{count} artículos publicados",
+	"empty": "No hay artículos publicados",
+	"loading": "Cargando...",
+	"loadError": "Error al cargar el artículo",
+	"metaTitle": "Artículos · StalHub",
+	"metaDescription": "Artículos públicos de la comunidad StalHub",
+	"byAuthor": "Artículo de {author}",
+	"notFound": "Artículo no encontrado",
+	"toc": {
+		"title": "Contenido",
+		"collapse": "Contraer"
+	},
+	"comments": {
+		"title": "Comentarios ({count})",
+		"placeholder": "Escribir un comentario...",
+		"empty": "No hay comentarios",
+		"reply": "Responder",
+		"deleteTitle": "¿Eliminar comentario?",
+		"cancel": "Cancelar",
+		"deleteConfirm": "Eliminar",
+		"toast": {
+			"added": "Comentario añadido",
+			"addError": "Error al añadir el comentario",
+			"deleted": "Comentario eliminado",
+			"deleteError": "Error al eliminar el comentario"
+		}
+	},
+	"status": {
+		"PENDING": "Borrador",
+		"REVIEW": "En revisión",
+		"DENIED": "Rechazado",
+		"BANNED": "Bloqueado",
+		"APPROVED": "Aprobado"
+	},
+	"quest": {
+		"details": "Detalles de la misión",
+		"name": "Nombre de la misión",
+		"type": "Tipo de misión",
+		"story": "Historia",
+		"side": "Secundaria",
+		"map": "Mapa",
+		"selectMap": "Seleccionar mapa",
+		"money": "Dinero",
+		"rewardText": "Descripción de la recompensa",
+		"markers": "Marcadores",
+		"markerLabel": "Etiqueta",
+		"addMarker": "Añadir marcador",
+		"gallery": "Galería",
+		"faction": "Facción",
+		"bandits": "Bandidos",
+		"stalkers": "Stalkers",
+		"all": "Todas las facciones"
+	}
+}

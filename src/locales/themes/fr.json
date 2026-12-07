@@ -1,0 +1,11 @@
+{
+	"system": "Système",
+	"dark": "Sombre",
+	"light": "Claire",
+	"add": "Ajouter",
+	"addCustom": "Ajouter un thème personnalisé",
+	"load": "Charger le thème",
+	"import": "Importer",
+	"hint": "Collez une URL de thème tweakcn.com ou du JSON. Le thème sera sauvegardé localement.",
+	"colorThemes": "Thèmes de couleur"
+}

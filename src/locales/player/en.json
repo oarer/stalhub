@@ -1,0 +1,172 @@
+{
+	"hero": {
+		"ach": "Achievements",
+		"ach_points": "Achievement points:"
+	},
+	"music": {
+		"label": "Profile music",
+		"play": "Play",
+		"pause": "Pause",
+		"open": "Open source",
+		"untitled": "Untitled"
+	},
+	"gear": {
+		"title": "Gear",
+		"description": "Current player gear and attachments from UNO (RU only)",
+		"upgrade": "Upgrade",
+		"failed_attempts": "Failed attempts: {count}",
+		"potential": "Potential",
+		"percent": "Percent",
+		"quality": "Quality",
+		"bonus": "Bonus",
+		"attachments": "Attachments",
+		"empty": "No gear found",
+		"empty_hint": "This player has no public gear or the data is unavailable.",
+		"error": "Failed to load gear",
+		"error_hint": "The UNO service is temporarily unavailable. Try again later.",
+		"retry": "Retry",
+		"slots": {
+			"armor": "Armor",
+			"skin": "Skin",
+			"primary_weapon": "Primary weapon",
+			"secondary_weapon": "Secondary weapon",
+			"backpack": "Container",
+			"melee": "Melee"
+		}
+	},
+	"stats": {
+		"title": "Statistics",
+		"reg": "In zone:",
+		"hours": "In game:",
+		"last_login": "Last login:",
+		"description": "Browse all available player stats by category.",
+		"shown": "{shown} of {total}",
+		"search": "Search stats by name or ID",
+		"category_filter": "Stat category",
+		"all": "All",
+		"empty": "No stats found",
+		"empty_hint": "Try changing your search or category.",
+		"reset": "Reset filters"
+	},
+	"rank": {
+		"LEADER": "Leader",
+		"COLONEL": "Colonel",
+		"OFFICER": "Officer",
+		"SERGEANT": "Sergeant",
+		"SOLDIER": "Soldier",
+		"COMMONER": "Reserve",
+		"RECRUIT": "Recruit"
+	},
+	"alliance": {
+		"merc": "Mercenary",
+		"covenant": "Covenant",
+		"freedom": "Dawn",
+		"duty": "Duty",
+		"bandits": "Bandit",
+		"stalkers": "Stalker"
+	},
+	"category": {
+		"EXPLORATION": "Exploration",
+		"SURVIVAL": "Survival",
+		"HIDEOUT": "Hideout",
+		"SESSION_MODES": "Session modes",
+		"ECONOMY": "Economy",
+		"COMBAT": "Combat",
+		"NONE": "Other"
+	},
+	"clan": {
+		"title": "Clan",
+		"name": "Clan name",
+		"rank": "Rank",
+		"level": "Clan level",
+		"members": "Members",
+		"leader": "Leader",
+		"join_at": "Joined"
+	},
+	"combat": {
+		"kd": "K/D:",
+		"deaths": "Deaths:",
+		"kills": "Kills:",
+		"kil_ser": "Max kill streak:",
+		"accuracy": "Accuracy:",
+		"shots": "Shots:",
+		"hits": "Hits:",
+		"accuracy_head": "Headshot accuracy:"
+	},
+	"note": {
+		"stalhub": "STALHUB",
+		"stalhub_desc": "Player is part of the STALHUB project team",
+		"exbo": "EXBO",
+		"exbo_desc": "Player is part of the EXBO EAST (STALZONE) team",
+		"media": "Media partner",
+		"media_desc": "Player is a media personality of the Stalzone project",
+		"scammer": "Scammer",
+		"scammer_desc": "This player is a scammer",
+		"more": "More detailed description"
+	},
+	"ban": {
+		"title": "Banned",
+		"active": "Player profile is banned"
+	},
+	"clanHistory": {
+		"title": "Clan history"
+	},
+	"operations": {
+		"title": "Operations",
+		"difficulty": "Difficulty",
+		"participants": "Participants: {count}",
+		"empty": "No operations found",
+		"error": "Failed to load operations",
+		"type": {
+			"big_cleanup": "Большая уборка",
+			"shock_therapy": "Фокусировка",
+			"sea_alienation": "Море отчуждения"
+		}
+	},
+	"summary": {
+		"title": "Summary",
+		"kd": "K/D",
+		"pvp": "PvP kills",
+		"pve": "PvE kills",
+		"mutants": "mutants",
+		"sessionKd": "Sessions K/D",
+		"colosseumKd": "Colosseum K/D",
+		"games": "games"
+	},
+	"comparison": {
+		"button": "Compare",
+		"title": "Player comparison",
+		"addPlayer": "Choose player",
+		"removePlayer": "Remove player",
+		"openPlayer": "Open profile",
+		"change": "Change",
+		"retry": "Retry",
+		"clear": "Reset",
+		"pickTitle": "Choose a player",
+		"pickSearch": "Player nickname",
+		"pickHint": "Select a region and enter the exact player nickname.",
+		"pickAction": "Add player",
+		"notFound": "Player not found",
+		"loadError": "Failed to load the player",
+		"alreadyAdded": "This player is already added",
+		"selectFirst": "Choose the first player",
+		"selectSecond": "Add another player to compare",
+		"playerError": "Failed to load the player",
+		"noStats": "No stats to compare could be found",
+		"noDifferences": "All stats match",
+		"onlyDifferences": "Differences only",
+		"slotLabel": "Player {index}",
+		"statsTitle": "Stats",
+		"deltaHint": "Difference from other players",
+		"better": "better",
+		"worse": "worse",
+		"best": "Best",
+		"worst": "Worst",
+		"summary": "Summary",
+		"kd": "K/D",
+		"sessionKd": "Sessions K/D",
+		"colosseumKd": "Colosseum K/D",
+		"accuracy": "Accuracy",
+		"headshotAccuracy": "Headshot accuracy"
+	}
+}

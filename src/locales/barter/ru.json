@@ -1,0 +1,17 @@
+{
+	"lvl_req": "Необходимый уровень базы",
+	"base": "Базы для бартера",
+	"recipe": "Рецепт {number}",
+	"money": "Стоимость",
+	"used_in": "Используется в",
+	"currency": "Валюта",
+	"discount": "Скидка",
+	"currency_options": {
+		"barter": "Бартер",
+		"barter_coins": "Обменные монеты",
+		"crimson_shell": "Гильзы"
+	},
+	"discount_options": {
+		"none": "Без скидки"
+	}
+}

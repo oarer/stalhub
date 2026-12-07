@@ -1,0 +1,56 @@
+{
+	"page": {
+		"weapon": "Arme",
+		"weapon_add": "Ajouter une arme",
+		"weapon_pick": "Choisissez une arme",
+		"ammo_pick": "Choisissez une munition",
+		"default_ammo": "Munition standard",
+		"mannequin": "Mannequin",
+		"bullet_resistance": "Résistance aux balles",
+		"vitality": "Vitalité",
+		"build": "Build",
+		"plate": "Plaque",
+		"prime": "Prime",
+		"modules": "Modules",
+		"modules_open": "Configurer les modules →",
+		"fire": {
+			"auto": "Auto",
+			"burst": "Rafales"
+		},
+		"hold_time": "Temps de maintien",
+		"combobox": {
+			"build": {
+				"placeholder": "— non sélectionné —",
+				"search_placeholder": "Recherche de build..."
+			},
+			"plate": {
+				"placeholder": "— sans plaque —",
+				"search_placeholder": "Recherche de plaque..."
+			}
+		},
+		"charts": {
+			"distance": "Distance :",
+			"damage": "Dégâts",
+			"dist_meter": "Distance (m) :",
+			"dist_damage": "Dégâts à distance",
+			"shots": "tirs"
+		},
+		"table": {
+			"ttk": "TTK",
+			"hits": "Impacts"
+		},
+		"module_concept": "Module concept",
+		"module_pick": "Sélectionner un module",
+		"module_search": "Rechercher un module...",
+		"module_empty": "Aucun module trouvé",
+		"module_reset": "Réinitialiser le module"
+	},
+	"hitZones": {
+		"head": "Tête",
+		"body": "Corps",
+		"limbs": "Membres"
+	},
+	"weaponStats": {
+		"damagePerShot": "Dégâts/tir"
+	}
+}

@@ -1,0 +1,236 @@
+{
+	"home": "Главная",
+	"settings": "Настройки",
+	"uno": "UNO предметы",
+	"winter": {
+		"effects": "Зимние эффекты",
+		"hint": "Гирлянда и снегопад. Движение останавливается само через несколько минут."
+	},
+	"collapse": "Свернуть",
+	"expand": "Развернуть",
+	"articles": "Статьи",
+	"arts": "Творчество",
+	"groups": {
+		"calculators": {
+			"title": "Инструменты",
+			"categories": {
+				"main": {
+					"title": "Основное"
+				},
+				"leveling": {
+					"title": "Прокачка"
+				},
+				"info": {
+					"title": "Информация"
+				},
+				"services": {
+					"title": "Сервисы"
+				}
+			},
+			"items": {
+				"art": {
+					"label": "Сборки",
+					"description": "Создайте сборку",
+					"sub_menu": {
+						"lite": "Лайт версия",
+						"3d": "3D версия",
+						"3d_description": "Экспериментальная функция"
+					}
+				},
+				"ttk": {
+					"label": "ТТК",
+					"description": "Эффективность оружия"
+				},
+				"buy": {
+					"label": "Таблица для скупки",
+					"description": "Создание таблиц для скупки"
+				},
+				"arsenal": {
+					"label": "Арсенал",
+					"description": "Репутация Арсенала"
+				},
+				"hideout": {
+					"label": "Убежище",
+					"description": "Подсчёт ресурсов убежища"
+				},
+				"bp": {
+					"label": "Сезонный пропуск",
+					"description": "Расчёт уровней"
+				},
+				"sessions": {
+					"label": "Сессионные бои",
+					"description": "Прокачка уровней"
+				},
+				"upgrade": {
+					"label": "Заточка предметов",
+					"description": "Расчёт предметов для заточки"
+				},
+				"dpi": {
+					"label": "Чувствительность",
+					"description": "Настройка DPI"
+				},
+				"modules": {
+					"label": "Модули",
+					"description": "Калькулятор модулей оружия"
+				},
+				"barter": {
+					"label": "Расчёт бартера",
+					"description": "Расчёт стоимости снаряжения"
+				},
+				"donate": {
+					"label": "Донат",
+					"description": "Выгода продажи за сталкоины"
+				},
+				"text": {
+					"label": "Форматирование",
+					"description": "§-коды и градиенты для профиля"
+				},
+				"rpu": {
+					"label": "РПУ",
+					"description": "Рассчитайте свой процент РПУ"
+				}
+			}
+		},
+		"clans": {
+			"title": "Кланы",
+			"items": {
+				"clanMaps": {
+					"label": "КВ карты",
+					"description": "Карты для колов"
+				},
+				"uno": {
+					"label": "UNO-рейтинг",
+					"description": "Публичная аналитика кланов"
+				},
+				"unoCalendar": {
+					"label": "UNO-календарь"
+				},
+				"unoGrids": {
+					"label": "Турнирные сетки"
+				},
+				"unoSeasons": {
+					"label": "Сезоны"
+				},
+				"clans": {
+					"label": "Список кланов"
+				},
+				"clanStats": {
+					"label": "Стата кланов"
+				}
+			}
+		},
+		"other": {
+			"title": "Прочее",
+			"items": {
+				"dashboard": {
+					"label": "Дашборд",
+					"description": "Те самые виджеты"
+				},
+				"map": {
+					"label": "Интерактивная карта",
+					"description": "Просмотр игровой карты"
+				},
+				"map3d": {
+					"label": "3D Карты игры"
+				},
+				"servers": {
+					"label": "Серверы",
+					"description": "Онлайн серверов"
+				},
+				"balance": {
+					"label": "Баланс",
+					"description": "Изменения баланса"
+				},
+				"items": {
+					"label": "Поиск предметов"
+				},
+				"players": {
+					"label": "Поиск игроков",
+					"description": "Просмотр статистики игрока"
+				},
+				"models": {
+					"label": "Просмотр моделей",
+					"description": "Просмотр моделей из игры"
+				},
+				"operations": {
+					"label": "Операции",
+					"description": "История операций игрока"
+				},
+				"download": {
+					"label": "Скачать",
+					"description": "Stalhub в виде программы"
+				},
+				"eforum": {
+					"label": "Посты с форума EXBO",
+					"description": "Посты от разработчиков"
+				}
+			}
+		},
+		"community": {
+			"title": "Ресурсы",
+			"categories": {
+				"resources": {
+					"title": "Официальные ресурсы",
+					"items": {
+						"telegram": {
+							"label": "Telegram",
+							"description": "Новости, обновления и розыгрыши"
+						},
+						"discord": {
+							"label": "Discord",
+							"description": "Быстрая техническая поддержка"
+						},
+						"github": {
+							"label": "GitHub",
+							"description": "Репозиторий проекта"
+						},
+						"about": {
+							"label": "О нас",
+							"description": "Расширенная информация о проекте"
+						}
+					}
+				}
+			}
+		},
+		"creative": {
+			"title": "Творчество",
+			"categories": {
+				"community": {
+					"title": "Работы от пользователей"
+				}
+			},
+			"items": {
+				"articles": {
+					"label": "Статьи",
+					"description": "Гайды на квесты от игроков"
+				},
+				"builds": {
+					"label": "Сборки",
+					"description": "Публичные сборки от игроков"
+				},
+				"arts": {
+					"label": "Рисунки",
+					"description": "Рисунки от художников"
+				},
+				"tierlists": {
+					"label": "Тир-листы",
+					"description": "Тир-листы от игроков"
+				},
+				"blog": {
+					"label": "Блог",
+					"description": "Новости и обновления"
+				}
+			}
+		}
+	},
+	"userMenu": {
+		"profile": "Профиль",
+		"logout": "Выйти"
+	},
+	"sz_report": {
+		"news": "Новости Stalzone",
+		"promo": "Промокоды Stalzone",
+		"trading": "Торговля Stalzone",
+		"emissions": "Выбросы Stalzone"
+	}
+}

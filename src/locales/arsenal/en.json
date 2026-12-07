@@ -1,0 +1,43 @@
+{
+	"title": "Arsenal reputation calculator",
+	"sub_title": "Calculate the cost of arsenal reputation",
+	"input_label": "Reputation",
+	"alert": "Item prices are updated twice a day — at 00:00 and 12:00 MSK. Compare prices in game!",
+	"table": {
+		"item": "Item",
+		"drop": {
+			"title": "Drops",
+			"true": "Yes",
+			"false": "No"
+		},
+		"reputation": "Reputation",
+		"weight": "Weight",
+		"currentPrice": "Price",
+		"limit": "Limit",
+		"neededCount": "Count",
+		"totalWeight": "Total weight",
+		"totalPrice": "Total",
+		"maxPerDay": "maximum per day",
+		"days": {
+			"one": "day",
+			"few": "days",
+			"many": "days"
+		}
+	},
+	"summary": {
+		"covered": "Goal is achievable: items with a limit give up to",
+		"coveredEnd": "reputation per day.",
+		"limited": "Items with a limit give a maximum of",
+		"limitedEnd": "reputation per day.",
+		"rest": "Not enough for the goal",
+		"restEnd": "reputation.",
+		"unlimited": "Make up the rest with items without a limit."
+	},
+	"tabs": {
+		"calc": "Calculator",
+		"shop": "Shop"
+	},
+	"shop": {
+		"pick": "Pick"
+	}
+}

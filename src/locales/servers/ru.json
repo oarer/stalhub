@@ -1,0 +1,17 @@
+{
+	"title": "Онлайн серверов",
+	"description": "Онлайн по регионам и серверам StalZone.",
+	"online": "Онлайн",
+	"charts": "Графики онлайна",
+	"emissions": "Выбросы",
+	"emissionCurrent": "Текущий",
+	"emissionPrev": "Предыдущий",
+	"emissionActive": "Идёт выброс",
+	"emissionInactive": "Нет выброса",
+	"emissionStarted": "Начался",
+	"emissionEnded": "Закончился",
+	"peaks": "Пиковый онлайн по дням",
+	"peakDate": "Дата",
+	"peakRegion": "Регион",
+	"peakOnline": "Пик"
+}

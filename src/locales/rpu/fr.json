@@ -1,0 +1,9 @@
+{
+	"title": "Calculateur de RPU",
+	"sub_title": "Calculez votre valeur de RPU à partir des heures, du K/D, des pénalités d'exposition et des dons",
+	"hours": "Heures",
+	"kd": "K/D total",
+	"fi": "Pénalité",
+	"donate": "Dons du mois",
+	"result": "Valeur de RPU"
+}

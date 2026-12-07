@@ -1,0 +1,12 @@
+{
+	"title": "Player search",
+	"description": "Find a player by nickname and view their statistics",
+	"region": "Region",
+	"nickname": "Nickname",
+	"nicknamePlaceholder": "Enter player nickname",
+	"search": "Search",
+	"popular_title": "Popular players",
+	"recent_title": "Recently viewed",
+	"recent_tooltip": "Overall statistics, taken from the server",
+	"compare": "Compare players"
+}

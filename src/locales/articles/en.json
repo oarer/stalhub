@@ -1,0 +1,57 @@
+{
+	"title": "Articles",
+	"allArticles": "← All articles",
+	"publishedCount": "{count} published articles",
+	"empty": "No published articles",
+	"loading": "Loading...",
+	"loadError": "Error loading article",
+	"metaTitle": "Articles · StalHub",
+	"metaDescription": "Public articles of the StalHub community",
+	"byAuthor": "Article by {author}",
+	"notFound": "Article not found",
+	"toc": {
+		"title": "Contents",
+		"collapse": "Collapse"
+	},
+	"comments": {
+		"title": "Comments ({count})",
+		"placeholder": "Write a comment...",
+		"empty": "No comments",
+		"reply": "Reply",
+		"deleteTitle": "Delete comment?",
+		"cancel": "Cancel",
+		"deleteConfirm": "Delete",
+		"toast": {
+			"added": "Comment added",
+			"addError": "Error adding comment",
+			"deleted": "Comment deleted",
+			"deleteError": "Error deleting comment"
+		}
+	},
+	"status": {
+		"PENDING": "Draft",
+		"REVIEW": "Under review",
+		"DENIED": "Denied",
+		"BANNED": "Banned",
+		"APPROVED": "Approved"
+	},
+	"quest": {
+		"details": "Quest details",
+		"name": "Quest name",
+		"type": "Quest type",
+		"story": "Story",
+		"side": "Side",
+		"map": "Map",
+		"selectMap": "Select map",
+		"money": "Money",
+		"rewardText": "Reward description",
+		"markers": "Markers",
+		"markerLabel": "Label",
+		"addMarker": "Add marker",
+		"gallery": "Gallery",
+		"faction": "Faction",
+		"bandits": "Bandits",
+		"stalkers": "Stalkers",
+		"all": "All factions"
+	}
+}

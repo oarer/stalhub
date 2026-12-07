@@ -5,6 +5,8 @@ import { usePathname } from 'next/navigation'
 import { NextIntlClientProvider } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { GlobalErrorView } from '@/features/errors'
+import { loadNamespaces } from '@/i18n/messages'
+import type { Locale } from '@/i18n/settings'
 
 type GlobalErrorProps = {
 	error: Error & { digest?: string }
@@ -22,11 +24,11 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
 	useEffect(() => {
 		let cancelled = false
 		const match = document.cookie.match(/lang=(ru|en|es|fr|ko)/)
-		const loc = match?.[1] ?? 'ru'
+		const loc = (match?.[1] ?? 'ru') as Locale
 		setLocale(loc)
-		import(`@/locales/${loc}.json`).then(
-			(mod) => {
-				if (!cancelled) setMessages(mod.default)
+		loadNamespaces(loc, ['errors']).then(
+			(loaded) => {
+				if (!cancelled) setMessages(loaded)
 			},
 			() => {
 				if (!cancelled) {

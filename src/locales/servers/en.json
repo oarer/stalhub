@@ -1,0 +1,17 @@
+{
+	"title": "Server online",
+	"description": "Online across StalZone regions and servers.",
+	"online": "Online",
+	"charts": "Online charts",
+	"emissions": "Emissions",
+	"emissionCurrent": "Current",
+	"emissionPrev": "Previous",
+	"emissionActive": "Emission active",
+	"emissionInactive": "No emission",
+	"emissionStarted": "Started",
+	"emissionEnded": "Ended",
+	"peaks": "Daily peak online",
+	"peakDate": "Date",
+	"peakRegion": "Region",
+	"peakOnline": "Peak"
+}

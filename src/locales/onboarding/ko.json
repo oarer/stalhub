@@ -1,0 +1,47 @@
+{
+	"title": "프로필 설정",
+	"stepOf": "{current}/{total}단계",
+	"next": "다음",
+	"back": "이전",
+	"finish": "완료",
+	"uploading": "배너 업로드 중...",
+	"uploadError": "배너 업로드 중 오류",
+	"toastSuccess": "프로필 설정 완료!",
+	"toastError": "저장 중 오류",
+	"welcome": {
+		"title": "환영합니다!",
+		"subtitle": "나에게 맞게 모두 설정해 보세요",
+		"start": "설정 시작"
+	},
+	"step": {
+		"name": {
+			"title": "이름",
+			"desc": "다른 사용자에게 표시될 이름"
+		},
+		"username": {
+			"title": "닉네임",
+			"desc": "라틴 문자, 숫자, 밑줄 (3-32자)"
+		},
+		"region": {
+			"title": "지역",
+			"placeholder": "지역 선택",
+			"desc": "지역은 클랜 및 캐릭터 동기화에 사용됩니다"
+		},
+		"layout": {
+			"title": "프로필 레이아웃",
+			"desc": "프로필 모양을 선택하세요"
+		},
+		"banner": {
+			"title": "배너",
+			"desc": "프로필 배너를 설정하세요"
+		},
+		"card": {
+			"title": "프로필 카드",
+			"desc": "카드 디자인을 선택하세요"
+		},
+		"finish": {
+			"title": "완료!",
+			"desc": "입력한 정보를 확인하고 설정을 완료하세요"
+		}
+	}
+}

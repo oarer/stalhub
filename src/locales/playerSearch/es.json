@@ -1,0 +1,12 @@
+{
+	"title": "Búsqueda de jugadores",
+	"description": "Encuentra a un jugador por su apodo y consulta su estadística",
+	"region": "Región",
+	"nickname": "Apodo",
+	"nicknamePlaceholder": "Introduce el apodo del jugador",
+	"search": "Buscar",
+	"popular_title": "Jugadores populares",
+	"recent_title": "Vistos recientemente",
+	"recent_tooltip": "Estadística general, tomada del servidor",
+	"compare": "Comparar jugadores"
+}

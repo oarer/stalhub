@@ -1,0 +1,73 @@
+{
+	"title": "Блог",
+	"subtitle": "Новости и обновления StalHub — {count} записей",
+	"empty": "Пока пусто",
+	"createTitle": "Написать в блог",
+	"createDescription": "Патч-ноут публикуется сразу (тип STALHUB)",
+	"form": {
+		"title": "Заголовок",
+		"image": "Обложка (URL)",
+		"tags": "Теги через запятую",
+		"content": "Текст (MDX)",
+		"contentPlaceholder": "## Что изменилось...",
+		"create": "Опубликовать"
+	},
+	"toast": {
+		"created": "Патч-ноут опубликован",
+		"createError": "Ошибка публикации"
+	},
+	"editor": {
+		"titlePlaceholder": "Заголовок изменения",
+		"publish": "Опубликовать",
+		"save": "Сохранить",
+		"edit": "Редактировать",
+		"view": "Смотреть",
+		"updated": "Изменение сохранено",
+		"updateError": "Ошибка сохранения",
+		"galleryHint": "Подсказка: заголовки, списки, таблицы и картинки по ссылке доступны сразу; загрузка файлов в галерею — после публикации."
+	},
+	"cover": {
+		"title": "Панель обложки",
+		"enabled": "Своя панель",
+		"preset": "Пресет",
+		"presetAuto": "Авто",
+		"presetBeforeAfter": "До / После",
+		"presetMetrics": "Метрики",
+		"presetHidden": "Скрыть панель",
+		"icon": "Иконка",
+		"iconNone": "Без иконки",
+		"iconCustom": "Своё название",
+		"iconNotFound": "Иконка не найдена",
+		"iconHint": "Иконка или короткий текст",
+		"panelTitle": "Заголовок панели",
+		"row": "Строка {n}",
+		"rowLabel": "Подпись",
+		"rowValue": "Значение",
+		"rowFill": "Заполнение, %",
+		"rowAccent": "Акцент",
+		"reset": "Сбросить",
+		"preview": "Предпросмотр"
+	},
+	"back": "Все записи",
+	"publish": {
+		"button": "В соц.сети",
+		"title": "Публикация в соц.сети",
+		"description": "Нейросеть сделает краткую выжимку.",
+		"generate": "Сгенерировать",
+		"regenerate": "Заново",
+		"digestLabel": "Выжимка",
+		"digestPlaceholder": "Краткая суть статьи...",
+		"telegram": "Telegram",
+		"discord": "Discord",
+		"withCover": "С обложкой",
+		"send": "Отправить",
+		"cancel": "Отмена",
+		"generating": "Генерирую выжимку...",
+		"sentOk": "Опубликовано",
+		"sentWithoutCover": "Ушло без обложки",
+		"sendError": "Ошибка отправки",
+		"digestError": "Не получилось сгенерировать выжимку",
+		"fallbackHint": "AI недоступна — подставлено начало статьи, поправь вручную.",
+		"republishWarn": "Повторная отправка создаст новый пост."
+	}
+}

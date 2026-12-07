@@ -1,0 +1,37 @@
+{
+	"oops": "Oops...",
+	"support": {
+		"thenContact": "then contact",
+		"techSupport": "tech support",
+		"whenContacting": "When contacting, provide"
+	},
+	"playerNotFound": {
+		"buttonLabel": "Go back",
+		"description": "Player not found"
+	},
+	"banned": {
+		"account": "Account",
+		"blocked": "blocked",
+		"reasonPrefix": "Reason:",
+		"blockedMessage": "Your account has been blocked",
+		"remaining": "Remaining:",
+		"ifMistake": "If you believe the block was issued by mistake,",
+		"reasonLabel": "the reason",
+		"reasonValuePrefix": "Reason"
+	},
+	"notFound": {
+		"buttonLabel": "Go home",
+		"description": "Page not found",
+		"ifUrlCorrect": "If you believe the URL was entered correctly,",
+		"playerNotFound": "Пользователь не найден",
+		"userNotFound": "Пользователь не найден"
+	},
+	"globalError": {
+		"buttonLabel": "Try again",
+		"description": "A client error occurred",
+		"ifProblemPersists": "If the problem persists, contact"
+	},
+	"routeError": {
+		"description": "Something went wrong"
+	}
+}

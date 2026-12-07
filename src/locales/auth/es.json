@@ -1,0 +1,18 @@
+{
+	"title": "Inicio de sesión",
+	"error": "Error de inicio de sesión",
+	"terms": "Al registrarte en el sitio, aceptas los",
+	"termsLink": "términos de uso",
+	"recommendationTitle": "Recomendación",
+	"recommendationDesc": "Usa EXBO para obtener más funcionalidades",
+	"exboHelp": "Seguridad del inicio de sesión con EXBO",
+	"username": "Nombre de usuario",
+	"password": "Contraseña",
+	"login": "Iniciar sesión",
+	"loginByPassword": "Por contraseña",
+	"loginError": "Error al iniciar sesión",
+	"back": "Atrás",
+	"next": "Siguiente",
+	"success": "¡Autorización completada!",
+	"closePage": "Puedes cerrar esta página"
+}
