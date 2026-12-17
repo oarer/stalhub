@@ -1,10 +1,15 @@
 import type { Namespace } from './messages.generated'
 import type { NamespaceList } from './routes.generated'
-import { routeNamespaceEntries } from './routes.generated'
+import { globalNamespaces, routeNamespaceEntries } from './routes.generated'
+import { locales } from './settings'
 
 function normalizePath(pathname: string): string {
-	const path = pathname.split('?')[0].split('#')[0]
-	return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path || '/'
+	const raw = pathname.split('?')[0].split('#')[0] || '/'
+	const segments = raw.split('/').filter(Boolean)
+	if ((locales as readonly string[]).includes(segments[0])) {
+		segments.shift()
+	}
+	return segments.length > 0 ? `/${segments.join('/')}` : '/'
 }
 
 function isCatchAll(segment: string): boolean {
@@ -46,4 +51,11 @@ export function getNamespacesForPath(pathname: string): NamespaceList {
 	}
 
 	return all ? 'all' : [...namespaces]
+}
+
+export function getRequiredNamespacesForPath(pathname: string): NamespaceList {
+	const routeNamespaces = getNamespacesForPath(pathname)
+	if (routeNamespaces === 'all' || globalNamespaces === 'all') return 'all'
+
+	return [...new Set([...globalNamespaces, ...routeNamespaces])].sort()
 }

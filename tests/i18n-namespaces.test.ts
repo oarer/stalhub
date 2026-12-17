@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { readdirSync, existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { getNamespacesForPath } from '../src/i18n/route-namespaces'
+import {
+	getNamespacesForPath,
+	getRequiredNamespacesForPath,
+} from '../src/i18n/route-namespaces'
 import { globalNamespaces } from '../src/i18n/routes.generated'
 import { namespaceNames } from '../src/i18n/messages.generated'
 import { locales } from '../src/i18n/settings'
@@ -49,5 +52,26 @@ describe('i18n namespaces', () => {
 	test('root route resolves to a bounded set', () => {
 		const namespaces = namespacesFor('/')
 		expect(namespaces.length).toBeGreaterThan(0)
+	})
+
+	test('locale prefix does not change route namespaces', () => {
+		expect(getNamespacesForPath('/ru/calcs/ttk')).toEqual(
+			getNamespacesForPath('/calcs/ttk')
+		)
+		expect(getNamespacesForPath('/en/admin/users')).toEqual(
+			getNamespacesForPath('/admin/users')
+		)
+		expect(getNamespacesForPath('/fr')).toEqual(getNamespacesForPath('/'))
+	})
+
+	test('required namespaces include global ones', () => {
+		const required = getRequiredNamespacesForPath('/blog')
+		expect(required).not.toBe('all')
+		if (required === 'all') return
+		expect(required).toContain('blog')
+		expect(required).toContain('errors')
+		for (const namespace of required) {
+			expect(namespaceNames).toContain(namespace as never)
+		}
 	})
 })
