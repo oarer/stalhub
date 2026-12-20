@@ -13,5 +13,17 @@
 	"peaks": "Pico diario",
 	"peakDate": "Fecha",
 	"peakRegion": "Región",
-	"peakOnline": "Pico"
+	"peakOnline": "Pico",
+	"storms": "Tormentas de nieve",
+	"stormStateActive": "Tormenta activa",
+	"stormStatePreparing": "Preparación",
+	"stormStateEnding": "Finalizando",
+	"stormStateInactive": "Inactiva",
+	"stormNoData": "Sin datos",
+	"stormOffline": "Servidor sin conexión",
+	"stormStale": "Datos desactualizados",
+	"stormNextStart": "Próximo inicio",
+	"stormStarted": "Inicio",
+	"stormUpdated": "Actualizado",
+	"stormStartsIn": "Comienza en"
 }

@@ -4,6 +4,7 @@ import type {
 	ServerOnlineEntry,
 	ServerOnlineHistoryPoint,
 	ServerOnlinePeak,
+	StormInfo,
 } from '@/types/server-online.type'
 
 class ServerOnlineService {
@@ -33,6 +34,13 @@ class ServerOnlineService {
 	async emissions(): Promise<EmissionInfo[]> {
 		const { data } = await apiClient.get<EmissionInfo[]>(
 			'/api/v1/server-online/emissions'
+		)
+		return data
+	}
+
+	async storms(): Promise<StormInfo[]> {
+		const { data } = await apiClient.get<StormInfo[]>(
+			'/api/v1/server-online/storms'
 		)
 		return data
 	}

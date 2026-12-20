@@ -23,3 +23,23 @@ export type EmissionInfo = {
 	previousStart?: string | null
 	previousEnd?: string | null
 }
+
+export type StormState = 'PREPARATION' | 'ACTIVE' | 'ENDING' | null
+
+export type StormInfo = {
+	region: string
+	supported: boolean
+	available: boolean
+	online: boolean
+	stale: boolean
+	state: StormState
+	stateChangeTime: string | null
+	startTime: string | null
+	nextStartAt: string | null
+	secondsUntilStart: number | null
+	scheduleExpired: boolean
+	observedAt: string | null
+	ageSeconds: number | null
+	freshnessReason: string | null
+	error: string | null
+}

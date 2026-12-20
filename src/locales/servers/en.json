@@ -13,5 +13,17 @@
 	"peaks": "Daily peak online",
 	"peakDate": "Date",
 	"peakRegion": "Region",
-	"peakOnline": "Peak"
+	"peakOnline": "Peak",
+	"storms": "Snowstorms",
+	"stormStateActive": "Storm active",
+	"stormStatePreparing": "Preparing",
+	"stormStateEnding": "Ending",
+	"stormStateInactive": "Inactive",
+	"stormNoData": "No data",
+	"stormOffline": "Server offline",
+	"stormStale": "Data is stale",
+	"stormNextStart": "Next start",
+	"stormStarted": "Started",
+	"stormUpdated": "Updated",
+	"stormStartsIn": "Starts in"
 }

@@ -13,5 +13,17 @@
 	"peaks": "일일 최대",
 	"peakDate": "날짜",
 	"peakRegion": "지역",
-	"peakOnline": "최대"
+	"peakOnline": "최대",
+	"storms": "눈보라",
+	"stormStateActive": "폭풍 진행 중",
+	"stormStatePreparing": "준비 중",
+	"stormStateEnding": "종료 중",
+	"stormStateInactive": "비활성",
+	"stormNoData": "데이터 없음",
+	"stormOffline": "서버 오프라인",
+	"stormStale": "데이터 오래됨",
+	"stormNextStart": "다음 시작",
+	"stormStarted": "시작",
+	"stormUpdated": "업데이트",
+	"stormStartsIn": "시작까지"
 }

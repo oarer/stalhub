@@ -19,6 +19,7 @@ import { cn } from '@/lib/cn'
 import { formatDate } from '@/lib/date'
 import type { EmissionInfo, ServerOnlinePeak } from '@/types/server-online.type'
 import { OnlineChart } from './components/OnlineChart'
+import { StormCard } from './components/StormCard'
 
 const REGION_LABELS: Record<string, string> = {
 	RU: 'Россия / СНГ (RU)',
@@ -47,6 +48,7 @@ const HISTORY_RANGES = [
 ]
 
 const EMISSION_REGION_ORDER = ['RU', 'EU', 'NA', 'NEA', 'SEA']
+const STORM_REGION_ORDER = ['RU', 'EU']
 
 export default function ServerStatusView() {
 	const t = useTranslations()
@@ -60,6 +62,9 @@ export default function ServerStatusView() {
 	)
 	const { data: peaks } = useQuery(serverOnlineQueries.peaks(peakDays))
 	const { data: emissions } = useQuery(serverOnlineQueries.emissions())
+	const { data: storms, isPending: isStormsPending } = useQuery(
+		serverOnlineQueries.storms()
+	)
 
 	const onlineByRegion = new Map<string, number>()
 	for (const entry of online ?? []) {
@@ -225,6 +230,31 @@ export default function ServerStatusView() {
 							</div>
 						)
 					})}
+				</div>
+			</div>
+
+			<div className="bg-card ring-primary/50 md:bg-card/50 space-y-4 rounded-xl px-5 py-4 shadow-lg ring-2 md:backdrop-blur-md">
+				<div className="flex items-center gap-2">
+					<Icon
+						className="text-primary text-xl"
+						icon="lucide:cloud-snow"
+					/>
+					<h2 className="text-lg font-medium">
+						{t('servers.storms')}
+					</h2>
+				</div>
+				<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+					{STORM_REGION_ORDER.map((region) => (
+						<StormCard
+							key={region}
+							label={REGION_LABELS[region] ?? region}
+							loading={isStormsPending}
+							region={region}
+							storm={storms?.find(
+								(item) => item.region === region
+							)}
+						/>
+					))}
 				</div>
 			</div>
 

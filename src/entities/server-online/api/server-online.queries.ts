@@ -4,6 +4,7 @@ import type {
 	ServerOnlineEntry,
 	ServerOnlineHistoryPoint,
 	ServerOnlinePeak,
+	StormInfo,
 } from '@/types/server-online.type'
 import { serverOnlineService } from './server-online.service'
 
@@ -39,6 +40,15 @@ class ServerOnlineQueries {
 			queryKey: ['server-online', 'emissions'],
 			queryFn: () => serverOnlineService.emissions(),
 			staleTime: 1000 * 60,
+			refetchInterval: 1000 * 60,
+		})
+	}
+
+	storms() {
+		return queryOptions<StormInfo[]>({
+			queryKey: ['server-online', 'storms'],
+			queryFn: () => serverOnlineService.storms(),
+			staleTime: 1000 * 30,
 			refetchInterval: 1000 * 60,
 		})
 	}

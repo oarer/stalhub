@@ -13,5 +13,17 @@
 	"peaks": "Pic quotidien",
 	"peakDate": "Date",
 	"peakRegion": "Région",
-	"peakOnline": "Pic"
+	"peakOnline": "Pic",
+	"storms": "Tempêtes de neige",
+	"stormStateActive": "Tempête en cours",
+	"stormStatePreparing": "Préparation",
+	"stormStateEnding": "Fin en cours",
+	"stormStateInactive": "Inactive",
+	"stormNoData": "Aucune donnée",
+	"stormOffline": "Serveur hors ligne",
+	"stormStale": "Données obsolètes",
+	"stormNextStart": "Prochain début",
+	"stormStarted": "Début",
+	"stormUpdated": "Mis à jour",
+	"stormStartsIn": "Début dans"
 }
