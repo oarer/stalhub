@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { mtsExtended, mtsWide } from '@/app/fonts'
 import { type RoadmapItem, RoadmapItems } from '@/constants/roadmap.const'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 const rise = (shouldReduceMotion: boolean | null) => ({
 	initial: { opacity: 0, y: shouldReduceMotion ? 0 : 24 },

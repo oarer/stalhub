@@ -3,10 +3,10 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
+import { Alert } from '@/components/app-ui/alert'
+import { Button } from '@/components/app-ui/button'
 import { clanQueries } from '@/entities/clan'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { mskDate } from '@/lib/date'
 import { getQueryClient } from '@/providers/QueryProvider'
 import {

@@ -9,7 +9,7 @@ import {
 	useState,
 } from 'react'
 import type { LinkTab } from '@/features/me/model/me.types'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 interface SliderRowProps {
 	items: LinkTab[]

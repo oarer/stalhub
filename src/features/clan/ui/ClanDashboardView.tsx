@@ -2,8 +2,8 @@
 
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { Alert } from '@/components/ui/Alert'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Alert } from '@/components/app-ui/alert'
+import { Skeleton } from '@/components/ui'
 import { clanQueries } from '@/entities/clan'
 import { Section } from '@/shared/components/Section'
 import type { UserClanProfile } from '@/types/clan/clan.type'

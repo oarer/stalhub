@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
-import { CopyButton } from '@/components/ui/CopyButton'
+import { Card } from '@/components/app-ui/card'
+import { CopyButton } from '@/components/ui'
 import {
 	getModuleByKey,
 	getModuleCosts,
@@ -11,7 +11,7 @@ import {
 	getRarityByQuality,
 	RARITY_COLORS,
 } from '@/features/modules'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type {
 	ModuleGroupKey,
 	ModuleRarity,

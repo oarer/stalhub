@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
-import { CLink } from '@/components/ui/Link'
+import { Card } from '@/components/app-ui/card'
+import { CLink } from '@/components/ui'
 import type { UnoClanSummary } from '@/types/uno/uno.type'
 import { useUnoLocale } from '../../hooks/useUnoLocale'
 import { formatUnoValue } from '../../utils/uno.utils'

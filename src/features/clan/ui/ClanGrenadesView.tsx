@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui'
 import { clanQueries } from '@/entities/clan'
 import { EventCard } from './components/grenades/EventCard'
 

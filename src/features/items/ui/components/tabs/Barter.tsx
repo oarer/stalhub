@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Card } from '@/components/ui/Card'
-import { Divider } from '@/components/ui/Divider'
+import { Card } from '@/components/app-ui/card'
+import { Divider } from '@/components/ui'
 import { getLocale } from '@/lib/getLocale'
 import type { BarterResponse, CurrencyType } from '@/types/barter.type'
 import { BarterHeader } from './barter/BarterHeader'

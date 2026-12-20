@@ -6,12 +6,12 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Modal } from '@/components/ui/Modal'
-import { Pagination } from '@/components/ui/Pagination'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { Modal } from '@/components/ui'
+import { Pagination } from '@/components/ui'
+import { Table } from '@/components/app-ui/table'
+import { toast } from '@/components/ui'
 import {
 	ARTICLE_STATUS_META,
 	ArticleStatus,

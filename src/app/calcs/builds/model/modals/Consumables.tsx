@@ -5,10 +5,9 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { HoverCard } from '@/components/ui/HoverCard'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { HoverCard, Modal } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 import {
 	InfoColor,

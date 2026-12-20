@@ -1,6 +1,6 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Tooltip } from '@/components/ui/Tooltip'
+import { Tooltip } from '@/components/ui'
 import { formatDate } from '@/lib/date'
 import { dateSince, stringTimeDeltaFull } from '@/lib/time'
 import type { PlayerResponse } from '@/types/player.type'

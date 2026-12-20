@@ -2,10 +2,10 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/app-ui/button'
+import Input from '@/components/app-ui/input'
+import { Modal } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import type { SquadMap } from '@/types/clan/clan.type'
 import { SQUAD_MAPS } from './squads.const'
 

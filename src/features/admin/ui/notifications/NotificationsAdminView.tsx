@@ -4,12 +4,12 @@ import { Icon } from '@iconify/react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Textarea } from '@/components/ui/Textarea'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { Combobox } from '@/components/app-ui/combobox'
+import Input from '@/components/app-ui/input'
+import { Textarea } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	adminClanQueries,
 	adminNotificationQueries,

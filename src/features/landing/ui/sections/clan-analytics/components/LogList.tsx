@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { montserrat } from '@/app/fonts'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { LogEntry } from '../config'
 import { rowOpacity } from '../utils'
 

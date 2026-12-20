@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/app-ui/button'
 import { Section } from '@/shared/components/Section'
 
 export function DangerZoneSection({

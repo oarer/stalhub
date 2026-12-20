@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui'
 
 type SupportTextProps = {
 	identifierLabel: string

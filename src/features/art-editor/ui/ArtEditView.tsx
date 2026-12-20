@@ -2,7 +2,7 @@
 
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { toast } from '@/components/ui/Toast'
+import { toast } from '@/components/ui'
 import {
 	type ArtUpdate,
 	artQueries,

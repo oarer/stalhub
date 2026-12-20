@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
+import { Card } from '@/components/app-ui/card'
+import Input from '@/components/app-ui/input'
 import { FI_MAX, FI_MIN } from '../utils/rpu'
 
 interface RPUFormProps {

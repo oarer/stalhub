@@ -5,10 +5,10 @@ import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Tabs } from '@/components/ui/Tabs'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/app-ui/button'
+import Input from '@/components/app-ui/input'
+import { Tabs } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	ARTICLE_STATUS_META,
 	ArticleStatus,
@@ -19,7 +19,7 @@ import {
 	QuestType,
 } from '@/entities/article'
 import type { EditorTab } from '@/features/article-editor/model/article-editor.const'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { getQueryClient } from '@/providers/QueryProvider'
 import { ComponentsModal } from './components/article/ComponentsModal'
 import { EditorPane } from './components/article/EditorPane'

@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
+import { Button } from '@/components/app-ui/button'
+import Input from '@/components/app-ui/input'
 import { Section } from '@/shared/components/Section'
 
 type MusicDraft = {

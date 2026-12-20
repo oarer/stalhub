@@ -3,10 +3,10 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { CLink } from '@/components/ui/Link'
+import { Button } from '@/components/app-ui/button'
+import { CLink } from '@/components/ui'
 import { normalizeUnoFaction, UnoFaction } from '@/features/uno'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import { allianceColors } from '@/types/player.type'
 

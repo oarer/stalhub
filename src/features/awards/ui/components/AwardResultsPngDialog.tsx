@@ -2,11 +2,11 @@
 
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
-import { Modal } from '@/components/ui/Modal'
-import { PngPreviewModal } from '@/components/ui/PngPreviewModal'
-import { Tabs } from '@/components/ui/Tabs'
+import { Button } from '@/components/app-ui/button'
+import { Combobox } from '@/components/app-ui/combobox'
+import { Modal } from '@/components/ui'
+import { PngPreviewModal } from '@/components/ui'
+import { Tabs } from '@/components/ui'
 import type { AwardResults } from '@/types/awards.type'
 import { useAwardResultsPng } from '../hooks/useAwardResultsPng'
 import {

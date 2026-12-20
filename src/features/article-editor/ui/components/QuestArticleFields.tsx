@@ -2,9 +2,9 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Textarea } from '@/components/ui/Textarea'
+import { Combobox } from '@/components/app-ui/combobox'
+import Input from '@/components/app-ui/input'
+import { Textarea } from '@/components/ui'
 import { Faction, QuestType } from '@/entities/article'
 
 export type QuestFieldsValue = {

@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
+import { Badge } from '@/components/app-ui/badge'
+import { Button } from '@/components/app-ui/button'
 import type { GoldDrop } from '@/types/clan/clan.type'
 import { mskLabel } from './gold.utils'
 

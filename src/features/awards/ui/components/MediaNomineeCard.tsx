@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/app-ui/button'
 import type { AwardNominee } from '@/types/awards.type'
 import { type AwardMedia, youtubeThumbnail } from '../utils/media-embed'
 import { SocialLinks } from './SocialLinks'

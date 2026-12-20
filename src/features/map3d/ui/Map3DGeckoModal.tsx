@@ -1,5 +1,5 @@
 'use client'
-import { Modal } from '@/components/ui/Modal'
+import { Modal } from '@/components/ui'
 
 export default function Map3DGeckoModal() {
 	return (

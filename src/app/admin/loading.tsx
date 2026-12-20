@@ -1,5 +1,5 @@
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/app-ui/card'
+import { Skeleton } from '@/components/ui'
 
 const HEAD_SKELETONS = ['a', 'b', 'c', 'd', 'e']
 const ROW_SKELETONS = [

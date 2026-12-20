@@ -3,11 +3,11 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Card } from '@/components/ui/Card'
-import type { ColumnDef } from '@/components/ui/Table'
-import { flexRender, Table, useTableSort } from '@/components/ui/Table'
-import { cn } from '@/lib/cn'
+import { Badge } from '@/components/app-ui/badge'
+import { Card } from '@/components/app-ui/card'
+import type { ColumnDef } from '@/components/app-ui/table'
+import { flexRender, Table, useTableSort } from '@/components/app-ui/table'
+import { cn } from '@/shared/lib/cn'
 import type { MapEval } from '../utils/sessions'
 
 interface SessionsTableProps {

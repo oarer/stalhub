@@ -5,14 +5,14 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 import { mtsWide } from '@/app/fonts'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import {
 	getCategoryTitle,
 	getGroupColumns,
 	type NavGroup,
 	type NavItem,
 } from '@/constants/nav.const'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 type NavDropdownProps = {
 	group: NavGroup

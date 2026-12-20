@@ -1,7 +1,7 @@
 'use client'
 
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui'
 import { clanQueries } from '@/entities/clan'
 import ClanChartsView from './ClanChartsView'
 import { ClanStatsBody } from './components/stats/ClanStatsBody'

@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
 import type { CardBackground, UpdateUserSettingsDto } from '@/entities/user'
 import useClickOutside from '@/hooks/useClickOutside'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 const bgVariantConfig: Record<CardBackground, { icon: string; label: string }> =
 	{

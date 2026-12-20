@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 import type { Lot, LotHistory } from '@/entities/items'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { formatPrice } from './AuctionChart'
 
 type Props = {

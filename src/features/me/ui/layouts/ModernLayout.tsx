@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { Divider } from '@/components/ui/Divider'
+import { Divider } from '@/components/ui'
 import { commissionQueries } from '@/entities/commission'
 import { useAuthStore } from '@/entities/session'
 import type { MeLayoutProps } from '@/features/me/model/me.types'

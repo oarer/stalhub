@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef } from 'react'
 import { mtsWide } from '@/app/fonts'
-import { Tooltip } from '@/components/ui/Tooltip'
+import { Tooltip } from '@/components/ui'
 import { statusQueries } from '@/features/service-status/api/status.queries'
 import type { Service } from '@/features/service-status/model/status.type'
 

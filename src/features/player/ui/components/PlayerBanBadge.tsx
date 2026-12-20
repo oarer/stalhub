@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { unbounded } from '@/app/fonts'
-import { Badge } from '@/components/ui/Badge'
-import { Tooltip } from '@/components/ui/Tooltip'
+import { Badge } from '@/components/app-ui/badge'
+import { Tooltip } from '@/components/ui'
 import type { PlayerExens } from '@/types/player.type'
 
 export default function PlayerBanBadge({ exens }: { exens: PlayerExens }) {

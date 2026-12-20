@@ -2,7 +2,7 @@
 
 import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { toast } from '@/components/ui/Toast'
+import { toast } from '@/components/ui'
 import { clanService } from '@/entities/clan'
 import type { LoadoutData } from '@/entities/loadout'
 import { loadoutService } from '@/entities/loadout'

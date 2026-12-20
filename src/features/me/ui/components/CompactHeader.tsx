@@ -1,9 +1,9 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { mtsExtended } from '@/app/fonts'
-import { Tooltip } from '@/components/ui/Tooltip'
-import Avatar from '@/components/ui/user/Avatar'
-import Username from '@/components/ui/user/Username'
+import { Tooltip } from '@/components/ui'
+import Avatar from '@/components/app-ui/user-avatar'
+import Username from '@/components/domain/user/Username'
 import type { BannerMode, BannerType, User, UserBadge } from '@/entities/user'
 import MeBanner from '@/features/me/ui/components/MeBanner'
 

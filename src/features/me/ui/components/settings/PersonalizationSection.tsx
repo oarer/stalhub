@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Switch } from '@/components/ui/Switch'
+import { Button } from '@/components/app-ui/button'
+import { Switch } from '@/components/ui'
 import type { Layout } from '@/entities/user'
 import { Section } from '@/shared/components/Section'
 import { findLabel, LAYOUT_TYPES } from './constants'

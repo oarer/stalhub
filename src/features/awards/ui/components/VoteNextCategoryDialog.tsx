@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/app-ui/button'
+import { Modal } from '@/components/ui'
 import type { AwardCategory } from '@/types/awards.type'
 
 export function VoteNextCategoryDialog({

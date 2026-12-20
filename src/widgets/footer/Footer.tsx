@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { mtsExtended, mtsWide } from '@/app/fonts'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import {
 	type FooterLink,
 	footerDocs,

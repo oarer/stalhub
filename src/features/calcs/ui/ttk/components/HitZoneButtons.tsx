@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
 import type { HitZone } from '../constants/ttk'
 import { HIT_ZONES } from '../constants/ttk'
 

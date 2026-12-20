@@ -2,7 +2,7 @@ import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { MDXRemote } from 'next-mdx-remote'
 import { useMDXComponents } from '@/components/wiki/mdx-components'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { EditorTab } from './editor-utils'
 
 const EMPTY_SCOPE = {}

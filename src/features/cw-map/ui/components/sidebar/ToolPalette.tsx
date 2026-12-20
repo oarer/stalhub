@@ -1,6 +1,6 @@
 import { Icon } from '@iconify/react'
 
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/app-ui/button'
 import { DRAW_TOOLS, type Tool } from '../../types'
 
 interface ToolPaletteProps {

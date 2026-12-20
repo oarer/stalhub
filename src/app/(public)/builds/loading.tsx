@@ -3,7 +3,7 @@ import {
 	GridCardsSkeleton,
 	PageTitleSkeleton,
 	PaginationSkeleton,
-} from '@/components/ui/PageSkeletons'
+} from '@/components/ui'
 
 export default function LoadingBuilds() {
 	return (

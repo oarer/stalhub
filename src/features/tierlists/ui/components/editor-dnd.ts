@@ -1,4 +1,4 @@
-import { createDnd } from '@/components/ui/Dnd'
+import { createDnd } from '@/components/ui'
 import type { TierRank } from '@/types/tier-list.type'
 
 export type DndItem = { item_id: string; rank: TierRank; position: number }

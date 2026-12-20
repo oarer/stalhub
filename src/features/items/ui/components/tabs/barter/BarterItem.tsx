@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Divider } from '@/components/ui/Divider'
+import { Divider } from '@/components/ui'
 import { InfoColor, infoColorMap, type Locale } from '@/entities/items'
 import type { BarterItemResult } from '@/types/barter.type'
 import { formatBarterAmount } from '@/utils/barterUtils'

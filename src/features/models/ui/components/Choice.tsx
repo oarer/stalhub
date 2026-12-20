@@ -1,7 +1,7 @@
 'use client'
 
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
 
 export function Choice({
 	title,

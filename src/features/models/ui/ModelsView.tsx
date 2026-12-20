@@ -3,9 +3,9 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { PaintMaskMode } from '@/app/calcs/builds/model/paint'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
+import { Alert } from '@/components/app-ui/alert'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
 import type { Locale } from '@/i18n/settings'
 import {
 	downloadAssets,

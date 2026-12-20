@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
-import { Table } from '@/components/ui/Table'
+import { Table } from '@/components/app-ui/table'
 
 export function OrderTableHeader({ itemLabel }: { itemLabel: ReactNode }) {
 	const t = useTranslations()

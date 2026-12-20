@@ -1,6 +1,6 @@
 'use client'
 
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { parseStalcraftText } from '@/lib/stalcraft-text'
 
 export function StalcraftText({

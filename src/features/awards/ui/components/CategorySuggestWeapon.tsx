@@ -5,10 +5,10 @@ import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import Input from '@/components/app-ui/input'
+import { toast } from '@/components/ui'
 import {
 	AwardApiError,
 	awardsService,

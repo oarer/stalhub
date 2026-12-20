@@ -4,10 +4,10 @@ import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Pagination } from '@/components/ui/Pagination'
+import { Button } from '@/components/app-ui/button'
+import { Combobox } from '@/components/app-ui/combobox'
+import Input from '@/components/app-ui/input'
+import { Pagination } from '@/components/ui'
 import {
 	BUILD_QUALITY_TIERS,
 	BUILD_SORTS,

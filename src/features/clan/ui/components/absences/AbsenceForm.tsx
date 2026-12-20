@@ -2,9 +2,9 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/app-ui/button'
+import Input from '@/components/app-ui/input'
+import { cn } from '@/shared/lib/cn'
 import type { AbsenceEventType } from '@/types/clan/clan.type'
 import { EVENT_OPTIONS } from './absence.const'
 

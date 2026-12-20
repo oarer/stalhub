@@ -4,12 +4,12 @@ import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Card } from '@/components/ui/Card'
-import { Combobox } from '@/components/ui/Combobox'
-import { CLink } from '@/components/ui/Link'
-import { ListRowsSkeleton } from '@/components/ui/PageSkeletons'
-import { Tabs } from '@/components/ui/Tabs'
+import { Badge } from '@/components/app-ui/badge'
+import { Card } from '@/components/app-ui/card'
+import { Combobox } from '@/components/app-ui/combobox'
+import { CLink } from '@/components/ui'
+import { ListRowsSkeleton } from '@/components/ui'
+import { Tabs } from '@/components/ui'
 import {
 	commissionMoney,
 	commissionQueries as queries,

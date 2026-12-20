@@ -3,7 +3,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 
-import { toast } from '@/components/ui/Toast'
+import { toast } from '@/components/ui'
 import { buildApiService } from '@/entities/build-api'
 import { tierListService } from '@/entities/tier-list'
 import { getQueryClient } from '@/providers/QueryProvider'

@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { motion } from 'motion/react'
-import { Button } from '@/components/ui/Button'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/app-ui/button'
+import { cn } from '@/shared/lib/cn'
 
 export type MapMode = 'view' | 'convert' | 'edit'
 

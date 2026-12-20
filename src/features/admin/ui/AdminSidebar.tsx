@@ -7,8 +7,8 @@ import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Button } from '@/components/ui/Button'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/app-ui/button'
+import { cn } from '@/shared/lib/cn'
 
 const groups: {
 	title: string

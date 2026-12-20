@@ -6,9 +6,9 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { CheckBox } from '@/components/app-ui/checkbox'
 import {
 	type BarterTreeNode,
 	barterCalcQueries,

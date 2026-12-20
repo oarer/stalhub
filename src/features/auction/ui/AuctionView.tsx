@@ -5,7 +5,7 @@ import {
 	useSuspenseQuery,
 } from '@tanstack/react-query'
 import { useEffect, useMemo, useState } from 'react'
-import { Card } from '@/components/ui/Card'
+import { Card } from '@/components/app-ui/card'
 import { auctionQueries } from '@/entities/auction'
 import { itemQueries } from '@/entities/items'
 import { useHotAuctionLots } from '@/hooks/useHotAuctionLots'

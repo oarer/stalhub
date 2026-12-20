@@ -1,8 +1,8 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/app-ui/card'
+import { Skeleton } from '@/components/ui'
 
 export default function TTKLoading() {
 	return (

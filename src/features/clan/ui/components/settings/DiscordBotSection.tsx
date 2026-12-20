@@ -2,9 +2,9 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { CopyButton } from '@/components/ui/CopyButton'
-import { CLink } from '@/components/ui/Link'
+import { Button } from '@/components/app-ui/button'
+import { CopyButton } from '@/components/ui'
+import { CLink } from '@/components/ui'
 import type { BotGuild, BotLinkToken } from '@/types/clan/clan.type'
 
 interface DiscordBotSectionProps {

@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Tabs } from '@/components/ui/Tabs'
+import { Badge } from '@/components/app-ui/badge'
+import { Tabs } from '@/components/ui'
 import type { SquadMap } from '@/types/clan/clan.type'
 import { MAX_SQUADS_PER_MAP, SQUAD_MAPS } from './squads.const'
 

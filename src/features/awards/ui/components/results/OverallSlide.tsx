@@ -3,7 +3,7 @@
 import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { AwardResultsCategory } from '@/types/awards.type'
 import {
 	categoryVoteDisplay,

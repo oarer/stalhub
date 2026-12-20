@@ -2,11 +2,11 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
-import Input from '@/components/ui/Input'
+import { Alert } from '@/components/app-ui/alert'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { CheckBox } from '@/components/app-ui/checkbox'
+import Input from '@/components/app-ui/input'
 
 export interface SessionFormValues {
 	currentLevel: number

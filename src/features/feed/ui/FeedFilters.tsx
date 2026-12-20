@@ -1,9 +1,9 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { CheckBox } from '@/components/ui/CheckBox'
-import { Combobox } from '@/components/ui/Combobox'
+import { Button } from '@/components/app-ui/button'
+import { CheckBox } from '@/components/app-ui/checkbox'
+import { Combobox } from '@/components/app-ui/combobox'
 import type { FeedCategory, FeedContentType, FeedSort } from '@/types/feed.type'
 import { FEED_CONTENT_TYPES } from '@/types/feed.type'
 

@@ -1,6 +1,6 @@
-import { Card } from '@/components/ui/Card'
-import { PageTitleSkeleton } from '@/components/ui/PageSkeletons'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/app-ui/card'
+import { PageTitleSkeleton } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 
 export default function LoadingBuildsCalc() {
 	return (

@@ -4,11 +4,11 @@ import { useQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { CheckBox } from '@/components/app-ui/checkbox'
+import { Combobox } from '@/components/app-ui/combobox'
+import Input from '@/components/app-ui/input'
 import {
 	barterCalcQueries,
 	SERUM_ITEM_ID,

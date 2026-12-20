@@ -2,11 +2,11 @@
 
 import { Icon } from '@iconify/react'
 import type { ReactNode } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Table } from '@/components/ui/Table'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import Input from '@/components/app-ui/input'
+import { Modal } from '@/components/ui'
+import { Table } from '@/components/app-ui/table'
 
 export function AdminEmptyRow({
 	colCount,

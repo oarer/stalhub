@@ -3,14 +3,14 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { mtsWide } from '@/app/fonts'
-import { Badge } from '@/components/ui/Badge'
-import { Card } from '@/components/ui/Card'
-import { Table } from '@/components/ui/Table'
+import { Badge } from '@/components/app-ui/badge'
+import { Card } from '@/components/app-ui/card'
+import { Table } from '@/components/app-ui/table'
 import {
 	armorUpgradeLevels,
 	artefactUpgradeLevels,
 } from '@/constants/upgrade.const'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { UpgradePriceEntry } from '@/types/upgrade.type'
 import type { UpgradeResult } from '../utils/upgrade'
 

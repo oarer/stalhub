@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/ui/Badge'
-import { Card } from '@/components/ui/Card'
+import { Badge } from '@/components/app-ui/badge'
+import { Card } from '@/components/app-ui/card'
 import { formatDate } from '@/lib/date'
 import type { UnoGridSummary } from '@/types/uno/uno.type'
 import { useUnoLocale } from '../../hooks/useUnoLocale'

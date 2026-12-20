@@ -5,17 +5,17 @@ import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Badge } from '@/components/ui/Badge'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Badge } from '@/components/app-ui/badge'
+import { Skeleton } from '@/components/ui'
 import {
 	type ColumnDef,
 	flexRender,
 	Table,
 	useTableSort,
-} from '@/components/ui/Table'
-import { Tabs } from '@/components/ui/Tabs'
+} from '@/components/app-ui/table'
+import { Tabs } from '@/components/ui'
 import { serverOnlineQueries } from '@/entities/server-online'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { formatDate } from '@/lib/date'
 import type { EmissionInfo, ServerOnlinePeak } from '@/types/server-online.type'
 import { OnlineChart } from './components/OnlineChart'

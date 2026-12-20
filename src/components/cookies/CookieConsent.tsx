@@ -4,9 +4,9 @@ import { Icon } from '@iconify/react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/app-ui/button'
 import { useConsentStore } from '@/stores/useConsent.store'
-import { Card } from '../ui/Card'
+import { Card } from '@/components/app-ui/card'
 
 export function CookieConsent() {
 	const t = useTranslations('cookies')

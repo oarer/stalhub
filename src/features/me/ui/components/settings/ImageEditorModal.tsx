@@ -9,10 +9,10 @@ import {
 	useRef,
 	useState,
 } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
-import Slider from '@/components/ui/Slider'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/app-ui/button'
+import { Modal } from '@/components/ui'
+import { Slider } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 
 type EditorTool = 'crop' | 'brush' | 'fill'
 

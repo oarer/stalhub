@@ -3,12 +3,12 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect } from 'react'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
+import { Alert } from '@/components/app-ui/alert'
+import { Button } from '@/components/app-ui/button'
+import Input from '@/components/app-ui/input'
+import { Modal } from '@/components/ui'
 import type { DetectedStage } from '@/constants/stageSchedule'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { STAGE_TYPES } from '@/widgets/clan-session'
 
 interface UploadScreenshotModalProps {

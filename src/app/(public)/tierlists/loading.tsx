@@ -2,8 +2,8 @@ import {
 	GridCardsSkeleton,
 	PageTitleSkeleton,
 	PaginationSkeleton,
-} from '@/components/ui/PageSkeletons'
-import { Skeleton } from '@/components/ui/Skeleton'
+} from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 
 export default function LoadingTierLists() {
 	return (

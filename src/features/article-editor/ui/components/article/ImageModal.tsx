@@ -1,10 +1,10 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/app-ui/button'
+import Input from '@/components/app-ui/input'
+import { Modal } from '@/components/ui'
+import { toast } from '@/components/ui'
 
 interface ImageModalProps {
 	open: boolean

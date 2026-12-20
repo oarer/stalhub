@@ -3,11 +3,11 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Divider } from '@/components/ui/Divider'
-import { ListRowsSkeleton } from '@/components/ui/PageSkeletons'
+import { Badge } from '@/components/app-ui/badge'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { Divider } from '@/components/ui'
+import { ListRowsSkeleton } from '@/components/ui'
 import {
 	commissionService as api,
 	commissionQueries as queries,

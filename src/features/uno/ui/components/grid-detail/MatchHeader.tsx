@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { MatchRecord } from './grid-detail.types'
 
 export function MatchHeader({

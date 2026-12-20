@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { type RefObject, useEffect, useState } from 'react'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { extractTocHeadings, type TocItem } from '@/lib/toc'
 
 const MIN_HEADINGS = 2

@@ -6,9 +6,9 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { Skeleton } from '@/components/ui'
 import {
 	InfoColor,
 	type Item,

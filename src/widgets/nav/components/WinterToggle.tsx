@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Switch } from '@/components/ui/Switch'
+import { Switch } from '@/components/ui'
 import { useWinterStore } from '@/stores/useWinter.store'
 
 export default function WinterToggle({ className }: { className?: string }) {

@@ -5,8 +5,8 @@ import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/app-ui/button'
+import { toast } from '@/components/ui'
 import {
 	AwardApiError,
 	awardsQueries,

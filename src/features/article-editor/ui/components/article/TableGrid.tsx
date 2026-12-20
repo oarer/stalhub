@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { TABLE_MAX } from '@/features/article-editor/model/article-editor.const'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 interface TableGridProps {
 	onInsert: (rows: number, cols: number) => void

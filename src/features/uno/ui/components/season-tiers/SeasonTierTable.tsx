@@ -1,7 +1,7 @@
 'use client'
 
-import { CLink } from '@/components/ui/Link'
-import { cn } from '@/lib/cn'
+import { CLink } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import { allianceColors } from '@/types/player.type'
 import type { UnoSeasonTier, UnoSeasonTierClan } from '@/types/uno/uno.type'
 import { normalizeUnoFaction, unoRankColor } from '../../utils/uno.utils'

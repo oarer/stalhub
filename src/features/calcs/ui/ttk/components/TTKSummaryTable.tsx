@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
-import { Table } from '@/components/ui/Table'
+import { Card } from '@/components/app-ui/card'
+import { Table } from '@/components/app-ui/table'
 import { type InfoColor, infoColorMap } from '@/entities/items'
 
 interface TTKSummaryRow {

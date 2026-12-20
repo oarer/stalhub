@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Button } from '@/components/ui/Button'
-import DropdownMenu from '@/components/ui/DropDown'
+import { Button } from '@/components/app-ui/button'
+import DropdownMenu from '@/components/app-ui/dropdown-menu'
 import type { SavedBuild } from '@/entities/build'
 import type { DropdownItem } from '@/types/ui/dropdown.type'
 

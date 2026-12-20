@@ -6,9 +6,9 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { CLink } from '@/components/ui/Link'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/app-ui/button'
+import { CLink } from '@/components/ui'
+import { Modal } from '@/components/ui'
 
 const linkClass =
 	'href= relative text-primary duration-300 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all hover:text-primary hover:after:w-full dark:hover:text-primary'

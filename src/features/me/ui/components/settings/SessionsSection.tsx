@@ -2,10 +2,10 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Tooltip } from '@/components/ui/Tooltip'
+import { Button } from '@/components/app-ui/button'
+import { Tooltip } from '@/components/ui'
 import type { Session } from '@/entities/user'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { formatDate } from '@/lib/date'
 import { dateSince } from '@/lib/time'
 import { Section } from '@/shared/components/Section'

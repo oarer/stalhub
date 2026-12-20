@@ -1,8 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { HoverCard } from '@/components/ui/HoverCard'
-import { CLink } from '@/components/ui/Link'
+import { HoverCard } from '@/components/ui'
+import { CLink } from '@/components/ui'
 import type { Item } from '@/entities/items'
 import type { PublicUserBuild } from '@/entities/user'
 import { formatArtPrice } from '@/hooks/useBuildPrices'

@@ -8,7 +8,7 @@ import { useMemo, useRef } from 'react'
 import type { Item, Locale } from '@/entities/items'
 import { colorPriority, InfoColor, infoColorMap } from '@/entities/items'
 import { useFuseSearch } from '@/hooks/useFuseSearch'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { getItemIcon } from '@/lib/itemIcon'
 import {
 	type FavoriteType,

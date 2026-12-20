@@ -1,8 +1,8 @@
 import { Icon } from '@iconify/react'
-import { Card } from '@/components/ui/Card'
+import { Card } from '@/components/app-ui/card'
 import type { InfoColor } from '@/entities/items'
 import { infoColorMap } from '@/entities/items'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type {
 	BalanceItemChange,
 	BalanceStatChange,

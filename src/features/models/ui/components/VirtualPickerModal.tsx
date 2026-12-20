@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { cn } from '@/lib/cn'
+import Input from '@/components/app-ui/input'
+import { Modal } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 
 export type PickerOption = {
 	id: string

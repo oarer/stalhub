@@ -1,5 +1,5 @@
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/app-ui/card'
+import { Skeleton } from '@/components/ui'
 
 export function TierListEditSkeletonRows() {
 	return (

@@ -2,9 +2,9 @@
 
 import { useTranslations } from 'next-intl'
 import React from 'react'
-import { Accordion } from '@/components/ui/Accordion'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
+import { Accordion } from '@/components/ui'
+import { Card } from '@/components/app-ui/card'
+import Input from '@/components/app-ui/input'
 import type {
 	GroupedBlock,
 	InfoBlock,
@@ -13,7 +13,7 @@ import type {
 	Message,
 	TextInfoBlock,
 } from '@/entities/items'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { AccordionItem } from '@/types/ui/accordion.type'
 import { type ListLikeBlock, messageToString } from '@/utils/itemUtils'
 import type { StatOverride } from './attachments/attachmentStats'

@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import { MarkdownContent } from '@/features/feed'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { Post } from '@/types/post.type'

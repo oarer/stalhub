@@ -1,4 +1,4 @@
-import { Badge } from '@/components/ui/Badge'
+import { Badge } from '@/components/app-ui/badge'
 import { getLocale } from '@/lib/getLocale'
 import type { Achievements } from '@/types/player.type'
 import { messageToString } from '@/utils/itemUtils'

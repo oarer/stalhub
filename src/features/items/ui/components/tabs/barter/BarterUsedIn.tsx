@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { Divider } from '@/components/ui/Divider'
+import { Divider } from '@/components/ui'
 import { InfoColor, infoColorMap, type Locale } from '@/entities/items'
 import type { UsedInItem } from '@/types/barter.type'
 import { messageToString } from '@/utils/itemUtils'

@@ -1,7 +1,7 @@
 'use client'
 
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/app-ui/card'
+import { Skeleton } from '@/components/ui'
 
 export default function LoadingItem() {
 	return (

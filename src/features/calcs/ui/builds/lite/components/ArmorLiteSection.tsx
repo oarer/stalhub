@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
+import { Button } from '@/components/app-ui/button'
+import Input from '@/components/app-ui/input'
 import {
 	InfoColor,
 	type Item,
@@ -87,7 +87,7 @@ export function ArmorLiteSection({
 				</h2>
 				<div className="flex items-center gap-2">
 					<Button
-						className="size-8 font-mono text-sm"
+						className="size-8 font-mono"
 						onClick={() => onSetArmor(armor.id, 0)}
 						size="sm"
 						variant="secondary"
@@ -95,7 +95,7 @@ export function ArmorLiteSection({
 						0
 					</Button>
 					<Button
-						className="size-8 font-mono text-sm"
+						className="size-8 font-mono"
 						onClick={() => onSetArmor(armor.id, 15)}
 						size="sm"
 						variant="secondary"
@@ -105,22 +105,21 @@ export function ArmorLiteSection({
 					<Button
 						className="size-8 p-2"
 						onClick={() => onOpenPicker(armor.id)}
-						size="sm"
+						size="icon-sm"
 						variant="ghost"
 					>
-						<Icon icon="lucide:repeat" />
+						<Icon className='text-sm' icon="lucide:repeat" />
 					</Button>
 					<Button
-						className="size-8 p-2 ring-transparent"
+						className="ring-transparent"
 						onClick={onRemoveArmor}
-						size="sm"
+						size="icon-sm"
 						variant="danger"
 					>
-						<Icon icon="lucide:trash-2" />
+						<Icon className='text-sm' icon="lucide:trash-2" />
 					</Button>
 				</div>
 				<Input
-					className="text-[15px]"
 					label="ui.input_sharpening"
 					max={15}
 					min={0}

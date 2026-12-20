@@ -3,7 +3,7 @@
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { toast } from '@/components/ui/Toast'
+import { toast } from '@/components/ui'
 import type { BuildApi } from '@/entities/build-api'
 import { clanQueries, clanService } from '@/entities/clan'
 import type { LoadoutData, UserLoadout } from '@/entities/loadout'

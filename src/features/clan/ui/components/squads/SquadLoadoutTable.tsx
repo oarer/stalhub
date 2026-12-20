@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/app-ui/button'
 import type { BuildApi } from '@/entities/build-api'
 import type { Item } from '@/entities/items'
 import type { LoadoutData, UserLoadout } from '@/entities/loadout'

@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
 import BlogCover from '@/components/blog/BlogCover'
-import { Pagination } from '@/components/ui/Pagination'
+import { Pagination } from '@/components/ui'
 import { articleQueries } from '@/entities/article'
 import { formatDate } from '@/lib/date'
 

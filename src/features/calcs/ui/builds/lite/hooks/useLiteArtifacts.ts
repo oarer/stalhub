@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { toast } from '@/components/ui/Toast'
+import { toast } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 import type { ArtQuality, Item, Locale } from '@/entities/items'
 import { computeArtifactStatsFromParsed } from '@/features/calcs/ui/builds/utils/computeArtifactStats'

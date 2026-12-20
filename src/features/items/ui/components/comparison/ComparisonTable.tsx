@@ -1,6 +1,6 @@
 'use client'
 
-import { StatComparisonTable } from '@/components/ui/StatComparisonTable'
+import { StatComparisonTable } from '@/components/domain/StatComparisonTable'
 import type { ComparisonSection } from './comparisonStats'
 
 type ComparisonColumn = {

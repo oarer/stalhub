@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/app-ui/button'
 import { useCustomTheme } from '@/hooks/useCustomTheme'
 import type { TweakcnTheme } from '@/themes/type'
 import AddThemeModal from './AddThemeModal'

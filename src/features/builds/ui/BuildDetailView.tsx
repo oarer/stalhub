@@ -2,7 +2,7 @@
 
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { ShareButton } from '@/components/ui/ShareButton'
+import { ShareButton } from '@/components/ui'
 import { buildApiQueries, buildApiService } from '@/entities/build-api'
 import { useAuthStore } from '@/entities/session'
 import {

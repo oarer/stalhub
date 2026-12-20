@@ -2,9 +2,9 @@
 
 import { useTranslations } from 'next-intl'
 import { type ComponentProps, memo, useMemo } from 'react'
-import { Accordion } from '@/components/ui/Accordion'
-import { Card } from '@/components/ui/Card'
-import { Tooltip } from '@/components/ui/Tooltip'
+import { Accordion } from '@/components/ui'
+import { Card } from '@/components/app-ui/card'
+import { Tooltip } from '@/components/ui'
 import type { BuildStats } from '../hooks/buildStatsUtils'
 import { BUILD_STAT_COLORS } from '../hooks/itemStatsUtils'
 import { ReactionSelector } from './ReactionSelector'

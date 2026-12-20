@@ -2,7 +2,7 @@
 
 import { forwardRef } from 'react'
 import { unbounded } from '@/app/fonts'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { UnoSeasonTier, UnoSeasonTierClan } from '@/types/uno/uno.type'
 import { normalizeUnoFaction, unoRankColor } from '../../utils/uno.utils'
 

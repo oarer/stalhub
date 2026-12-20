@@ -5,10 +5,10 @@ import { useQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Divider } from '@/components/ui/Divider'
-import { Modal } from '@/components/ui/Modal'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/app-ui/button'
+import { Divider } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { toast } from '@/components/ui'
 import type { SyncBuild } from '@/entities/build'
 import {
 	CLOUD_BUILD_LIMIT,
@@ -18,7 +18,7 @@ import {
 import type { Item } from '@/entities/items'
 import { itemsQueries } from '@/entities/items'
 import { useBuildSync } from '@/hooks/useBuildSync'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { getItemIcon } from '@/lib/itemIcon'
 
 const MAX_ROW_ICONS = 5

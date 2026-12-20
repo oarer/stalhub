@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/ui/Badge'
-import { Card } from '@/components/ui/Card'
+import { Badge } from '@/components/app-ui/badge'
+import { Card } from '@/components/app-ui/card'
 import type { MapEval } from '../utils/sessions'
 
 interface SessionPlanProps {

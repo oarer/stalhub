@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import type { ReactNode } from 'react'
-import { Card } from '@/components/ui/Card'
-import { cn } from '@/lib/cn'
+import { Card } from '@/components/app-ui/card'
+import { cn } from '@/shared/lib/cn'
 
 const accents = {
 	primary: 'bg-primary/10 text-primary',

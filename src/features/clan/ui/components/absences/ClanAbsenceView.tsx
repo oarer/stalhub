@@ -3,7 +3,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui'
 import { clanQueries } from '@/entities/clan'
 import { mskDate, mskHour } from '@/lib/date'
 import { useClanAbsence } from '../../hooks/useClanAbsence'

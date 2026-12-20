@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/ui/Badge'
-import { Table } from '@/components/ui/Table'
+import { Badge } from '@/components/app-ui/badge'
+import { Table } from '@/components/app-ui/table'
 import { formatKd } from '@/entities/clan'
 
 export interface MapStatRow {

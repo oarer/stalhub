@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import type { AccordionItem } from '@/types/ui/accordion.type'
 import type { DropdownItem, DropdownMenuGroup } from '@/types/ui/dropdown.type'
 

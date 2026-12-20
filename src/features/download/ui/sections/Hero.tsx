@@ -5,12 +5,12 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import GradientText from '@/components/ui/GradientText'
-import { CLink } from '@/components/ui/Link'
-import { buttonVariants } from '@/constants/ui/button.const'
+import { Badge } from '@/components/app-ui/badge'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { GradientText } from '@/components/ui'
+import { CLink } from '@/components/ui'
+import { buttonVariants } from '@/components/app-ui/button'
 import {
 	detectOs,
 	formatBytes,
@@ -25,7 +25,7 @@ import type {
 	DownloadAsset,
 	DownloadRelease,
 } from '@/features/download/model/download.type'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 interface HeroProps {
 	latest: DownloadRelease | null

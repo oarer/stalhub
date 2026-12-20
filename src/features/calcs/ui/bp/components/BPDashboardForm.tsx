@@ -2,12 +2,12 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Accordion } from '@/components/ui/Accordion'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
-import Input from '@/components/ui/Input'
-import Slider from '@/components/ui/Slider'
+import { Accordion } from '@/components/ui'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { CheckBox } from '@/components/app-ui/checkbox'
+import Input from '@/components/app-ui/input'
+import { Slider } from '@/components/ui'
 import { BP_TARGET_PRESETS, BP_TASK_PRESETS } from '../utils/bp'
 import type { BPFormState } from './bp-form-state'
 

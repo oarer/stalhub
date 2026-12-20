@@ -4,12 +4,12 @@ import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
-import { Modal } from '@/components/ui/Modal'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { CheckBox } from '@/components/app-ui/checkbox'
+import { Modal } from '@/components/ui'
+import { Table } from '@/components/app-ui/table'
+import { toast } from '@/components/ui'
 import {
 	adminPermissionQueries,
 	adminRoleQueries,

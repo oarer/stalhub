@@ -3,11 +3,11 @@
 import { isAxiosError } from 'axios'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CLink } from '@/components/ui/Link'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Alert } from '@/components/app-ui/alert'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { CLink } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 import { UNO_SKELETON_KEYS } from '../utils/uno.const'
 
 function errorStatus(error: unknown): number | null {

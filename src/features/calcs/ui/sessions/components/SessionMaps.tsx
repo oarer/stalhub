@@ -2,12 +2,12 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
+import { Badge } from '@/components/app-ui/badge'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { CheckBox } from '@/components/app-ui/checkbox'
 import type { ArcadeMapData } from '@/data/arcadeMaps'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 interface SessionMapsProps {
 	maps: ArcadeMapData[]

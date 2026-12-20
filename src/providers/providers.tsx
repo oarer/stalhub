@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { type ReactNode, useEffect } from 'react'
-import { Toaster } from 'sonner'
+import { Toaster } from '@/components/ui'
 import { useAuthStore } from '@/entities/session'
 import { userService } from '@/entities/user'
 import { BannedView, useBanStore } from '@/features/errors'
@@ -64,7 +64,7 @@ export default function Providers({ children }: Props) {
 			<QueryProvider>
 				<CommissionCacheGuard />
 				<UwuProvider>
-					<Toaster position="bottom-right" />
+					<Toaster />
 					<BannedView />
 				</UwuProvider>
 			</QueryProvider>
@@ -75,7 +75,7 @@ export default function Providers({ children }: Props) {
 		<QueryProvider>
 			<CommissionCacheGuard />
 			<UwuProvider>
-				<Toaster position="bottom-right" />
+				<Toaster />
 				{children}
 			</UwuProvider>
 		</QueryProvider>

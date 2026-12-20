@@ -1,5 +1,5 @@
-import { PageTitleSkeleton } from '@/components/ui/PageSkeletons'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { PageTitleSkeleton } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 
 export default function LoadingPlayerSearch() {
 	return (

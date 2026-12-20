@@ -1,11 +1,11 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
-import type { ComboboxOption } from '@/components/ui/Combobox'
-import { Combobox } from '@/components/ui/Combobox'
-import { CopyButton } from '@/components/ui/CopyButton'
-import Input from '@/components/ui/Input'
+import { Card } from '@/components/app-ui/card'
+import type { ComboboxOption } from '@/components/app-ui/combobox'
+import { Combobox } from '@/components/app-ui/combobox'
+import { CopyButton } from '@/components/ui'
+import Input from '@/components/app-ui/input'
 import { getYaw } from '../utils/conversion'
 import { games } from '../utils/dpi.const'
 

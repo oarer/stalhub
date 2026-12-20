@@ -1,7 +1,7 @@
 'use client'
 
-import { Card } from '@/components/ui/Card'
-import { cn } from '@/lib/cn'
+import { Card } from '@/components/app-ui/card'
+import { cn } from '@/shared/lib/cn'
 import { ClanRow } from './ClanRow'
 import type { MatchView } from './grid-detail.types'
 import { MatchHeader } from './MatchHeader'

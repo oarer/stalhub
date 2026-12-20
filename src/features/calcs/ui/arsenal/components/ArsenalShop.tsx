@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Fragment } from 'react/jsx-runtime'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/app-ui/button'
 import {
 	ARSENAL_SHOP_10K,
 	ARSENAL_SHOP_20K,

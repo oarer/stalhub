@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Table } from '@/components/ui/Table'
+import { Table } from '@/components/app-ui/table'
 import { formatKd, kdClass } from '@/entities/clan'
 import { Section } from '@/shared/components/Section'
 

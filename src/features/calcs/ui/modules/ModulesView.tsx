@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Alert } from '@/components/ui/Alert'
+import { Alert } from '@/components/app-ui/alert'
 import { MODULE_GROUP_KEYS, useModulesStore } from '@/features/modules'
 import type { ModuleGroupKey } from '@/types/module.type'
 import { ModuleGroupCard } from './components/ModuleGroupCard'

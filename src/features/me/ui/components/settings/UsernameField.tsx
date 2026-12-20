@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
+import { Button } from '@/components/app-ui/button'
+import Input from '@/components/app-ui/input'
 import { numbersTxt } from '@/lib/time'
 
 export function UsernameField({

@@ -11,7 +11,7 @@ import {
 	getRarityByQuality,
 	RARITY_COLORS,
 } from '@/features/modules'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { ModuleAttribute } from '@/types/module.type'
 import {
 	type ArtifactAdditional,

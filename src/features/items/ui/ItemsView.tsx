@@ -6,8 +6,8 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Card } from '@/components/ui/Card'
-import { CLink } from '@/components/ui/Link'
+import { Card } from '@/components/app-ui/card'
+import { CLink } from '@/components/ui'
 import {
 	type DamageDistanceInfoBlock,
 	type InfoBlock,

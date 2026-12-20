@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import Input from '@/components/ui/Input'
+import Input from '@/components/app-ui/input'
 import { GITHUB_RAW_BASE } from '@/constants/github.const'
 import type { Item } from '@/entities/items'
 import { getItemIcon } from '@/lib/itemIcon'

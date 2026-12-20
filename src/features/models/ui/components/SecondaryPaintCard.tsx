@@ -1,9 +1,9 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Switch } from '@/components/ui/Switch'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { Switch } from '@/components/ui'
 
 export function SecondaryPaintCard({
 	onColorChange,

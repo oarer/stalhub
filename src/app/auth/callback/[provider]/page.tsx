@@ -4,7 +4,7 @@ import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { toast } from '@/components/ui/Toast'
+import { toast } from '@/components/ui'
 import { userService } from '@/entities/user'
 import {
 	clearDesktopIntent,

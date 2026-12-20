@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { UnoGridClan } from '@/types/uno/uno.type'
 import { useUnoLocale } from '../../hooks/useUnoLocale'
 import { formatUnoValue } from '../../utils/uno.utils'

@@ -3,10 +3,10 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import DropdownMenu from '@/components/ui/DropDown'
+import DropdownMenu from '@/components/app-ui/dropdown-menu'
 import { SICKNESS, SICKNESS_LABEL_KEYS } from '@/constants/sickness'
 import { useBuildStore } from '@/entities/build'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { SicknessKey } from '@/types/sickness.type'
 import type { DropdownItem } from '@/types/ui/dropdown.type'
 

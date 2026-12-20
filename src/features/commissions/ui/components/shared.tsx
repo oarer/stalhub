@@ -1,15 +1,14 @@
 'use client'
 
 import { isAxiosError } from 'axios'
-import type { VariantProps } from 'class-variance-authority'
 import { useTranslations } from 'next-intl'
 import { useId, useRef, useState } from 'react'
-import { Alert } from '@/components/ui/Alert'
-import { Badge, type badgeVariants } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Pagination } from '@/components/ui/Pagination'
-import { Textarea } from '@/components/ui/Textarea'
+import { Alert } from '@/components/app-ui/alert'
+import { Badge, type BadgeVariant } from '@/components/app-ui/badge'
+import { Button } from '@/components/app-ui/button'
+import Input from '@/components/app-ui/input'
+import { Pagination } from '@/components/ui'
+import { Textarea } from '@/components/ui'
 import type { CommissionFile } from '@/entities/commission'
 import { commissionService as api } from '@/entities/commission'
 import { useAuthStore } from '@/entities/session'
@@ -119,7 +118,7 @@ export function Pages({
 	)
 }
 
-type StatusVariant = NonNullable<VariantProps<typeof badgeVariants>['variant']>
+type StatusVariant = BadgeVariant
 
 const STATUS_VARIANTS: Record<string, StatusVariant> = {
 	PENDING: 'exbo',

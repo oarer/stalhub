@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Alert } from '@/components/ui/Alert'
-import { Switch } from '@/components/ui/Switch'
+import { Alert } from '@/components/app-ui/alert'
+import { Switch } from '@/components/ui'
 
 interface PublicProfileSectionProps {
 	isPublic: boolean

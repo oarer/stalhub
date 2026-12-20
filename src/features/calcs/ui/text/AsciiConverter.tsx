@@ -3,10 +3,10 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CopyButton } from '@/components/ui/CopyButton'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { CopyButton } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 
 const MODES = {
 	classic: '@%#*+=-:. ',

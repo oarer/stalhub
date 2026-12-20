@@ -5,12 +5,12 @@ import { useQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { unbounded } from '@/app/fonts'
-import { Divider } from '@/components/ui/Divider'
+import { Divider } from '@/components/ui'
 import { commissionQueries } from '@/entities/commission'
 import { useAuthStore } from '@/entities/session'
 import type { NavTabsProps } from '@/features/me/model/me.types'
 import { filterTabsByRoles, tabGroups } from '@/features/me/model/me.types'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 export default function NavTabs({
 	pathname,

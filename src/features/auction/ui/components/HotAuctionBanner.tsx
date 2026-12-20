@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Alert } from '@/components/ui/Alert'
+import { Alert } from '@/components/app-ui/alert'
 import type { HotAuctionLotsResult } from '@/hooks/useHotAuctionLots'
 import HotAuctionStatus from './HotAuctionStatus'
 

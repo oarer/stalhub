@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { memo, useMemo } from 'react'
-import { Divider } from '@/components/ui/Divider'
+import { Divider } from '@/components/ui'
 import type { Item } from '@/entities/items'
 import { getLocale } from '@/lib/getLocale'
 import { collectListBlocks } from '@/utils/itemUtils'

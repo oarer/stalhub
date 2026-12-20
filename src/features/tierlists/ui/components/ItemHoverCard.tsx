@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useLocale } from 'next-intl'
 import type React from 'react'
-import { HoverCard } from '@/components/ui/HoverCard'
+import { HoverCard } from '@/components/ui'
 import type { Item, Locale } from '@/entities/items'
 import { type InfoColor, infoColorMap } from '@/entities/items'
 import { getItemIcon } from '@/lib/itemIcon'

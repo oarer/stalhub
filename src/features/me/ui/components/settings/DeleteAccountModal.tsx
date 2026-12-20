@@ -2,9 +2,9 @@
 
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/app-ui/button'
+import Input from '@/components/app-ui/input'
+import { Modal } from '@/components/ui'
 
 export function DeleteAccountModal({
 	open,

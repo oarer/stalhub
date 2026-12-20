@@ -13,7 +13,7 @@ import '@xyflow/react/dist/style.css'
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo, useRef } from 'react'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/app-ui/button'
 import { useDashboardStore } from '../../model/dashboard.store'
 import { type DashboardNodeType, dashboardNodeTypes } from './DashboardNode'
 

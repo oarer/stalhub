@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo } from 'react'
-import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
+import { Combobox, type ComboboxOption } from '@/components/app-ui/combobox'
 import { usePersonalLabels } from './hooks/usePersonalLabels'
 import { CATEGORY_ORDER, getStatMeta } from './statMeta'
 

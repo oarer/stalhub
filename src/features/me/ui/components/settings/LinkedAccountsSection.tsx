@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/app-ui/button'
 import type { User } from '@/entities/user'
 import type { ProviderName } from '@/features/me/ui/hooks/useSettingsMutations'
 import { Section } from '@/shared/components/Section'

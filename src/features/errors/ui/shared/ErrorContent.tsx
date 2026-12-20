@@ -2,7 +2,7 @@ import { Icon, type IconifyIcon } from '@iconify/react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/app-ui/button'
 
 type ErrorContentProps = {
 	title?: string

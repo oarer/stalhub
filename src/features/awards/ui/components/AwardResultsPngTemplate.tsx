@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { forwardRef } from 'react'
 import { mtsExtended, mtsWide, unbounded } from '@/app/fonts'
 import { normalizeUnoFaction } from '@/features/uno'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { AwardResultsCategory } from '@/types/awards.type'
 import {

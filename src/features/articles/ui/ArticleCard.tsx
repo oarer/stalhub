@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/ui/Badge'
-import Username from '@/components/ui/user/Username'
+import { Badge } from '@/components/app-ui/badge'
+import Username from '@/components/domain/user/Username'
 import {
 	type Article,
 	MAX_VISIBLE_TAGS,

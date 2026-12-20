@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
+import { Combobox, type ComboboxOption } from '@/components/app-ui/combobox'
 import { useBuildStore } from '@/entities/build'
 
 type ReactionSelectorProps = {

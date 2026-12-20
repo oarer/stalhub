@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Switch } from '@/components/ui/Switch'
+import { Switch } from '@/components/ui'
 import type { BoostMode } from '@/types/clan/clan.type'
 
 interface BoostModeSectionProps {

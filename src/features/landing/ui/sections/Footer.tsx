@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { mtsExtended, mtsWide } from '@/app/fonts'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import FloatingIcons from './FloatingIcons'
 
 export default function LandingFooter() {

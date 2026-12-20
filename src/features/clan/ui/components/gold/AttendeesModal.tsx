@@ -2,9 +2,9 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/app-ui/button'
+import { Modal } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import type { ClanMember, GoldDrop } from '@/types/clan/clan.type'
 import { mskLabel } from './gold.utils'
 

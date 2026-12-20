@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/app-ui/button'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { AwardResultsCategory } from '@/types/awards.type'
 

@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Accordion } from '@/components/ui/Accordion'
-import { Card } from '@/components/ui/Card'
+import { Accordion } from '@/components/ui'
+import { Card } from '@/components/app-ui/card'
 import type { CommissionOrder } from '@/entities/commission'
 import { parseCommissionMoney } from '@/entities/commission'
 import type { OrderAction } from './OrderPayments'

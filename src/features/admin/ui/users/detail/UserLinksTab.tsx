@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
+import { Card } from '@/components/app-ui/card'
 import type { AdminUserDetail } from '@/types/admin.type'
 
 function LinkedAccount({

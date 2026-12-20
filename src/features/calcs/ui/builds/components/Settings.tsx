@@ -1,9 +1,9 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Alert } from '@/components/ui/Alert'
-import Input from '@/components/ui/Input'
-import { Switch } from '@/components/ui/Switch'
+import { Alert } from '@/components/app-ui/alert'
+import Input from '@/components/app-ui/input'
+import { Switch } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 
 export default function Settings() {

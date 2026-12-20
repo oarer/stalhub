@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { AwardResults, AwardResultsCategory } from '@/types/awards.type'
 import {
 	categoryVoteDisplay,

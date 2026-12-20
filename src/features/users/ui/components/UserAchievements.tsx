@@ -2,7 +2,7 @@
 
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import AchievementBadge from '@/components/ui/user/AchievementBadge'
+import AchievementBadge from '@/components/domain/user/AchievementBadge'
 import { achievementQueries } from '@/entities/achievement'
 
 export default function UserAchievements({ userId }: { userId: number }) {

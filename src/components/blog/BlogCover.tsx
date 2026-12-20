@@ -8,7 +8,7 @@ import {
 	estimateReadingMinutes,
 	extractExcerpt,
 } from '@/lib/blog-cover'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { useIconifyBody } from '@/lib/use-iconify-body'
 
 interface BlogCoverProps {

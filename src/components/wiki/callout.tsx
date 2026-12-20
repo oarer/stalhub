@@ -1,7 +1,7 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 type CalloutType = 'info' | 'warning' | 'danger' | 'success' | 'tip'
 

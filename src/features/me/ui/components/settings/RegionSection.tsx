@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
+import { Alert } from '@/components/app-ui/alert'
+import { Button } from '@/components/app-ui/button'
+import { Combobox } from '@/components/app-ui/combobox'
 import { Section } from '@/shared/components/Section'
 import { Regions } from '@/types/api.type'
 

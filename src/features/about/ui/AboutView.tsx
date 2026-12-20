@@ -3,7 +3,7 @@
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
-import GradientText from '@/components/ui/GradientText'
+import { GradientText } from '@/components/ui'
 import {
 	contactLinks,
 	contacts,

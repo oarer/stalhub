@@ -4,8 +4,8 @@ import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Button } from '@/components/app-ui/button'
+import { Skeleton } from '@/components/ui'
 import { userQueries } from '@/entities/user'
 
 export function MeWidgetGate({ children }: { children: React.ReactNode }) {

@@ -7,10 +7,10 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/app-ui/button'
+import { Combobox } from '@/components/app-ui/combobox'
+import Input from '@/components/app-ui/input'
+import { toast } from '@/components/ui'
 import type {
 	BannerMode,
 	BannerType,

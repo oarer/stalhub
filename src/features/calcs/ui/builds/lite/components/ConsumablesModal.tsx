@@ -5,9 +5,9 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { HoverCard } from '@/components/ui/HoverCard'
-import Input from '@/components/ui/Input'
+import { Button } from '@/components/app-ui/button'
+import { HoverCard } from '@/components/ui'
+import Input from '@/components/app-ui/input'
 import {
 	type BoostSet,
 	useBoostSetsStore,
@@ -19,7 +19,7 @@ import {
 	infoColorMap,
 	itemsQueries,
 } from '@/entities/items'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { getLocale } from '@/lib/getLocale'
 import { getItemIcon } from '@/lib/itemIcon'
 import { useVisibleItems } from '@/lib/unoItems'

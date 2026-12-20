@@ -3,11 +3,11 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
-import { Switch } from '@/components/ui/Switch'
-import { Tooltip } from '@/components/ui/Tooltip'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/app-ui/button'
+import { Combobox } from '@/components/app-ui/combobox'
+import { Switch } from '@/components/ui'
+import { Tooltip } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import { formatDate } from '@/lib/date'
 
 export const AUCTION_AUTO_REFRESH_MIN_SEC = 10

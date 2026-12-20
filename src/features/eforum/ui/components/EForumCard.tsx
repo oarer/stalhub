@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import { formatDate } from '@/lib/date'
 import type {
 	EForumBlock,

@@ -1,10 +1,9 @@
-import type { VariantProps } from 'class-variance-authority'
-import type { badgeVariants } from '@/components/ui/Badge'
+import type { BadgeVariant } from '@/components/app-ui/badge'
 import { Role } from './player.type'
 
 export type RoleMeta = {
 	title: string
-	variant: VariantProps<typeof badgeVariants>['variant']
+	variant: BadgeVariant
 	icon: string
 }
 

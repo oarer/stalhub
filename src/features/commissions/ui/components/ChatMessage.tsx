@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/ui/Badge'
-import Avatar from '@/components/ui/user/Avatar'
+import { Badge } from '@/components/app-ui/badge'
+import Avatar from '@/components/app-ui/user-avatar'
 import type { CommissionMessage } from '@/entities/commission'
 import { formatDate } from '@/lib/date'
 import { FileLinks } from './shared'

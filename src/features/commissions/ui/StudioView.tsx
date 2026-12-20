@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { FormSkeleton } from '@/components/ui/PageSkeletons'
+import { FormSkeleton } from '@/components/ui'
 import { commissionQueries as queries } from '@/entities/commission'
 import { StudioForm } from './components/StudioForm'
 import { Feedback, usePrivateScope } from './components/shared'

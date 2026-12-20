@@ -14,7 +14,7 @@ import {
 } from '@/constants/nav.const'
 import { userQueries } from '@/entities/user'
 import { filterTabsByRoles, tabGroups } from '@/features/me/model/me.types'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 function isHrefActive(pathname: string, href?: string) {
 	if (!href) return false

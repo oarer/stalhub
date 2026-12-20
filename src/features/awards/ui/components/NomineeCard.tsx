@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/app-ui/button'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { AwardNominee } from '@/types/awards.type'
 import { weaponColor } from '../utils/weapon-color'

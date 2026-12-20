@@ -4,11 +4,11 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
-import { Button } from '@/components/ui/Button'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/app-ui/button'
+import { toast } from '@/components/ui'
 import type { Item, Locale } from '@/entities/items'
 import { InfoColor, infoColorMap } from '@/entities/items'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { getItemIcon } from '@/lib/itemIcon'
 import type { Art } from '@/types/build.type'
 import { messageToString } from '@/utils/itemUtils'
@@ -149,7 +149,6 @@ const ArtifactSlotRow = memo(function ArtifactSlotRow({
 								toast.info(t('build.toast_copy'), {
 									id: 'copy-mode',
 									duration: Infinity,
-									showClose: false,
 								})
 							}}
 							title={t('build.labels.copy')}

@@ -3,12 +3,12 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Combobox } from '@/components/ui/Combobox'
-import { Divider } from '@/components/ui/Divider'
-import Input from '@/components/ui/Input'
-import Slider from '@/components/ui/Slider'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { Combobox } from '@/components/app-ui/combobox'
+import { Divider } from '@/components/ui'
+import Input from '@/components/app-ui/input'
+import { Slider } from '@/components/ui'
 import {
 	getGroupModules,
 	getModuleByKey,
@@ -19,7 +19,7 @@ import {
 	QUALITY_MIN,
 	RARITY_COLORS,
 } from '@/features/modules'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { ModuleGroupKey, ModuleSlotConfig } from '@/types/module.type'
 
 function formatStat(value: number, _type: string): string {

@@ -2,16 +2,16 @@ import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import BlogCover from '@/components/blog/BlogCover'
-import { CheckBox } from '@/components/ui/CheckBox'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import Slider from '@/components/ui/Slider'
+import { CheckBox } from '@/components/app-ui/checkbox'
+import Input from '@/components/app-ui/input'
+import { Modal } from '@/components/ui'
+import { Slider } from '@/components/ui'
 import type {
 	ArticleCoverConfig,
 	ArticleCoverPanelRow,
 } from '@/entities/article'
 import { COVER_ICON_NAMES } from '@/lib/blog-cover'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { useIconifyBody } from '@/lib/use-iconify-body'
 
 type PresetId = 'auto' | 'before-after' | 'metrics' | 'hidden'

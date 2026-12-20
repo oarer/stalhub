@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { mtsExtended, mtsWide } from '@/app/fonts'
 import { toolsList } from '@/constants/tools.const'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 export default function ToolsListView() {
 	const t = useTranslations()

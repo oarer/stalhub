@@ -6,10 +6,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Badge } from '@/components/app-ui/badge'
+import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { Skeleton } from '@/components/ui'
 import { type InfoColor, infoColorMap } from '@/entities/items'
 import { playerQueries } from '@/entities/player'
 import {
@@ -20,7 +20,7 @@ import {
 	RARITY_COLORS,
 	useModulesStore,
 } from '@/features/modules'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { getItemIcon } from '@/lib/itemIcon'
 import type {
 	PlayerGearAttachment,

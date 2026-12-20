@@ -6,10 +6,10 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Tabs } from '@/components/ui/Tabs'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/app-ui/button'
+import Input from '@/components/app-ui/input'
+import { Tabs } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	ARTICLE_STATUS_META,
 	type ArticleCoverConfig,
@@ -35,7 +35,7 @@ import {
 	useCompiledPreview,
 	useSyncedScroll,
 } from '@/features/article-editor'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { getQueryClient } from '@/providers/QueryProvider'
 import PublishBlogButton from './PublishBlogButton'
 

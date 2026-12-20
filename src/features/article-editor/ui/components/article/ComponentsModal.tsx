@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
-import { Modal } from '@/components/ui/Modal'
+import { Modal } from '@/components/ui'
 import { createGallerySnippet } from '@/components/wiki/gallery'
 import {
 	createQuestMapSnippet,
@@ -12,7 +12,7 @@ import {
 	MDX_COMPONENT_SNIPPET,
 	MDX_COMPONENTS,
 } from '@/features/article-editor/model/article-editor.const'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { applyEdit } from './editor-utils'
 import { QuestMapModal } from './QuestMapModal'
 

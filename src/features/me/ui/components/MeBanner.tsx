@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import type { BannerMode, BannerType } from '@/entities/user'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 interface MeBannerProps {
 	bannerMode: BannerMode

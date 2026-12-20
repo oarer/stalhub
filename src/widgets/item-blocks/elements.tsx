@@ -6,7 +6,7 @@ import type {
 	Locale,
 	NumericVariantsElement,
 } from '@/entities/items'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import {
 	getValueColorByRankKey,
 	hasFormatted,

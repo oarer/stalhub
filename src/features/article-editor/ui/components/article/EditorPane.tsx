@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
-import { Textarea } from '@/components/ui/Textarea'
-import { cn } from '@/lib/cn'
+import { Textarea } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import type { EditorTab } from './editor-utils'
 
 interface EditorPaneProps {

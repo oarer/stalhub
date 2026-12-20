@@ -9,8 +9,8 @@ import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { montserrat, unbounded } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { Divider } from '@/components/ui/Divider'
+import { Button } from '@/components/app-ui/button'
+import { Divider } from '@/components/ui'
 import {
 	getGroupItems,
 	NAV_STRUCTURE,
@@ -19,7 +19,7 @@ import {
 import { userQueries } from '@/entities/user'
 import { filterTabsByRoles, tabGroups } from '@/features/me/model/me.types'
 import useSvg from '@/hooks/useSvg'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { useSidebarStore } from '@/stores/useSidebar.store'
 
 type SidebarView = 'tools' | 'me'

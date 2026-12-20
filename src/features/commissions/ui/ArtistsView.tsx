@@ -5,15 +5,15 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Accordion } from '@/components/ui/Accordion'
-import { Badge } from '@/components/ui/Badge'
-import { Card } from '@/components/ui/Card'
-import { CLink } from '@/components/ui/Link'
+import { Accordion } from '@/components/ui'
+import { Badge } from '@/components/app-ui/badge'
+import { Card } from '@/components/app-ui/card'
+import { CLink } from '@/components/ui'
 import {
 	GridCardsSkeleton,
 	PageTitleSkeleton,
-} from '@/components/ui/PageSkeletons'
-import Avatar from '@/components/ui/user/Avatar'
+} from '@/components/ui'
+import Avatar from '@/components/app-ui/user-avatar'
 import {
 	commissionMoney,
 	commissionQueries as queries,

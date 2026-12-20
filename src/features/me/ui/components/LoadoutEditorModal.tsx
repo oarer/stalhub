@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/app-ui/button'
+import { Combobox, type ComboboxOption } from '@/components/app-ui/combobox'
+import { Modal } from '@/components/ui'
 import type { BuildApi } from '@/entities/build-api'
 import {
 	type InfoColor,

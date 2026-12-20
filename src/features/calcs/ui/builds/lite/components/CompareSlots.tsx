@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Divider } from '@/components/ui/Divider'
+import { Divider } from '@/components/ui'
 import {
 	InfoColor,
 	type Item,

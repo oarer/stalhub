@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { useMiniApp } from '@/providers/MiniAppProvider'
 import { useSidebarStore } from '@/stores/useSidebar.store'
 import AppSidebar from './AppSidebar'
