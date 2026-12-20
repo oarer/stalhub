@@ -22,8 +22,8 @@
 	"stormNoData": "데이터 없음",
 	"stormOffline": "서버 오프라인",
 	"stormStale": "데이터 오래됨",
-	"stormNextStart": "다음 시작",
-	"stormStarted": "시작",
-	"stormUpdated": "업데이트",
+	"stormNextStart": "다음 시작 (MSK)",
+	"stormStarted": "시작 (MSK)",
+	"stormUpdated": "업데이트 (MSK)",
 	"stormStartsIn": "시작까지"
 }

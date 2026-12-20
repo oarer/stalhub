@@ -22,8 +22,8 @@
 	"stormNoData": "Нет данных",
 	"stormOffline": "Сервер офлайн",
 	"stormStale": "Данные устарели",
-	"stormNextStart": "Следующий старт",
-	"stormStarted": "Началась",
-	"stormUpdated": "Обновлено",
+	"stormNextStart": "Следующий старт (МСК)",
+	"stormStarted": "Началась (МСК)",
+	"stormUpdated": "Обновлено (МСК)",
 	"stormStartsIn": "До старта"
 }

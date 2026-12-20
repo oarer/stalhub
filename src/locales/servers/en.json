@@ -22,8 +22,8 @@
 	"stormNoData": "No data",
 	"stormOffline": "Server offline",
 	"stormStale": "Data is stale",
-	"stormNextStart": "Next start",
-	"stormStarted": "Started",
-	"stormUpdated": "Updated",
+	"stormNextStart": "Next start (MSK)",
+	"stormStarted": "Started (MSK)",
+	"stormUpdated": "Updated (MSK)",
 	"stormStartsIn": "Starts in"
 }

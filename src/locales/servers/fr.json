@@ -22,8 +22,8 @@
 	"stormNoData": "Aucune donnée",
 	"stormOffline": "Serveur hors ligne",
 	"stormStale": "Données obsolètes",
-	"stormNextStart": "Prochain début",
-	"stormStarted": "Début",
-	"stormUpdated": "Mis à jour",
+	"stormNextStart": "Prochain début (MSK)",
+	"stormStarted": "Début (MSK)",
+	"stormUpdated": "Mis à jour (MSK)",
 	"stormStartsIn": "Début dans"
 }
