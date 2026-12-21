@@ -25,5 +25,15 @@
 	"stormNextStart": "Próximo inicio (MSK)",
 	"stormStarted": "Inicio (MSK)",
 	"stormUpdated": "Actualizado (MSK)",
-	"stormStartsIn": "Comienza en"
+	"stormStartsIn": "Comienza en",
+	"newyear": "Clasificación del Árbol navideño",
+	"newyearSearch": "Buscar jugador",
+	"newyearPlayer": "Jugador",
+	"newyearScore": "Puntos",
+	"newyearTreeScore": "Árbol",
+	"newyearEventScore": "Evento",
+	"newyearSnowman": "Muñeco de nieve",
+	"newyearUpdated": "Actualizado (MSK)",
+	"newyearEmpty": "Sin resultados",
+	"newyearError": "No se pudo cargar la clasificación"
 }

@@ -25,5 +25,15 @@
 	"stormNextStart": "다음 시작 (MSK)",
 	"stormStarted": "시작 (MSK)",
 	"stormUpdated": "업데이트 (MSK)",
-	"stormStartsIn": "시작까지"
+	"stormStartsIn": "시작까지",
+	"newyear": "새해 트리 순위",
+	"newyearSearch": "플레이어 검색",
+	"newyearPlayer": "플레이어",
+	"newyearScore": "점수",
+	"newyearTreeScore": "트리",
+	"newyearEventScore": "이벤트",
+	"newyearSnowman": "눈사람",
+	"newyearUpdated": "업데이트 (MSK)",
+	"newyearEmpty": "결과 없음",
+	"newyearError": "순위를 불러오지 못했습니다"
 }

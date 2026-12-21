@@ -25,5 +25,15 @@
 	"stormNextStart": "Next start (MSK)",
 	"stormStarted": "Started (MSK)",
 	"stormUpdated": "Updated (MSK)",
-	"stormStartsIn": "Starts in"
+	"stormStartsIn": "Starts in",
+	"newyear": "New Year Tree leaderboard",
+	"newyearSearch": "Search player",
+	"newyearPlayer": "Player",
+	"newyearScore": "Score",
+	"newyearTreeScore": "Tree",
+	"newyearEventScore": "Event",
+	"newyearSnowman": "Snowman",
+	"newyearUpdated": "Updated (MSK)",
+	"newyearEmpty": "No results",
+	"newyearError": "Failed to load the leaderboard"
 }

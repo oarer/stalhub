@@ -12,6 +12,7 @@ export default async function ServerStatusPage() {
 		queryClient.fetchQuery(serverOnlineQueries.peaks(30)),
 		queryClient.fetchQuery(serverOnlineQueries.emissions()),
 		queryClient.fetchQuery(serverOnlineQueries.storms()),
+		queryClient.fetchQuery(serverOnlineQueries.newyear('ru', 100, 0)),
 	])
 
 	return (

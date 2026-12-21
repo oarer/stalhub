@@ -152,6 +152,10 @@
 				"download": {
 					"label": "Transférer les données vers l'application",
 					"description": "Regroupe toutes les données locales (builds, listes d'achat, favoris et plus) dans un seul lien et ouvre-le dans l'application de bureau Stalhub. Le cache du catalogue d'objets n'est pas inclus."
+				},
+				"newyear": {
+					"label": "Sapin de Noël",
+					"description": "Classement de l'événement de Noël"
 				}
 			}
 		},

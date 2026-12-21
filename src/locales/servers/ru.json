@@ -25,5 +25,15 @@
 	"stormNextStart": "Следующий старт (МСК)",
 	"stormStarted": "Началась (МСК)",
 	"stormUpdated": "Обновлено (МСК)",
-	"stormStartsIn": "До старта"
+	"stormStartsIn": "До старта",
+	"newyear": "Топ Ёлочки",
+	"newyearSearch": "Поиск игрока",
+	"newyearPlayer": "Игрок",
+	"newyearScore": "Очки",
+	"newyearTreeScore": "Ёлочка",
+	"newyearEventScore": "События",
+	"newyearSnowman": "Снеговик",
+	"newyearUpdated": "Обновлено (МСК)",
+	"newyearEmpty": "Ничего не найдено",
+	"newyearError": "Не удалось загрузить рейтинг"
 }

@@ -43,3 +43,23 @@ export type StormInfo = {
 	freshnessReason: string | null
 	error: string | null
 }
+
+export type NewYearEntry = {
+	position: number
+	nickname: string
+	score: number
+	treeScore: number
+	eventScore: number
+	snowmanFeedRaw: number
+}
+
+export type NewYearLeaderboard = {
+	region: string
+	count: number
+	players: NewYearEntry[]
+	leagueThresholds: number[]
+	metadataValue: number | null
+	updatedAt: string | null
+	observedAt: string | null
+	error: string | null
+}

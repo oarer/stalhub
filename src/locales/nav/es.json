@@ -152,6 +152,10 @@
 				"download": {
 					"label": "Скачать",
 					"description": "Stalhub в виде программы"
+				},
+				"newyear": {
+					"label": "Árbol navideño",
+					"description": "Clasificación del evento navideño"
 				}
 			}
 		},

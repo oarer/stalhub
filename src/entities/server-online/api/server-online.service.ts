@@ -1,6 +1,7 @@
 import { apiClient } from '@/shared/api/client'
 import type {
 	EmissionInfo,
+	NewYearLeaderboard,
 	ServerOnlineEntry,
 	ServerOnlineHistoryPoint,
 	ServerOnlinePeak,
@@ -41,6 +42,18 @@ class ServerOnlineService {
 	async storms(): Promise<StormInfo[]> {
 		const { data } = await apiClient.get<StormInfo[]>(
 			'/api/v1/server-online/storms'
+		)
+		return data
+	}
+
+	async newyear(
+		region: string,
+		limit: number,
+		offset: number
+	): Promise<NewYearLeaderboard> {
+		const { data } = await apiClient.get<NewYearLeaderboard>(
+			'/api/v1/server-online/newyear',
+			{ params: { region, limit, offset } }
 		)
 		return data
 	}

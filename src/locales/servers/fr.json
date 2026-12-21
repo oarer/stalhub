@@ -25,5 +25,15 @@
 	"stormNextStart": "Prochain début (MSK)",
 	"stormStarted": "Début (MSK)",
 	"stormUpdated": "Mis à jour (MSK)",
-	"stormStartsIn": "Début dans"
+	"stormStartsIn": "Début dans",
+	"newyear": "Classement du Sapin de Noël",
+	"newyearSearch": "Rechercher un joueur",
+	"newyearPlayer": "Joueur",
+	"newyearScore": "Points",
+	"newyearTreeScore": "Sapin",
+	"newyearEventScore": "Événement",
+	"newyearSnowman": "Bonhomme de neige",
+	"newyearUpdated": "Mis à jour (MSK)",
+	"newyearEmpty": "Aucun résultat",
+	"newyearError": "Impossible de charger le classement"
 }
