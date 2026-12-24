@@ -38,7 +38,8 @@
 		"support_choose": "Objet de soutien (outil/pièce)",
 		"support_selected": "Sélectionné : {name}",
 		"consumables": "Consommables",
-		"consumables_auto": "Sélectionnés automatiquement selon le niveau d'armure"
+		"consumables_auto": "Sélectionnés automatiquement selon le niveau d'armure",
+		"rarity": "Rareté"
 	},
 	"items": {
 		"catalyst": "Catalyseur",
@@ -85,5 +86,13 @@
 			"updated_at": "mis à jour : {date}"
 		}
 	},
-	"empty": "Choisissez un niveau cible supérieur au niveau actuel"
+	"empty": "Choisissez un niveau cible supérieur au niveau actuel",
+	"rarity": {
+		"common": "Commun",
+		"uncommon": "Inhabituel",
+		"special": "Spécial",
+		"rare": "Rare",
+		"exclusive": "Exceptionnel",
+		"legendary": "Légendaire"
+	}
 }

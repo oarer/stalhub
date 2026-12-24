@@ -5,9 +5,11 @@ import {
 	ARTEFACT_AMPLIFIER_MAX_LEVEL,
 	ARTEFACT_DURABILITY_LOSS_ON_FAIL,
 	ARTEFACT_MIN_DURABILITY,
+	ARTEFACT_RARITY_MULTIPLIER,
 	armorPityByBand,
 	armorUpgradeLevels,
 	artefactUpgradeLevels,
+	type ArtefactUpgradeRarity,
 } from '@/constants/upgrade.const'
 import type { UpgradeItemKey } from '@/types/upgrade.type'
 
@@ -16,6 +18,7 @@ export type UpgradeMode = 'luck' | 'guarantee'
 
 export interface CostInputs {
 	artifactKey: string
+	rarity: ArtefactUpgradeRarity
 	attemptCost: number
 	useAmplifier: boolean
 	amplifierCost: number
@@ -162,8 +165,10 @@ export function computeUpgrade(
 
 		if (target === 'artefact') {
 			const { supportItemsRequired } = artefactUpgradeLevels[level]
+			const rarityMultiplier = ARTEFACT_RARITY_MULTIPLIER[costs.rarity] ?? 1
 			const baseChargeEnergy = costs.artifactKey
-				? (ARTEFACT_BASE_CHARGE_ENERGY[costs.artifactKey] ?? 0)
+				? (ARTEFACT_BASE_CHARGE_ENERGY[costs.artifactKey] ?? 0) *
+					rarityMultiplier
 				: 0
 			const energyPerAttempt = artefactEnergyPerAttempt(
 				level,

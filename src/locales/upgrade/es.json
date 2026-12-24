@@ -38,7 +38,8 @@
 		"support_choose": "Objeto de soporte (herramienta/repuesto)",
 		"support_selected": "Seleccionado: {name}",
 		"consumables": "Consumibles",
-		"consumables_auto": "Seleccionados automáticamente por nivel de armadura"
+		"consumables_auto": "Seleccionados automáticamente por nivel de armadura",
+		"rarity": "Rareza"
 	},
 	"items": {
 		"catalyst": "Catalizador",
@@ -85,5 +86,13 @@
 			"updated_at": "actualizado: {date}"
 		}
 	},
-	"empty": "Elige un nivel objetivo superior al actual para calcular"
+	"empty": "Elige un nivel objetivo superior al actual para calcular",
+	"rarity": {
+		"common": "Común",
+		"uncommon": "Poco común",
+		"special": "Especial",
+		"rare": "Raro",
+		"exclusive": "Exclusivo",
+		"legendary": "Legendario"
+	}
 }
