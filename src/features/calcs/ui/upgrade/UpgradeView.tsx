@@ -37,6 +37,7 @@ export type MarketPrices = {
 
 const DEFAULT_COSTS: CostInputs = {
 	artifactKey: 'art.jarka_crystal',
+	rarity: 'common',
 	attemptCost: 5,
 	useAmplifier: false,
 	amplifierCost: 10,

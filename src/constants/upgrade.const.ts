@@ -233,3 +233,18 @@ export const artefactUpgradeLevels: Record<number, ArtefactUpgradeLevel> = {
 		supportItemsRequired: 3,
 	},
 }
+
+export const ARTEFACT_RARITY_MULTIPLIER = {
+	common: 1,
+	uncommon: 1.4,
+	special: 1.8,
+	rare: 2.2,
+	exclusive: 2.6,
+	legendary: 3,
+} as const
+
+export type ArtefactUpgradeRarity = keyof typeof ARTEFACT_RARITY_MULTIPLIER
+
+export const ARTEFACT_UPGRADE_RARITIES = Object.keys(
+	ARTEFACT_RARITY_MULTIPLIER
+) as ArtefactUpgradeRarity[]

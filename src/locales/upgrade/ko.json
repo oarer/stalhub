@@ -38,7 +38,8 @@
 		"support_choose": "보조 아이템 (도구/부품)",
 		"support_selected": "선택됨: {name}",
 		"consumables": "소모 아이템",
-		"consumables_auto": "방어구 레벨에 따라 자동 선택"
+		"consumables_auto": "방어구 레벨에 따라 자동 선택",
+		"rarity": "희귀도"
 	},
 	"items": {
 		"catalyst": "촉매제",
@@ -85,5 +86,13 @@
 			"updated_at": "업데이트됨: {date}"
 		}
 	},
-	"empty": "현재 레벨보다 높은 목표 레벨을 선택하세요"
+	"empty": "현재 레벨보다 높은 목표 레벨을 선택하세요",
+	"rarity": {
+		"common": "일반",
+		"uncommon": "고급",
+		"special": "특수",
+		"rare": "희귀",
+		"exclusive": "독점",
+		"legendary": "전설"
+	}
 }

@@ -8,7 +8,10 @@ import { Card } from '@/components/ui/Card'
 import { CheckBox } from '@/components/ui/CheckBox'
 import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
 import { Tabs } from '@/components/ui/Tabs'
-import { MAX_UPGRADE_LEVEL } from '@/constants/upgrade.const'
+import {
+	ARTEFACT_UPGRADE_RARITIES,
+	MAX_UPGRADE_LEVEL,
+} from '@/constants/upgrade.const'
 import { cn } from '@/lib/cn'
 import type { CostInputs, UpgradeMode, UpgradeTarget } from '../utils/upgrade'
 
@@ -109,6 +112,15 @@ export function UpgradeForm({
 		[artifactOptions]
 	)
 
+	const rarityOptions = useMemo<ComboboxOption[]>(
+		() =>
+			ARTEFACT_UPGRADE_RARITIES.map((r) => ({
+				value: r,
+				label: t(`upgrade.rarity.${r}`),
+			})),
+		[t]
+	)
+
 	return (
 		<Card.Root className="flex flex-col gap-6">
 			<div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -150,7 +162,7 @@ export function UpgradeForm({
 
 			<div className="flex flex-col gap-6">
 				{target === 'artefact' && (
-					<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+					<div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
 						<Field
 							icon="lucide:gem"
 							label={t('upgrade.cost.artifact')}
@@ -168,6 +180,23 @@ export function UpgradeForm({
 								searchPlaceholder="upgrade.cost.artifact_search"
 								translateOptions={false}
 								value={costs.artifactKey}
+							/>
+						</Field>
+
+						<Field
+							icon="lucide:sparkles"
+							label={t('upgrade.cost.rarity')}
+						>
+							<Combobox
+								onValueChange={(value) =>
+									onCostsChange({
+										...costs,
+										rarity: value as CostInputs['rarity'],
+									})
+								}
+								options={rarityOptions}
+								translateOptions={false}
+								value={costs.rarity}
 							/>
 						</Field>
 

@@ -38,7 +38,8 @@
 		"support_choose": "Support item (tool/parts)",
 		"support_selected": "Selected: {name}",
 		"consumables": "Consumables",
-		"consumables_auto": "Auto-selected by armor level"
+		"consumables_auto": "Auto-selected by armor level",
+		"rarity": "Rarity"
 	},
 	"items": {
 		"catalyst": "Catalyst",
@@ -85,5 +86,13 @@
 			"updated_at": "updated: {date}"
 		}
 	},
-	"empty": "Pick a target level above the current one to calculate"
+	"empty": "Pick a target level above the current one to calculate",
+	"rarity": {
+		"common": "Common",
+		"uncommon": "Uncommon",
+		"special": "Special",
+		"rare": "Rare",
+		"exclusive": "Exclusive",
+		"legendary": "Legendary"
+	}
 }
