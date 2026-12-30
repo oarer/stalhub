@@ -52,7 +52,6 @@ function GrowthValue({ value }: { value: number | null | undefined }) {
 				value === 0 && 'text-muted-foreground'
 			)}
 		>
-			{value > 0 ? '+' : ''}
 			{value.toLocaleString()}
 		</span>
 	)
@@ -114,6 +113,12 @@ function CohortMetricContent({
 							? metric.minScore.toLocaleString()
 							: '—'}
 					</div>
+					<div className="text-muted-foreground flex items-center gap-1 text-xs">
+						<span>{t('servers.newyearGrowth')}:</span>
+						<GrowthValue
+							value={metric?.minGrowth[period] ?? null}
+						/>
+					</div>
 				</div>
 				<div>
 					<div className="text-muted-foreground text-xs tracking-wide uppercase">
@@ -124,11 +129,13 @@ function CohortMetricContent({
 							? metric.topScore.toLocaleString()
 							: '—'}
 					</div>
+					<div className="text-muted-foreground flex items-center gap-1 text-xs">
+						<span>{t('servers.newyearGrowth')}:</span>
+						<GrowthValue
+							value={metric?.topGrowth[period] ?? null}
+						/>
+					</div>
 				</div>
-			</div>
-			<div className="text-muted-foreground flex items-center gap-1 text-sm">
-				<span>{t('servers.newyearGrowth')}:</span>
-				<GrowthValue value={metric?.growth[period] ?? null} />
 			</div>
 		</div>
 	)

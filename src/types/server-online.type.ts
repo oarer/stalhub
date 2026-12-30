@@ -84,8 +84,8 @@ export type NewYearCohortMetric = {
 	size: number
 	minScore: number | null
 	topScore: number | null
-	scoreSum: number | null
-	growth: NewYearGrowthMetrics
+	minGrowth: NewYearGrowthMetrics
+	topGrowth: NewYearGrowthMetrics
 }
 
 export type NewYearMetrics = {
