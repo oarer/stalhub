@@ -29,14 +29,14 @@ export function SessionMaps({
 	return (
 		<Card.Root className="flex flex-col gap-4">
 			<Card.Header>
-				<Card.Title>
+				<Card.Title as="h2">
 					<Icon
 						className="text-xl text-neutral-700 dark:text-neutral-300"
 						icon="lucide:map"
 					/>
-					<h2>{t('sessions.maps')}</h2>
+					{t('sessions.maps')}
 				</Card.Title>
-				<Card.Description className="font-semibold">
+				<Card.Description>
 					{t('sessions.maps_hint', {
 						count: selected.size,
 					})}
@@ -90,7 +90,7 @@ export function SessionMaps({
 										onCheckedChange={() => onToggle(map.id)}
 										size="sm"
 									/>
-									<span className="text-sm font-semibold">
+									<span className="text-sm">
 										{map.label}
 									</span>
 								</div>

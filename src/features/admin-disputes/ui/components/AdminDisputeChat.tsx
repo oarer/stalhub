@@ -94,7 +94,7 @@ export function AdminDisputeChat({
 					className="text-muted-foreground text-xl"
 					icon="lucide:messages-square"
 				/>
-				<h2 className="text-xl font-semibold">{t('chat')}</h2>
+				<h2 className="text-xl">{t('chat')}</h2>
 			</div>
 			<div className="px-4 pt-3">
 				<Feedback error={initial.error || updates.error} />

@@ -40,7 +40,7 @@ export function UnoPageHeader({
 				<h1
 					className={cn(
 						mtsExtended.className,
-						'text-[28px] leading-none font-semibold sm:text-4xl'
+						'text-[28px] leading-none sm:text-4xl'
 					)}
 				>
 					{title}

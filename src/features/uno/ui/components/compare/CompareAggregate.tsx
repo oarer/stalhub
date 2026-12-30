@@ -21,7 +21,7 @@ export function CompareAggregate({ rows }: { rows: AggregateRow[] }) {
 	return (
 		<Card.Root>
 			<Card.Header>
-				<Card.Title className="font-semibold">
+				<Card.Title>
 					{t('compare.aggregateTitle')}
 				</Card.Title>
 				<Card.Description>

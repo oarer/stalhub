@@ -76,7 +76,7 @@ export default function AwardImageUpload({
 						)}
 						src={preview}
 					/>
-					<span className="bg-background/80 absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 p-2 text-sm font-medium backdrop-blur-sm">
+					<span className="bg-background/80 absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 p-2 text-sm backdrop-blur-sm">
 						<Icon icon="lucide:refresh-cw" />
 						{t('replaceImage')}
 					</span>
@@ -87,7 +87,7 @@ export default function AwardImageUpload({
 						<Icon className="text-2xl" icon="lucide:image-up" />
 					</span>
 					<span className="flex flex-col gap-1">
-						<span className="text-sm font-semibold">
+						<span className="text-sm">
 							{t('uploadImage')}
 						</span>
 						<span className="text-muted-foreground text-xs">
@@ -102,7 +102,7 @@ export default function AwardImageUpload({
 						className="text-primary animate-spin text-2xl"
 						icon="lucide:loader-circle"
 					/>
-					<span className="text-sm font-medium">
+					<span className="text-sm">
 						{t('uploadingImage')}
 					</span>
 				</span>

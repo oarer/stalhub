@@ -96,7 +96,7 @@ export function UploadScreenshotModal({
 									className="text-base"
 									icon="lucide:sparkles"
 								/>
-								<span className="font-semibold">
+								<span>
 									{t.rich('clan.sessions.detected', {
 										label: t(`clan.stage.${detected.type}`),
 										stage: detected.stage,
@@ -108,14 +108,14 @@ export function UploadScreenshotModal({
 							</div>
 						)}
 						<div className="flex flex-col gap-2">
-							<p className="text-sm font-semibold">
+							<p className="text-sm">
 								{t('clan.sessions.stageType')}
 							</p>
 							<div className="grid grid-cols-2 gap-2">
 								{STAGE_TYPES.map((stageType, index) => (
 									<Button
 										className={cn(
-											'gap-2 font-semibold',
+											'gap-2',
 											index === STAGE_TYPES.length - 1 &&
 												'col-span-2',
 											uploadType === stageType.value &&
@@ -134,7 +134,7 @@ export function UploadScreenshotModal({
 							</div>
 						</div>
 						<div className="flex flex-col gap-2">
-							<p className="text-sm font-semibold">
+							<p className="text-sm">
 								{t('clan.sessions.stage')}
 							</p>
 							<div className="grid grid-cols-4 gap-2">
@@ -143,7 +143,7 @@ export function UploadScreenshotModal({
 									(_, i) => i + 1
 								).map((n) => (
 									<Button
-										className={`py-1 text-lg font-semibold ${
+										className={`py-1 text-lg ${
 											uploadStage === n && 'bg-primary/60'
 										}`}
 										key={n}
@@ -156,17 +156,17 @@ export function UploadScreenshotModal({
 							</div>
 						</div>
 						<Input
-							className={`font-mono text-[14px] font-semibold`}
+							className={`font-mono text-[14px]`}
 							label="clan.sessions.stageDate"
 							onChange={(e) => onDateChange(e.target.value)}
 							type="date"
 							value={uploadDate}
 						/>
 						<div className="flex flex-col gap-2">
-							<p className="text-sm font-semibold">
+							<p className="text-sm">
 								{t('clan.sessions.screenshotLabel')}
 							</p>
-							<label className="border-primary/50 hover:bg-accent/10 inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed px-3 py-3 text-sm font-semibold transition-colors">
+							<label className="border-border/70 inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed px-3 py-3 text-sm transition-colors hover:bg-white/4">
 								<Icon
 									className="text-lg"
 									icon="lucide:image-plus"

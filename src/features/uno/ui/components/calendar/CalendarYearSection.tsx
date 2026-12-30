@@ -21,10 +21,10 @@ export function CalendarYearSection({
 						className="text-primary"
 						icon="lucide:calendar-days"
 					/>
-					<h2 className="text-2xl font-semibold">{year}</h2>
+					<h2 className="text-2xl">{year}</h2>
 				</div>
 				<div className="bg-primary/20 h-px flex-1" />
-				<span className="text-muted-foreground font-mono text-xs font-semibold">
+				<span className="text-muted-foreground font-mono text-xs">
 					{months.length} / 12
 				</span>
 			</div>

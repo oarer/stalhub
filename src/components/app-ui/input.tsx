@@ -2,7 +2,10 @@
 
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
-import { Input as UiInput, type InputProps as UiInputProps } from '@/components/ui'
+import {
+	Input as UiInput,
+	type InputProps as UiInputProps,
+} from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
 
 export interface InputProps extends UiInputProps {
@@ -25,7 +28,11 @@ export function Input({
 	let translatedLabel = label
 	if (typeof label === 'string') {
 		try {
-			translatedLabel = t.has ? (t.has(label) ? t(label) : label) : t(label)
+			translatedLabel = t.has
+				? t.has(label)
+					? t(label)
+					: label
+				: t(label)
 		} catch {
 			translatedLabel = label
 		}
@@ -33,11 +40,7 @@ export function Input({
 
 	return (
 		<div className={cn(containerClass)}>
-			<UiInput
-				className={className}
-				label={translatedLabel}
-				{...props}
-			/>
+			<UiInput className={className} label={translatedLabel} {...props} />
 		</div>
 	)
 }

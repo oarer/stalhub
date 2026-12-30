@@ -50,7 +50,7 @@ export const StatusWidget = () => {
 				/>
 			</div>
 
-			<div className={`${mtsWide.className} text-[13px] font-semibold`}>
+			<div className={`${mtsWide.className} text-[13px]`}>
 				{isError || !data?.data ? (
 					<p className="text-destructive">
 						{t('status_widget.services_error')}

@@ -78,7 +78,7 @@ export default function ArticlesAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.articles.title')}
 				</h1>
 				<div className="flex items-center gap-2">
@@ -152,7 +152,7 @@ export default function ArticlesAdminView() {
 									</Table.Cell>
 									<Table.Cell>
 										<Link
-											className="font-semibold text-sky-400 hover:underline"
+											className="text-sky-400 hover:underline"
 											href={`/articles/${article.id}`}
 											target="_blank"
 										>
@@ -166,7 +166,7 @@ export default function ArticlesAdminView() {
 									</Table.Cell>
 									<Table.Cell>
 										<span
-											className={`rounded-full px-2 py-0.5 text-xs font-semibold ${ARTICLE_STATUS_META[article.status].color}`}
+											className={`rounded-full px-2 py-0.5 text-xs ${ARTICLE_STATUS_META[article.status].color}`}
 										>
 											{t(
 												`articles.status.${article.status}`

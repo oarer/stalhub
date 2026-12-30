@@ -47,11 +47,11 @@ export function IntroSlide({ category }: { category: AwardResultsCategory }) {
 				initial={{ opacity: 0, y: 20 }}
 				transition={{ delay: 0.15, duration: 0.4 }}
 			>
-				<span className="text-primary text-xs font-semibold tracking-[0.24em] uppercase">
+				<span className="text-primary text-xs tracking-[0.24em] uppercase">
 					{t('results.ceremony')}
 				</span>
 				<h2
-					className={`${mtsExtended.className} text-3xl font-semibold tracking-tight sm:text-4xl`}
+					className={`${mtsExtended.className} text-3xl tracking-tight sm:text-4xl`}
 				>
 					{category.title}
 				</h2>

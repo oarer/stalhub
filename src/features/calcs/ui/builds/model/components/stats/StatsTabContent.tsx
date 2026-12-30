@@ -2,9 +2,8 @@
 
 import { useTranslations } from 'next-intl'
 import { type ComponentProps, memo, useMemo } from 'react'
-import { Accordion } from '@/components/ui'
 import { Card } from '@/components/app-ui/card'
-import { Tooltip } from '@/components/ui'
+import { Accordion, Tooltip } from '@/components/ui'
 import type { BuildStats } from '../hooks/buildStatsUtils'
 import { BUILD_STAT_COLORS } from '../hooks/itemStatsUtils'
 import { ReactionSelector } from './ReactionSelector'
@@ -117,7 +116,7 @@ function AccumulationWarnings({
 	return (
 		<div className="border-primary text-destructive flex flex-col gap-1 border-b pb-2">
 			{warnings.map(({ name }) => (
-				<p className="text-[13px] font-medium" key={name}>
+				<p className="text-[13px]" key={name}>
 					{name} — {t('build.damaged')}
 				</p>
 			))}
@@ -171,33 +170,35 @@ export const StatsTabContent = memo(function StatsTabContent({
 					reactionProps.availableReactions.length > 0 && (
 						<ReactionSelector {...reactionProps} />
 					)}
-				<div className="flex w-full justify-between">
-					<span className="text-[13px] font-medium">
-						{t('build.stats.regen')}
-					</span>
-					<span className="flex items-center gap-1.5">
-						<StatDelta delta={derivedDeltas?.hps} isPercent />
-						<span className="text-primary font-mono font-semibold">
-							{hps}%
-						</span>
-					</span>
-				</div>
-				{stopping !== null && (
-					<p className="flex justify-between">
-						<span className="text-[13px] font-medium">
-							{t('build.stats.stopping')}
+				<div className="flex flex-col gap-2 px-3">
+					<div className="flex w-full justify-between">
+						<span className="text-[13px]">
+							{t('build.stats.regen')}
 						</span>
 						<span className="flex items-center gap-1.5">
-							<StatDelta
-								delta={derivedDeltas?.stopping}
-								isPercent
-							/>
-							<span className="text-primary font-mono font-semibold">
-								{stopping}%
+							<StatDelta delta={derivedDeltas?.hps} isPercent />
+							<span className="text-primary font-mono">
+								{hps}%
 							</span>
 						</span>
-					</p>
-				)}
+					</div>
+					{stopping !== null && (
+						<p className="flex justify-between">
+							<span className="text-[13px]">
+								{t('build.stats.stopping')}
+							</span>
+							<span className="flex items-center gap-1.5">
+								<StatDelta
+									delta={derivedDeltas?.stopping}
+									isPercent
+								/>
+								<span className="text-primary font-mono">
+									{stopping}%
+								</span>
+							</span>
+						</p>
+					)}
+				</div>
 				<div className="border-border flex flex-col gap-2 border-t pt-2">
 					{stats.length === 0 ? (
 						<p className="text-foreground">
@@ -270,74 +271,79 @@ export const AllStatsTabContent = memo(function AllStatsTabContent({
 					reactionProps.availableReactions.length > 0 && (
 						<ReactionSelector {...reactionProps} />
 					)}
-				{prime && (
-					<p className="flex justify-between">
-						<span className="text-[13px] font-medium">
-							{t('build.stats.prime')}
-						</span>
-						<span className="flex items-center gap-1.5">
-							<StatDelta delta={derivedDeltas?.prime} />
-							<span className="text-primary font-mono font-semibold">
-								{prime}
+				<div className="flex flex-col gap-2 px-3">
+					{prime && (
+						<p className="flex justify-between">
+							<span className="text-[13px]">
+								{t('build.stats.prime')}
 							</span>
-						</span>
-					</p>
-				)}
-				{hps && (
-					<Tooltip.Root>
-						<Tooltip.Trigger asChild>
-							<div className="flex w-full justify-between">
-								<span className="text-[13px] font-medium">
-									{t('build.stats.regen')}
+							<span className="flex items-center gap-1.5">
+								<StatDelta delta={derivedDeltas?.prime} />
+								<span className="text-primary font-mono">
+									{prime}
 								</span>
-								<span className="flex items-center gap-1.5">
-									<StatDelta
-										delta={derivedDeltas?.hps}
-										isPercent
-									/>
-									<span className="text-primary font-mono font-semibold">
-										{hps}%
+							</span>
+						</p>
+					)}
+					{hps && (
+						<Tooltip.Root>
+							<Tooltip.Trigger asChild>
+								<div className="flex w-full justify-between">
+									<span className="text-[13px]">
+										{t('build.stats.regen')}
 									</span>
+									<span className="flex items-center gap-1.5">
+										<StatDelta
+											delta={derivedDeltas?.hps}
+											isPercent
+										/>
+										<span className="text-primary font-mono">
+											{hps}%
+										</span>
+									</span>
+								</div>
+							</Tooltip.Trigger>
+							<Tooltip.Content>
+								{t('build.stats.hps')}:{' '}
+								<span>
+									{(prime * (hps / 100)).toFixed(2)}
 								</span>
-							</div>
-						</Tooltip.Trigger>
-						<Tooltip.Content>
-							{t('build.stats.hps')}:{' '}
-							<span className={``}>
-								{(prime * (hps / 100)).toFixed(2)}
+							</Tooltip.Content>
+						</Tooltip.Root>
+					)}
+					{stopping !== null && (
+						<p className="flex justify-between">
+							<span className="text-[13px]">
+								{t('build.stats.stopping')}
 							</span>
-						</Tooltip.Content>
-					</Tooltip.Root>
-				)}
-				{stopping !== null && (
-					<p className="flex justify-between">
-						<span className="text-[13px] font-medium">
-							{t('build.stats.stopping')}
-						</span>
-						<span className="flex items-center gap-1.5">
-							<StatDelta
-								delta={derivedDeltas?.stopping}
-								isPercent
-							/>
-							<span className="text-primary font-mono font-semibold">
-								{stopping}%
+							<span className="flex items-center gap-1.5">
+								<StatDelta
+									delta={derivedDeltas?.stopping}
+									isPercent
+								/>
+								<span className="text-primary font-mono">
+									{stopping}%
+								</span>
 							</span>
-						</span>
-					</p>
-				)}
-				{speed !== null && (
-					<p className="flex justify-between">
-						<span className="text-[13px] font-medium">
-							{t('build.stats.speed')}
-						</span>
-						<span className="flex items-center gap-1.5">
-							<StatDelta delta={derivedDeltas?.speed} isPercent />
-							<span className="text-primary font-mono font-semibold">
-								{speed}%
+						</p>
+					)}
+					{speed !== null && (
+						<p className="flex justify-between">
+							<span className="text-[13px]">
+								{t('build.stats.speed')}
 							</span>
-						</span>
-					</p>
-				)}
+							<span className="flex items-center gap-1.5">
+								<StatDelta
+									delta={derivedDeltas?.speed}
+									isPercent
+								/>
+								<span className="text-primary font-mono">
+									{speed}%
+								</span>
+							</span>
+						</p>
+					)}
+				</div>
 				<div className="border-border flex flex-col gap-2 border-t pt-2">
 					{sortedStats.length === 0 ? (
 						<p className="text-foreground">

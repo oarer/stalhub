@@ -77,11 +77,11 @@ export function BPView({ variant = 'page' }: BPViewProps) {
 			{variant === 'page' && (
 				<div className="flex flex-col gap-2">
 					<h1
-						className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+						className={`${mtsExtended.className} text-[28px] leading-none`}
 					>
 						{t('bp.title')}
 					</h1>
-					<p className="text-muted-foreground text-sm font-medium">
+					<p className="text-muted-foreground text-sm">
 						{t('bp.sub_title')}
 					</p>
 				</div>

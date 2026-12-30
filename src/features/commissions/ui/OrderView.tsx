@@ -5,17 +5,13 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { isAxiosError } from 'axios'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
-import { mtsExtended } from '@/app/fonts'
 import { Alert } from '@/components/app-ui/alert'
 import { Button } from '@/components/app-ui/button'
 import { Card } from '@/components/app-ui/card'
-import { Divider } from '@/components/ui'
-import { CLink } from '@/components/ui'
-import { Modal } from '@/components/ui'
-import { FormSkeleton } from '@/components/ui'
-import { Slider } from '@/components/ui'
+import { PageHeader } from '@/components/app-ui/page-header'
 import Avatar from '@/components/app-ui/user-avatar'
 import Username from '@/components/domain/user/Username'
+import { CLink, Divider, FormSkeleton, Modal, Slider } from '@/components/ui'
 import {
 	commissionService as api,
 	type CommissionCommand,
@@ -42,14 +38,7 @@ export default function OrderView({ id }: { id: string }) {
 	const user = usePrivateScope()
 	const query = useQuery(queries.order(user, id))
 	return (
-		<div className="flex min-w-0 flex-col gap-5">
-			<CLink
-				className="text-primary w-fit px-0"
-				href="/me/commissions"
-				variant="none"
-			>
-				{t('orders')}
-			</CLink>
+		<div className="flex min-w-0 flex-col gap-7">
 			<Feedback error={query.error} />
 			{query.isPending && <FormSkeleton />}
 			{query.data && user && <OrderBody order={query.data} user={user} />}
@@ -59,6 +48,7 @@ export default function OrderView({ id }: { id: string }) {
 
 function OrderBody({ order, user }: { order: CommissionOrder; user: number }) {
 	const t = useTranslations('commissions')
+	const tNav = useTranslations()
 	const client = useQueryClient()
 	const artist = order.artist_id === user
 	const customer = order.customer_id === user
@@ -193,26 +183,29 @@ function OrderBody({ order, user }: { order: CommissionOrder; user: number }) {
 		</Button>
 	)
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="flex flex-col gap-5">
 			<div className="flex flex-col gap-4">
-				<div className="flex items-center gap-2">
-					<h1
-						className={`${mtsExtended.className} text-2xl font-medium wrap-break-word`}
-					>
-						{order.title}
-					</h1>
-					<Status
-						className="shrink-0 self-center"
-						value={order.status}
-					/>
-					{order.due_at && (
-						<span className="text-muted-foreground flex items-center gap-1.5 text-sm">
-							<Icon icon="lucide:calendar" />
-							{t('deadline')}: {formatDate(order.due_at, 'date')}
-						</span>
-					)}
-				</div>
-				<div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+				<PageHeader
+					actions={
+						<div className="flex flex-wrap items-center gap-2">
+							<Status value={order.status} />
+							{order.due_at && (
+								<span className="text-muted-foreground border-border/70 flex items-center gap-1.5 rounded-xl border bg-white/2 px-2.5 py-1 font-mono text-[0.625rem]">
+									<Icon icon="lucide:calendar" />
+									{t('deadline')}:{' '}
+									{formatDate(order.due_at, 'date')}
+								</span>
+							)}
+						</div>
+					}
+					crumbs={[
+						{ label: tNav('me.nav.home'), href: '/me' },
+						{ label: t('orders'), href: '/me/commissions' },
+						{ label: order.title },
+					]}
+					title={order.title}
+				/>
+				<div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.75rem]">
 					<span className="flex items-center gap-2">
 						<Avatar
 							className="size-8"
@@ -246,7 +239,9 @@ function OrderBody({ order, user }: { order: CommissionOrder; user: number }) {
 					</Alert.Root>
 				)}
 				{order.cancellation_by && (
-					<p className="text-sm">{t('cancelPending')}</p>
+					<p className="text-muted-foreground font-mono text-[0.625rem]">
+						{t('cancelPending')}
+					</p>
 				)}
 			</div>
 			<div className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
@@ -383,10 +378,10 @@ function OrderBody({ order, user }: { order: CommissionOrder; user: number }) {
 				</Modal.Content>
 			</Modal.Root>
 			{order.cases.map((entry) => (
-				<Card.Root className="gap-3" key={entry.id}>
+				<Card.Root className="flex flex-col gap-3" key={entry.id}>
 					<div className="flex items-center gap-2">
 						<CLink
-							className="text-primary w-fit px-0 font-semibold"
+							className="text-primary w-fit px-0"
 							href={`/me/arbitration/${entry.id}`}
 							variant="none"
 						>
@@ -398,16 +393,14 @@ function OrderBody({ order, user }: { order: CommissionOrder; user: number }) {
 						<Status value={entry.status} />
 					</div>
 					{entry.reason && (
-						<p className="text-sm whitespace-pre-wrap">
+						<p className="text-[0.75rem] whitespace-pre-wrap">
 							{entry.reason}
 						</p>
 					)}
 					{entry.decisions?.map((decision) => (
 						<div className="flex flex-col gap-2" key={decision.id}>
 							<Divider />
-							<p className="font-medium">
-								{t(`outcomes.${decision.outcome}`)}
-							</p>
+							<p>{t(`outcomes.${decision.outcome}`)}</p>
 							{decision.reason && (
 								<p className="text-sm whitespace-pre-wrap">
 									{decision.reason}

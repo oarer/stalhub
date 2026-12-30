@@ -29,10 +29,10 @@ export function PlayerVoteConfirmDialog({
 					<Modal.Title>{t('awards.voteConfirm')}</Modal.Title>
 				</Modal.Header>
 				<Modal.Body className="flex flex-col gap-1.5">
-					<p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+					<p className="text-muted-foreground text-xs tracking-wide uppercase">
 						{t('awards.voteFor')}
 					</p>
-					<p className="text-[15px] font-medium">{playerName}</p>
+					<p className="text-[15px]">{playerName}</p>
 				</Modal.Body>
 				<Modal.Footer>
 					<Modal.Close>{t('ui.cancel')}</Modal.Close>

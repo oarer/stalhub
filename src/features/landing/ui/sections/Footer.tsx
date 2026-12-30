@@ -18,9 +18,9 @@ export default function LandingFooter() {
 		>
 			<div className="relative flex flex-col items-center gap-6 text-center">
 				<FloatingIcons />
-				<motion.h1
+				<motion.h2
 					animate={{ y: 0, opacity: 1 }}
-					className={`${mtsWide.className} max-w-300 pt-10 text-[40px] leading-none font-semibold sm:text-5xl md:pt-12 md:text-6xl`}
+					className={`${mtsWide.className} max-w-300 pt-10 text-[40px] leading-none sm:text-5xl md:pt-12 md:text-6xl`}
 					initial={{ y: shouldReduceMotion ? 0 : 30, opacity: 0 }}
 					transition={{ duration: 0.6, delay: 0.3 }}
 				>
@@ -31,10 +31,10 @@ export default function LandingFooter() {
 							</span>
 						),
 					})}
-				</motion.h1>
+				</motion.h2>
 				<motion.p
 					animate={{ y: 0, opacity: 1 }}
-					className={`${mtsExtended.className} text-foreground max-w-lg text-lg font-medium`}
+					className={`${mtsExtended.className} text-foreground max-w-lg text-lg`}
 					initial={{ y: shouldReduceMotion ? 0 : 30, opacity: 0 }}
 					transition={{ duration: 0.6, delay: 0.5 }}
 				>

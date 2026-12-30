@@ -2,13 +2,13 @@
 
 import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
+import NextLink from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/app-ui/button'
 import Input from '@/components/app-ui/input'
-import { Tabs } from '@/components/ui'
-import { toast } from '@/components/ui'
+import { Tabs, toast } from '@/components/ui'
 import {
 	ARTICLE_STATUS_META,
 	ArticleStatus,
@@ -19,8 +19,8 @@ import {
 	QuestType,
 } from '@/entities/article'
 import type { EditorTab } from '@/features/article-editor/model/article-editor.const'
-import { cn } from '@/shared/lib/cn'
 import { getQueryClient } from '@/providers/QueryProvider'
+import { cn } from '@/shared/lib/cn'
 import { ComponentsModal } from './components/article/ComponentsModal'
 import { EditorPane } from './components/article/EditorPane'
 import { EditorToolbar } from './components/article/EditorToolbar'
@@ -195,45 +195,77 @@ export default function ArticleEditor({ articleId }: ArticleEditorProps) {
 	}, [mobileTab])
 
 	return (
-		<section className="flex h-full flex-col gap-2">
-			<header className="flex items-center justify-between gap-3 px-4">
-				<div className="flex items-center gap-2">
-					<Button
-						className="p-2.5"
-						onClick={() => router.back()}
-						variant={'ghost'}
-					>
-						<Icon className="size-5" icon="lucide:arrow-left" />
-					</Button>
-					<Input
-						className="flex-1 border-0"
-						label="me.articleEditor.title"
-						onChange={(e) => setTitle(e.target.value)}
-						value={title}
+		<section className="flex min-w-0 flex-col gap-4">
+			<header className="flex flex-col gap-3">
+				<nav
+					aria-label="Breadcrumb"
+					className="text-muted-foreground flex items-center gap-2 text-[0.5625rem] font-semibold tracking-[0.18em] uppercase"
+				>
+					<NextLink className="smooth hover:text-white/70" href="/">
+						stalhub
+					</NextLink>
+					<Icon
+						className="text-[0.625rem]"
+						icon="lucide:chevron-right"
 					/>
-				</div>
-
-				<div className="flex items-center gap-2">
-					<span
-						className={cn(
-							'hidden rounded-full px-2.5 py-0.5 text-xs font-semibold sm:inline-block',
-							ARTICLE_STATUS_META[article.status].color
-						)}
+					<NextLink className="smooth hover:text-white/70" href="/me">
+						{t('me.nav.home')}
+					</NextLink>
+					<Icon
+						className="text-[0.625rem]"
+						icon="lucide:chevron-right"
+					/>
+					<NextLink
+						className="smooth hover:text-white/70"
+						href="/me/articles"
 					>
-						{t(`articles.status.${article.status}`)}
-					</span>
+						{t('me.nav.articles')}
+					</NextLink>
+					<Icon
+						className="text-[0.625rem]"
+						icon="lucide:chevron-right"
+					/>
+					<span className="truncate text-white/70">{title}</span>
+				</nav>
+				<div className="flex flex-wrap items-center justify-between gap-3">
+					<div className="flex min-w-0 flex-1 items-center gap-2">
+						<Button
+							className="p-2.5"
+							onClick={() => router.back()}
+							variant={'ghost'}
+						>
+							<Icon className="size-5" icon="lucide:arrow-left" />
+						</Button>
+						<Input
+							className="flex-1 border-0"
+							label="me.articleEditor.title"
+							onChange={(e) => setTitle(e.target.value)}
+							value={title}
+						/>
+					</div>
 
-					{isDirty && (
-						<span className="text-foreground hidden text-xs font-semibold sm:inline-block">
-							{t('me.articleEditor.notSaved')}
+					<div className="flex items-center gap-2">
+						<span
+							className={cn(
+								'hidden rounded-full px-2.5 py-0.5 text-xs sm:inline-block',
+								ARTICLE_STATUS_META[article.status].color
+							)}
+						>
+							{t(`articles.status.${article.status}`)}
 						</span>
-					)}
 
-					{lastSaved && !isDirty && (
-						<span className="text-foreground hidden text-xs font-semibold sm:inline-block">
-							{t('me.articleEditor.saved')}
-						</span>
-					)}
+						{isDirty && (
+							<span className="text-foreground hidden text-xs sm:inline-block">
+								{t('me.articleEditor.notSaved')}
+							</span>
+						)}
+
+						{lastSaved && !isDirty && (
+							<span className="text-foreground hidden text-xs sm:inline-block">
+								{t('me.articleEditor.saved')}
+							</span>
+						)}
+					</div>
 				</div>
 			</header>
 
@@ -258,7 +290,7 @@ export default function ArticleEditor({ articleId }: ArticleEditorProps) {
 				<QuestArticleFields onChange={setQuest} value={quest} />
 			)}
 
-			<div className="border-primary border-b md:hidden">
+			<div className="border-border/70 border-b md:hidden">
 				<Tabs.Root
 					className="px-4 py-1.5"
 					onValueChange={(v) => setMobileTab(v as EditorTab)}

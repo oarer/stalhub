@@ -126,7 +126,7 @@ export function UserBadgesTab({ userId }: { userId: number }) {
 								key={badge.id}
 							>
 								<div
-									className="flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-semibold"
+									className="flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs"
 									style={{
 										backgroundColor: `${badge.color}15`,
 										color: badge.color,

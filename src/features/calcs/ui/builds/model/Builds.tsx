@@ -166,14 +166,14 @@ export default function BuildsView() {
 	}
 
 	return (
-		<main className="mx-auto max-w-360 space-y-6 px-4 pt-42 pb-12 sm:px-6 md:px-8">
+		<div className="mx-auto max-w-360 space-y-6 px-4 pt-42 pb-12 sm:px-6 md:px-8">
 			<div className="grid grid-cols-1 gap-8 lg:grid-cols-[28%_60%]">
 				<div className="flex flex-col gap-4">
 					<div className="flex flex-col gap-2">
 						<div className="flex items-center gap-2">
 							<div className="bg-primary w-1 shrink-0 self-stretch" />
 							<h1
-								className={`${mtsExtended.className} text-primary text-[28px] leading-none font-semibold`}
+								className={`${mtsExtended.className} text-primary text-[28px] leading-none`}
 							>
 								{currentBuild
 									? currentBuild.name
@@ -331,6 +331,6 @@ export default function BuildsView() {
 					<Scene armor={sceneArmor} cont={sceneCont} />
 				</div>
 			</div>
-		</main>
+		</div>
 	)
 }

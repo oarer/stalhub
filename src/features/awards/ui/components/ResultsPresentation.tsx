@@ -71,7 +71,7 @@ export default function ResultsPresentation({
 							{t('results.back')}
 						</Button>
 					)}
-					<span className="text-muted-foreground truncate text-xs font-semibold tracking-[0.2em] uppercase">
+					<span className="text-muted-foreground truncate text-xs tracking-[0.2em] uppercase">
 						{pageTitle ?? t('results.ceremony')}
 					</span>
 				</div>

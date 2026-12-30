@@ -202,13 +202,14 @@ export function ItemPickerModal({
 													selectedItem.name,
 													locale
 												)}
+												className="size-12 object-contain"
 												height={48}
 												src={`https://cdn.stalhub.dev/db${getItemIcon(selectedItem)}`}
 												width={48}
 											/>
 
 											<h2
-												className="text-md font-medium"
+												className="text-md"
 												style={{
 													color: !isDark
 														? `color-mix(in srgb, ${
@@ -228,7 +229,7 @@ export function ItemPickerModal({
 											</h2>
 										</>
 									) : (
-										<h2 className="text-foreground font-semibold">
+										<h2 className="text-foreground">
 											{t(emptyTitle)}
 										</h2>
 									)}

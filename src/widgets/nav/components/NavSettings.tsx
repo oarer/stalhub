@@ -98,7 +98,7 @@ export default function NavSettings() {
 										icon={loc.iconName}
 									/>
 									<p
-										className={`text-sm font-semibold ${
+										className={`text-sm ${
 											currentLocale === loc.code
 												? 'text-primary'
 												: ''
@@ -129,7 +129,7 @@ export default function NavSettings() {
 											icon={th.iconName}
 										/>
 										<p
-											className={`text-sm font-semibold ${
+											className={`text-sm ${
 												theme === th.name
 													? 'text-primary'
 													: ''
@@ -149,7 +149,7 @@ export default function NavSettings() {
 						<Divider orientation="vertical" />
 
 						<div className="flex w-64 flex-col gap-1">
-							<p className="text-muted-foreground px-3 pb-1 text-xs font-semibold tracking-widest uppercase">
+							<p className="text-muted-foreground px-3 pb-1 text-xs tracking-widest uppercase">
 								{t('nav.settings')}
 							</p>
 							<div className="hover:bg-muted/50 flex items-center gap-3 rounded-xl px-3 py-2">
@@ -157,7 +157,7 @@ export default function NavSettings() {
 									className="shrink-0 text-xl"
 									icon="lucide:radar"
 								/>
-								<p className="min-w-0 flex-1 text-sm font-semibold">
+								<p className="min-w-0 flex-1 text-sm">
 									{t('nav.uno')}
 								</p>
 								<Switch

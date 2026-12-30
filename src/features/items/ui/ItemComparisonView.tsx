@@ -58,7 +58,7 @@ function Notice({
 	return (
 		<Card.Root className="items-center justify-center gap-3 py-12 text-center">
 			<Icon className="text-muted-foreground text-4xl" icon={icon} />
-			<p className="max-w-md text-sm font-medium">{text}</p>
+			<p className="max-w-md text-sm">{text}</p>
 			{(onRetry || onAction) && (
 				<div className="flex flex-wrap justify-center gap-2">
 					{onAction && actionLabel && (
@@ -293,7 +293,7 @@ export default function ItemComparisonView() {
 			<header className="space-y-2">
 				<div className="flex flex-wrap items-end justify-between gap-3">
 					<h1
-						className={`${mtsExtended.className} text-2xl font-semibold md:text-3xl`}
+						className={`${mtsExtended.className} text-2xl md:text-3xl`}
 					>
 						{t('items.comparison.title')}
 					</h1>
@@ -352,7 +352,7 @@ export default function ItemComparisonView() {
 
 				<div className="border-muted flex flex-wrap items-center justify-between gap-3 border-t pt-3">
 					<label
-						className="flex items-center gap-2 text-sm font-medium"
+						className="flex items-center gap-2 text-sm"
 						htmlFor={sharpeningId}
 					>
 						{t('ui.input_sharpening')}

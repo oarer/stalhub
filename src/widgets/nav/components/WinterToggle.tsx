@@ -18,7 +18,7 @@ export default function WinterToggle({ className }: { className?: string }) {
 					className="text-lamp shrink-0 text-xl"
 					icon="lucide:snowflake"
 				/>
-				<p className="min-w-0 flex-1 text-sm font-semibold">
+				<p className="min-w-0 flex-1 text-sm">
 					{t('winter.effects')}
 				</p>
 				<Switch

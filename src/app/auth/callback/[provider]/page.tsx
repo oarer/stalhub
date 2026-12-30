@@ -105,17 +105,17 @@ export default function CallbackPage() {
 			{desktopComplete ? (
 				<div className="flex flex-col items-center gap-3 text-center">
 					<h1
-						className={`${mtsExtended.className} text-2xl font-medium`}
+						className={`${mtsExtended.className} text-2xl`}
 					>
 						{t('auth.success')}
 					</h1>
-					<p className="text-foreground text-sm font-medium">
+					<p className="text-foreground text-sm">
 						{t('auth.closePage')}
 					</p>
 				</div>
 			) : (
 				<h1
-					className={`${mtsExtended.className} animate-pulse text-2xl font-medium tracking-widest uppercase`}
+					className={`${mtsExtended.className} animate-pulse text-2xl tracking-widest uppercase`}
 				>
 					{t('auth.title')}
 				</h1>

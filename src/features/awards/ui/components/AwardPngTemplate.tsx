@@ -31,7 +31,7 @@ interface Props {
 function Stat({ label, value }: { label: string; value: string }) {
 	return (
 		<div className="min-w-40 rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-			<p className="text-[11px] font-medium tracking-[0.2em] text-white/40 uppercase">
+			<p className="text-[11px] tracking-[0.2em] text-white/40 uppercase">
 				{label}
 			</p>
 			<p
@@ -103,7 +103,7 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 				<div className="relative z-10 flex h-full flex-col">
 					<header className="flex items-center justify-between gap-6 px-2">
 						<span
-							className={`${mtsWide.className} text-lg font-medium tracking-[0.28em] text-white/40 uppercase`}
+							className={`${mtsWide.className} text-lg tracking-[0.28em] text-white/40 uppercase`}
 						>
 							{campaign.title}
 						</span>
@@ -173,7 +173,7 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 
 						{published ? (
 							<div className="mt-18 flex flex-col items-center">
-								<span className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-full px-6 py-2 text-sm font-semibold">
+								<span className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-full px-6 py-2 text-sm">
 									<Icon
 										icon={
 											place === 1
@@ -186,14 +186,14 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 
 								<div className="text-primary/70 mt-6 flex items-center gap-3">
 									<span className="h-px w-10 bg-current" />
-									<p className="text-xs font-medium tracking-[0.26em] uppercase">
+									<p className="text-xs tracking-[0.26em] uppercase">
 										{category.title}
 									</p>
 									<span className="h-px w-10 bg-current" />
 								</div>
 
 								<h1
-									className={`${mtsExtended.className} mt-4 max-w-205 text-[92px] leading-[0.95] font-bold text-balance break-words`}
+									className={`${mtsExtended.className} mt-4 max-w-205 text-[92px] leading-[0.95] text-balance break-words`}
 								>
 									{name}
 								</h1>
@@ -221,21 +221,21 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 							<div className="mt-14 flex flex-col items-center">
 								<div className="flex items-center gap-3">
 									<span className="bg-primary/50 h-px w-9" />
-									<span className="text-primary text-5xl font-semibold tracking-[0.35em] uppercase">
+									<span className="text-primary text-5xl tracking-[0.35em] uppercase">
 										Голосуй за
 									</span>
 									<span className="bg-primary/50 h-px w-9" />
 								</div>
 
 								<h1
-									className={`${mtsExtended.className} mt-6 max-w-210 text-[96px] leading-[0.94] font-bold text-balance`}
+									className={`${mtsExtended.className} mt-6 max-w-210 text-[96px] leading-[0.94] text-balance`}
 								>
 									{name}
 								</h1>
 
 								<div className="mt-8 flex items-center gap-4 text-white/40">
 									<span className="h-px w-12 bg-current" />
-									<span className="text-2xl font-medium tracking-[0.35em] uppercase">
+									<span className="text-2xl tracking-[0.35em] uppercase">
 										в номинации
 									</span>
 									<span className="h-px w-12 bg-current" />
@@ -249,7 +249,7 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 
 								<div className="mt-18 flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.05] px-8 py-3">
 									<span
-										className={`${unbounded.className} text-[40px] font-semibold text-white/80`}
+										className={`${unbounded.className} text-[40px] text-white/80`}
 									>
 										{displayUrl}
 									</span>

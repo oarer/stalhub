@@ -15,7 +15,7 @@ function WidgetErrorFallback() {
 				className="text-foreground size-7"
 				icon="lucide:triangle-alert"
 			/>
-			<p className="text-foreground text-xs font-semibold">
+			<p className="text-foreground text-xs">
 				{t('dashboard.widgetError')}
 			</p>
 		</div>

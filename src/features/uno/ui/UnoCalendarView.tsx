@@ -44,7 +44,7 @@ export default function UnoCalendarView({
 			{query.data?.season && (
 				<p className="text-muted-foreground text-sm">
 					{t('filters.season')}:{' '}
-					<span className="text-foreground font-medium">
+					<span className="text-foreground">
 						{query.data.season}
 					</span>
 				</p>

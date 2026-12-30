@@ -43,7 +43,6 @@ export interface UserCustomization {
 	music_cover: string | null
 }
 
-export type Layout = 'CLASSIC' | 'MODERN' | 'COMPACT'
 export type BannerMode = 'COLOR' | 'IMAGE' | 'NONE'
 export type BannerType = 'BACKGROUND' | 'HEADER'
 export type CardBackground = 'COLOR' | 'AVATAR' | 'NONE'
@@ -172,8 +171,6 @@ export interface UpdateUserSettingsDto {
 	name?: string
 	username?: string
 	region?: string
-
-	layout?: Layout
 
 	banner_mode?: BannerMode
 	banner_type?: BannerType

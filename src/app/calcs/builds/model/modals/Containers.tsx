@@ -184,13 +184,13 @@ export default function ContModal({ onClose }: ModalProps) {
 						<Modal.Title className="text-destructive text-2xl">
 							{t('modals.builds.container.warn_modal.warn')}
 						</Modal.Title>
-						<Modal.Description className="font-semibold">
+						<Modal.Description>
 							{t('modals.builds.container.warn_modal.new_small')}
 						</Modal.Description>
 					</Modal.Header>
 
 					<Modal.Body>
-						<p className="font-semibold">
+						<p>
 							{t('modals.builds.container.warn_modal.del_count')}{' '}
 							{pending ? pending.lostItems.length : 0}{' '}
 							{pending && pending.lostItems.length === 1

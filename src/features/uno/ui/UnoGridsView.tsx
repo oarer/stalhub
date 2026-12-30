@@ -43,7 +43,7 @@ export default function UnoGridsView({
 					<UnoEmpty>{t('grids.empty')}</UnoEmpty>
 				) : (
 					<div className="space-y-3">
-						<div className="text-muted-foreground flex items-center gap-2 font-mono text-xs font-semibold">
+						<div className="text-muted-foreground flex items-center gap-2 font-mono text-xs">
 							<Icon icon="lucide:layers-3" />
 							{t('grids.total')}:{' '}
 							{formatUnoValue(

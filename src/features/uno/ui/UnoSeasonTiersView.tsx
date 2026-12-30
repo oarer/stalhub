@@ -56,7 +56,7 @@ export default function UnoSeasonTiersView({ season }: { season?: string }) {
 					<div className="space-y-1">
 						<p>{t('seasons.tiersDescription')}</p>
 						{periodLabel && (
-							<p className="text-foreground font-medium">
+							<p className="text-foreground">
 								{periodLabel}
 							</p>
 						)}

@@ -56,9 +56,7 @@ export default function MeError({
 					className="text-accent animate-spin text-4xl"
 					icon="lucide:loader-circle"
 				/>
-				<p className="text-foreground text-sm font-medium">
-					{t('auth.error')}
-				</p>
+				<p className="text-foreground text-sm">{t('auth.error')}</p>
 				<CLink href="/auth" variant="outline">
 					{t('auth.login')}
 				</CLink>

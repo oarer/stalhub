@@ -1,11 +1,14 @@
 'use client'
 
+import { Icon } from '@iconify/react'
+
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { Alert } from '@/components/app-ui/alert'
+import { Card } from '@/components/app-ui/card'
+import { PageHeader } from '@/components/app-ui/page-header'
 import { Skeleton } from '@/components/ui'
 import { clanQueries } from '@/entities/clan'
-import { Section } from '@/shared/components/Section'
 import type { UserClanProfile } from '@/types/clan/clan.type'
 import { GrenadeTopList } from './components/dashboard/GrenadeTopList'
 import { MemberList } from './components/dashboard/MemberList'
@@ -84,66 +87,90 @@ function ClanDashboardContent({
 		.slice(0, 5)
 
 	return (
-		<div className="flex flex-col gap-4">
-			<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-				<StatCard
-					icon="lucide:users"
-					label={t('clan.common.members')}
-					value={memberCount}
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				crumbs={[
+					{ label: t('me.nav.home'), href: '/me' },
+					{ label: t('me.nav.clan'), href: '/me/clan' },
+					{ label: t('me.nav.dashboard') },
+				]}
+				title={t('me.nav.dashboard')}
+			/>
+			<div className="flex flex-col gap-4">
+				<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+					<StatCard
+						icon="lucide:users"
+						label={t('clan.common.members')}
+						value={memberCount}
+					/>
+					<StatCard
+						icon="lucide:swords"
+						label={t('clan.common.games')}
+						value={sessions?.length ?? 0}
+					/>
+					<StatCard
+						icon="lucide:crown"
+						label={t('clan.common.wins')}
+						value={totalWins}
+					/>
+					<StatCard
+						icon="lucide:swords"
+						label={t('clan.common.losses')}
+						value={totalLosses}
+					/>
+				</div>
+
+				{linkedMembers < 2 && (
+					<Alert.Root variant={'destructive'}>
+						<Alert.Description>
+							{t('clan.dashboard.notEnoughRegPlayers')}
+						</Alert.Description>
+					</Alert.Root>
+				)}
+
+				<MemberList
+					isLoading={membersLoading}
+					members={members ?? []}
 				/>
-				<StatCard
-					icon="lucide:swords"
-					label={t('clan.common.games')}
-					value={sessions?.length ?? 0}
-				/>
-				<StatCard
-					icon="lucide:crown"
-					label={t('clan.common.wins')}
-					value={totalWins}
-				/>
-				<StatCard
-					icon="lucide:swords"
-					label={t('clan.common.losses')}
-					value={totalLosses}
+
+				<Card.Root className="flex flex-col gap-4 p-5 sm:p-7">
+					<div className="flex items-center gap-3">
+						<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+							<Icon className="text-base" icon="lucide:history" />
+						</span>
+						<h2 className="text-[0.8125rem] text-white">
+							{t('clan.dashboard.recentGames')}
+						</h2>
+					</div>
+					{sessionsLoading ? (
+						<div className="flex flex-col gap-2">
+							{[...Array(3)].map((_, i) => (
+								<Skeleton className="h-16 w-full" key={i} />
+							))}
+						</div>
+					) : recentSessions.length === 0 ? (
+						<p className="text-foreground text-sm">
+							{t('clan.common.noGames')}
+						</p>
+					) : (
+						<div className="flex flex-col gap-3">
+							{recentSessions.map((session) => (
+								<SessionCard
+									key={session.id}
+									session={session}
+								/>
+							))}
+						</div>
+					)}
+				</Card.Root>
+
+				<TopPlayersTable topPlayers={topPlayers} />
+
+				<GrenadeTopList
+					grenadeTop={grenadeTop}
+					latestEvent={latestEvent}
 				/>
 			</div>
-
-			{linkedMembers < 2 && (
-				<Alert.Root variant={'destructive'}>
-					<Alert.Description>
-						{t('clan.dashboard.notEnoughRegPlayers')}
-					</Alert.Description>
-				</Alert.Root>
-			)}
-
-			<MemberList isLoading={membersLoading} members={members ?? []} />
-
-			<Section
-				icon="lucide:history"
-				title={t('clan.dashboard.recentGames')}
-			>
-				{sessionsLoading ? (
-					<div className="flex flex-col gap-2">
-						{[...Array(3)].map((_, i) => (
-							<Skeleton className="h-16 w-full" key={i} />
-						))}
-					</div>
-				) : recentSessions.length === 0 ? (
-					<p className="text-foreground text-sm font-semibold">
-						{t('clan.common.noGames')}
-					</p>
-				) : (
-					<div className="flex flex-col gap-3">
-						{recentSessions.map((session) => (
-							<SessionCard key={session.id} session={session} />
-						))}
-					</div>
-				)}
-			</Section>
-
-			<TopPlayersTable topPlayers={topPlayers} />
-
-			<GrenadeTopList grenadeTop={grenadeTop} latestEvent={latestEvent} />
 		</div>
 	)
 }

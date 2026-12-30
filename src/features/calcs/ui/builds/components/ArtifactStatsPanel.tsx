@@ -7,6 +7,7 @@ import { mtsExtended } from '@/app/fonts'
 import { Combobox, type ComboboxOption } from '@/components/app-ui/combobox'
 import DropdownMenu from '@/components/app-ui/dropdown-menu'
 import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 import type { ArtQuality, Locale, Message } from '@/entities/items'
 import { InfoColor, infoColorMap } from '@/entities/items'
@@ -79,12 +80,12 @@ export const ArtifactStatsPanel = memo(function ArtifactStatsPanel({
 	if (!art || !stats || Object.keys(stats).length === 0) {
 		return (
 			<div className="text-center">
-				<p className="text-muted-foreground text-lg font-medium">
+				<p className="text-muted-foreground text-lg">
 					{t('modals.builds.no_data')}
 				</p>
 
 				{!container && (
-					<p className="mt-2 text-lg font-medium text-red-400">
+					<p className="mt-2 text-lg text-red-400">
 						{t('build.needed_cont')}
 					</p>
 				)}
@@ -93,7 +94,7 @@ export const ArtifactStatsPanel = memo(function ArtifactStatsPanel({
 	}
 
 	return (
-		<>
+		<div className="flex flex-col gap-2">
 			<div className="flex w-full items-center justify-between">
 				<div className="flex items-center gap-2">
 					<div
@@ -104,8 +105,8 @@ export const ArtifactStatsPanel = memo(function ArtifactStatsPanel({
 								InfoColor.DEFAULT,
 						}}
 					/>
-					<h1
-						className={`${mtsExtended.className} text-primary max-w-67 truncate text-lg leading-none font-medium`}
+					<h3
+						className={`${mtsExtended.className} text-primary max-w-67 truncate text-lg leading-none`}
 						style={{
 							color:
 								infoColorMap[color as ArtQuality] ||
@@ -113,7 +114,7 @@ export const ArtifactStatsPanel = memo(function ArtifactStatsPanel({
 						}}
 					>
 						{messageToString(itemName, locale)}
-					</h1>
+					</h3>
 				</div>
 				<div className="flex items-center gap-2">
 					<QualityDropdown
@@ -147,11 +148,9 @@ export const ArtifactStatsPanel = memo(function ArtifactStatsPanel({
 									className="flex justify-between"
 									key={s.key}
 								>
-									<p className="text-[13px] font-medium">
-										{label}
-									</p>
+									<p className="text-[13px]">{label}</p>
 									<p
-										className="font-mono text-sm font-medium"
+										className="font-mono text-sm"
 										style={
 											s.color
 												? { color: `#${s.color}` }
@@ -167,20 +166,21 @@ export const ArtifactStatsPanel = memo(function ArtifactStatsPanel({
 						})}
 				</div>
 
-				<div className="flex items-center justify-between gap-2">
-					<div className="grid grid-cols-3 gap-2">
+				<div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+					<div className="grid w-full grid-cols-3 gap-2 md:w-auto">
 						{percentButtons.map((p) => (
 							<button
-								className={`w-fit min-w-12 cursor-pointer rounded-md px-3 text-center font-mono ring-2 ${p.color} transition-colors`}
+								className={`w-full min-w-12 cursor-pointer rounded-md px-3 text-center font-mono ring-1 md:w-fit ${p.color} smooth`}
 								key={p.value}
 								onClick={() => onPercentChange(p.value)}
 							>
-								<p className="text-sm font-medium">{p.value}</p>
+								<p className="text-sm">{p.value}</p>
 							</button>
 						))}
 					</div>
 					<Input
 						className="min-w-30"
+						containerClass="w-full md:w-auto"
 						label="modals.builds.quality"
 						max={190}
 						min={85}
@@ -192,20 +192,23 @@ export const ArtifactStatsPanel = memo(function ArtifactStatsPanel({
 					/>
 				</div>
 
-				<div className="flex items-center justify-between gap-2">
-					<div className="grid grid-cols-4 gap-2">
+				<div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+					<div className="grid w-full grid-cols-2 gap-2 md:w-auto md:grid-cols-4">
 						{potentialButtons.map((p) => (
-							<button
-								className="bg-muted ring-primary/40 hover:bg-accent min-w-9 cursor-pointer rounded-lg p-2 text-center font-mono ring-2 transition-colors"
+							<Button
+								className="w-full min-w-9 font-mono md:w-auto"
 								key={p}
 								onClick={() => onPotentialChange(p)}
+								size={'sm'}
+								variant={'secondary'}
 							>
-								<p className="text-sm font-medium">{p}</p>
-							</button>
+								<p className="text-sm">{p}</p>
+							</Button>
 						))}
 					</div>
 					<Input
 						className="min-w-30"
+						containerClass="w-full md:w-auto"
 						label="modals.builds.potential"
 						max={15}
 						min={0}
@@ -226,12 +229,13 @@ export const ArtifactStatsPanel = memo(function ArtifactStatsPanel({
 					onValuesChange={onSelectedStatsChange}
 					options={addOptions}
 					placeholder="ui.combobox.addStats.placeholder"
+					translateOptions={false}
 					values={(art.selected_stats ?? []).filter(
 						(v): v is string => typeof v === 'string'
 					)}
 				/>
 			</div>
-		</>
+		</div>
 	)
 })
 
@@ -272,10 +276,7 @@ function QualityDropdown({
 							className="h-4 w-4 rounded-sm"
 							style={{ background: colorHex }}
 						/>
-						<p
-							className="text-[13px] font-medium"
-							style={{ color: colorHex }}
-						>
+						<p className="text-[13px]" style={{ color: colorHex }}>
 							{t(`arts.${q}`)}
 						</p>
 					</div>

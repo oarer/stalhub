@@ -76,7 +76,7 @@ export default function ClusterItem({
 						}
 					/>
 
-					<span className="text-sm font-medium transition-colors">
+					<span className="text-sm transition-colors">
 						{clusterName}
 					</span>
 				</motion.label>

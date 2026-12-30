@@ -1,12 +1,12 @@
 import Link from 'next/link'
 import type { ComponentProps, ReactNode } from 'react'
 import {
-	Card as UiCard,
 	CardContent,
 	CardDescription,
 	CardFooter,
 	CardHeader,
 	CardTitle,
+	Card as UiCard,
 } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
 
@@ -18,7 +18,7 @@ function CardLink({ className, children, ...props }: CardLinkProps) {
 	return (
 		<Link
 			className={cn(
-				'smooth border-border bg-card text-card-foreground block rounded-2xl border',
+				'smooth border-border/70 bg-card text-card-foreground block rounded-3xl border',
 				className
 			)}
 			{...props}

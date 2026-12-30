@@ -12,16 +12,12 @@ export function DeadlineNotice({ canLeaveToday }: { canLeaveToday: boolean }) {
 		<Alert.Root variant={canLeaveToday ? 'info' : 'destructive'}>
 			<Alert.Description className="font-mono">
 				{t.rich('clan.absence.now', {
-					b: (chunks) => (
-						<span className="font-semibold">{chunks}</span>
-					),
+					b: (chunks) => <span>{chunks}</span>,
 					time: mskTimeString(),
 				})}{' '}
 				{canLeaveToday
 					? t.rich('clan.absence.canLeave', {
-							b: (chunks) => (
-								<span className="font-semibold">{chunks}</span>
-							),
+							b: (chunks) => <span>{chunks}</span>,
 							deadline: DEADLINE_MSK_HOUR_STRING,
 						})
 					: t('clan.absence.pastDeadline', {

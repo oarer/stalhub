@@ -3,8 +3,8 @@
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import type { User } from '@/entities/user'
-import { Section } from '@/shared/components/Section'
 import { NameField } from './NameField'
+import { SettingsSection } from './SettingsSection'
 import { UsernameField } from './UsernameField'
 
 const CHANGE_COOLDOWN_DAYS = 30
@@ -45,8 +45,11 @@ export function AccountSection({
 	const usernameDraftValid = USERNAME_PATTERN.test(usernameDraft)
 
 	return (
-		<Section icon="lucide:user" title={t('me.settings.account')}>
-			<div className="flex flex-col gap-2">
+		<SettingsSection
+			description={t('me.settings.accountDesc')}
+			title={t('me.settings.account')}
+		>
+			<div className="flex flex-col">
 				<NameField
 					canSave={
 						nameDraft.trim() === '' ||
@@ -76,6 +79,6 @@ export function AccountSection({
 					value={usernameDraft}
 				/>
 			</div>
-		</Section>
+		</SettingsSection>
 	)
 }

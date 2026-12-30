@@ -55,7 +55,7 @@ export function CompareSlots({
 
 	return (
 		<div className="flex w-full flex-col gap-2 sm:w-fit">
-			<p className="border-primary/50 truncate border-b pb-2 text-center font-semibold sm:max-w-13">
+			<p className="border-primary/50 truncate border-b pb-2 text-center sm:max-w-13">
 				{name}
 			</p>
 			{slots.length === 0 ? (
@@ -108,14 +108,14 @@ export function CompareSlots({
 										<div className="flex shrink-0 items-center gap-2">
 											{art?.potential !== 0 && (
 												<span
-													className={`font-mono text-sm font-medium`}
+													className={`font-mono text-sm`}
 													style={{ color: colorHex }}
 												>
 													+{art?.potential}
 												</span>
 											)}
 											<span
-												className={`font-mono text-sm font-medium`}
+												className={`font-mono text-sm`}
 												style={{ color: colorHex }}
 											>
 												{art?.percent}%
@@ -131,7 +131,7 @@ export function CompareSlots({
 											icon="lucide:circle-question-mark"
 										/>
 									</div>
-									<p className="text-foreground/70 truncate text-sm font-medium sm:hidden">
+									<p className="text-foreground/70 truncate text-sm sm:hidden">
 										{t('build.empty_slot')}
 									</p>
 								</>
@@ -156,7 +156,7 @@ export function CompareSlots({
 							src={getIconUrl(container)}
 							width={34}
 						/>
-						<p className="text-md truncate font-normal sm:hidden">
+						<p className="text-md truncate sm:hidden">
 							{messageToString(container.name, locale)}
 						</p>
 					</div>

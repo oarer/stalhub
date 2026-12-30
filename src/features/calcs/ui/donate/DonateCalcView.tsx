@@ -51,7 +51,7 @@ export default function DonateCalcView() {
 								width={28}
 							/>
 						)}
-						<span className="font-medium">
+						<span>
 							{messageToString(
 								row.original.name as never,
 								locale
@@ -117,7 +117,7 @@ export default function DonateCalcView() {
 	return (
 		<section className="mx-auto flex max-w-380 flex-col gap-6 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
 			<h1
-				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
 				{t('donateCalc.title')}
 			</h1>
@@ -144,7 +144,7 @@ export default function DonateCalcView() {
 			</div>
 
 			<Card.Root className="overflow-hidden p-0">
-				<Table.Root className="font-medium">
+				<Table.Root>
 					<Table.Header>
 						{table.getHeaderGroups().map((headerGroup) => (
 							<Table.Row key={headerGroup.id}>

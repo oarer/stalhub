@@ -21,7 +21,7 @@ export function LinksSection({
 			<div className="flex flex-col gap-2">
 				<motion.h1
 					{...view}
-					className={`${mtsWide.className} flex items-center gap-3 px-3 text-[15px] font-semibold tracking-wider uppercase`}
+					className={`${mtsWide.className} flex items-center gap-3 px-3 text-[15px] tracking-wider uppercase`}
 				>
 					<span className="bg-card flex items-center rounded-lg p-2">
 						<Icon
@@ -45,7 +45,7 @@ export function LinksSection({
 									<Icon className="size-5" icon={link.icon} />
 								</div>
 								<div className="flex flex-col">
-									<p className="group-hover/link:text-primary text-sm font-medium transition-colors">
+									<p className="group-hover/link:text-primary text-sm transition-colors">
 										{t(link.label)}
 									</p>
 									<span className="text-muted-foreground text-xs">
@@ -66,7 +66,7 @@ export function LinksSection({
 			<div className="flex flex-col gap-2" id="links">
 				<motion.h1
 					{...view}
-					className={`${mtsWide.className} flex items-center gap-3 px-3 text-[15px] font-semibold tracking-wider uppercase`}
+					className={`${mtsWide.className} flex items-center gap-3 px-3 text-[15px] tracking-wider uppercase`}
 				>
 					<span className="bg-card flex items-center rounded-lg p-2">
 						<Icon
@@ -90,7 +90,7 @@ export function LinksSection({
 									<Icon className="size-5" icon={link.icon} />
 								</div>
 								<div className="flex flex-col">
-									<p className="group-hover/link:text-primary text-sm font-medium transition-colors">
+									<p className="group-hover/link:text-primary text-sm transition-colors">
 										{t(link.label)}
 									</p>
 									<span className="text-muted-foreground text-xs">

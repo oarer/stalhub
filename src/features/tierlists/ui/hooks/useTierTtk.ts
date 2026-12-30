@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import axios from 'axios'
 import { useLocale } from 'next-intl'
 import { useCallback, useMemo } from 'react'
-import { GITHUB_RAW_BASE } from '@/constants/github.const'
+import { GITHUB_RAW_BASE, withDbCacheBust } from '@/constants/github.const'
 import type { Item, Locale } from '@/entities/items'
 import {
 	computeAverageWeaponTTK,
@@ -21,7 +21,7 @@ export function useTierTtk(scenario?: string | null, variantIndex = 15) {
 		queryKey: ['items', 'ammo'],
 		queryFn: async () => {
 			const { data } = await axios.get<Record<string, Item>>(
-				`${GITHUB_RAW_BASE}/listing/ammo.json`
+				withDbCacheBust(`${GITHUB_RAW_BASE}/listing/ammo.json`)
 			)
 			return data
 		},

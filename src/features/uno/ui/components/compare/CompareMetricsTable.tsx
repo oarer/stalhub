@@ -36,15 +36,15 @@ export function CompareMetricsTable({
 				<Table.Body>
 					{comparison.metrics.map((metric) => (
 						<Table.Row key={metric.key}>
-							<Table.Cell className="px-5 font-medium">
+							<Table.Cell className="px-5">
 								{t(`compare.metrics.${metric.key}`)}
 							</Table.Cell>
-							<Table.Cell className="px-5 text-right font-mono font-semibold">
+							<Table.Cell className="px-5 text-right font-mono">
 								{metric.key === 'win_rate'
 									? formatUnoPercent(metric.left, locale)
 									: `${formatUnoValue(metric.left, locale)}${metric.unit ?? ''}`}
 							</Table.Cell>
-							<Table.Cell className="px-5 text-right font-mono font-semibold">
+							<Table.Cell className="px-5 text-right font-mono">
 								{metric.key === 'win_rate'
 									? formatUnoPercent(metric.right, locale)
 									: `${formatUnoValue(metric.right, locale)}${metric.unit ?? ''}`}

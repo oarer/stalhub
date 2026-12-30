@@ -48,7 +48,7 @@ export function SicknessSelector() {
 								)}
 								icon={def.icon}
 							/>
-							<p className="text-md truncate font-medium">
+							<p className="text-md truncate">
 								{t(SICKNESS_LABEL_KEYS[k])}
 							</p>
 						</div>
@@ -58,7 +58,7 @@ export function SicknessSelector() {
 								return (
 									<button
 										className={cn(
-											'flex shrink-0 cursor-pointer items-center justify-center rounded-md px-2 py-1 text-xs font-semibold transition-colors',
+											'flex shrink-0 cursor-pointer items-center justify-center rounded-md px-2 py-1 text-xs transition-colors',
 											currentLevel === lvl
 												? 'bg-red-500/30 text-red-300 ring-1 ring-red-500/50'
 												: 'bg-muted text-muted-foreground hover:bg-accent'
@@ -88,13 +88,13 @@ export function SicknessSelector() {
 
 	return (
 		<DropdownMenu
-			className="rounded-lg"
 			icon="lucide:skull"
 			items={items}
 			mobileSheet
 			onlyIcon
 			placement="bottom-end"
 			title="build.sickness.title"
+			titleClass="py-[11px]"
 			variant="secondary"
 		/>
 	)

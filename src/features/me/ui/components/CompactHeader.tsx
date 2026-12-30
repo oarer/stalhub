@@ -1,9 +1,9 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { mtsExtended } from '@/app/fonts'
-import { Tooltip } from '@/components/ui'
 import Avatar from '@/components/app-ui/user-avatar'
 import Username from '@/components/domain/user/Username'
+import { Tooltip } from '@/components/ui'
 import type { BannerMode, BannerType, User, UserBadge } from '@/entities/user'
 import MeBanner from '@/features/me/ui/components/MeBanner'
 
@@ -33,7 +33,7 @@ export default function CompactHeader({
 				/>
 			)}
 
-			<div className="bg-secondary relative h-44 overflow-hidden rounded-lg">
+			<div className="smooth border-border/70 bg-secondary relative h-44 overflow-hidden rounded-3xl border">
 				{bannerType === 'HEADER' && (
 					<MeBanner
 						bannerColor={bannerColor}
@@ -56,12 +56,12 @@ export default function CompactHeader({
 							</div>
 							<div className="flex flex-col gap-2">
 								<h2
-									className={`${mtsExtended.className} text-2xl leading-none font-medium`}
+									className={`${mtsExtended.className} text-2xl leading-none`}
 								>
 									<Username user={user}>{user.name}</Username>
 								</h2>
 								{user.name && (
-									<span className="text-foreground leading-none font-semibold">
+									<span className="text-foreground leading-none">
 										<Username user={user} />
 									</span>
 								)}
@@ -100,9 +100,7 @@ export default function CompactHeader({
 								))}
 							</div>
 						)}
-						<p
-							className={`bg-muted w-fit rounded-md px-2.5 py-1 font-mono text-xs leading-none font-semibold`}
-						>
+						<p className="bg-card/80 w-fit rounded-lg border border-white/6 px-2 py-1.5 font-mono text-[0.625rem] leading-none">
 							ID: {user.id}
 						</p>
 					</div>

@@ -2,12 +2,12 @@
 
 import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Pagination } from '@/components/ui'
+import { Card } from '@/components/app-ui/card'
 import Username from '@/components/domain/user/Username'
+import { Pagination } from '@/components/ui'
 import { ArticleType, articleQueries } from '@/entities/article'
 import { formatDate } from '@/lib/date'
 
@@ -23,12 +23,10 @@ export default function ArticlesView() {
 
 	return (
 		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
-			<h1
-				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
-			>
+			<h1 className={`${mtsExtended.className} text-[28px] leading-none`}>
 				{t('articles.title')}
 			</h1>
-			<p className="text-muted-foreground text-sm font-medium">
+			<p className="text-muted-foreground text-sm">
 				{t('articles.publishedCount', {
 					count: data?.total_count ?? 0,
 				})}
@@ -40,7 +38,7 @@ export default function ArticlesView() {
 						className="text-foreground size-10"
 						icon="lucide:file-text"
 					/>
-					<p className="text-foreground text-sm font-medium">
+					<p className="text-foreground text-sm">
 						{t('articles.empty')}
 					</p>
 				</div>
@@ -51,8 +49,8 @@ export default function ArticlesView() {
 							? article.tags
 							: []
 						return (
-							<Link
-								className="group border-primary/50 bg-card hover:bg-accent/70 flex flex-col gap-3 rounded-lg border-2 p-4 transition-colors"
+							<Card.Link
+								className="group flex flex-col gap-3 px-5 py-4"
 								href={
 									article.type === ArticleType.STALHUB
 										? `/blog/${article.id}`
@@ -60,11 +58,11 @@ export default function ArticlesView() {
 								}
 								key={article.id}
 							>
-								<h2 className="group-hover:text-primary text-lg font-medium transition-colors">
+								<h2 className="text-[0.8125rem] text-white transition-colors group-hover:text-white/80">
 									{article.title}
 								</h2>
 
-								<div className="text-foreground flex items-center gap-3 text-xs font-medium">
+								<div className="text-muted-foreground flex flex-wrap items-center gap-3 font-mono text-[0.625rem]">
 									<div className="flex items-center gap-1">
 										<Icon icon="lucide:user" />
 										<Username user={article.author} />
@@ -85,20 +83,20 @@ export default function ArticlesView() {
 									<div className="flex flex-wrap gap-1">
 										{tags.slice(0, 5).map((tag) => (
 											<span
-												className="bg-border-secondary text-foreground rounded-md px-1.5 py-0.5 text-xs font-medium"
+												className="border-border/70 text-muted-foreground rounded-lg border bg-white/2 px-1.5 py-0.5 font-mono text-[0.625rem]"
 												key={tag}
 											>
 												{tag}
 											</span>
 										))}
 										{tags.length > 5 && (
-											<span className="text-foreground text-xs">
+											<span className="text-muted-foreground font-mono text-[0.625rem]">
 												+{tags.length - 5}
 											</span>
 										)}
 									</div>
 								)}
-							</Link>
+							</Card.Link>
 						)
 					})}
 				</div>

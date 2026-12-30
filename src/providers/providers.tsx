@@ -50,7 +50,7 @@ export default function Providers({ children }: Props) {
 		console.log(
 			`%cЧувак, ты думал тут что-то будет?\n` +
 				`%cДавай, закрывай девтулс и продолжай пользоваться сайтом`,
-			'font-size: 1.5rem; color: #EA9D9E; font-weight: bold;',
+			'font-size: 1.5rem; color: #EA9D9E;',
 			'font-size: 1.2rem; color: #4caf50; font-style: italic;'
 		)
 		return () => {

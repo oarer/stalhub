@@ -29,18 +29,18 @@ export function ThanksCard({ name, description, links }: AboutMember) {
 			</motion.div>
 
 			<motion.div className="flex flex-col items-center gap-2" {...view}>
-				<h1
-					className={`${mtsExtended.className} text-lg font-semibold tracking-widest uppercase sm:text-xl`}
+				<h2
+					className={`${mtsExtended.className} text-lg tracking-widest uppercase sm:text-xl`}
 				>
 					{name}
-				</h1>
-				<h2
-					className={`${mtsWide.className} text-primary text-sm font-medium tracking-widest uppercase`}
+				</h2>
+				<h3
+					className={`${mtsWide.className} text-primary text-sm tracking-widest uppercase`}
 				>
 					{t.rich(description, {
 						br: () => <br />,
 					})}
-				</h2>
+				</h3>
 			</motion.div>
 			<motion.div className="flex items-center gap-3" {...view}>
 				{links &&

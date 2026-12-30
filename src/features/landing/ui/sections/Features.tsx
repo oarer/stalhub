@@ -25,10 +25,10 @@ export default function HeroFeatures() {
 						delay: 0.3 + index * 0.3,
 					}}
 				>
-					<div className={`font-mono text-xl font-bold md:text-4xl`}>
+					<div className={`font-mono text-xl md:text-4xl`}>
 						{stat.value}
 					</div>
-					<div className="text-muted-foreground text-lg font-semibold lowercase">
+					<div className="text-muted-foreground text-lg lowercase">
 						{t(stat.label)}
 					</div>
 				</motion.div>

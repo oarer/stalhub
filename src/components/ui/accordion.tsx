@@ -126,7 +126,7 @@ export function Accordion({
 										icon={item.icon}
 									/>
 								) : null}
-								<span className="text-foreground font-[Unbounded] text-xs">
+								<span className="text-foreground text-xs font-semibold">
 									{item.title}
 								</span>
 							</div>
@@ -149,7 +149,7 @@ export function Accordion({
 						>
 							<div className="overflow-hidden">
 								<Divider />
-								<div className="text-muted-foreground flex flex-col gap-2 p-4 text-xs font-light">
+								<div className="text-muted-foreground flex flex-col gap-2 p-4 text-xs">
 									{item.content}
 								</div>
 							</div>

@@ -29,7 +29,7 @@ export function MatchHeader({
 			</span>
 			<span
 				className={cn(
-					'font-mono text-[11px] font-semibold',
+					'font-mono text-[11px]',
 					accent ? 'text-success' : 'text-foreground'
 				)}
 			>

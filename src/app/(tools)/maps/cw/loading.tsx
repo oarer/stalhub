@@ -2,7 +2,7 @@ import { Skeleton } from '@/components/ui'
 
 export default function LoadingCWMap() {
 	return (
-		<main className="flex min-h-screen flex-col gap-4 p-4 pt-28">
+		<div className="flex min-h-screen flex-col gap-4 p-4 pt-28">
 			<div className="flex items-center justify-between">
 				<Skeleton className="h-8 w-56" />
 				<div className="flex gap-2">
@@ -11,6 +11,6 @@ export default function LoadingCWMap() {
 				</div>
 			</div>
 			<Skeleton className="h-[75vh] w-full" />
-		</main>
+		</div>
 	)
 }

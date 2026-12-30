@@ -91,7 +91,7 @@ export function AwardPlayerCard({
 			</div>
 
 			<h3
-				className="line-clamp-2 text-center text-sm font-semibold tracking-tight sm:text-base"
+				className="line-clamp-2 text-center text-sm tracking-tight sm:text-base"
 				style={{ color: factionColor }}
 			>
 				{name}

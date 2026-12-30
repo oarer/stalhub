@@ -96,7 +96,7 @@ export function TabsTrigger({
 		<button
 			aria-selected={isActive}
 			className={cn(
-				'smooth focus-visible:ring-ring inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-1.5 font-[Unbounded] text-[0.6875rem] font-light select-none focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50',
+				'smooth focus-visible:ring-ring inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-3 py-1.5 text-[0.6875rem] font-semibold select-none focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50',
 				isActive
 					? 'bg-accent text-foreground shadow-sm'
 					: 'text-muted-foreground hover:text-foreground',

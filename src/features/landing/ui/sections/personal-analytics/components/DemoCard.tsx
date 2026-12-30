@@ -43,7 +43,7 @@ export function PersonalDemoCard() {
 				</span>
 				<div className="min-w-0 flex-1">
 					<p
-						className={`${mtsExtended.className} truncate text-[15px] font-bold`}
+						className={`${mtsExtended.className} truncate text-[15px]`}
 					>
 						Pink_Poffinz
 					</p>
@@ -52,13 +52,13 @@ export function PersonalDemoCard() {
 					</p>
 				</div>
 				{frozen ? (
-					<span className="bg-primary/10 text-primary flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold">
+					<span className="bg-primary/10 text-primary flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs">
 						<Icon className="text-sm" icon="lucide:trending-up" />
 						{t('demo.growth')}
 					</span>
 				) : (
 					<motion.span
-						className="bg-primary/10 text-primary flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold"
+						className="bg-primary/10 text-primary flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs"
 						transition={{
 							duration: 2.4,
 							repeat: Infinity,
@@ -82,7 +82,7 @@ export function PersonalDemoCard() {
 						<p className="text-muted-foreground text-xs">
 							{t(`demo.stats.${stat.id}`)}
 						</p>
-						<p className="truncate text-xl font-semibold tabular-nums">
+						<p className="truncate text-xl tabular-nums">
 							{stat.value}
 						</p>
 						<p
@@ -105,10 +105,10 @@ export function PersonalDemoCard() {
 				transition={{ duration: 0.5, delay: 0.5 }}
 			>
 				<div className="flex items-center justify-between px-4 pt-3 pb-1">
-					<p className="font-mono text-[13px] font-semibold">
+					<p className="font-mono text-[13px]">
 						{t('demo.chartTitle')}
 					</p>
-					<span className="text-primary text-xs font-semibold tabular-nums">
+					<span className="text-primary text-xs tabular-nums">
 						+0.28 · {t('demo.forPeriod')}
 					</span>
 				</div>

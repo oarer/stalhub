@@ -14,7 +14,7 @@ export default function UserPosts({ posts }: { posts: Post[] }) {
 
 	return (
 		<section className="flex flex-col gap-3">
-			<h2 className="text-xl font-semibold">{t('feed.filters.post')}</h2>
+			<h2 className="text-xl">{t('feed.filters.post')}</h2>
 			<div className="grid grid-cols-1 gap-2">
 				{posts.map((post) => {
 					const image = resolveImageUrl(post.image_urls?.[0]) ?? null
@@ -25,7 +25,7 @@ export default function UserPosts({ posts }: { posts: Post[] }) {
 							key={post.external_id}
 						>
 							<div className="min-w-0 flex-1">
-								<p className="truncate text-sm font-semibold">
+								<p className="truncate text-sm">
 									{post.title?.trim() || t('post.untitled')}
 								</p>
 								<div className="text-foreground line-clamp-2 text-xs [&_*]:!text-xs">

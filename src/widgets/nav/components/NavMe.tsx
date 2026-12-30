@@ -107,17 +107,17 @@ function GlobalNotificationItem({
 			</div>
 			<div className="min-w-0">
 				<div className="flex items-center gap-1.5">
-					<p className="truncate text-[14px] font-bold">
+					<p className="truncate text-[14px]">
 						{notification.title}
 					</p>
-					<span className="bg-primary/15 text-primary shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold">
+					<span className="bg-primary/15 text-primary shrink-0 rounded-full px-1.5 py-0.5 text-[10px]">
 						{t('me.notifications.global')}
 					</span>
 				</div>
-				<p className="text-foreground text-xs font-semibold">
+				<p className="text-foreground text-xs">
 					<GlobalNotificationContent content={notification.content} />
 				</p>
-				<span className="text-muted-foreground font-mono text-[10px] font-semibold">
+				<span className="text-muted-foreground font-mono text-[10px]">
 					{formatDate(notification.starts_at, 'datetime')}
 				</span>
 			</div>
@@ -148,7 +148,7 @@ function GuestNotifications({
 			>
 				<Icon className="text-2xl" icon="lucide:bell" />
 				{notifications.length > 0 && (
-					<span className="bg-primary text-primary-foreground absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full text-[10px] leading-none font-bold">
+					<span className="bg-primary text-primary-foreground absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full text-[10px] leading-none">
 						{notifications.length > 99
 							? '99+'
 							: notifications.length}
@@ -165,13 +165,13 @@ function GuestNotifications({
 						transition={{ duration: 0.2, ease: 'easeOut' }}
 					>
 						<div className="border-primary/40 border-b px-4 py-3">
-							<span className="text-sm font-semibold">
+							<span className="text-sm">
 								{t('me.notifications.title')}
 							</span>
 						</div>
 						<div className="max-h-80 overflow-y-auto">
 							{!hasNotifications ? (
-								<p className="text-muted-foreground px-4 py-6 text-center text-sm font-semibold">
+								<p className="text-muted-foreground px-4 py-6 text-center text-sm">
 									{t('me.notifications.empty')}
 								</p>
 							) : (
@@ -260,7 +260,7 @@ export default function NavMe() {
 				>
 					<Icon className="text-2xl" icon="lucide:bell" />
 					{notificationCount > 0 && (
-						<span className="bg-primary text-primary-foreground absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full text-[10px] leading-none font-bold">
+						<span className="bg-primary text-primary-foreground absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full text-[10px] leading-none">
 							{notificationCount > 99 ? '99+' : notificationCount}
 						</span>
 					)}
@@ -284,11 +284,11 @@ export default function NavMe() {
 						transition={{ duration: 0.2, ease: 'easeOut' }}
 					>
 						<div className="border-primary/40 flex items-center justify-between border-b px-4 py-3">
-							<span className="text-sm font-semibold">
+							<span className="text-sm">
 								{t('me.nav.notifications')}
 							</span>
 							<Link
-								className="text-primary/90 text-xs font-bold hover:underline"
+								className="text-primary/90 text-xs hover:underline"
 								href="/me/notifications"
 								onClick={() => setOpen(false)}
 							>
@@ -298,7 +298,7 @@ export default function NavMe() {
 
 						<div className="max-h-80 overflow-y-auto">
 							{!hasNotifications ? (
-								<p className="text-muted-foreground px-4 py-6 text-center text-sm font-semibold">
+								<p className="text-muted-foreground px-4 py-6 text-center text-sm">
 									{t('me.notifications.empty')}
 								</p>
 							) : (
@@ -333,18 +333,18 @@ export default function NavMe() {
 												</div>
 												<div className="min-w-0">
 													<div className="flex items-center gap-1.5">
-														<p className="truncate text-[14px] font-bold">
+														<p className="truncate text-[14px]">
 															{n.title}
 														</p>
 														{!n.read && (
 															<span className="bg-primary size-1.5 shrink-0 rounded-full" />
 														)}
 													</div>
-													<p className="text-foreground text-xs font-semibold">
+													<p className="text-foreground text-xs">
 														{n.content}
 													</p>
 													<span
-														className={`text-muted-foreground font-mono text-[10px] font-semibold`}
+														className={`text-muted-foreground font-mono text-[10px]`}
 													>
 														{formatDate(
 															n.created_at,
@@ -414,7 +414,7 @@ export default function NavMe() {
 								username={user.username}
 								width={32}
 							/>
-							<p className="truncate text-sm font-semibold">
+							<p className="truncate text-sm">
 								{user.username}
 							</p>
 						</div>
@@ -434,7 +434,7 @@ export default function NavMe() {
 							label={t('nav.userMenu.profile')}
 						/>
 						<button
-							className="text-destructive hover:bg-destructive/10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors"
+							className="text-destructive hover:bg-destructive/10 flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors"
 							disabled={logoutMutation.isPending}
 							onClick={() => logoutMutation.mutate()}
 							type="button"
@@ -456,7 +456,7 @@ export default function NavMe() {
 			>
 				<Icon className="text-xl" icon="lucide:log-in" />
 				<p
-					className={`${mtsWide.className} text-md hidden font-medium md:block`}
+					className={`${mtsWide.className} text-md hidden md:block`}
 				>
 					{t('auth.title')}
 				</p>
@@ -476,7 +476,7 @@ function NavMeQuickLink({
 }) {
 	return (
 		<Link
-			className="hover:bg-accent flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold transition-colors"
+			className="hover:bg-accent flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors"
 			href={href}
 		>
 			<Icon className="text-muted-foreground text-lg" icon={icon} />

@@ -18,9 +18,29 @@ export function Slot({ children, className, ...props }: SlotProps) {
 		className?: string
 	}
 
-	return cloneElement(child as ReactElement<Record<string, unknown>>, {
+	const mergedProps: Record<string, unknown> = {
 		...childProps,
 		...props,
 		className: cn(className, childProps.className),
-	})
+	}
+
+	for (const key of Object.keys(props)) {
+		const slotHandler = (props as Record<string, unknown>)[key]
+		const childHandler = childProps[key]
+		if (
+			key.startsWith('on') &&
+			typeof slotHandler === 'function' &&
+			typeof childHandler === 'function'
+		) {
+			mergedProps[key] = (...args: unknown[]) => {
+				;(childHandler as (...a: unknown[]) => void)(...args)
+				;(slotHandler as (...a: unknown[]) => void)(...args)
+			}
+		}
+	}
+
+	return cloneElement(
+		child as ReactElement<Record<string, unknown>>,
+		mergedProps
+	)
 }

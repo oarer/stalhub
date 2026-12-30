@@ -53,7 +53,7 @@ export function AuctionLotsShell<
 	if (safeData.length === 0) {
 		return (
 			<div className="bg-card/40 ring-primary/15 rounded-xl px-4 py-8 text-center ring-1">
-				<p className="text-muted-foreground text-sm font-semibold">
+				<p className="text-muted-foreground text-sm">
 					{t('modals.builds.no_data')}
 				</p>
 			</div>
@@ -118,7 +118,7 @@ export function AuctionLotsShell<
 													column.align ?? 'left'
 												],
 												column.className,
-												'font-mono font-semibold'
+												'font-mono'
 											)}
 											key={column.key}
 											style={

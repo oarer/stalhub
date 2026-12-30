@@ -19,7 +19,7 @@ function TierClan({ clan }: { clan: UnoSeasonTierClan }) {
 	return (
 		<CLink
 			className={cn(
-				'border-primary/20 bg-card/40 hover:border-primary/50 hover:bg-primary/10 w-40 shrink-0 justify-start overflow-hidden border px-2.5 py-1.5 text-sm font-normal transition-colors',
+				'border-primary/20 bg-card/40 hover:border-primary/50 hover:bg-primary/10 w-40 shrink-0 justify-start overflow-hidden border px-2.5 py-1.5 text-sm transition-colors',
 				color
 			)}
 			href={`/uno/clans/${encodeURIComponent(clan.id)}`}
@@ -28,7 +28,7 @@ function TierClan({ clan }: { clan: UnoSeasonTierClan }) {
 		>
 			<span className="truncate">
 				{clan.tag && (
-					<span className="font-semibold">[{clan.tag}] </span>
+					<span>[{clan.tag}] </span>
 				)}
 				{clan.name}
 			</span>
@@ -42,7 +42,7 @@ export function SeasonTierTable({ tier }: { tier: UnoSeasonTier }) {
 			<div className="flex w-8 shrink-0 items-start justify-center pt-0.5 select-none sm:w-16 sm:pt-0">
 				<span
 					className={cn(
-						'text-3xl leading-none font-black sm:text-6xl',
+						'text-3xl leading-none sm:text-6xl',
 						unoRankColor(tier.rank)
 					)}
 				>
@@ -54,7 +54,7 @@ export function SeasonTierTable({ tier }: { tier: UnoSeasonTier }) {
 					<div className="flex gap-2" key={subtier.label}>
 						<span
 							className={cn(
-								'w-9 shrink-0 pt-1.5 text-right text-xs font-semibold sm:w-12 sm:text-sm',
+								'w-9 shrink-0 pt-1.5 text-right text-xs sm:w-12 sm:text-sm',
 								unoRankColor(tier.rank)
 							)}
 						>

@@ -47,7 +47,7 @@ export function MetricCard({
 					<p className="text-muted-foreground truncate text-xs">
 						{label}
 					</p>
-					<p className="font-mono text-2xl leading-8 font-medium">
+					<p className="font-mono text-2xl leading-8">
 						{value}
 					</p>
 				</div>
@@ -81,7 +81,7 @@ export function StatCard({
 				>
 					<Icon className="size-4.5" icon={icon} />
 				</div>
-				<p className="truncate font-semibold">{title}</p>
+				<p className="truncate">{title}</p>
 			</div>
 			<Card.Content className="flex flex-col gap-1.5">
 				{rows.map((row) => (
@@ -94,7 +94,7 @@ export function StatCard({
 						</span>
 						<span
 							className={cn(
-								'font-mono font-semibold',
+								'font-mono',
 								row.accent === 'danger' && 'text-rose-400',
 								row.accent === 'ok' && 'text-emerald-400'
 							)}
@@ -123,7 +123,7 @@ export function ChartShell({
 		<Card.Root>
 			{title && (
 				<div className="flex flex-wrap items-center justify-between gap-2">
-					<p className="truncate font-semibold">{title}</p>
+					<p className="truncate">{title}</p>
 					{action}
 				</div>
 			)}

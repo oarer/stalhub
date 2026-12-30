@@ -167,7 +167,7 @@ export function UserInfoTab({
 						</div>
 						<div className="bg-card/50 grid grid-cols-1 gap-3 rounded-lg p-4 md:grid-cols-2">
 							<div className="flex items-center justify-between gap-2">
-								<span className="flex items-center gap-2 text-sm font-semibold">
+								<span className="flex items-center gap-2 text-sm">
 									<Icon
 										className="text-muted-foreground"
 										icon="lucide:check-circle"
@@ -180,7 +180,7 @@ export function UserInfoTab({
 								/>
 							</div>
 							<div className="flex items-center justify-between gap-2">
-								<span className="flex items-center gap-2 text-sm font-semibold">
+								<span className="flex items-center gap-2 text-sm">
 									<Icon
 										className="text-muted-foreground"
 										icon="lucide:globe"
@@ -225,7 +225,7 @@ export function UserInfoTab({
 										SOCIAL_ICONS[network] ?? 'lucide:link'
 									}
 								/>
-								<span className="w-20 shrink-0 text-sm font-semibold capitalize">
+								<span className="w-20 shrink-0 text-sm capitalize">
 									{network}
 								</span>
 								<Input

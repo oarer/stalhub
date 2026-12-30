@@ -157,7 +157,7 @@ export function AuctionControls({
 					className="text-muted-foreground size-4 shrink-0"
 					icon="lucide:coins"
 				/>
-				<span className="text-muted-foreground hidden shrink-0 text-[11px] font-semibold sm:inline">
+				<span className="text-muted-foreground hidden shrink-0 text-[11px] sm:inline">
 					{t('items.auction.sort_price')}
 				</span>
 				<Input

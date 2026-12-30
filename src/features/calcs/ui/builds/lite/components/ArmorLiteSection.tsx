@@ -76,7 +76,7 @@ export function ArmorLiteSection({
 			</div>
 			<div className="flex flex-col gap-3">
 				<h2
-					className="text-[13px] font-medium"
+					className="text-[13px]"
 					style={{
 						color:
 							infoColorMap[armorItem.color as InfoColor] ||
@@ -108,7 +108,7 @@ export function ArmorLiteSection({
 						size="icon-sm"
 						variant="ghost"
 					>
-						<Icon className='text-sm' icon="lucide:repeat" />
+						<Icon className="text-sm" icon="lucide:repeat" />
 					</Button>
 					<Button
 						className="ring-transparent"
@@ -116,7 +116,7 @@ export function ArmorLiteSection({
 						size="icon-sm"
 						variant="danger"
 					>
-						<Icon className='text-sm' icon="lucide:trash-2" />
+						<Icon className="text-sm" icon="lucide:trash-2" />
 					</Button>
 				</div>
 				<Input

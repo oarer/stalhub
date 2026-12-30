@@ -1,8 +1,4 @@
-import {
-	AlertDescription,
-	AlertRoot,
-	AlertTitle,
-} from '@/components/ui'
+import { AlertDescription, AlertRoot, AlertTitle } from '@/components/ui'
 
 export const Alert = {
 	Root: AlertRoot,

@@ -71,7 +71,7 @@ export default function BadgeImageUpload({
 						className="size-16 rounded-lg object-cover"
 						src={preview}
 					/>
-					<span className="text-muted-foreground flex items-center gap-1 text-xs font-medium">
+					<span className="text-muted-foreground flex items-center gap-1 text-xs">
 						<Icon icon="lucide:refresh-cw" />
 						{t('replaceImage')}
 					</span>
@@ -82,7 +82,7 @@ export default function BadgeImageUpload({
 						<Icon className="text-lg" icon="lucide:image-up" />
 					</span>
 					<span className="flex flex-col gap-0.5">
-						<span className="text-xs font-semibold">
+						<span className="text-xs">
 							{t('uploadImage')}
 						</span>
 						<span className="text-muted-foreground text-[10px]">
@@ -97,7 +97,7 @@ export default function BadgeImageUpload({
 						className="text-primary animate-spin text-xl"
 						icon="lucide:loader-circle"
 					/>
-					<span className="text-xs font-medium">
+					<span className="text-xs">
 						{t('uploadingImage')}
 					</span>
 				</span>

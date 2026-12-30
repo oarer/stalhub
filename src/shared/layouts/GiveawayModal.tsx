@@ -31,11 +31,9 @@ export default function GiveawayModal() {
 					<Modal.Header>
 						<Modal.Title className="flex items-center gap-2">
 							<Icon className="text-2xl" icon="lucide:sparkles" />
-							<p
-								className={`${mtsExtended.className} text-[15px] font-semibold`}
-							>
+							<span className={`${mtsExtended.className} text-[15px]`}>
 								{t('test.title')}
-							</p>
+							</span>
 						</Modal.Title>
 					</Modal.Header>
 					<Modal.Body className="space-y-2">
@@ -47,7 +45,7 @@ export default function GiveawayModal() {
 								src="/public/images/other/give.jpg"
 							/>
 						</div>
-						<p className="text-sm font-medium">
+						<p className="text-sm">
 							{t.rich('test.message', {
 								primary: (chunks) => (
 									<span className="text-primary">

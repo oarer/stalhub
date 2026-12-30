@@ -75,7 +75,7 @@ export function BarterRecipe({
 						/>
 					</div>
 				)}
-				<p className="font-mono text-sm font-semibold">
+				<p className="font-mono text-sm">
 					{t('barter.money')}:{' '}
 					{formatBarterAmount(
 						applyDiscount(

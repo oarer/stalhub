@@ -144,7 +144,7 @@ export default function Map3DSetupPanel() {
 								].map(([label, done, total]) => (
 									<div key={label}>
 										<dt>{label}</dt>
-										<dd className="font-semibold tabular-nums">
+										<dd className="tabular-nums">
 											{done} / {total}
 										</dd>
 										<progress
@@ -226,7 +226,7 @@ export default function Map3DSetupPanel() {
 					launch()
 				}}
 			>
-				<h2 className="text-2xl font-bold">Графика и ресурсы</h2>
+				<h2 className="text-2xl">Графика и ресурсы</h2>
 				<p className="text-muted-foreground mt-2.5 mb-6.5 text-[13px] leading-[1.7]">
 					{folder
 						? 'Из папки игры текстуры загружаются сразу в выбранном качестве.'
@@ -358,7 +358,7 @@ export default function Map3DSetupPanel() {
 					/>
 				</div>
 				<details className="mt-6" open>
-					<summary className="mb-3.5 cursor-pointer text-sm font-semibold">
+					<summary className="mb-3.5 cursor-pointer text-sm">
 						Место появления
 					</summary>
 					<div>
@@ -435,11 +435,11 @@ export default function Map3DSetupPanel() {
 								? 'Отправиться в Зону'
 								: 'Войти, пока идёт загрузка'}
 					</Button>
-					<small className="text-muted-foreground mt-2.5 block text-center text-xs">
+					<p className="text-muted-foreground mt-2.5 text-center text-xs">
 						{folder
 							? 'Используем выбранную папку игры'
 							: 'Без папки игры ресурсы загрузятся с сервера'}
-					</small>
+					</p>
 				</div>
 			</form>
 		</div>

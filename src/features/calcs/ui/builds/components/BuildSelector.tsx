@@ -6,9 +6,7 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo, useState } from 'react'
 import { Button } from '@/components/app-ui/button'
-import { Divider } from '@/components/ui'
-import { Modal } from '@/components/ui'
-import { toast } from '@/components/ui'
+import { Divider, Modal, toast } from '@/components/ui'
 import type { SyncBuild } from '@/entities/build'
 import {
 	CLOUD_BUILD_LIMIT,
@@ -18,8 +16,8 @@ import {
 import type { Item } from '@/entities/items'
 import { itemsQueries } from '@/entities/items'
 import { useBuildSync } from '@/hooks/useBuildSync'
-import { cn } from '@/shared/lib/cn'
 import { getItemIcon } from '@/lib/itemIcon'
+import { cn } from '@/shared/lib/cn'
 
 const MAX_ROW_ICONS = 5
 
@@ -121,7 +119,7 @@ function BuildRow({
 			>
 				<BuildIcons itemsById={itemsById} saved={saved} />
 				<div className="flex min-w-0 flex-col">
-					<p className="truncate text-sm font-medium">{name}</p>
+					<p className="truncate text-sm">{name}</p>
 					{subtitle && (
 						<p className="text-muted-foreground truncate text-xs">
 							{subtitle}
@@ -307,6 +305,8 @@ export default function BuildSelector() {
 		() =>
 			build.arts.length > 0 ||
 			Object.values(build.boost).some((value) => value !== null) ||
+			build.knife != null ||
+			build.grenade != null ||
 			build.armor !== null ||
 			build.container !== null ||
 			defaults.art.percent !== 85 ||
@@ -371,9 +371,8 @@ export default function BuildSelector() {
 				type="button"
 				variant="secondary"
 			>
-				{' '}
 				<Icon className="text-xl" icon="lucide:package" />
-				<p className="hidden text-[15px] font-medium sm:block">
+				<p className="hidden text-[15px] sm:block">
 					{t('build.builds')}
 				</p>
 			</Button>
@@ -494,7 +493,7 @@ export default function BuildSelector() {
 						{sync.authenticated && sync.cloudOnly.length > 0 && (
 							<>
 								<Divider className="my-0" />
-								<p className="text-muted-foreground px-2 text-xs font-medium">
+								<p className="text-muted-foreground px-2 text-xs">
 									{t('buildSync.cloudOnly')}
 								</p>
 								<div className="flex flex-col">

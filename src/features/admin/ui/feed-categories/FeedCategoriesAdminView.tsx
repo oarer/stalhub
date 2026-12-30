@@ -144,7 +144,7 @@ export default function FeedCategoriesAdminView() {
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
 				<h1
-					className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+					className={`${mtsExtended.className} text-[28px] leading-none`}
 				>
 					{t('admin.feedCategories.title')}
 				</h1>
@@ -185,7 +185,7 @@ export default function FeedCategoriesAdminView() {
 								type="number"
 								value={position}
 							/>
-							<div className="flex h-9 items-center gap-2 text-sm font-medium">
+							<div className="flex h-9 items-center gap-2 text-sm">
 								<Switch
 									aria-label={t(
 										'admin.feedCategories.form.enabled'
@@ -200,7 +200,7 @@ export default function FeedCategoriesAdminView() {
 							</div>
 						</div>
 						<div className="flex flex-col gap-2">
-							<span className="text-muted-foreground text-sm font-medium">
+							<span className="text-muted-foreground text-sm">
 								{t('admin.feedCategories.form.sources')}
 							</span>
 							<Combobox
@@ -261,7 +261,7 @@ export default function FeedCategoriesAdminView() {
 							{data.categories.map((category) => (
 								<Table.Row key={category.id}>
 									<Table.Cell>
-										<span className="text-sm font-medium">
+										<span className="text-sm">
 											{category.name}
 										</span>
 									</Table.Cell>
@@ -413,7 +413,7 @@ export default function FeedCategoriesAdminView() {
 							type="number"
 							value={editPosition}
 						/>
-						<div className="flex items-center gap-2 text-sm font-medium">
+						<div className="flex items-center gap-2 text-sm">
 							<Switch
 								aria-label={t(
 									'admin.feedCategories.form.enabled'
@@ -427,7 +427,7 @@ export default function FeedCategoriesAdminView() {
 							</span>
 						</div>
 						<div className="flex flex-col gap-2">
-							<span className="text-muted-foreground text-sm font-medium">
+							<span className="text-muted-foreground text-sm">
 								{t('admin.feedCategories.form.sources')}
 							</span>
 							<Combobox

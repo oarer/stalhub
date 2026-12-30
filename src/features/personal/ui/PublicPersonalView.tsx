@@ -77,10 +77,10 @@ export function PublicPersonalView({ username }: { username: string }) {
 		data.snapshots[data.snapshots.length - 1]?.profile?.alliance ?? null
 
 	return (
-		<div className="mx-auto flex max-w-4xl flex-col gap-4 px-2 pt-28 pb-12 xl:pt-36">
-			<Card.Root className="flex flex-col gap-2 p-5">
-				<div className="flex items-center gap-3">
-					<div className="bg-card rounded-lg p-1">
+		<div className="mx-auto flex max-w-4xl flex-col gap-5 px-2 pt-28 pb-12 xl:pt-36">
+			<Card.Root className="flex flex-col gap-3">
+				<div className="flex items-center gap-3.5">
+					<div className="border-border/70 flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-white/2">
 						{alliance ? (
 							<Image
 								alt={alliance}
@@ -92,11 +92,11 @@ export function PublicPersonalView({ username }: { username: string }) {
 							<Icon className="size-7" icon="lucide:user" />
 						)}
 					</div>
-					<div>
-						<h1 className="text-xl font-semibold">
+					<div className="flex min-w-0 flex-col gap-1">
+						<h1 className="text-[1.25rem] leading-tight font-semibold text-white">
 							{data.profile.character_name}
 						</h1>
-						<p className="text-muted-foreground text-sm">
+						<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
 							{data.user.username} · {data.profile.region} ·{' '}
 							{t('snapshots', { n: data.snapshots.length })}
 							{data.profile.last_snapshot_at &&
@@ -108,11 +108,14 @@ export function PublicPersonalView({ username }: { username: string }) {
 
 			<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
 				{OVERVIEW_STATS.filter((id) => series[id]).map((id) => (
-					<Card.Root className="p-3" key={id}>
-						<p className="text-muted-foreground text-xs">
+					<Card.Root
+						className="flex flex-col gap-1 px-4 py-3"
+						key={id}
+					>
+						<p className="text-muted-foreground text-[0.6875rem]">
 							{statLabel(id)}
 						</p>
-						<p className="truncate text-lg font-semibold">
+						<p className="truncate text-lg text-white">
 							{formatStatValue(
 								id,
 								lastValues.get(id) ?? 0,
@@ -128,9 +131,11 @@ export function PublicPersonalView({ username }: { username: string }) {
 			)}
 
 			{ids.length > 0 && (
-				<Card.Root className="flex flex-col gap-3 p-5">
+				<Card.Root className="flex flex-col gap-4">
 					<div className="flex flex-wrap items-center justify-between gap-2">
-						<h3 className="font-semibold">{t('dynamics')}</h3>
+						<h3 className="text-[0.8125rem] text-white">
+							{t('dynamics')}
+						</h3>
 						<div className="flex gap-2">
 							<Button
 								onClick={() => setMode('absolute')}
@@ -158,8 +163,8 @@ export function PublicPersonalView({ username }: { username: string }) {
 						onChange={setStatId}
 						value={statId}
 					/>
-					<div className="flex flex-wrap gap-x-4 text-sm">
-						<span className="font-medium">{statLabel(statId)}</span>
+					<div className="flex flex-wrap gap-x-4 text-[0.75rem]">
+						<span>{statLabel(statId)}</span>
 						<span
 							className={
 								delta >= 0 ? 'text-green-500' : 'text-red-500'

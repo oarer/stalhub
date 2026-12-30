@@ -4,6 +4,7 @@ import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 import { Badge } from '@/components/app-ui/badge'
+import { Card } from '@/components/app-ui/card'
 import { type ColumnDef, Table, useTableSort } from '@/components/app-ui/table'
 import type { GrenadeBoxEntry, GrenadeStageEvent } from '@/types/clan/clan.type'
 
@@ -81,9 +82,7 @@ export function EventCard({ event }: { event: GrenadeStageEvent }) {
 				header: () => t('clan.grenades.player'),
 				cell: ({ row }) => (
 					<div className="min-w-0 truncate">
-						<span className="text-sm font-semibold">
-							{row.original.name}
-						</span>
+						<span className="text-sm">{row.original.name}</span>
 						{row.original.playerBoxGrenades > 0 && (
 							<span className="text-muted-foreground ml-1 text-xs">
 								({row.original.playerBoxGrenades}{' '}
@@ -98,7 +97,7 @@ export function EventCard({ event }: { event: GrenadeStageEvent }) {
 				id: `stage_${s.stage}`,
 				header: () => t('clan.grenades.stage', { stage: s.stage }),
 				cell: ({ row }: { row: { original: MemberRow } }) => (
-					<span className={`font-mono text-sm font-semibold`}>
+					<span className={`font-mono text-sm`}>
 						{row.original.stages[i] ?? 0}
 					</span>
 				),
@@ -109,9 +108,7 @@ export function EventCard({ event }: { event: GrenadeStageEvent }) {
 				header: () => t('clan.grenades.total'),
 				cell: ({ row }) => (
 					<div className="flex flex-col gap-1">
-						<span
-							className={`text-right font-mono text-sm font-semibold`}
-						>
+						<span className={`text-right font-mono text-sm`}>
 							{row.original.grenades}
 						</span>
 						<div className="bg-muted h-1.5 w-full overflow-hidden rounded-full">
@@ -144,13 +141,15 @@ export function EventCard({ event }: { event: GrenadeStageEvent }) {
 	const cols = event.stages.length
 
 	return (
-		<div className="bg-card flex flex-col gap-2 rounded-xl px-5 py-4">
-			<div
-				className={`flex items-center gap-2 font-mono text-lg font-semibold`}
-			>
-				<Icon className="text-xl" icon="lucide:bomb" />
-				{t(`clan.stage.${event.event_type}`) || event.event_type} —{' '}
-				{formatDate(event.raid_date)}
+		<Card.Root className="flex flex-col gap-4">
+			<div className="flex flex-wrap items-center gap-3">
+				<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+					<Icon className="text-base" icon="lucide:bomb" />
+				</span>
+				<h2 className="text-[0.8125rem] text-white">
+					{t(`clan.stage.${event.event_type}`) || event.event_type} —{' '}
+					{formatDate(event.raid_date)}
+				</h2>
 				<Badge className="font-mono" variant="secondary">
 					{t('clan.grenades.stageCount', { count: cols })}
 				</Badge>
@@ -229,6 +228,6 @@ export function EventCard({ event }: { event: GrenadeStageEvent }) {
 					</Table.Body>
 				</Table.Root>
 			)}
-		</div>
+		</Card.Root>
 	)
 }

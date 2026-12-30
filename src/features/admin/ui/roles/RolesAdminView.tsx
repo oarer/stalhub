@@ -112,7 +112,7 @@ export default function RolesAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.roles.title')}
 				</h1>
 				<span className="text-sm text-neutral-400">
@@ -160,7 +160,7 @@ export default function RolesAdminView() {
 										</span>
 									</Table.Cell>
 									<Table.Cell>
-										<span className="font-semibold">
+										<span>
 											{role.name}
 										</span>
 									</Table.Cell>

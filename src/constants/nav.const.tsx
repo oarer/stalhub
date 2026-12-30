@@ -506,12 +506,12 @@ const mapNavItem = (
 		>
 			<Icon className="text-xl" icon={item.icon} />
 			<div className="flex flex-col">
-				<p className="text-foreground font-semibold">
+				<p className="text-foreground">
 					{t(item.labelKey)}
 				</p>
 
 				{item.descriptionKey && (
-					<span className="text-muted-foreground text-xs font-semibold">
+					<span className="text-muted-foreground text-xs">
 						{t(item.descriptionKey)}
 					</span>
 				)}

@@ -3,6 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
 import Input from '@/components/app-ui/input'
 import { cn } from '@/shared/lib/cn'
 import type { AbsenceEventType } from '@/types/clan/clan.type'
@@ -44,8 +45,15 @@ export function AbsenceForm({
 	const t = useTranslations()
 
 	return (
-		<div className="bg-card flex flex-col gap-2 rounded-xl px-5 py-4">
-			<p className="font-semibold">{t('clan.absence.myAbsence')}</p>
+		<Card.Root className="flex flex-col gap-4">
+			<div className="flex items-center gap-3">
+				<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+					<Icon className="text-base" icon="lucide:calendar-x" />
+				</span>
+				<h2 className="text-[0.8125rem] text-white">
+					{t('clan.absence.myAbsence')}
+				</h2>
+			</div>
 			<div className="flex flex-col gap-3">
 				<Input
 					className={`font-mono text-[15px]`}
@@ -56,28 +64,29 @@ export function AbsenceForm({
 				/>
 				<div className="flex flex-col gap-2">
 					{EVENT_OPTIONS.map((opt) => (
-						<Button
-							className={cn(
-								'flex flex-col items-start justify-start gap-2 p-3',
-								selected[opt.value] && 'bg-primary/40'
-							)}
-							key={opt.value}
-							onClick={() => onToggleEvent(opt.value)}
-							variant={'secondary'}
-						>
-							<div className="flex items-center gap-2">
-								<Icon
-									className={`text-lg ${selected[opt.value] ? 'text-primary' : 'text-muted-foreground'}`}
-									icon={
-										selected[opt.value]
-											? 'lucide:check-square'
-											: 'lucide:square'
-									}
-								/>
-								<span className="text-sm font-semibold">
-									{t(opt.label)}
+						<div className="flex flex-col gap-2" key={opt.value}>
+							<Button
+								className={cn(
+									'flex flex-col items-start justify-start gap-2 p-3',
+									selected[opt.value] && 'bg-primary/40'
+								)}
+								onClick={() => onToggleEvent(opt.value)}
+								variant={'secondary'}
+							>
+								<span className="flex items-center gap-2">
+									<Icon
+										className={`text-lg ${selected[opt.value] ? 'text-primary' : 'text-muted-foreground'}`}
+										icon={
+											selected[opt.value]
+												? 'lucide:check-square'
+												: 'lucide:square'
+										}
+									/>
+									<span className="text-sm">
+										{t(opt.label)}
+									</span>
 								</span>
-							</div>
+							</Button>
 							{selected[opt.value] && opt.maxStages > 0 && (
 								<div className="mt-2 flex flex-wrap gap-1.5 pl-6">
 									{Array.from(
@@ -91,7 +100,7 @@ export function AbsenceForm({
 											<Button
 												className={cn(
 													'font-mono',
-													'rounded-full px-3 py-1 text-xs font-semibold',
+													'rounded-full px-3 py-1 text-xs',
 													active &&
 														'bg-primary/20 text-primary'
 												)}
@@ -113,7 +122,7 @@ export function AbsenceForm({
 									})}
 								</div>
 							)}
-						</Button>
+						</div>
 					))}
 				</div>
 				<Input
@@ -143,6 +152,6 @@ export function AbsenceForm({
 					)}
 				</div>
 			</div>
-		</div>
+		</Card.Root>
 	)
 }

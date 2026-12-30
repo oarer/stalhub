@@ -49,11 +49,11 @@ export function ModulesView({ variant = 'page' }: ModulesViewProps) {
 			{variant === 'page' && (
 				<div className="text-center">
 					<h1
-						className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+						className={`${mtsExtended.className} text-[28px] leading-none`}
 					>
 						{t('modules.title')}
 					</h1>
-					<p className="text-muted-foreground text-sm font-medium">
+					<p className="text-muted-foreground text-sm">
 						{t('modules.sub_title')}
 					</p>
 				</div>

@@ -2,8 +2,7 @@ import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import { Button } from '@/components/app-ui/button'
-import { Divider } from '@/components/ui'
-import { Modal } from '@/components/ui'
+import { Divider, Modal } from '@/components/ui'
 import {
 	TOOLBAR_ACTION_CONFIGS,
 	type ToolbarAction,
@@ -187,8 +186,8 @@ export function EditorToolbar({
 	}, [setContent, setTableModalOpen, setComponentsModalOpen, t])
 
 	return (
-		<div className="flex items-center justify-between px-2">
-			<div className="bg-card flex items-center gap-2 rounded-lg p-1 px-2">
+		<div className="flex flex-wrap items-center justify-between gap-2">
+			<div className="border-border/70 bg-card flex items-center gap-2 rounded-2xl border p-1 px-2">
 				{toolbarActions.map((action, i) =>
 					action.separator ? (
 						<Divider
@@ -198,7 +197,7 @@ export function EditorToolbar({
 						/>
 					) : (
 						<button
-							className="text-foreground hover:bg-accent/50 hover:text-text flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors"
+							className="text-foreground hover:text-text flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors hover:bg-white/6"
 							key={action.label}
 							onClick={() => {
 								const ta = textareaRef.current
@@ -212,7 +211,7 @@ export function EditorToolbar({
 					)
 				)}
 			</div>
-			<div className="bg-card flex items-center gap-2 rounded-lg p-1 px-2">
+			<div className="border-border/70 bg-card flex items-center gap-2 rounded-2xl border p-1 px-2">
 				<Button
 					className="p-2"
 					onClick={() => setTagsModalOpen(true)}
@@ -258,14 +257,14 @@ export function EditorToolbar({
 					) : (
 						<Icon className="size-4.5" icon="lucide:save" />
 					)}
-					<span className="hidden font-semibold md:inline">
+					<span className="hidden md:inline">
 						{t('me.articleEditor.save')}
 					</span>
 				</Button>
 
 				{showSubmit && (
 					<Button
-						className="gap-1.5 font-semibold"
+						className="gap-1.5"
 						disabled={isSubmitPending}
 						onClick={handleSubmit}
 						size="sm"
@@ -291,14 +290,14 @@ export function EditorToolbar({
 						<div className="flex flex-col gap-1.5">
 							{HOTKEYS.map((h) => (
 								<div
-									className="hover:bg-accent/30 flex items-center justify-between rounded-md px-0.5 py-1.5 transition-colors"
+									className="flex items-center justify-between rounded-lg border-b border-white/6 px-1 py-2 transition-colors last:border-b-0 hover:bg-white/4"
 									key={h.shortcut}
 								>
-									<span className="text-sm font-semibold">
+									<span className="text-sm">
 										{t(h.label)}
 									</span>
 									<kbd
-										className={`border-primary bg-card text-foreground rounded-md border px-2 py-0.5 font-mono text-xs font-semibold`}
+										className={`border-border/70 text-foreground rounded-lg border bg-white/2 px-2 py-0.5 font-mono text-xs`}
 									>
 										{h.shortcut}
 									</kbd>

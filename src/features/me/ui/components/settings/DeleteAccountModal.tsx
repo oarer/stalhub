@@ -34,14 +34,14 @@ export function DeleteAccountModal({
 				fullScreen={false}
 			>
 				<Modal.Header>
-					<Modal.Title className="font-semibold">
+					<Modal.Title>
 						{t('me.settings.deleteConfirmTitle')}
 					</Modal.Title>
-					<Modal.Description className="font-semibold">
+					<Modal.Description>
 						{t.rich('me.settings.deleteConfirmDesc', {
 							username,
 							bold: (chunks) => (
-								<span className="text-destructive font-semibold">
+								<span className="text-destructive">
 									{chunks}
 								</span>
 							),

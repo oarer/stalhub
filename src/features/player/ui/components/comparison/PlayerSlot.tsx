@@ -47,7 +47,7 @@ export function PlayerSlot({
 				<span className="bg-muted/60 text-muted-foreground group-hover:bg-primary/15 group-hover:text-primary flex h-12 w-12 items-center justify-center rounded-full transition-colors">
 					<Icon className="text-2xl" icon="lucide:plus" />
 				</span>
-				<span className="text-sm font-semibold">{label}</span>
+				<span className="text-sm">{label}</span>
 				<span className="text-muted-foreground text-xs">
 					{t('player.comparison.addPlayer')}
 				</span>
@@ -88,7 +88,7 @@ export function PlayerSlot({
 					className={`text-muted-foreground text-3xl ${isFetching ? 'animate-spin' : ''}`}
 					icon="lucide:triangle-alert"
 				/>
-				<p className="text-sm font-medium">
+				<p className="text-sm">
 					{t('player.comparison.playerError')}
 				</p>
 				<div className="flex flex-wrap justify-center gap-2">
@@ -125,20 +125,20 @@ export function PlayerSlot({
 					<Icon className="text-2xl" icon="lucide:user-round" />
 				</div>
 				<div className="min-w-0 flex-1 space-y-1">
-					<p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+					<p className="text-muted-foreground text-xs tracking-wide uppercase">
 						{label}
 					</p>
 					<h2
 						className={cn(
 							mtsExtended.className,
-							'line-clamp-3 text-base leading-tight font-semibold wrap-break-word',
+							'line-clamp-3 text-base leading-tight wrap-break-word',
 							allianceColors[player.alliance]
 						)}
 						title={player.username}
 					>
 						{player.username}
 					</h2>
-					<p className="text-muted-foreground truncate text-xs font-medium">
+					<p className="text-muted-foreground truncate text-xs">
 						{refValue.region}
 						{clanTag ? ` · [${clanTag}]` : ''}
 					</p>
@@ -151,7 +151,7 @@ export function PlayerSlot({
 					{t('player.comparison.change')}
 				</Button>
 				<Link
-					className="text-muted-foreground hover:bg-muted hover:text-foreground inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors"
+					className="text-muted-foreground hover:bg-muted hover:text-foreground inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm transition-colors"
 					href={href}
 				>
 					<Icon icon="lucide:external-link" />

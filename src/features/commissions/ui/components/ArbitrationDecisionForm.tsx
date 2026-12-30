@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@iconify/react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -67,8 +68,15 @@ export function ArbitrationDecisionForm({
 			? ['HIDE_REVIEW', 'KEEP_REVIEW']
 			: ['RESUME', 'COMPLETE', 'CANCEL']
 	return (
-		<Card.Root className="gap-4">
-			<p className="text-muted-foreground text-sm">{t('externalOnly')}</p>
+		<Card.Root className="flex flex-col gap-4">
+			<div className="flex items-center gap-3.5">
+				<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+					<Icon className="text-base" icon="lucide:gavel" />
+				</span>
+				<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
+					{t('externalOnly')}
+				</p>
+			</div>
 			<Area
 				label={t('decisionReason')}
 				minLength={10}

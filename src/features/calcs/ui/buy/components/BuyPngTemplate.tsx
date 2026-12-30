@@ -33,19 +33,19 @@ export const BuyPngTemplate = forwardRef<HTMLDivElement, BuyPngTemplateProps>(
 			<div className="dark bg-background w-7xl p-8 text-white" ref={ref}>
 				<div className="mb-6 flex items-end justify-between gap-8">
 					<h2
-						className={`${mtsExtended.className} text-primary mb-6 max-w-190 text-3xl font-medium`}
+						className={`${mtsExtended.className} text-primary mb-6 max-w-190 text-3xl`}
 					>
 						{title || t('buy.title')}
 					</h2>
 					{discord ? (
 						<div className="flex items-center gap-3">
 							<p
-								className={`text-foreground font-mono text-sm font-medium`}
+								className={`text-foreground font-mono text-sm`}
 							>
 								{t('buy.discord')}
 							</p>
 							<p
-								className={`bg-card text-primary rounded-lg px-4 py-1 font-mono text-sm font-semibold`}
+								className={`bg-card text-primary rounded-lg px-4 py-1 font-mono text-sm`}
 							>
 								{discord}
 							</p>
@@ -55,7 +55,7 @@ export const BuyPngTemplate = forwardRef<HTMLDivElement, BuyPngTemplateProps>(
 
 				{items.length === 0 ? (
 					<p
-						className={`bg-card text-foreground rounded-lg p-8 text-center font-mono font-medium`}
+						className={`bg-card text-foreground rounded-lg p-8 text-center font-mono`}
 					>
 						{t('buy.emptyTable')}
 					</p>
@@ -63,17 +63,17 @@ export const BuyPngTemplate = forwardRef<HTMLDivElement, BuyPngTemplateProps>(
 					<div className="ring-primary/50 overflow-hidden rounded-lg ring-2">
 						<div className="border-primary/50 bg-card grid grid-cols-[3rem_1fr_14rem] items-center border-b px-4 py-2">
 							<p
-								className={`text-foreground font-mono text-xs font-medium uppercase`}
+								className={`text-foreground font-mono text-xs uppercase`}
 							>
 								№
 							</p>
 							<p
-								className={`text-foreground font-mono text-xs font-medium uppercase`}
+								className={`text-foreground font-mono text-xs uppercase`}
 							>
 								{t('buy.item')}
 							</p>
 							<p
-								className={`text-foreground text-right font-mono text-xs font-medium uppercase`}
+								className={`text-foreground text-right font-mono text-xs uppercase`}
 							>
 								{t('buy.price')}
 							</p>
@@ -92,7 +92,7 @@ export const BuyPngTemplate = forwardRef<HTMLDivElement, BuyPngTemplateProps>(
 									key={entry.key}
 								>
 									<p
-										className={`text-foreground font-mono text-sm font-medium`}
+										className={`text-foreground font-mono text-sm`}
 									>
 										{index + 1}
 									</p>
@@ -105,14 +105,14 @@ export const BuyPngTemplate = forwardRef<HTMLDivElement, BuyPngTemplateProps>(
 											src={imageSources[entry.key]}
 										/>
 										<p
-											className="truncate text-sm font-medium"
+											className="truncate text-sm"
 											style={{ color }}
 										>
 											{name}
 										</p>
 									</div>
 									<p
-										className={`text-primary text-right font-mono text-lg font-bold`}
+										className={`text-primary text-right font-mono text-lg`}
 									>
 										{formatBuyPrice(entry.price)}₽
 									</p>
@@ -123,7 +123,7 @@ export const BuyPngTemplate = forwardRef<HTMLDivElement, BuyPngTemplateProps>(
 				)}
 
 				<p
-					className={`text-foreground/60 mt-6 text-center font-mono text-xs font-semibold`}
+					className={`text-foreground/60 mt-6 text-center font-mono text-xs`}
 				>
 					stalhub.dev
 				</p>

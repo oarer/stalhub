@@ -7,8 +7,8 @@ import { useState } from 'react'
 import { Badge } from '@/components/app-ui/badge'
 import { Button } from '@/components/app-ui/button'
 import { Card } from '@/components/app-ui/card'
-import { CLink } from '@/components/ui'
-import { ListRowsSkeleton } from '@/components/ui'
+import { PageHeader } from '@/components/app-ui/page-header'
+import { CLink, ListRowsSkeleton } from '@/components/ui'
 import type { CommissionCase } from '@/entities/commission'
 import {
 	commissionService as api,
@@ -20,6 +20,7 @@ import { Feedback, Pages, Status, usePrivateScope } from './components/shared'
 
 export function ArbitrationView() {
 	const t = useTranslations('commissions')
+	const tNav = useTranslations()
 	const user = usePrivateScope()
 	const [page, setPage] = useState(1)
 	const capabilities = useQuery(queries.capabilities(user))
@@ -43,32 +44,50 @@ export function ArbitrationView() {
 			}),
 	})
 	return (
-		<div className="flex flex-col gap-5">
-			<h1 className="text-2xl font-semibold">{t('arbitration')}</h1>
-			<p className="text-muted-foreground max-w-2xl text-sm">
-				{t('externalOnly')}
-			</p>
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				crumbs={[
+					{ label: tNav('me.nav.home'), href: '/me' },
+					{ label: t('arbitration') },
+				]}
+				description={t('externalOnly')}
+				title={t('arbitration')}
+			/>
 			<Feedback
 				error={query.error || capabilities.error || claim.error}
 			/>
 			{capabilities.data &&
 				!capabilities.data.arbitrate &&
-				!capabilities.data.owner && <p>{t('accessDenied')}</p>}
+				!capabilities.data.owner && (
+					<p className="text-muted-foreground font-mono text-[0.6875rem]">
+						{t('accessDenied')}
+					</p>
+				)}
 			{query.isPending && <ListRowsSkeleton count={5} />}
 			{query.data?.data.map((entry) => (
-				<Card.Root className="gap-3" key={entry.id}>
-					<div className="flex flex-wrap items-center justify-between gap-2">
-						<span className="flex items-center gap-2">
-							<Icon
-								className="text-muted-foreground"
-								icon={
-									entry.kind === 'REVIEW'
-										? 'lucide:star'
-										: 'lucide:scale'
-								}
-							/>
-							{entry.kind === 'REVIEW' ? t('review') : t('case')}{' '}
-							· {formatDate(entry.created_at, 'date')}
+				<Card.Root className="flex flex-col gap-3" key={entry.id}>
+					<div className="flex flex-wrap items-center justify-between gap-3">
+						<span className="flex items-center gap-3.5">
+							<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+								<Icon
+									className="text-base"
+									icon={
+										entry.kind === 'REVIEW'
+											? 'lucide:star'
+											: 'lucide:scale'
+									}
+								/>
+							</span>
+							<span className="flex min-w-0 flex-col gap-0.5">
+								<span className="text-[0.8125rem] text-white">
+									{entry.kind === 'REVIEW'
+										? t('review')
+										: t('case')}
+								</span>
+								<span className="text-muted-foreground font-mono text-[0.625rem]">
+									{formatDate(entry.created_at, 'date')}
+								</span>
+							</span>
 						</span>
 						<Status value={entry.status} />
 					</div>
@@ -98,7 +117,9 @@ export function ArbitrationView() {
 						className="text-muted-foreground text-3xl"
 						icon="lucide:scale"
 					/>
-					<p className="text-muted-foreground">{t('empty')}</p>
+					<p className="text-muted-foreground font-mono text-[0.625rem]">
+						{t('empty')}
+					</p>
 				</div>
 			)}
 			<Pages
@@ -113,19 +134,29 @@ export function ArbitrationView() {
 
 export function ArbitrationCaseView({ id }: { id: string }) {
 	const t = useTranslations('commissions')
+	const tNav = useTranslations()
 	const user = usePrivateScope()
 	const query = useQuery(queries.case(user, id))
 	const capabilities = useQuery(queries.capabilities(user))
 	return (
-		<div className="flex flex-col gap-5">
-			<h1 className="text-2xl font-semibold">{t('arbitration')}</h1>
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				crumbs={[
+					{ label: tNav('me.nav.home'), href: '/me' },
+					{ label: t('arbitration'), href: '/me/arbitration' },
+					{ label: t('case') },
+				]}
+				title={t('arbitration')}
+			/>
 			<Feedback error={query.error} />
 			{query.isPending && <ListRowsSkeleton />}
 			{query.data && (
 				<>
-					<Status value={query.data.status} />
-					<Card.Root className="gap-3">
-						<h2 className="font-semibold">{t('caseReason')}</h2>
+					<Status className="w-fit" value={query.data.status} />
+					<Card.Root className="flex flex-col gap-3">
+						<h2 className="text-[0.8125rem] text-white">
+							{t('caseReason')}
+						</h2>
 						{query.data.reason && (
 							<p className="text-sm whitespace-pre-wrap">
 								{query.data.reason}
@@ -154,8 +185,11 @@ export function ArbitrationCaseView({ id }: { id: string }) {
 						)}
 					</Card.Root>
 					{query.data.decisions?.map((decision) => (
-						<Card.Root className="gap-3" key={decision.id}>
-							<h2 className="font-semibold">
+						<Card.Root
+							className="flex flex-col gap-3"
+							key={decision.id}
+						>
+							<h2 className="text-[0.8125rem] text-white">
 								{t(`outcomes.${decision.outcome}`)}
 							</h2>
 							{decision.reason && (

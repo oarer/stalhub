@@ -34,7 +34,7 @@ export function PlacesSlide({
 	return (
 		<div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
 			<span
-				className={`${mtsExtended.className} text-lg font-medium tracking-widest uppercase`}
+				className={`${mtsExtended.className} text-lg tracking-widest uppercase`}
 			>
 				{category.title}
 			</span>

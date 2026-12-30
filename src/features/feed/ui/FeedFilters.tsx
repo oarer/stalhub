@@ -31,11 +31,11 @@ export function FeedFilters({
 	return (
 		<aside className="flex flex-col gap-4 lg:sticky lg:top-32 lg:self-start">
 			<div className="border-primary/20 bg-card/40 rounded-2xl border p-5">
-				<h2 className="mb-4 text-base font-semibold">
+				<h2 className="mb-4 text-base">
 					{t('feed.filters.title')}
 				</h2>
 				<div className="flex flex-col gap-3">
-					<span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+					<span className="text-muted-foreground text-xs tracking-wide uppercase">
 						{t('feed.filters.label')}
 					</span>
 					{FEED_CONTENT_TYPES.map((value) => (
@@ -53,7 +53,7 @@ export function FeedFilters({
 				</div>
 				{categories.length > 0 && (
 					<div className="border-primary/10 mt-5 flex flex-col gap-2 border-t pt-4">
-						<span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+						<span className="text-muted-foreground text-xs tracking-wide uppercase">
 							{t('feed.categories.label')}
 						</span>
 						<Combobox
@@ -75,7 +75,7 @@ export function FeedFilters({
 					</div>
 				)}
 				<div className="border-primary/10 mt-5 flex flex-col gap-2 border-t pt-4">
-					<span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+					<span className="text-muted-foreground text-xs tracking-wide uppercase">
 						{t('feed.sort.label')}
 					</span>
 					<div className="grid grid-cols-2 gap-2">

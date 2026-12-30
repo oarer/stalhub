@@ -7,11 +7,15 @@ import {
 	DropdownContent,
 	DropdownItem,
 	DropdownLabel,
+	DropdownMenuItem,
 	DropdownSeparator,
 	DropdownTrigger,
 } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
-import type { DropdownItem as LegacyDropdownItem, DropdownProps } from '@/types/ui/dropdown.type'
+import type {
+	DropdownProps,
+	DropdownItem as LegacyDropdownItem,
+} from '@/types/ui/dropdown.type'
 
 function renderContent(
 	content: string | React.ReactNode,
@@ -37,9 +41,15 @@ function renderItems(
 						{renderContent(item.category, t)}
 					</DropdownLabel>
 				) : null}
-				<DropdownItem disabled={item.disabled}>
-					{renderContent(item.content, t)}
-				</DropdownItem>
+				{typeof item.content === 'string' ? (
+					<DropdownItem disabled={item.disabled}>
+						{renderContent(item.content, t)}
+					</DropdownItem>
+				) : (
+					<DropdownMenuItem disabled={item.disabled}>
+						{renderContent(item.content, t)}
+					</DropdownMenuItem>
+				)}
 				{item.submenu?.length
 					? renderItems(item.submenu, t, `${key}.`)
 					: null}
@@ -67,24 +77,30 @@ export default function DropdownMenu({
 	const isPlacementEnd = placement.endsWith('end')
 
 	return (
-		<Dropdown>
+		<Dropdown.Root>
 			<DropdownTrigger
 				className={cn(
-					'border border-border bg-card/50 px-3 py-2 font-[Unbounded] text-[0.6875rem] font-light text-foreground',
+					'border-border bg-card/50 text-foreground border px-3 py-2 text-[0.6875rem] font-semibold',
 					variant === 'secondary' && 'bg-secondary/40',
 					'px-3 py-2',
 					titleClass
 				)}
 			>
 				{icon ? (
-					icon.startsWith('#') || icon.startsWith('rgb') || icon.startsWith('hsl') ? (
+					icon.startsWith('#') ||
+					icon.startsWith('rgb') ||
+					icon.startsWith('hsl') ? (
 						<span
 							aria-hidden="true"
 							className="size-4 rounded-full"
 							style={{ backgroundColor: icon }}
 						/>
 					) : (
-						<Icon aria-hidden="true" className="size-4" icon={icon} />
+						<Icon
+							aria-hidden="true"
+							className="size-4"
+							icon={icon}
+						/>
 					)
 				) : null}
 				{!onlyIcon ? <span>{translate(title)}</span> : null}
@@ -97,13 +113,13 @@ export default function DropdownMenu({
 			<DropdownContent
 				align={isPlacementEnd ? 'end' : 'start'}
 				className={cn(
-					'min-w-62 max-w-[min(24rem,calc(100vw-2rem))] font-mono',
+					'max-w-[min(24rem,calc(100vw-2rem))] min-w-62 font-mono',
 					className
 				)}
 				side={isPlacementTop ? 'top' : 'bottom'}
 			>
 				{renderItems(items, translate)}
 			</DropdownContent>
-		</Dropdown>
+		</Dropdown.Root>
 	)
 }

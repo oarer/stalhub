@@ -52,7 +52,7 @@ export function getArsenalColumns(
 				const value = getValue<Message>()
 
 				return (
-					<span className="font-semibold">
+					<span>
 						{messageToString(value, locale)}
 					</span>
 				)

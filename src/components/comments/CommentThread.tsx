@@ -34,7 +34,7 @@ function renderContent(text: string) {
 			return (
 				<HoverUserCard key={i} username={part.slice(1)}>
 					<Username
-						className={`text-primary font-mono font-semibold`}
+						className={`text-primary font-mono`}
 					>
 						{part}
 					</Username>
@@ -97,7 +97,7 @@ export function CommentThread({
 
 	return (
 		<div className="flex flex-col gap-4">
-			<h3 className="text-lg font-semibold">
+			<h3 className="text-lg">
 				{t(`${ns}.comments.title`, { count: totalCount })}
 			</h3>
 
@@ -127,7 +127,7 @@ export function CommentThread({
 				))}
 
 				{comments.length === 0 && (
-					<p className="text-foreground py-4 text-center text-sm font-semibold">
+					<p className="text-foreground py-4 text-center text-sm">
 						{t(`${ns}.comments.empty`)}
 					</p>
 				)}
@@ -169,12 +169,12 @@ function CommentItem({
 						/>
 						<HoverUserCard id={comment.author.id}>
 							<Username
-								className={`font-mono text-xs font-semibold`}
+								className={`font-mono text-xs`}
 								user={comment.author}
 								withRemoteBadges
 							/>
 						</HoverUserCard>
-						<span className="text-foreground font-mono text-xs font-semibold">
+						<span className="text-foreground font-mono text-xs">
 							{formatDate(comment.created_at)}
 						</span>
 					</div>
@@ -221,7 +221,7 @@ function CommentItem({
 						)}
 					</div>
 				</div>
-				<p className="mt-2 text-sm font-semibold whitespace-pre-wrap">
+				<p className="mt-2 text-sm whitespace-pre-wrap">
 					{renderContent(comment.content)}
 				</p>
 			</div>

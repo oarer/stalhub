@@ -281,7 +281,7 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 		<div className="flex flex-col gap-6">
 			<div className="flex items-center justify-between gap-3">
 				<div>
-					<h2 className="text-xl font-semibold">
+					<h2 className="text-xl">
 						{t('admin.notifications.global.title')}
 					</h2>
 					<p className="text-muted-foreground mt-1 text-sm">
@@ -312,7 +312,7 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 						/>
 
 						<div className="flex flex-col gap-2">
-							<span className="text-foreground text-sm font-semibold">
+							<span className="text-foreground text-sm">
 								{t('admin.notifications.global.typeLabel')}
 							</span>
 							<div className="flex flex-wrap gap-2">
@@ -375,7 +375,7 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 						<div className="flex flex-col gap-3">
 							<div className="flex items-center justify-between gap-3">
 								<div>
-									<h3 className="text-sm font-semibold">
+									<h3 className="text-sm">
 										{t(
 											'admin.notifications.global.contentTitle'
 										)}
@@ -432,7 +432,7 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 									key={`${part.type}-${index}`}
 								>
 									<div className="flex items-center justify-between gap-2">
-										<span className="text-muted-foreground text-xs font-semibold">
+										<span className="text-muted-foreground text-xs">
 											{index + 1}.{' '}
 											{t(
 												`admin.notifications.global.partType.${part.type}`
@@ -599,7 +599,7 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 											</span>
 											<div className="min-w-0">
 												<div className="flex flex-wrap items-center gap-2">
-													<h3 className="font-semibold">
+													<h3>
 														{announcement.title}
 													</h3>
 													<span

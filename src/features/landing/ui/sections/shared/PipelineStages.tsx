@@ -41,7 +41,7 @@ export function PipelineStages({
 								frozen={frozen}
 								icon={stage.icon}
 							/>
-							<span className="text-muted-foreground font-mono text-[11px] font-semibold">
+							<span className="text-muted-foreground font-mono text-[11px]">
 								{t(`stages.${stage.id}`)}
 							</span>
 						</div>

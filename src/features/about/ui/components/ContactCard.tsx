@@ -37,12 +37,12 @@ export function ContactCard({ name, description, links }: AboutMember) {
 					{...view}
 				>
 					<h2
-						className={`${mtsExtended.className} text-xl font-semibold tracking-widest uppercase sm:text-2xl`}
+						className={`${mtsExtended.className} text-xl tracking-widest uppercase sm:text-2xl`}
 					>
 						{name}
 					</h2>
 					<h3
-						className={`${mtsWide.className} text-primary text-sm font-medium tracking-widest uppercase`}
+						className={`${mtsWide.className} text-primary text-sm tracking-widest uppercase`}
 					>
 						{t(description)}
 					</h3>

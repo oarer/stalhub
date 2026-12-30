@@ -16,7 +16,7 @@ export function UnoRank({
 	return (
 		<span
 			className={cn(
-				'py-3 text-lg leading-0 font-semibold',
+				'py-3 text-lg leading-0',
 				unoRankColor(rank),
 				className,
 				mtsExtended.className

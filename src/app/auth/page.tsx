@@ -164,7 +164,7 @@ export default function Page() {
 								icon="lucide:loader-circle"
 							/>
 							<h1
-								className={`${mtsExtended.className} animate-pulse text-2xl font-medium tracking-widest uppercase`}
+								className={`${mtsExtended.className} animate-pulse text-2xl tracking-widest uppercase`}
 							>
 								{t('auth.title')}
 							</h1>
@@ -176,11 +176,11 @@ export default function Page() {
 								icon="lucide:circle-check"
 							/>
 							<h1
-								className={`${mtsExtended.className} text-3xl font-medium`}
+								className={`${mtsExtended.className} text-3xl`}
 							>
 								{t('auth.success')}
 							</h1>
-							<p className="text-foreground text-sm font-medium">
+							<p className="text-foreground text-sm">
 								{t('auth.closePage')}
 							</p>
 						</>
@@ -193,7 +193,7 @@ export default function Page() {
 						<div className="flex items-center gap-2">
 							<Icon className="text-2xl" icon="lucide:log-in" />
 							<h1
-								className={`${mtsExtended.className} text-xl font-medium`}
+								className={`${mtsExtended.className} text-xl`}
 							>
 								{t('auth.title')}
 							</h1>
@@ -245,7 +245,7 @@ export default function Page() {
 												className="text-xl"
 												icon={stepIcons[currentStep]}
 											/>
-											<h2 className="text-lg font-semibold">
+											<h2 className="text-lg">
 												{t('auth.login')}
 											</h2>
 										</div>
@@ -265,7 +265,7 @@ export default function Page() {
 													src="/public/images/other/discord.png"
 													width={20}
 												/>
-												<p className="font-semibold">
+												<p>
 													Discord
 												</p>
 											</Button>
@@ -283,7 +283,7 @@ export default function Page() {
 													src="/public/images/other/telegram.png"
 													width={20}
 												/>
-												<p className="font-semibold">
+												<p>
 													Telegram
 												</p>
 											</Button>
@@ -300,7 +300,7 @@ export default function Page() {
 													src="/public/images/other/exbo.png"
 													width={20}
 												/>
-												<p className="font-semibold">
+												<p>
 													EXBO
 												</p>
 											</Button>
@@ -323,7 +323,7 @@ export default function Page() {
 												className="text-xl"
 												icon={stepIcons[currentStep]}
 											/>
-											<h2 className="text-lg font-semibold">
+											<h2 className="text-lg">
 												{t('auth.loginByPassword')}
 											</h2>
 										</div>
@@ -351,7 +351,7 @@ export default function Page() {
 												value={password}
 											/>
 											{error && (
-												<p className="text-destructive text-sm font-semibold">
+												<p className="text-destructive text-sm">
 													{error}
 												</p>
 											)}
@@ -416,7 +416,7 @@ export default function Page() {
 						)}
 					</div>
 					<p
-						className={`text-foreground font-mono text-sm font-semibold`}
+						className={`text-foreground font-mono text-sm`}
 					>
 						{t('auth.terms')}{' '}
 						<Link

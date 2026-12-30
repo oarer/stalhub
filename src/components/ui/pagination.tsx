@@ -14,7 +14,7 @@ export function Pagination({
 	page,
 	totalPages,
 	onPageChange,
-	labelClassName = 'font-mono text-muted-foreground text-[0.6875rem] font-light',
+	labelClassName = 'font-mono text-muted-foreground text-[0.6875rem]',
 }: PaginationProps) {
 	const safeTotalPages =
 		Number.isFinite(totalPages) && totalPages > 0

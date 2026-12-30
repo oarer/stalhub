@@ -118,7 +118,7 @@ export default function MetricsTab({
 						>
 							<div className="flex items-start justify-between gap-2">
 								<div className="flex flex-col">
-									<p className="text-sm font-semibold">
+									<p className="text-sm">
 										{title(
 											category.title_i18n as Record<
 												string,
@@ -132,7 +132,7 @@ export default function MetricsTab({
 									</span>
 								</div>
 								<div className="text-right">
-									<p className="text-sm font-semibold">
+									<p className="text-sm">
 										{category.votes_count}
 									</p>
 									<span className="text-muted-foreground text-xs">
@@ -148,7 +148,7 @@ export default function MetricsTab({
 									>
 										<DonutChart percent={nominee.share} />
 										<div className="flex min-w-0 flex-col">
-											<span className="truncate text-xs font-medium">
+											<span className="truncate text-xs">
 												{nominee.name}
 											</span>
 											<span className="text-muted-foreground text-[11px] tabular-nums">
@@ -223,7 +223,7 @@ function DonutChart({
 				/>
 			</g>
 			<text
-				className="text-foreground fill-current text-[10px] font-semibold tabular-nums"
+				className="text-foreground fill-current text-[10px] tabular-nums"
 				dominantBaseline="central"
 				textAnchor="middle"
 				x={size / 2}

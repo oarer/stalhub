@@ -139,10 +139,6 @@
 		},
 		"customization": {
 			"title": "Кастомизация профиля",
-			"layout": "Макет",
-			"layoutClassic": "Классический",
-			"layoutModern": "Современный",
-			"layoutCompact": "Компактный",
 			"cardBackground": "Фон карточки",
 			"cardBackgroundColor": "Цвет",
 			"cardBackgroundAvatar": "Аватар",

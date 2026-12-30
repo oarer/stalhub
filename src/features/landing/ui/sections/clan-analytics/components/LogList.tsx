@@ -80,7 +80,7 @@ export function LogList({
 							<span
 								className={cn(
 									montserrat.className,
-									'truncate font-medium',
+									'truncate',
 									processing
 										? 'text-primary'
 										: 'text-foreground/80'
@@ -91,7 +91,6 @@ export function LogList({
 							<span
 								className={cn(
 									montserrat.className,
-									'font-medium',
 									processing
 										? 'text-primary/90'
 										: 'text-muted-foreground'
@@ -101,7 +100,7 @@ export function LogList({
 							</span>
 							<span
 								className={cn(
-									'flex items-center gap-1.5 font-semibold',
+									'flex items-center gap-1.5',
 									processing
 										? 'text-primary'
 										: 'text-muted-foreground'

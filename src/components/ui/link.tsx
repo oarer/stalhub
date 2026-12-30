@@ -73,7 +73,7 @@ export const CLink = forwardRef<HTMLAnchorElement, LinkProps>(
 			<Link
 				aria-disabled={disabled || loading}
 				className={cn(
-					'inline-flex cursor-pointer items-center justify-center rounded-xl font-[Unbounded] font-light transition-all duration-300 ease-in-out',
+					'inline-flex cursor-pointer items-center justify-center rounded-xl transition-all duration-300 ease-in-out',
 					variants[variant],
 					sizes[size],
 					(disabled || loading) && 'pointer-events-none opacity-50',

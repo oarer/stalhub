@@ -50,7 +50,7 @@ export function TopPlayersChart({
 					{METRICS.map((m) => (
 						<Button
 							className={cn(
-								'text-card-foreground font-semibold',
+								'text-card-foreground',
 								metric === m.value && 'bg-primary/40'
 							)}
 							key={m.value}

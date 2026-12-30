@@ -274,7 +274,7 @@ export function PostFormModal({
 			)}
 			{!inline && (
 				<div className="flex items-center justify-between gap-2">
-					<span className="text-sm font-medium">
+					<span className="text-sm">
 						{t('post.contentLabel')}
 					</span>
 					<Button
@@ -446,7 +446,7 @@ export function PostFormModal({
 			<Reveal gap={inline ? 12 : 16} open={!inline || pollEnabled}>
 				<div className="border-primary/20 flex flex-col gap-2 rounded-lg border p-3">
 					{!inline && (
-						<label className="flex items-center gap-2 text-sm font-medium">
+						<label className="flex items-center gap-2 text-sm">
 							<input
 								checked={pollEnabled}
 								onChange={(event) =>
@@ -538,7 +538,7 @@ export function PostFormModal({
 			</Reveal>
 			<Reveal gap={inline ? 12 : 16} open={!inline || attachmentsOpen}>
 				<div className="border-primary/20 flex flex-col gap-2 rounded-lg border p-3">
-					<span className="text-sm font-medium">
+					<span className="text-sm">
 						{t('post.attach.attachments')}
 					</span>
 					<Input

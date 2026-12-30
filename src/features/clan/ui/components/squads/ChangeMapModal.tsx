@@ -48,9 +48,7 @@ export function ChangeMapModal({
 								variant={'secondary'}
 							>
 								<Icon className="text-lg" icon={map.icon} />
-								<span className="text-sm font-semibold">
-									{t(map.label)}
-								</span>
+								<span className="text-sm">{t(map.label)}</span>
 								{targetMap === map.value && (
 									<Icon icon="lucide:check" />
 								)}

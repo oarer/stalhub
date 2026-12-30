@@ -113,7 +113,7 @@ export function UserRolesTab({ userId }: { userId: number }) {
 								key={role.id}
 							>
 								<div>
-									<p className="text-sm font-semibold">
+									<p className="text-sm">
 										{role.name}
 									</p>
 									{role.description && (

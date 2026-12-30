@@ -32,7 +32,7 @@ export function FeedRowHeader({
 				</HoverUserCard>
 			) : sourceUrl ? (
 				<a
-					className="hover:text-primary truncate font-semibold transition-colors hover:underline"
+					className="hover:text-primary truncate transition-colors hover:underline"
 					href={sourceUrl}
 					rel="noopener noreferrer"
 					target="_blank"
@@ -40,7 +40,7 @@ export function FeedRowHeader({
 					{displayName}
 				</a>
 			) : (
-				<span className="truncate font-semibold">{displayName}</span>
+				<span className="truncate">{displayName}</span>
 			)}
 			<span className="text-foreground">·</span>
 			<time

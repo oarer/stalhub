@@ -18,7 +18,7 @@ import { Bar } from 'react-chartjs-2'
 import { montserrat } from '@/app/fonts'
 import { Badge } from '@/components/app-ui/badge'
 import { Button } from '@/components/app-ui/button'
-import { Modal } from '@/components/ui'
+import { Card } from '@/components/app-ui/card'
 import {
 	alignClass,
 	type ColumnAlign,
@@ -28,6 +28,7 @@ import {
 	Table,
 	useTableSort,
 } from '@/components/app-ui/table'
+import { Modal } from '@/components/ui'
 import {
 	formatKd,
 	formatKda,
@@ -38,7 +39,6 @@ import {
 import type { LoadoutData } from '@/entities/loadout'
 import { STAGE_TYPE_COLORS } from '@/features/clan/ui/clan.const'
 import { formatDate, mskDate } from '@/lib/date'
-import { Section } from '@/shared/components/Section'
 import type { ClanMember, GrenadeStagesResponse } from '@/types/clan/clan.type'
 import {
 	ClanMemberGear,
@@ -358,9 +358,17 @@ export function PlayerList({
 	])
 
 	return (
-		<Section title={t('clan.stats.title')}>
-			<div className="rounded-lg p-3">
-				<Table.Root className="font-semibold">
+		<Card.Root className="flex flex-col gap-4 p-5 sm:p-7">
+			<div className="flex items-center gap-3">
+				<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+					<Icon className="text-base" icon="lucide:bar-chart-3" />
+				</span>
+				<h2 className="text-[0.8125rem] text-white">
+					{t('clan.stats.title')}
+				</h2>
+			</div>
+			<div className="flex flex-col">
+				<Table.Root>
 					<Table.Header>
 						{table.getHeaderGroups().map((headerGroup) => (
 							<Table.Row
@@ -436,9 +444,9 @@ export function PlayerList({
 						{selectedPlayer ? (
 							<div className="flex flex-col gap-3">
 								{selectedMember && (
-									<div className="bg-accent/50 rounded-lg px-3 py-2">
+									<div className="border-border/70 rounded-xl border bg-white/2 px-3 py-2">
 										<div className="mb-1 flex items-center gap-2">
-											<p className="text-muted-foreground flex items-center gap-2 text-sm font-semibold">
+											<p className="text-muted-foreground flex items-center gap-2 text-sm">
 												<Icon
 													className="text-base"
 													icon="lucide:shirt"
@@ -493,7 +501,7 @@ export function PlayerList({
 										)
 										.map((s) => (
 											<div
-												className="bg-accent/50 flex items-center justify-between rounded-lg px-3 py-2"
+												className="border-border/70 flex items-center justify-between rounded-xl border bg-white/2 px-3 py-2"
 												key={`${s.session_id}-${s.map_name}`}
 											>
 												<div className="flex flex-col gap-2">
@@ -510,11 +518,11 @@ export function PlayerList({
 																`clan.stage.${s.type}`
 															)}
 														</Badge>
-														<span className="font-semibold">
+														<span>
 															{s.map_name || '—'}
 														</span>
 														<span
-															className={`rounded px-1.5 py-0.5 text-xs font-semibold ${
+															className={`rounded px-1.5 py-0.5 text-xs ${
 																s.victory
 																	? 'text-success bg-green-500/20'
 																	: 'text-destructive bg-red-500/20'
@@ -529,14 +537,14 @@ export function PlayerList({
 																	)}
 														</span>
 													</div>
-													<span className="text-foreground font-mono text-xs font-semibold">
+													<span className="text-foreground font-mono text-xs">
 														{formatDate(
 															s.started_at
 														)}
 													</span>
 												</div>
 												<span
-													className={`text-foreground font-mono text-sm font-semibold`}
+													className={`text-foreground font-mono text-sm`}
 												>
 													{s.kills}{' '}
 													{t(
@@ -548,7 +556,7 @@ export function PlayerList({
 													)}
 													. |{' '}
 													<span
-														className={`font-semibold ${kdClass(s.kills, s.deaths)}`}
+														className={`${kdClass(s.kills, s.deaths)}`}
 													>
 														{formatKd(
 															s.kills,
@@ -567,6 +575,6 @@ export function PlayerList({
 					</Modal.Footer>
 				</Modal.Content>
 			</Modal.Root>
-		</Section>
+		</Card.Root>
 	)
 }

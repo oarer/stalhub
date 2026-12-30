@@ -233,7 +233,7 @@ export default function ClanAdminStagesView({ clanId }: { clanId: string }) {
 								<Table.Row key={stage.id}>
 									<Table.Cell>#{stage.id}</Table.Cell>
 									<Table.Cell>
-										<span className="font-semibold">
+										<span>
 											{stage.map_name}
 										</span>
 									</Table.Cell>

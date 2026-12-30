@@ -132,7 +132,7 @@ function ItemCard({
 				</div>
 				<div className="min-w-0 flex-1">
 					<p
-						className="truncate text-sm font-semibold"
+						className="truncate text-sm"
 						style={{ color: infoColorMap[item.color] }}
 					>
 						{name}
@@ -233,7 +233,7 @@ export default async function ItemsCatalogPage({
 		<section className="mx-auto flex max-w-380 flex-col gap-6 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<h1
-					className={`${mtsExtended.className} text-3xl font-semibold`}
+					className={`${mtsExtended.className} text-3xl`}
 				>
 					{isListing
 						? normalizedQuery
@@ -243,7 +243,7 @@ export default async function ItemsCatalogPage({
 				</h1>
 				{isListing && (
 					<Link
-						className="text-primary flex items-center gap-2 text-sm font-medium hover:underline"
+						className="text-primary flex items-center gap-2 text-sm hover:underline"
 						href="/items"
 					>
 						<Icon icon="lucide:arrow-left" />
@@ -285,7 +285,7 @@ export default async function ItemsCatalogPage({
 								className="text-muted-foreground text-4xl"
 								icon="lucide:search-x"
 							/>
-							<p className="font-semibold">
+							<p>
 								{t('items.catalog.empty')}
 							</p>
 						</Card.Root>
@@ -347,7 +347,7 @@ export default async function ItemsCatalogPage({
 											<Link
 												className={`rounded-lg border px-3 py-2 text-sm ${
 													p === currentPage
-														? 'border-primary bg-primary/10 font-semibold'
+														? 'border-primary bg-primary/10'
 														: 'border-border hover:bg-accent'
 												}`}
 												href={buildHref({
@@ -408,7 +408,7 @@ export default async function ItemsCatalogPage({
 								)}
 							</div>
 							<div className="min-w-0">
-								<p className="truncate text-base font-semibold">
+								<p className="truncate text-base">
 									{categoryLabel(key)}
 								</p>
 								<p className="text-muted-foreground mt-1 truncate text-sm">

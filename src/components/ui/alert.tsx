@@ -87,7 +87,7 @@ export function AlertRoot({
 export function AlertTitle({ className, ...props }: ComponentProps<'p'>) {
 	return (
 		<p
-			className={cn('text-[0.8125rem] leading-5 font-medium', className)}
+			className={cn('text-[0.8125rem] leading-5', className)}
 			{...props}
 		/>
 	)
@@ -100,7 +100,7 @@ export function AlertDescription({
 	return (
 		<div
 			className={cn(
-				'text-muted-foreground text-[0.6875rem] font-light',
+				'text-muted-foreground text-[0.6875rem]',
 				className
 			)}
 			{...props}

@@ -228,7 +228,7 @@ export default function ProfileMusic({
 							? t('player.music.pause')
 							: t('player.music.play')
 					}
-					className="group border-primary/50 focus-visible:ring-primary relative size-24 shrink-0 overflow-hidden rounded-lg border bg-[#101217] shadow-[0_8px_18px_rgba(0,0,0,.3)] transition-transform outline-none hover:scale-[1.02] focus-visible:ring-2 sm:size-28"
+					className="group border-border/70 focus-visible:ring-primary relative size-24 shrink-0 overflow-hidden rounded-2xl border bg-[#101217] shadow-[0_8px_18px_rgba(0,0,0,.3)] transition-transform outline-none hover:scale-[1.02] focus-visible:ring-2 sm:size-28"
 					onClick={togglePlayback}
 					type="button"
 				>
@@ -265,7 +265,7 @@ export default function ProfileMusic({
 
 				<div className="flex min-w-0 flex-1 flex-col justify-between gap-3 py-0.5">
 					<div className="min-w-0">
-						<p className="mt-1 truncate text-sm font-semibold sm:text-base">
+						<p className="mt-1 truncate text-[0.8125rem] font-semibold text-white sm:text-sm">
 							{model.title || t('player.music.untitled')}
 						</p>
 						{model.artist && (
@@ -275,7 +275,7 @@ export default function ProfileMusic({
 						)}
 					</div>
 					<a
-						className="bg-primary text-primary-foreground flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-semibold transition-opacity hover:opacity-85"
+						className="bg-primary text-primary-foreground flex w-fit items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-[0.625rem] transition-opacity hover:opacity-85"
 						href={model.url}
 						rel="noreferrer"
 						target="_blank"

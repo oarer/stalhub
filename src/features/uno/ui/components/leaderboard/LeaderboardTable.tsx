@@ -51,7 +51,7 @@ export function LeaderboardTable({ clans }: { clans: UnoClanSummary[] }) {
 							>
 								<Table.Cell className="w-10 px-2 text-center align-middle sm:w-14 sm:px-5">
 									<span
-										className={`${mtsWide.className} text-primary inline-flex items-center align-middle font-semibold sm:text-lg`}
+										className={`${mtsWide.className} text-primary inline-flex items-center align-middle sm:text-lg`}
 									>
 										{clan.position ?? index + 1}
 									</span>
@@ -77,7 +77,7 @@ export function LeaderboardTable({ clans }: { clans: UnoClanSummary[] }) {
 											)}
 										>
 											{clan.tag && (
-												<span className="shrink-0 font-semibold">
+												<span className="shrink-0">
 													[{clan.tag}]{' '}
 												</span>
 											)}
@@ -85,7 +85,7 @@ export function LeaderboardTable({ clans }: { clans: UnoClanSummary[] }) {
 										</p>
 									</Link>
 								</Table.Cell>
-								<Table.Cell className="hidden px-5 text-right font-mono font-semibold sm:table-cell">
+								<Table.Cell className="hidden px-5 text-right font-mono sm:table-cell">
 									{formatUnoValue(clan.rating, locale)}
 								</Table.Cell>
 							</Table.Row>

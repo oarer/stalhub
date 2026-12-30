@@ -31,7 +31,7 @@ export default function PlayerNote({
 					<Badge variant={meta.variant}>
 						<Icon className="size-4" icon={meta.icon} />
 						<span
-							className={`${unbounded.className} text-[10px] leading-relaxed font-semibold tracking-widest uppercase md:text-xs`}
+							className={`${unbounded.className} text-[10px] leading-relaxed tracking-widest uppercase md:text-xs`}
 						>
 							{t(meta.title)}
 						</span>
@@ -53,7 +53,7 @@ export default function PlayerNote({
 						>
 							<Icon className="size-4" icon={meta.icon} />
 							<span
-								className={`${unbounded.className} text-[10px] leading-relaxed font-semibold tracking-widest uppercase md:text-xs`}
+								className={`${unbounded.className} text-[10px] leading-relaxed tracking-widest uppercase md:text-xs`}
 							>
 								{t(meta.title)}
 							</span>
@@ -72,11 +72,11 @@ export default function PlayerNote({
 					>
 						{username}
 					</Modal.Title>
-					<Modal.Description className="font-semibold">
+					<Modal.Description>
 						{t('player.note.more')}
 					</Modal.Description>
 				</Modal.Header>
-				<Modal.Body className="mb-4 py-0 font-semibold">
+				<Modal.Body className="mb-4 py-0">
 					{data?.description}
 				</Modal.Body>
 			</Modal.Content>

@@ -57,7 +57,7 @@ export function ActionButtons({
 				</div>
 			</div>
 
-			<div className="text-muted-foreground text-xs font-semibold">
+			<div className="text-muted-foreground text-xs">
 				<p>{t('cwMap.actions.undo')}</p>
 				<p>{t('cwMap.actions.save')}</p>
 			</div>

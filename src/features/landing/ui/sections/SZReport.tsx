@@ -52,18 +52,18 @@ function ChannelCard({
 				<div className={cn('flex items-center gap-3', card.accent)}>
 					<span aria-hidden="true" className="h-px w-6 bg-current" />
 					<span
-						className={`${mtsExtended.className} text-xs font-bold tracking-widest uppercase`}
+						className={`${mtsExtended.className} text-xs tracking-widest uppercase`}
 					>
 						{t(`cards.${card.id}.label`)}
 					</span>
 				</div>
 				<h3
-					className={`${mtsWide.className} text-xl font-bold sm:text-2xl`}
+					className={`${mtsWide.className} text-xl sm:text-2xl`}
 				>
 					{t(`cards.${card.id}.title`)}
 				</h3>
 				<p
-					className={`${mtsExtended.className} text-muted-foreground text-sm leading-relaxed font-medium`}
+					className={`${mtsExtended.className} text-muted-foreground text-sm leading-relaxed`}
 				>
 					{t(`cards.${card.id}.desc`)}
 				</p>
@@ -74,7 +74,7 @@ function ChannelCard({
 					)}
 				>
 					<span
-						className={`${mtsExtended.className} flex items-center gap-2 text-xs font-bold tracking-widest uppercase`}
+						className={`${mtsExtended.className} flex items-center gap-2 text-xs tracking-widest uppercase`}
 					>
 						<Icon
 							aria-hidden="true"
@@ -152,7 +152,7 @@ export default function SZReport() {
 			id="szreport"
 		>
 			<motion.h2
-				className={`${mtsWide.className} text-center text-[40px] leading-none font-bold sm:text-5xl`}
+				className={`${mtsWide.className} text-center text-[40px] leading-none sm:text-5xl`}
 				{...rise(shouldReduceMotion)}
 			>
 				{t.rich('title', {

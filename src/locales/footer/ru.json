@@ -1,6 +1,5 @@
 {
-	"made_by": "Разработка сайта ",
-	"and": " и ",
+	"made_by": "разработка сайта ",
 	"links": {
 		"bug_report": "Сообщить о баге",
 		"telegram": "Telegram канал",
@@ -24,5 +23,5 @@
 		"contacts": "Контакты",
 		"disclaimer": "Отказ от ответственности"
 	},
-	"brand": "© StalHub, {year}"
+	"brand": "© StalHub, {year_start}-{year_current}"
 }

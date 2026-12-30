@@ -12,16 +12,16 @@ export default function ClanView({ data }: { data: Clan }) {
 			<Card.Header>
 				<div className="flex items-center gap-2">
 					<Icon className="text-xl" icon="lucide:shield-half" />
-					<h1 className="text-xl font-semibold">
+					<h2 className="text-xl">
 						{t('player.clan.title')}
-					</h1>
+					</h2>
 				</div>
 			</Card.Header>
 			<Card.Content className="space-y-3">
 				<div className="grid grid-cols-1 gap-4 pl-7 md:grid-cols-2">
 					<div>
 						<p className="text-sm">{t('player.clan.name')}</p>
-						<p className="text-sm font-semibold">
+						<p className="text-sm">
 							[{data.info.tag}] {data.info.name}
 						</p>
 					</div>
@@ -35,25 +35,25 @@ export default function ClanView({ data }: { data: Clan }) {
 					</div>
 					<div>
 						<p className="text-sm">{t('player.clan.level')}</p>
-						<p className="text-sm font-semibold">
+						<p className="text-sm">
 							{data.info.level + 1}
 						</p>
 					</div>
 					<div>
 						<p className="text-sm">{t('player.clan.members')}</p>
-						<p className="text-sm font-semibold">
+						<p className="text-sm">
 							{data.info.memberCount}
 						</p>
 					</div>
 					<div>
 						<p className="text-sm">{t('player.clan.leader')}</p>
-						<p className="text-sm font-semibold text-yellow-500">
+						<p className="text-sm text-yellow-500">
 							{data.info.leader}
 						</p>
 					</div>
 					<div>
 						<p className="text-sm">{t('player.clan.join_at')}</p>
-						<p className="text-sm font-semibold">
+						<p className="text-sm">
 							{formatDate(data.member.joinTime)}
 						</p>
 					</div>

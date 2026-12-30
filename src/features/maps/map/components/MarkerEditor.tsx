@@ -380,7 +380,7 @@ export default function MarkerEditor({
 			{enabled && (
 				<>
 					<details open>
-						<summary className="cursor-pointer font-semibold">
+						<summary className="cursor-pointer">
 							Объекты
 						</summary>
 						<div className="mt-2 flex max-h-64 flex-col gap-2 overflow-y-auto">
@@ -390,7 +390,7 @@ export default function MarkerEditor({
 									key={`${cluster.id}:${group.id}`}
 								>
 									<button
-										className="w-full text-left font-semibold"
+										className="w-full text-left"
 										onClick={() =>
 											setTargetGroup({
 												clusterId: cluster.id,
@@ -464,7 +464,7 @@ export default function MarkerEditor({
 						</div>
 					</details>
 					<details>
-						<summary className="cursor-pointer font-semibold">
+						<summary className="cursor-pointer">
 							Создать категорию
 						</summary>
 						<div className="mt-2 flex flex-col gap-1">
@@ -494,7 +494,7 @@ export default function MarkerEditor({
 						</div>
 					</details>
 					<div className="flex flex-col gap-1">
-						<span className="font-semibold">
+						<span>
 							Категория для создания
 						</span>
 						<Combobox
@@ -628,7 +628,7 @@ export default function MarkerEditor({
 							<label htmlFor="polygon-popup">
 								Текст полигона
 								<Textarea
-									className="bg-background w-full rounded border border-current px-2 py-1 text-base font-normal"
+									className="bg-background w-full rounded border border-current px-2 py-1 text-base"
 									id="polygon-popup"
 									onChange={(event) =>
 										updatePolygon({

@@ -11,7 +11,7 @@ export type ButtonVariant =
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'
 
 const base =
-	'smooth inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl font-[Unbounded] whitespace-nowrap focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40'
+	'smooth inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl font-semibold whitespace-nowrap focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40'
 
 const variants: Record<ButtonVariant, string> = {
 	primary:
@@ -28,7 +28,7 @@ const sizes: Record<ButtonSize, string> = {
 	sm: 'h-8 px-3 text-[0.625rem]',
 	md: 'h-10 px-4 text-xs',
 	lg: 'h-11 px-5 text-sm',
-	icon: 'size-10',
+	icon: 'size-10 p-2.5',
 	'icon-sm': 'size-8',
 }
 

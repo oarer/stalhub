@@ -1,9 +1,12 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Combobox as UiCombobox } from '@/components/ui'
-import { type FavoriteType, useFavoritesStore } from '@/stores/useFavorites.store'
+import {
+	type FavoriteType,
+	useFavoritesStore,
+} from '@/stores/useFavorites.store'
 
 export interface ComboboxOption {
 	value: string
@@ -18,6 +21,7 @@ interface ComboboxBaseProps {
 	searchPlaceholder?: string
 	emptyText?: string
 	translateOptions?: boolean
+	clearable?: boolean
 	favoriteType?: FavoriteType
 	className?: string
 	disabled?: boolean
@@ -46,6 +50,7 @@ export function Combobox(props: ComboboxProps) {
 		placeholder = 'ui.combobox.default.placeholder',
 		emptyText = 'ui.combobox.default.search.notFound',
 		translateOptions = true,
+		clearable = false,
 		favoriteType,
 		className,
 		disabled = false,
@@ -54,8 +59,10 @@ export function Combobox(props: ComboboxProps) {
 	const t = useTranslations() as unknown as ((key: string) => string) & {
 		has?: (key: string) => boolean
 	}
-	const translate = (key: string) =>
-		t.has ? (t.has(key) ? t(key) : key) : t(key)
+	const translate = useCallback(
+		(key: string) => (t.has ? (t.has(key) ? t(key) : key) : t(key)),
+		[t]
+	)
 	const [internalValues, setInternalValues] = useState<string[]>([])
 
 	const favorites = useFavoritesStore((state) => state.favorites)
@@ -97,13 +104,22 @@ export function Combobox(props: ComboboxProps) {
 	const optionLabel = (label: string) =>
 		translateOptions ? translate(label) : label
 
+	const optionLabels = useMemo(() => {
+		const labels: Record<string, string> = {}
+		for (const option of sortedOptions) {
+			if (option.type === 'header') continue
+			labels[option.value] = translateOptions
+				? translate(option.label)
+				: option.label
+		}
+		return labels
+	}, [sortedOptions, translateOptions, translate])
+
 	const translateMaybe = (key?: string) =>
 		key === undefined ? undefined : translate(key)
 
 	const isMultiple = props.multiple === true
-	const values = isMultiple
-		? (props.values ?? internalValues)
-		: undefined
+	const values = isMultiple ? (props.values ?? internalValues) : undefined
 	const maxSelected = isMultiple ? props.maxSelected : undefined
 
 	const handleValuesChange = (next: string[]) => {
@@ -122,8 +138,13 @@ export function Combobox(props: ComboboxProps) {
 
 	const content = (
 		<>
-			<UiCombobox.Input placeholder={translateMaybe(placeholder)} />
-			<UiCombobox.Content style={zIndex === undefined ? undefined : { zIndex }}>
+			<UiCombobox.Input
+				clearable={clearable}
+				placeholder={translateMaybe(placeholder)}
+			/>
+			<UiCombobox.Content
+				style={zIndex === undefined ? undefined : { zIndex }}
+			>
 				{sortedOptions.map((option) => {
 					const label = optionLabel(option.label)
 					if (option.type === 'header') {
@@ -162,6 +183,7 @@ export function Combobox(props: ComboboxProps) {
 			<UiCombobox.Root
 				className={className}
 				disabled={disabled}
+				labels={optionLabels}
 				multiple
 				onValuesChange={handleValuesChange}
 				values={values}
@@ -176,6 +198,7 @@ export function Combobox(props: ComboboxProps) {
 		<UiCombobox.Root
 			className={className}
 			disabled={disabled}
+			labels={optionLabels}
 			onValueChange={singleProps.onValueChange}
 			value={singleProps.value}
 		>

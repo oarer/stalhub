@@ -33,7 +33,7 @@ export function PostAttachments({
 									className="text-primary/70 size-4 shrink-0"
 									icon="lucide:boxes"
 								/>
-								<span className="truncate text-sm font-semibold">
+								<span className="truncate text-sm">
 									{build.title}
 								</span>
 								<span className="text-foreground ml-auto shrink-0 text-[11px]">
@@ -57,7 +57,7 @@ export function PostAttachments({
 									className="text-primary/70 size-4 shrink-0"
 									icon="lucide:layout-list"
 								/>
-								<span className="truncate text-sm font-semibold">
+								<span className="truncate text-sm">
 									{list.title}
 								</span>
 								<span className="text-foreground ml-auto shrink-0 text-[11px]">

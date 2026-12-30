@@ -38,12 +38,12 @@ export default function TOSView({ source }: { source: string }) {
 					/>
 				</div>
 			) : compileError ? (
-				<p className="text-sm font-semibold text-red-400">
+				<p className="text-sm text-red-400">
 					Не удалось загрузить документ
 				</p>
 			) : (
 				<div className="flex items-center justify-center gap-2 py-16">
-					<span className="text-foreground text-sm font-semibold">
+					<span className="text-foreground text-sm">
 						Загрузка…
 					</span>
 				</div>

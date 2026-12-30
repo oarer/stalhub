@@ -29,7 +29,7 @@ export default function HealthAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div>
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.health.title')}
 				</h1>
 				<p className="mt-1 text-sm text-neutral-400">
@@ -161,7 +161,7 @@ function StatusCodes({ statuses }: { statuses: Record<string, number> }) {
 
 	return (
 		<section className="flex flex-col gap-2">
-			<h2 className="flex items-center gap-2 text-lg font-semibold">
+			<h2 className="flex items-center gap-2 text-lg">
 				<Icon icon="lucide:pie-chart" />
 				{t('admin.health.byStatus')}
 			</h2>
@@ -176,7 +176,7 @@ function StatusCodes({ statuses }: { statuses: Record<string, number> }) {
 						>
 							<span
 								className={cn(
-									'w-14 text-right font-mono font-semibold',
+									'w-14 text-right font-mono',
 									isError && 'text-rose-400'
 								)}
 							>
@@ -212,7 +212,7 @@ function CronsTable({ crons }: { crons: AdminCronStatus[] }) {
 
 	return (
 		<section className="flex flex-col gap-2">
-			<h2 className="flex items-center gap-2 text-lg font-semibold">
+			<h2 className="flex items-center gap-2 text-lg">
 				<Icon icon="lucide:watch" />
 				{t('admin.health.cronsTitle')}
 			</h2>
@@ -234,7 +234,7 @@ function CronsTable({ crons }: { crons: AdminCronStatus[] }) {
 						<div className="flex shrink-0 flex-col items-end gap-0.5">
 							<span
 								className={cn(
-									'flex items-center gap-1 text-xs font-semibold',
+									'flex items-center gap-1 text-xs',
 									cron.last_status === 'ok' &&
 										'text-emerald-400',
 									cron.last_status === 'error' &&
@@ -285,7 +285,7 @@ function ScNodes({
 
 	return (
 		<section className="flex flex-col gap-2">
-			<h2 className="flex items-center gap-2 text-lg font-semibold">
+			<h2 className="flex items-center gap-2 text-lg">
 				<Icon icon="lucide:server" />
 				{t('admin.health.scTitle')}
 			</h2>
@@ -299,7 +299,7 @@ function ScNodes({
 						key={node.id}
 					>
 						<div className="flex min-w-0 flex-col">
-							<span className="truncate font-semibold">
+							<span className="truncate">
 								{node.name}
 							</span>
 							<span className="truncate text-xs text-neutral-400">
@@ -309,7 +309,7 @@ function ScNodes({
 						<div className="flex shrink-0 flex-col items-end gap-0.5">
 							<span
 								className={cn(
-									'flex items-center gap-1 text-xs font-semibold',
+									'flex items-center gap-1 text-xs',
 									!node.last_error && 'text-emerald-400',
 									node.last_error && 'text-rose-400'
 								)}

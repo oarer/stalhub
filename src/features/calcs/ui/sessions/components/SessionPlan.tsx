@@ -44,12 +44,12 @@ export function SessionPlan({
 		return (
 			<Card.Root className="flex flex-col gap-4">
 				<Card.Header>
-					<Card.Title>
+					<Card.Title as="h2">
 						<Icon
 							className="text-xl text-neutral-700 dark:text-neutral-300"
 							icon="lucide:route"
 						/>
-						<h2>{t('sessions.plan')}</h2>
+						{t('sessions.plan')}
 					</Card.Title>
 				</Card.Header>
 				<Card.Content>
@@ -67,12 +67,12 @@ export function SessionPlan({
 	return (
 		<Card.Root className="flex flex-col gap-4">
 			<Card.Header>
-				<Card.Title>
+				<Card.Title as="h2">
 					<Icon
 						className="text-xl text-neutral-700 dark:text-neutral-300"
 						icon="lucide:route"
 					/>
-					<h2>{t('sessions.plan')}</h2>
+					{t('sessions.plan')}
 				</Card.Title>
 			</Card.Header>
 
@@ -83,7 +83,7 @@ export function SessionPlan({
 							className="text-lg text-green-500"
 							icon="lucide:check-circle-2"
 						/>
-						<p className="text-sm font-medium text-green-700 dark:text-green-400">
+						<p className="text-sm text-green-700 dark:text-green-400">
 							{t('sessions.already_reached')}
 						</p>
 					</div>
@@ -97,7 +97,7 @@ export function SessionPlan({
 								/>
 								{t('sessions.best_map')}
 							</p>
-							<p className={`font-mono text-lg font-medium`}>
+							<p className={`font-mono text-lg`}>
 								{best.map.label}
 							</p>
 						</div>
@@ -147,7 +147,7 @@ export function SessionPlan({
 									className="text-lg text-amber-500"
 									icon="lucide:alert-triangle"
 								/>
-								<p className="text-sm font-medium text-amber-700 dark:text-amber-400">
+								<p className="text-sm text-amber-700 dark:text-amber-400">
 									{t('sessions.max_not_reached')}
 								</p>
 							</div>
@@ -183,8 +183,7 @@ export function SessionPlan({
 						{row(
 							'lucide:calendar-range',
 							t('sessions.days_label'),
-							t('sessions.days', { count: days }),
-							'font-medium'
+							t('sessions.days', { count: days })
 						)}
 
 						{best.matchesPerDay === 0 && (
@@ -193,7 +192,7 @@ export function SessionPlan({
 									className="text-lg text-red-500"
 									icon="lucide:alert-triangle"
 								/>
-								<p className="text-sm font-medium text-red-700 dark:text-red-400">
+								<p className="text-sm text-red-700 dark:text-red-400">
 									{t('sessions.not_enough_matches')}
 								</p>
 							</div>

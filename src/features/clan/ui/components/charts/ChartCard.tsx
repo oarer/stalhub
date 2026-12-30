@@ -1,3 +1,4 @@
+import { Card } from '@/components/app-ui/card'
 import { cn } from '@/shared/lib/cn'
 
 export function ChartCard({
@@ -12,17 +13,12 @@ export function ChartCard({
 	className?: string
 }) {
 	return (
-		<div
-			className={cn(
-				'bg-card flex flex-col gap-2 rounded-xl px-5 py-4',
-				className
-			)}
-		>
-			<div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-				<p className={`font-mono font-semibold`}>{title}</p>
+		<Card.Root className={cn('flex flex-col gap-4', className)}>
+			<div className="flex flex-wrap items-center justify-between gap-2">
+				<h2 className="text-[0.8125rem] text-white">{title}</h2>
 				{action}
 			</div>
 			<div className="h-64">{children}</div>
-		</div>
+		</Card.Root>
 	)
 }

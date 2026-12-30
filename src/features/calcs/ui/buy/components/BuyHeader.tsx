@@ -36,7 +36,7 @@ export function BuyHeader({
 			<div className="flex items-center gap-2">
 				<div className="bg-primary w-1 shrink-0 self-stretch" />
 				<h1
-					className={`${mtsExtended.className} text-primary text-[28px] leading-none font-semibold`}
+					className={`${mtsExtended.className} text-primary text-[28px] leading-none`}
 				>
 					{title || t('buy.title')}
 				</h1>
@@ -60,7 +60,7 @@ export function BuyHeader({
 				</div>
 				<div className="flex flex-wrap items-center gap-2">
 					<Button
-						className="flex gap-2 font-medium"
+						className="flex gap-2"
 						onClick={onAddItem}
 						variant="primary"
 					>
@@ -68,7 +68,7 @@ export function BuyHeader({
 						{t('buy.addItem')}
 					</Button>
 					<Button
-						className="flex gap-2 font-medium"
+						className="flex gap-2"
 						loading={savingPng}
 						onClick={onSavePng}
 						variant="secondary"
@@ -77,7 +77,7 @@ export function BuyHeader({
 						{t('buy.savePng')}
 					</Button>
 					<Button
-						className="flex gap-2 font-medium"
+						className="flex gap-2"
 						onClick={onCopyText}
 						variant="secondary"
 					>
@@ -85,7 +85,7 @@ export function BuyHeader({
 						{t('buy.copyText')}
 					</Button>
 					<Button
-						className="ml-auto flex gap-2 font-medium"
+						className="ml-auto flex gap-2"
 						onClick={onClear}
 						variant="ghost"
 					>
@@ -94,7 +94,7 @@ export function BuyHeader({
 					</Button>
 				</div>
 				{!discord.trim() && (
-					<p className="text-muted-foreground text-xs font-medium">
+					<p className="text-muted-foreground text-xs">
 						{t('buy.discordHint')}
 					</p>
 				)}

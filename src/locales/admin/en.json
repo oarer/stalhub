@@ -139,10 +139,6 @@
 		},
 		"customization": {
 			"title": "Profile customization",
-			"layout": "Layout",
-			"layoutClassic": "Classic",
-			"layoutModern": "Modern",
-			"layoutCompact": "Compact",
 			"cardBackground": "Card background",
 			"cardBackgroundColor": "Color",
 			"cardBackgroundAvatar": "Avatar",

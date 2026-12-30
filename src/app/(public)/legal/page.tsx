@@ -29,7 +29,7 @@ const docs = [
 export default function LegalIndexPage() {
 	return (
 		<section className="mx-auto w-full max-w-4xl px-4 pt-34 pb-12 sm:px-6">
-			<h1 className="text-2xl font-semibold">Документы</h1>
+			<h1 className="text-2xl">Документы</h1>
 			<div className="mt-6 flex flex-col gap-4">
 				{docs.map((doc) => (
 					<Link
@@ -37,7 +37,7 @@ export default function LegalIndexPage() {
 						href={doc.href}
 						key={doc.href}
 					>
-						<p className="font-semibold">{doc.title}</p>
+						<p>{doc.title}</p>
 						<p className="text-muted-foreground mt-1 text-sm">
 							{doc.description}
 						</p>

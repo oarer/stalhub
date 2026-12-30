@@ -88,8 +88,8 @@ export default function ArmorModal({ onClose }: ModalProps) {
 								] || InfoColor.DEFAULT,
 						}}
 					>
-						<p
-							className="max-w-67 truncate"
+						<span
+							className="block max-w-67 truncate"
 							style={{
 								color:
 									infoColorMap[
@@ -100,7 +100,7 @@ export default function ArmorModal({ onClose }: ModalProps) {
 							{selectedItem
 								? `| ${messageToString(selectedItem.name, locale)}`
 								: `| ${t('modals.builds.armor.header')}`}
-						</p>
+						</span>
 					</Card.Title>
 					<Button
 						aria-label="Close modal"

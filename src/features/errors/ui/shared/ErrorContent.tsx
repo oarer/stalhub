@@ -25,12 +25,12 @@ export default function ErrorContent({
 	return (
 		<div className="flex max-w-md flex-col gap-2">
 			<h1
-				className={`${mtsExtended.className} text-3xl font-semibold tracking-widest uppercase`}
+				className={`${mtsExtended.className} text-3xl tracking-widest uppercase`}
 			>
 				{title ?? t('errors.oops')}
 			</h1>
 			<p
-				className={`${mtsExtended.className} dark:text-foreground/90 text-xl font-medium`}
+				className={`${mtsExtended.className} dark:text-foreground/90 text-xl`}
 			>
 				{description}
 			</p>
@@ -40,7 +40,7 @@ export default function ErrorContent({
 				variant="outline"
 			>
 				<Icon icon={buttonIcon} />
-				<span className={`font-mono font-semibold`}>{buttonLabel}</span>
+				<span className={`font-mono`}>{buttonLabel}</span>
 			</Button>
 		</div>
 	)

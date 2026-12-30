@@ -97,7 +97,7 @@ export default function NavMobile() {
 								type="button"
 							>
 								<Icon className="text-xl" icon={loc.iconName} />
-								<p className="font-semibold">{loc.title}</p>
+								<p>{loc.title}</p>
 							</button>
 						))}
 					</>
@@ -122,7 +122,7 @@ export default function NavMobile() {
 								type="button"
 							>
 								<Icon className="text-xl" icon={th.iconName} />
-								<p className="font-semibold">{t(th.title)}</p>
+								<p>{t(th.title)}</p>
 							</button>
 						))}
 					</>
@@ -241,7 +241,7 @@ export default function NavMobile() {
 																	className="text-xl"
 																	icon="lucide:search"
 																/>
-																<span className="font-semibold">
+																<span>
 																	{t(
 																		'modals.search.title'
 																	)}
@@ -268,7 +268,7 @@ export default function NavMobile() {
 														className="text-xl"
 														icon="lucide:radar"
 													/>
-													<p className="font-semibold">
+													<p>
 														{t('nav.uno')}
 													</p>
 													<Switch
@@ -298,7 +298,7 @@ export default function NavMobile() {
 															className="text-2xl"
 															icon={link.iconName}
 														/>
-														<span className="font-semibold">
+														<span>
 															{link.title}
 														</span>
 														<Icon

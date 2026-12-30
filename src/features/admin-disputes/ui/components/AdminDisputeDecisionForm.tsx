@@ -69,7 +69,7 @@ export function AdminDisputeDecisionForm({
 
 	return (
 		<Card.Root className="gap-4">
-			<h2 className="text-lg font-semibold">
+			<h2 className="text-lg">
 				{entry.status === 'OPEN' ? t('decision') : t('reopen')}
 			</h2>
 			<Area

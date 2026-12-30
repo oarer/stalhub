@@ -34,7 +34,7 @@ export const TextBlock: React.FC<{ block: TextInfoBlock; locale: Locale }> = ({
 	if (!text) return null
 
 	return (
-		<p className="space-y-2 text-center font-medium">
+		<p className="space-y-2 text-center">
 			{text.split('\\n\\n').map((line, i) => (
 				<React.Fragment key={i}>
 					{line}
@@ -54,7 +54,7 @@ export const NumericVariantsCard: React.FC<{
 
 	const content = (
 		<div className="flex items-center justify-between">
-			<p className="text-lg font-medium">{t('ui.input_sharpening')}</p>
+			<p className="text-lg">{t('ui.input_sharpening')}</p>
 			<Input
 				className="m-1 w-fit px-2 py-2"
 				max={15}
@@ -104,7 +104,7 @@ export const ListBlock: React.FC<{
 	const content = (
 		<>
 			{messageToString(block.title, locale) && (
-				<p className="text-[13px] font-medium">
+				<p className="text-[13px]">
 					{messageToString(block.title, locale)}
 				</p>
 			)}

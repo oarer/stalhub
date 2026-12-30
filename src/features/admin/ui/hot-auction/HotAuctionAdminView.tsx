@@ -180,7 +180,7 @@ export default function HotAuctionAdminView() {
 			<div className="flex flex-wrap items-end justify-between gap-2">
 				<div>
 					<h1
-						className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+						className={`${mtsExtended.className} text-[28px] leading-none`}
 					>
 						{t('admin.hotAuction.title')}
 					</h1>
@@ -435,7 +435,7 @@ function AdminUnavailable({ error }: { error: unknown }) {
 		<div className="flex flex-col gap-4">
 			<div>
 				<h1
-					className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+					className={`${mtsExtended.className} text-[28px] leading-none`}
 				>
 					{t('admin.hotAuction.title')}
 				</h1>
@@ -488,7 +488,7 @@ function ConnectionRow({
 			</Table.Cell>
 			<Table.Cell>
 				{connection.username ? (
-					<span className="text-sm font-semibold">
+					<span className="text-sm">
 						{connection.username}
 					</span>
 				) : (
@@ -564,7 +564,7 @@ function ConnectionRow({
 						<Modal.Body>
 							<div className="flex flex-col gap-2">
 								<label
-									className="text-muted-foreground text-sm font-medium"
+									className="text-muted-foreground text-sm"
 									htmlFor={`kick-reason-${connection.id}`}
 								>
 									{t(
@@ -729,7 +729,7 @@ function ConfigCard({ config }: { config: AdminHotAuctionConfig }) {
 				/>
 
 				<div className="flex flex-col gap-1.5">
-					<span className="text-muted-foreground text-sm font-medium">
+					<span className="text-muted-foreground text-sm">
 						{t('admin.hotAuction.config.regions')}
 					</span>
 					<Combobox

@@ -50,7 +50,7 @@ export function CreateSquadModal({
 							value={name}
 						/>
 						<div className="flex flex-col gap-2">
-							<p className="text-muted-foreground text-sm font-semibold">
+							<p className="text-muted-foreground text-sm">
 								{t('clan.squads.map')}
 							</p>
 							<div className="flex flex-col gap-2">

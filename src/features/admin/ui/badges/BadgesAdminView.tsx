@@ -188,7 +188,7 @@ export default function BadgesAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.badges.title')}
 				</h1>
 				<span className="text-sm text-neutral-400">
@@ -217,7 +217,7 @@ export default function BadgesAdminView() {
 							</div>
 
 							<div className="flex flex-col gap-1.5">
-								<p className="text-foreground text-xs font-semibold">
+								<p className="text-foreground text-xs">
 									{t('admin.badges.type')}
 								</p>
 								<ModeTabs
@@ -464,7 +464,7 @@ export default function BadgesAdminView() {
 							/>
 
 							<div className="flex flex-col gap-1.5">
-								<span className="text-foreground text-xs font-semibold">
+								<span className="text-foreground text-xs">
 									{t('admin.badges.type')}
 								</span>
 								<ModeTabs

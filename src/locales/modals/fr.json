@@ -28,7 +28,11 @@
 			"title": "Choix des renforts",
 			"header": "Choisissez un renfort",
 			"pick_boost": "Choix",
-			"boost_list": "Liste des renforts",
+			"knife": "Couteau",
+			"grenades": "Grenades",
+			"pick_knife": "Choisissez un couteau",
+			"pick_grenades": "Choisissez une grenade",
+			"boost_list": "Liste des consommables",
 			"boost_info": "Informations",
 			"sets": {
 				"title": "Ensembles",
@@ -58,6 +62,7 @@
 		"not_found": "Rien trouvé",
 		"loading": "Chargement...",
 		"pages": "Pages",
+		"items": "Objets",
 		"articles": "Articles"
 	}
 }

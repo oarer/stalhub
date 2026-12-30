@@ -30,7 +30,7 @@ export function SecondaryPaintCard({
 					onCheckedChange={onEnabledChange}
 				/>
 				<div className="flex items-center justify-between gap-3">
-					<span className="text-muted-foreground text-sm font-semibold">
+					<span className="text-muted-foreground text-sm">
 						{t('secondaryColor')}
 					</span>
 					<div className="flex items-center gap-2">

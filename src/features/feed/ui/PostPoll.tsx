@@ -44,7 +44,7 @@ export function PostPoll({
 			className="border-primary/25 bg-card/60 flex flex-col gap-3 rounded-lg border p-4"
 			onClick={(event) => event.stopPropagation()}
 		>
-			<div className="text-primary flex items-center gap-2 font-semibold">
+			<div className="text-primary flex items-center gap-2">
 				<Icon icon="lucide:bar-chart-3" />
 				{poll.question}
 			</div>

@@ -22,11 +22,11 @@ export function ResultsCategorySelect({
 	return (
 		<div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
 			<div className="flex flex-col gap-2 text-center">
-				<span className="text-primary text-xs font-semibold tracking-[0.24em] uppercase">
+				<span className="text-primary text-xs tracking-[0.24em] uppercase">
 					{t('results.ceremony')}
 				</span>
 				<h2
-					className={`${mtsExtended.className} text-3xl font-semibold tracking-tight sm:text-4xl`}
+					className={`${mtsExtended.className} text-3xl tracking-tight sm:text-4xl`}
 				>
 					{t('results.selectStart')}
 				</h2>
@@ -62,7 +62,7 @@ export function ResultsCategorySelect({
 								)}
 							</div>
 							<div className="flex items-center justify-between gap-3 p-4">
-								<p className="truncate text-sm font-medium">
+								<p className="truncate text-sm">
 									{category.title}
 								</p>
 								<Icon

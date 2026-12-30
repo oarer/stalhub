@@ -253,7 +253,7 @@ export function HideoutView({ variant = 'page' }: HideoutViewProps) {
 					defaultOpen={false}
 					side="right"
 				>
-					<Table.Root className="font-semibold">
+					<Table.Root>
 						<Table.Header>
 							{table.getHeaderGroups().map((headerGroup) => (
 								<Table.Row key={headerGroup.id}>

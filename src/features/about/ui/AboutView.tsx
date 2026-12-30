@@ -59,7 +59,7 @@ export default function AboutView() {
 					contactLinks={contactLinks}
 					supportLinks={supportLinks}
 				/>
-				<p className="text-background mt-2 text-xs font-medium">
+				<p className="text-background mt-2 text-xs">
 					{t('about.insideJoke')}
 				</p>
 			</motion.div>

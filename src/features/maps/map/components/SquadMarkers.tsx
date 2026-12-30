@@ -52,10 +52,10 @@ export default function SquadMarkers({ mapName }: SquadMarkersProps) {
 		<div className="bg-card/80 ring-primary/30 pointer-events-auto absolute right-4 bottom-4 z-999 max-h-[60vh] w-64 overflow-y-auto rounded-lg p-3 shadow-lg ring-1 backdrop-blur-md">
 			<div className="border-primary/20 mb-2 flex items-center gap-2 border-b pb-2">
 				<Icon className="text-primary text-base" icon="lucide:users" />
-				<span className="text-sm font-semibold">
+				<span className="text-sm">
 					{t('map.squads.title')}
 				</span>
-				<span className="bg-primary/20 ml-auto rounded-full px-2 py-0.5 text-xs font-medium">
+				<span className="bg-primary/20 ml-auto rounded-full px-2 py-0.5 text-xs">
 					{matchingSquads.length}
 				</span>
 			</div>
@@ -90,7 +90,7 @@ function SquadCard({ squad, color }: { squad: ClanSquad; color: string }) {
 					className="inline-block h-2.5 w-2.5 rounded-full"
 					style={{ backgroundColor: color }}
 				/>
-				<span className="text-sm font-medium">{squad.name}</span>
+				<span className="text-sm">{squad.name}</span>
 			</div>
 
 			<div className="text-muted-foreground flex items-center gap-1 text-xs">

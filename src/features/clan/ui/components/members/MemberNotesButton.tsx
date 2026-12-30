@@ -5,13 +5,11 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Button } from '@/components/app-ui/button'
-import { Modal } from '@/components/ui'
-import { Textarea } from '@/components/ui'
-import { toast } from '@/components/ui'
 import Username from '@/components/domain/user/Username'
+import { Modal, Textarea, toast } from '@/components/ui'
 import { clanService } from '@/entities/clan'
-import { cn } from '@/shared/lib/cn'
 import { formatDate } from '@/lib/date'
+import { cn } from '@/shared/lib/cn'
 import type { ClanMemberNote } from '@/types/clan/clan.type'
 
 interface Props {
@@ -103,12 +101,12 @@ export function MemberNotesButton({ memberId, memberName, note }: Props) {
 				<Modal.Body>
 					<div className="flex flex-col gap-3">
 						{note && !isEditing && (
-							<div className="border-primary bg-card rounded-lg border p-3">
-								<p className="text-sm font-semibold whitespace-pre-wrap">
+							<div className="border-border/70 rounded-xl border bg-white/2 p-3">
+								<p className="text-sm whitespace-pre-wrap">
 									{note.content}
 								</p>
 								<div className="mt-2 flex items-center justify-between">
-									<span className="text-foreground font-mono text-xs font-semibold">
+									<span className="text-foreground font-mono text-xs">
 										<Username user={note.author} /> ·{' '}
 										{formatDate(note.created_at)}
 									</span>
@@ -145,14 +143,14 @@ export function MemberNotesButton({ memberId, memberName, note }: Props) {
 						{(!note || isEditing) && (
 							<Textarea
 								autoFocus
-								className="border-primary focus:border-primary/60 min-h-20 resize-none"
+								className="border-border/70 focus:border-primary/60 min-h-20 resize-none"
 								maxLength={512}
 								onChange={(e) => setContent(e.target.value)}
 								placeholder={t('clan.notes.placeholder')}
 								value={content}
 							/>
 						)}
-						<span className="text-foreground font-mono text-xs font-semibold">
+						<span className="text-foreground font-mono text-xs">
 							{content.length}/512
 						</span>
 					</div>

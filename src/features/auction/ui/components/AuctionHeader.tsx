@@ -36,7 +36,7 @@ export default function AuctionHeader({ item, path }: Props) {
 
 				<div className="flex flex-col gap-0">
 					<h1
-						className={`${mtsExtended.className} text-2xl font-semibold wrap-break-word sm:line-clamp-none sm:truncate sm:text-3xl`}
+						className={`${mtsExtended.className} text-2xl wrap-break-word sm:line-clamp-none sm:truncate sm:text-3xl`}
 						style={{ color }}
 						title={name}
 					>

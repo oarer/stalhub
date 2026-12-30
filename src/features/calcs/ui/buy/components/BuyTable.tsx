@@ -34,17 +34,17 @@ export function BuyTable() {
 			<div className="ring-primary/50 overflow-hidden rounded-xl ring-2">
 				<div className="border-primary/50 bg-card/80 grid grid-cols-[2.5rem_1fr] items-center gap-x-3 border-b-2 px-3 py-2 sm:grid-cols-[3rem_1fr_12rem_3rem] sm:gap-x-4 sm:px-4">
 					<p
-						className={`text-foreground font-mono text-xs font-medium uppercase`}
+						className={`text-foreground font-mono text-xs uppercase`}
 					>
 						№
 					</p>
 					<p
-						className={`text-foreground font-mono text-xs font-medium uppercase`}
+						className={`text-foreground font-mono text-xs uppercase`}
 					>
 						{t('buy.item')}
 					</p>
 					<p
-						className={`text-foreground hidden font-mono text-xs font-medium uppercase sm:block`}
+						className={`text-foreground hidden font-mono text-xs uppercase sm:block`}
 					>
 						{t('buy.price')}
 					</p>
@@ -60,7 +60,7 @@ export function BuyTable() {
 							initial={{ opacity: 0 }}
 							key="empty"
 						>
-							<p className="text-foreground font-medium">
+							<p className="text-foreground">
 								{t('buy.emptyTable')}
 							</p>
 							<p className="text-foreground/60 text-sm">
@@ -87,7 +87,7 @@ export function BuyTable() {
 									transition={{ duration: 0.15 }}
 								>
 									<p
-										className={`text-foreground col-start-1 row-start-1 font-mono text-sm font-medium`}
+										className={`text-foreground col-start-1 row-start-1 font-mono text-sm`}
 									>
 										{index + 1}
 									</p>
@@ -101,7 +101,7 @@ export function BuyTable() {
 											width={36}
 										/>
 										<p
-											className="truncate text-sm font-medium"
+											className="truncate text-sm"
 											style={{ color }}
 										>
 											{name}

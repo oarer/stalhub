@@ -14,11 +14,11 @@ export function SessionSummary({ summary }: { summary: StageSummary }) {
 	return (
 		<>
 			<div className="flex items-center justify-between">
-				<p className="text-md font-semibold">
+				<p className="text-md">
 					{t('clan.sessions.summary')}
 				</p>
 				<span
-					className={`rounded px-1.5 py-0.5 text-xs font-semibold ${
+					className={`rounded px-1.5 py-0.5 text-xs ${
 						summary.victory
 							? 'text-success bg-green-500/20'
 							: 'text-destructive bg-red-500/20'
@@ -31,13 +31,13 @@ export function SessionSummary({ summary }: { summary: StageSummary }) {
 			</div>
 			{summary.total_score && (
 				<div className="flex flex-col">
-					<p className="text-foreground text-sm font-semibold">
+					<p className="text-foreground text-sm">
 						{t('clan.sessions.stageScore', {
 							score: summary.total_score,
 						})}
 						{playerTeam?.name && ` (${playerTeam.name})`}
 					</p>
-					<p className="text-foreground text-sm font-semibold">
+					<p className="text-foreground text-sm">
 						{opponents.length === 1
 							? t('clan.sessions.opponentsOne', {
 									names: opponents
@@ -59,7 +59,7 @@ export function SessionSummary({ summary }: { summary: StageSummary }) {
 				</div>
 			)}
 			<div className="flex flex-col gap-2 p-3">
-				<Table.Root className={`font-mono font-semibold`}>
+				<Table.Root className={`font-mono`}>
 					<Table.Header>
 						<Table.Row className="text-foreground text-left">
 							<Table.Head>{t('clan.common.player')}</Table.Head>
@@ -85,13 +85,13 @@ export function SessionSummary({ summary }: { summary: StageSummary }) {
 						{summary.players.map((p) => (
 							<Table.Row key={p.name}>
 								<Table.Cell>{p.name}</Table.Cell>
-								<Table.Cell className="text-foreground text-center font-medium">
+								<Table.Cell className="text-foreground text-center">
 									{p.kills}
 								</Table.Cell>
-								<Table.Cell className="text-foreground text-center font-medium">
+								<Table.Cell className="text-foreground text-center">
 									{p.deaths}
 								</Table.Cell>
-								<Table.Cell className="text-foreground text-center font-medium">
+								<Table.Cell className="text-foreground text-center">
 									{p.assists}
 								</Table.Cell>
 								<Table.Cell
@@ -99,7 +99,7 @@ export function SessionSummary({ summary }: { summary: StageSummary }) {
 								>
 									{formatKd(p.kills, p.deaths)}
 								</Table.Cell>
-								<Table.Cell className="text-muted-foreground py-2 text-center font-medium">
+								<Table.Cell className="text-muted-foreground py-2 text-center">
 									{p.score > 0 ? p.score : ''}
 								</Table.Cell>
 							</Table.Row>

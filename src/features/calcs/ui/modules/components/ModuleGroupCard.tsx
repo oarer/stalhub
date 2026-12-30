@@ -62,7 +62,7 @@ export const ModuleGroupCard = memo(function ModuleGroupCard({
 	return (
 		<Card.Root>
 			<div className="flex items-center justify-between gap-2">
-				<p className="text-foreground text-sm font-medium dark:text-neutral-300">
+				<p className="text-foreground text-sm dark:text-neutral-300">
 					{label}
 				</p>
 				{slot.moduleKey && (
@@ -88,15 +88,15 @@ export const ModuleGroupCard = memo(function ModuleGroupCard({
 			/>
 
 			{!module ? (
-				<p className="text-foreground py-2 text-center text-sm font-medium">
+				<p className="text-foreground py-2 text-center text-sm">
 					{t('modules.not_selected')}
 				</p>
 			) : (
 				<>
 					<div className="flex flex-col gap-1">
-						<p className="text-lg font-medium">{module.lines.ru}</p>
+						<p className="text-lg">{module.lines.ru}</p>
 						{module.description && (
-							<p className="text-primary text-xs font-medium">
+							<p className="text-primary text-xs">
 								{module.description.ru}
 							</p>
 						)}
@@ -124,7 +124,7 @@ export const ModuleGroupCard = memo(function ModuleGroupCard({
 								value={slot.quality}
 							/>
 							<span
-								className="bg-accent/50 rounded px-3 py-2 text-sm font-medium"
+								className="bg-accent/50 rounded px-3 py-2 text-sm"
 								style={{ color: RARITY_COLORS[rarity] }}
 							>
 								{t(`arts.ART_QUALITY_${rarity.toUpperCase()}`)}
@@ -148,12 +148,12 @@ export const ModuleGroupCard = memo(function ModuleGroupCard({
 									className="flex items-center justify-between gap-2 text-sm"
 									key={stat.key}
 								>
-									<span className="font-medium">
+									<span>
 										{stat.lines.ru}
 									</span>
 									<span
 										className={cn(
-											'text-sm font-medium',
+											'text-sm',
 											'font-mono',
 											stat.type === 'negative'
 												? 'text-red-400'
@@ -171,34 +171,34 @@ export const ModuleGroupCard = memo(function ModuleGroupCard({
 					<Divider />
 					<div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
 						<div className="flex justify-between">
-							<span className="text-foreground font-medium">
+							<span className="text-foreground">
 								{t('modules.reroll')}
 							</span>
-							<span className={`font-mono font-medium`}>
+							<span className={`font-mono`}>
 								{costs.reroll}
 							</span>
 						</div>
 						<div className="flex justify-between">
-							<span className="text-foreground font-medium">
+							<span className="text-foreground">
 								{t('modules.disassemble')}
 							</span>
-							<span className={`font-mono font-medium`}>
+							<span className={`font-mono`}>
 								{costs.disassemble}
 							</span>
 						</div>
 						<div className="flex justify-between">
-							<span className="text-foreground font-medium">
+							<span className="text-foreground">
 								{t('modules.restore')}
 							</span>
-							<span className={`font-mono font-medium`}>
+							<span className={`font-mono`}>
 								{costs.restore}
 							</span>
 						</div>
 						<div className="flex justify-between">
-							<span className="text-foreground font-medium">
+							<span className="text-foreground">
 								{t('modules.category')}
 							</span>
-							<span className={`font-mono font-medium`}>
+							<span className={`font-mono`}>
 								{costs.category}
 							</span>
 						</div>

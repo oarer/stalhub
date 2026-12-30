@@ -4,41 +4,35 @@ import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/app-ui/button'
 import { Switch } from '@/components/ui'
-import type { Layout } from '@/entities/user'
-import { Section } from '@/shared/components/Section'
-import { findLabel, LAYOUT_TYPES } from './constants'
-import { OptionDropdown } from './OptionDropdown'
 import { SettingRow } from './SettingRow'
+import { SettingsSection } from './SettingsSection'
 
 export function PersonalizationSection({
 	publicProfileChecked,
 	loadoutIsPublic,
-	layout,
 	onTogglePublicProfile,
 	onToggleLoadoutPublic,
-	onLayoutChange,
 	onOpenLoadoutEditor,
 	onOpenBannerEditor,
 }: {
 	publicProfileChecked: boolean | null | undefined
 	loadoutIsPublic: boolean
-	layout: Layout
 	onTogglePublicProfile: () => void
 	onToggleLoadoutPublic: (checked: boolean) => void
-	onLayoutChange: (layout: Layout) => void
 	onOpenLoadoutEditor: () => void
 	onOpenBannerEditor: () => void
 }) {
 	const t = useTranslations()
 
 	return (
-		<Section
-			icon="lucide:paintbrush"
+		<SettingsSection
+			description={t('me.settings.personalizationDesc')}
 			title={t('me.settings.personalization')}
 		>
-			<div className="flex flex-col gap-2">
+			<div className="flex flex-col">
 				<SettingRow
 					description={t('me.settings.publicProfileDesc')}
+					icon="lucide:globe"
 					title={t('me.settings.publicProfile')}
 				>
 					<Switch
@@ -48,6 +42,7 @@ export function PersonalizationSection({
 				</SettingRow>
 				<SettingRow
 					description={t('me.settings.showLoadoutDesc')}
+					icon="lucide:swords"
 					title={t('me.settings.showLoadout')}
 				>
 					<Switch
@@ -57,6 +52,7 @@ export function PersonalizationSection({
 				</SettingRow>
 				<SettingRow
 					description={t('me.settings.editLoadoutDesc')}
+					icon="lucide:backpack"
 					title={t('me.settings.editLoadout')}
 				>
 					<Button
@@ -68,24 +64,8 @@ export function PersonalizationSection({
 					</Button>
 				</SettingRow>
 				<SettingRow
-					description={t('me.settings.profileLayoutDesc')}
-					title={t('me.settings.profileLayout')}
-				>
-					<OptionDropdown
-						onSelect={onLayoutChange}
-						options={LAYOUT_TYPES}
-						title={t(
-							findLabel(
-								LAYOUT_TYPES,
-								layout,
-								'me.settings.layoutClassic'
-							)
-						)}
-						value={layout}
-					/>
-				</SettingRow>
-				<SettingRow
 					description={t('me.settings.bannerDesc')}
+					icon="lucide:image"
 					title={t('me.settings.banner')}
 				>
 					<Button
@@ -97,6 +77,6 @@ export function PersonalizationSection({
 					</Button>
 				</SettingRow>
 			</div>
-		</Section>
+		</SettingsSection>
 	)
 }

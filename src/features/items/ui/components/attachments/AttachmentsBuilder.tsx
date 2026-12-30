@@ -230,13 +230,13 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 							)}
 
 							<div className="min-h-10 min-w-0 flex-1">
-								<h3 className="text-foreground dark:text-muted-foreground text-sm font-semibold tracking-wide uppercase">
+								<h3 className="text-foreground dark:text-muted-foreground text-sm tracking-wide uppercase">
 									{t(`attachments.slot.${slotKey}`)}
 								</h3>
 
 								{selectedAttachment ? (
 									<>
-										<p className="truncate text-sm font-semibold">
+										<p className="truncate text-sm">
 											{messageToString(
 												selectedAttachment.name,
 												locale
@@ -265,7 +265,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 
 			{selectedIds.length > 0 && (
 				<Card.Content className="border-primary/50 border-t pt-3 text-sm">
-					<p className="mb-1 font-semibold">
+					<p className="mb-1">
 						{t('attachments.summary')}
 					</p>
 					<ul className="space-y-0.5">
@@ -386,7 +386,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 												width={48}
 											/>
 
-											<h2 className="text-lg font-semibold">
+											<h2 className="text-lg">
 												{messageToString(
 													previewItem.name,
 													locale
@@ -394,7 +394,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 											</h2>
 										</>
 									) : (
-										<h2 className="text-foreground font-semibold">
+										<h2 className="text-foreground">
 											{t('attachments.select_prompt')}
 										</h2>
 									)}

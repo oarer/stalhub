@@ -51,7 +51,7 @@ export default function AchievementBadge({
 						</span>
 					)}
 					<span
-						className="block text-xs font-semibold"
+						className="block text-xs"
 						style={{ color }}
 					>
 						{achievement.rarity}

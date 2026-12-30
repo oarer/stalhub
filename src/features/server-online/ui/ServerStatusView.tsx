@@ -100,7 +100,7 @@ export default function ServerStatusView() {
 				accessorKey: 'date',
 				header: t('servers.peakDate'),
 				cell: ({ row }) => (
-					<span className="font-mono font-semibold">
+					<span className="font-mono">
 						{row.original.date}
 					</span>
 				),
@@ -114,7 +114,7 @@ export default function ServerStatusView() {
 				accessorKey: 'peak',
 				header: t('servers.peakOnline'),
 				cell: ({ row }) => (
-					<span className="text-primary font-mono font-semibold">
+					<span className="text-primary font-mono">
 						{row.original.peak.toLocaleString()}
 					</span>
 				),
@@ -129,7 +129,7 @@ export default function ServerStatusView() {
 	return (
 		<section className="mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
 			<h1
-				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
 				{t('servers.title')}
 			</h1>
@@ -141,7 +141,7 @@ export default function ServerStatusView() {
 							className="text-primary text-xl"
 							icon="lucide:chart-line"
 						/>
-						<h2 className="text-lg font-medium">
+						<h2 className="text-lg">
 							{t('servers.charts')}
 						</h2>
 					</div>
@@ -169,7 +169,7 @@ export default function ServerStatusView() {
 						className="text-primary text-xl"
 						icon="lucide:radiation"
 					/>
-					<h2 className="text-lg font-medium">
+					<h2 className="text-lg">
 						{t('servers.emissions')}
 					</h2>
 				</div>
@@ -182,7 +182,7 @@ export default function ServerStatusView() {
 								key={data.region}
 							>
 								<div className="flex items-center justify-between gap-2">
-									<div className="font-mono font-semibold">
+									<div className="font-mono">
 										{data.region}
 									</div>
 									<Badge
@@ -207,7 +207,7 @@ export default function ServerStatusView() {
 												{formatDate(data.currentStart)}
 											</span>
 										) : null}
-										<span className="text-text font-medium">
+										<span className="text-text">
 											{t('servers.emissionPrev')}:
 										</span>
 										<span>
@@ -235,7 +235,7 @@ export default function ServerStatusView() {
 							className="text-primary text-xl"
 							icon="lucide:trophy"
 						/>
-						<h2 className="text-lg font-medium">
+						<h2 className="text-lg">
 							{t('servers.peaks')}
 						</h2>
 					</div>
@@ -297,12 +297,12 @@ export default function ServerStatusView() {
 								className={`text-xl ${REGION_COLORS[region] ?? 'text-primary'}`}
 								icon="lucide:map-pin"
 							/>
-							<h2 className="text-lg font-medium">
+							<h2 className="text-lg">
 								{REGION_LABELS[region]}
 							</h2>
 						</div>
 
-						<div className="flex items-center gap-1.5 font-medium">
+						<div className="flex items-center gap-1.5">
 							<Icon
 								className="text-primary text-lg"
 								icon="lucide:users"

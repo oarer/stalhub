@@ -10,7 +10,7 @@ export function QuotedPost({ repost }: { repost: PostRepostOf }) {
 			className="border-primary/20 bg-muted/30 hover:border-primary/40 flex flex-col gap-1.5 rounded-lg border p-3 transition-colors"
 			href={`/posts/${repost.external_id}`}
 		>
-			<span className="text-primary flex items-center gap-1.5 text-xs font-medium">
+			<span className="text-primary flex items-center gap-1.5 text-xs">
 				{repost.author?.username ?? repost.author_name}
 				<time
 					className="text-foreground font-mono text-[11px]"
@@ -20,7 +20,7 @@ export function QuotedPost({ repost }: { repost: PostRepostOf }) {
 				</time>
 			</span>
 			{repost.title && (
-				<span className="text-primary text-sm font-semibold">
+				<span className="text-primary text-sm">
 					{repost.title}
 				</span>
 			)}

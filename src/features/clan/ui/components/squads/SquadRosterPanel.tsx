@@ -86,12 +86,12 @@ export function SquadRosterPanel({
 	return (
 		<Card.Root
 			{...droppableProps}
-			className={`lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] ${
+			className={`flex flex-col gap-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] ${
 				isOver ? 'ring-sky-500/70' : ''
 			}`}
 		>
 			<div className="flex items-center justify-between gap-2">
-				<p className="text-sm font-semibold tracking-wide uppercase">
+				<p className="text-sm tracking-wide uppercase">
 					{t('clan.squads.bench.title')}
 				</p>
 				<Badge className="font-mono" variant="secondary">
@@ -101,10 +101,10 @@ export function SquadRosterPanel({
 
 			{canManage && (
 				<div
-					className={`rounded-lg border px-3 py-2 text-xs font-semibold ${
+					className={`rounded-xl border px-3 py-2 text-xs ${
 						selectedTarget
-							? 'border-primary bg-primary/10'
-							: 'border-primary text-muted-foreground border-dashed'
+							? 'border-sky-500/50 bg-sky-500/5'
+							: 'border-border/70 text-muted-foreground border-dashed'
 					}`}
 				>
 					{selectedTarget ? (
@@ -138,7 +138,7 @@ export function SquadRosterPanel({
 
 			<div className="flex max-h-[40vh] flex-col gap-1.5 overflow-y-auto pr-1 lg:max-h-none lg:flex-1">
 				{free.length === 0 && (
-					<p className="text-muted-foreground py-4 text-center text-xs font-semibold">
+					<p className="text-muted-foreground py-4 text-center text-xs">
 						{t('clan.squads.bench.empty')}
 					</p>
 				)}
@@ -231,10 +231,10 @@ function BenchRow({
 				className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 transition-colors ${
 					absent
 						? 'border-destructive/50 bg-destructive/5'
-						: 'border-primary/50'
+						: 'border-border/70'
 				} ${isDragging ? 'opacity-40' : ''} ${
 					pickable
-						? 'hover:border-primary hover:bg-primary/10 cursor-pointer'
+						? 'hover:border-border cursor-pointer hover:bg-white/4'
 						: canManage
 							? 'cursor-pointer'
 							: ''
@@ -246,11 +246,11 @@ function BenchRow({
 			>
 				<div className="min-w-0 flex-1">
 					<p
-						className={`truncate text-sm font-semibold ${absent ? 'text-destructive' : ''}`}
+						className={`truncate text-sm ${absent ? 'text-destructive' : ''}`}
 					>
 						{member.name}
 					</p>
-					<p className="text-muted-foreground truncate text-[11px] font-semibold">
+					<p className="text-muted-foreground truncate text-[11px]">
 						{t(`player.rank.${member.rank}`)}
 					</p>
 				</div>

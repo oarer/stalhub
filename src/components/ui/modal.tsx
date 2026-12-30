@@ -90,7 +90,7 @@ export function ModalTrigger({
 	const { open } = useModal()
 	if (asChild) {
 		return (
-			<Slot className={cn('font-medium', className)} onClick={open}>
+			<Slot className={className} onClick={open}>
 				{children}
 			</Slot>
 		)
@@ -98,7 +98,7 @@ export function ModalTrigger({
 	return (
 		<Button
 			{...props}
-			className={cn('font-medium', className)}
+			className={className}
 			onClick={(event) => {
 				props.onClick?.(event)
 				open()
@@ -170,7 +170,7 @@ export function ModalContent({
 	return createPortal(
 		<div
 			className={cn(
-				'fixed inset-0 z-[9999] flex justify-center',
+				'fixed inset-0 z-9999 flex justify-center',
 				align === 'top' ? 'items-start' : 'items-center',
 				fullScreen ? 'pt-0 sm:pt-20' : 'px-2 pt-16 sm:pt-20'
 			)}
@@ -197,7 +197,7 @@ export function ModalContent({
 						: 'animate-[pop-in_200ms_ease-out]',
 					fullScreen
 						? 'h-dvh w-screen rounded-none border-transparent px-4 shadow-none sm:h-auto sm:rounded-2xl sm:border sm:px-6 sm:shadow-2xl'
-						: 'w-full rounded-2xl border px-6 shadow-2xl',
+						: 'w-full max-w-lg rounded-2xl border px-6 shadow-2xl',
 					className
 				)}
 				role="dialog"
@@ -230,12 +230,7 @@ export function ModalHeader({ children, className }: ModalContentProps) {
 
 export function ModalTitle({ children, className }: ModalContentProps) {
 	return (
-		<h2
-			className={cn(
-				'text-foreground font-[Unbounded] text-sm font-normal',
-				className
-			)}
-		>
+		<h2 className={cn('text-foreground text-sm font-semibold', className)}>
 			{children}
 		</h2>
 	)
@@ -245,7 +240,7 @@ export function ModalDescription({ children, className }: ModalContentProps) {
 	return (
 		<p
 			className={cn(
-				'text-muted-foreground mt-1 text-[0.6875rem] font-light',
+				'text-muted-foreground mt-1 text-[0.6875rem]',
 				className
 			)}
 		>
@@ -314,7 +309,9 @@ export function ModalAction({
 			<Slot
 				className={cn('px-4', className)}
 				onClick={(event) => {
-					void handleClick(event as React.MouseEvent<HTMLButtonElement>)
+					void handleClick(
+						event as React.MouseEvent<HTMLButtonElement>
+					)
 				}}
 			>
 				{children}

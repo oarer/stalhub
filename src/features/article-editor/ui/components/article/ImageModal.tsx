@@ -3,8 +3,7 @@ import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
 import { Button } from '@/components/app-ui/button'
 import Input from '@/components/app-ui/input'
-import { Modal } from '@/components/ui'
-import { toast } from '@/components/ui'
+import { Modal, toast } from '@/components/ui'
 
 interface ImageModalProps {
 	open: boolean
@@ -102,7 +101,7 @@ export function ImageModal({
 							</div>
 						)}
 						{draft && (
-							<div className="relative aspect-video w-full overflow-hidden rounded-lg">
+							<div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/6">
 								<img
 									alt="Preview"
 									className="h-full w-full object-cover"

@@ -120,7 +120,7 @@ export const RecipeSidebar = memo(function RecipeSidebar({
 								className={cn(
 									'hover:bg-card flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-left transition-colors',
 									selectedItem === recipe.id &&
-										'text-primary font-semibold'
+										'text-primary'
 								)}
 								key={recipe.id}
 								onClick={() => onItemChange(recipe.id)}
@@ -134,7 +134,7 @@ export const RecipeSidebar = memo(function RecipeSidebar({
 										width={32}
 									/>
 								)}
-								<span className="truncate text-sm font-semibold">
+								<span className="truncate text-sm">
 									{recipe.name}
 								</span>
 							</button>

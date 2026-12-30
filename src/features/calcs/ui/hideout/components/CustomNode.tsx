@@ -53,12 +53,12 @@ const CustomNode = memo(
 							/>
 						)}
 						<div className="flex flex-col items-start">
-							<h2 className="max-w-32 truncate text-lg font-semibold">
+							<h2 className="max-w-32 truncate text-lg">
 								{data.label}
 							</h2>
 							{data.perCraft && data.perCraft > 1 && (
 								<span
-									className={`text-foreground font-mono text-[10px] font-semibold`}
+									className={`text-foreground font-mono text-[10px]`}
 								>
 									×{data.perCraft}
 								</span>
@@ -84,7 +84,7 @@ const CustomNode = memo(
 						</div>
 					) : data.quantity && data.quantity > 0 ? (
 						<span
-							className={`text-foreground font-mono text-sm font-semibold`}
+							className={`text-foreground font-mono text-sm`}
 						>
 							×{data.quantity}
 						</span>
@@ -99,7 +99,7 @@ const CustomNode = memo(
 					<div className="flex flex-col gap-1">
 						{data.ingredients.map((ing, i) => (
 							<div
-								className="flex items-center justify-between text-sm font-semibold"
+								className="flex items-center justify-between text-sm"
 								key={i}
 							>
 								<div className="flex items-center gap-1.5">
@@ -130,7 +130,7 @@ const CustomNode = memo(
 				)}
 
 				{data.energyPerCraft && (
-					<div className="flex items-center justify-between text-sm font-semibold">
+					<div className="flex items-center justify-between text-sm">
 						<p>{t('hideout.energy')}</p>
 						<span className="font-mono">
 							{data.energyPerCraft *
@@ -142,7 +142,7 @@ const CustomNode = memo(
 				)}
 
 				{data.onPriceChange && (
-					<div className="flex items-center justify-between gap-2 text-sm font-semibold">
+					<div className="flex items-center justify-between gap-2 text-sm">
 						<p>{t('hideout.cost')}</p>
 						<div className="flex items-center gap-2">
 							<Input

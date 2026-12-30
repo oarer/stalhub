@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Accordion } from '@/components/ui'
 import { Card } from '@/components/app-ui/card'
+import { Accordion } from '@/components/ui'
 import type { CommissionOrder } from '@/entities/commission'
 import { parseCommissionMoney } from '@/entities/commission'
 import type { OrderAction } from './OrderPayments'
@@ -52,7 +52,7 @@ export function OrderActionsPanel({
 	const hasReviewReport = customer && order.status === 'COMPLETED'
 	if (!hasStages && !hasActions && !hasReviewReport) return null
 	return (
-		<Card.Root className="gap-4">
+		<Card.Root className="flex flex-col gap-4">
 			{hasStages && (
 				<Accordion
 					defaultExpandedKeys={['stages']}

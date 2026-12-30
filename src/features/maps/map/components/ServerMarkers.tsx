@@ -126,9 +126,11 @@ export default function ServerMarkers({
 						position={pos}
 					>
 						<Popup>
-							<b style={p.color ? { color: p.color } : undefined}>
+							<strong
+								style={p.color ? { color: p.color } : undefined}
+							>
 								{title}
-							</b>
+							</strong>
 							<br />
 							{desc}
 							{p.popupImage && (
@@ -139,11 +141,11 @@ export default function ServerMarkers({
 								/>
 							)}
 							<hr />
-							<small>
+							<span className="text-muted-foreground text-xs">
 								{t('map.category')}{' '}
 								{getLocalized(cluster.name, lang) ?? cluster.id}{' '}
 								→ {getLocalized(group.name, lang) ?? group.slug}
-							</small>
+							</span>
 						</Popup>
 					</Marker>
 				)
@@ -281,7 +283,7 @@ function PolygonLayer({
 				getLocalized(group.name, lang) || group.slug || 'polygon'
 			const description =
 				getLocalized(polygon.description, lang) || polygon.popup || ''
-			const popupHtml = `<b>${escapeHtml(title)}</b><br />${escapeHtml(description)}`
+			const popupHtml = `<strong>${escapeHtml(title)}</strong><br />${escapeHtml(description)}`
 			layer.bindTooltip(popupHtml, {
 				permanent: false,
 				direction: 'top',
@@ -392,7 +394,6 @@ function addTextPattern(
 	label.setAttribute('text-anchor', 'middle')
 	label.setAttribute('font-size', '14')
 	label.setAttribute('font-family', 'sans-serif')
-	label.setAttribute('font-weight', '600')
 	label.setAttribute('fill', color)
 	label.setAttribute('fill-opacity', '1')
 	label.textContent = text

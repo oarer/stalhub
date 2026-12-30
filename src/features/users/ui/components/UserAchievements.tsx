@@ -13,7 +13,7 @@ export default function UserAchievements({ userId }: { userId: number }) {
 
 	return (
 		<section className="flex flex-col gap-3">
-			<h2 className="text-xl font-semibold">
+			<h2 className="text-xl">
 				{t('users.achievements.title')}
 			</h2>
 			{achievements.length > 0 ? (
@@ -27,7 +27,7 @@ export default function UserAchievements({ userId }: { userId: number }) {
 					))}
 				</div>
 			) : (
-				<p className="text-foreground text-sm font-semibold">
+				<p className="text-foreground text-sm">
 					{t('users.achievements.empty')}
 				</p>
 			)}

@@ -2,23 +2,20 @@
 
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
-import { cn } from '@/shared/lib/cn'
+import { DashboardLayout } from '@/components/dashboard-sidebar'
+import MobileHeader from '@/components/mobile-header'
 import { useMiniApp } from '@/providers/MiniAppProvider'
+import { cn } from '@/shared/lib/cn'
 import { useSidebarStore } from '@/stores/useSidebar.store'
-import AppSidebar from './AppSidebar'
-import MobileNavbar from './MobileNavbar'
+import AppSidebar from '@/widgets/nav/AppSidebar'
+import MobileNavbar from '@/widgets/nav/MobileNavbar'
 
-type MiniAppChromeProps = {
-	nav: ReactNode
-	footer: ReactNode
+type AppShellProps = {
+	footer?: ReactNode
 	children: ReactNode
 }
 
-export default function MiniAppChrome({
-	nav,
-	footer,
-	children,
-}: MiniAppChromeProps) {
+export default function AppShell({ footer, children }: AppShellProps) {
 	const { isTelegram } = useMiniApp()
 	const collapsed = useSidebarStore((s) => s.collapsed)
 	const [mounted, setMounted] = useState(false)
@@ -29,11 +26,10 @@ export default function MiniAppChrome({
 
 	if (!isTelegram) {
 		return (
-			<>
-				{nav}
-				<main className="min-h-screen">{children}</main>
-				{footer}
-			</>
+			<div className="bg-background relative flex min-h-screen flex-col text-white">
+				<MobileHeader />
+				<DashboardLayout footer={footer}>{children}</DashboardLayout>
+			</div>
 		)
 	}
 

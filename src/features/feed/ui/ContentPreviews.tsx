@@ -274,7 +274,7 @@ export function TierListPreview({
 				return (
 					<div className="flex items-center gap-1.5" key={rank}>
 						<div
-							className={`flex size-7 shrink-0 items-center justify-center rounded-md text-xs font-bold ${colors.bg} ${colors.text}`}
+							className={`flex size-7 shrink-0 items-center justify-center rounded-md text-xs ${colors.bg} ${colors.text}`}
 						>
 							{rank}
 						</div>

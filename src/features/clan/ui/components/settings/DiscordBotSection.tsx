@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/app-ui/button'
-import { CopyButton } from '@/components/ui'
-import { CLink } from '@/components/ui'
+import { CLink, CopyButton } from '@/components/ui'
 import type { BotGuild, BotLinkToken } from '@/types/clan/clan.type'
+import { SettingsPanel, SettingsPanelRow } from './SettingsPanel'
 
 interface DiscordBotSectionProps {
 	guilds: BotGuild[]
@@ -28,20 +28,15 @@ export function DiscordBotSection({
 }: DiscordBotSectionProps) {
 	const t = useTranslations()
 	return (
-		<div className="bg-card flex flex-col gap-3 rounded-xl px-5 py-4">
-			<div className="flex items-center gap-2 text-lg font-semibold">
-				<Icon className="text-xl" icon="lucide:bot" />
-				{t('clan.settings.botTitle')}
-			</div>
-
+		<SettingsPanel icon="lucide:bot" title={t('clan.settings.botTitle')}>
 			{linkToken ? (
-				<div className="bg-border-secondary/40 flex flex-col gap-2 rounded-lg p-4">
-					<div className="flex items-center justify-between gap-3">
-						<div className="flex flex-col gap-1">
-							<span className="text-sm font-semibold">
+				<div className="flex flex-col gap-3 border-b border-white/6 py-4 first:pt-0">
+					<div className="flex flex-wrap items-center justify-between gap-3">
+						<div className="flex min-w-0 flex-col gap-1">
+							<span className="text-[0.75rem] text-white/90">
 								{t('clan.settings.botCommandLabel')}
 							</span>
-							<code className="bg-card w-fit rounded-lg p-2 font-mono text-sm break-all">
+							<code className="border-border/70 w-fit rounded-lg border bg-white/2 p-2 font-mono text-xs break-all">
 								{linkToken.command}
 							</code>
 						</div>
@@ -67,22 +62,17 @@ export function DiscordBotSection({
 							</Button>
 						</div>
 					</div>
-					<span className="text-foreground text-sm font-semibold">
+					<span className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
 						{t('clan.settings.botTokenExpires', {
 							minutes: Math.ceil(linkToken.expires_in / 60),
 						})}
 					</span>
 				</div>
 			) : (
-				<div className="bg-border-secondary/40 flex items-center justify-between gap-3 rounded-lg px-4 py-3">
-					<div className="flex flex-col gap-1">
-						<span className="text-sm font-semibold">
-							{t('clan.settings.botLinkLabel')}
-						</span>
-						<span className="text-foreground text-sm font-semibold">
-							{t('clan.settings.botLinkHint')}
-						</span>
-					</div>
+				<SettingsPanelRow
+					description={t('clan.settings.botLinkHint')}
+					title={t('clan.settings.botLinkLabel')}
+				>
 					<Button
 						disabled={isLinkPending}
 						loading={isLinkPending}
@@ -91,30 +81,30 @@ export function DiscordBotSection({
 					>
 						<Icon icon="lucide:link" />
 					</Button>
-				</div>
+				</SettingsPanelRow>
 			)}
 
 			<div className="flex flex-col gap-2">
-				<span className="text-sm font-semibold">
+				<span className="text-muted-foreground text-[0.6875rem] font-semibold tracking-[0.18em] uppercase">
 					{t('clan.settings.botGuildsTitle')}
 				</span>
 				{guilds.length === 0 ? (
-					<span className="text-foreground text-sm font-semibold">
+					<span className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
 						{t('clan.settings.botNoGuilds')}
 					</span>
 				) : (
-					<div className="flex flex-col gap-2">
+					<div className="flex flex-col">
 						{guilds.map((guild) => (
 							<div
-								className="bg-border-secondary/40 flex items-center justify-between gap-3 rounded-lg px-4 py-3"
+								className="flex items-center justify-between gap-3 border-b border-white/6 py-4 first:pt-0 last:border-b-0 last:pb-0"
 								key={guild.guild_id}
 							>
 								<div className="flex min-w-0 items-center gap-2">
 									<Icon
-										className="text-foreground shrink-0 text-base"
+										className="text-muted-foreground shrink-0 text-base"
 										icon="lucide:server"
 									/>
-									<span className="truncate font-mono text-sm">
+									<span className="truncate font-mono text-xs">
 										{guild.guild_id}
 									</span>
 								</div>
@@ -134,6 +124,6 @@ export function DiscordBotSection({
 					</div>
 				)}
 			</div>
-		</div>
+		</SettingsPanel>
 	)
 }

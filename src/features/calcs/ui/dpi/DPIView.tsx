@@ -36,11 +36,11 @@ export function DPIView({ variant = 'page' }: DPIViewProps) {
 			{variant === 'page' && (
 				<>
 					<h1
-						className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+						className={`${mtsExtended.className} text-[28px] leading-none`}
 					>
 						{t('dpi.title')}
 					</h1>
-					<p className="text-muted-foreground text-sm font-medium">
+					<p className="text-muted-foreground text-sm">
 						{t('dpi.sub_title')}
 					</p>
 				</>

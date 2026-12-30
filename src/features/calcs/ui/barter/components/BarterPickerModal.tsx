@@ -123,7 +123,7 @@ export default function BarterPickerModal({
 					/>
 
 					{loading && !items ? (
-						<div className="text-foreground flex h-24 items-center justify-center gap-2 font-semibold">
+						<div className="text-foreground flex h-24 items-center justify-center gap-2">
 							<Skeleton className="size-5" />
 							<p>{t('buy.loading')}</p>
 						</div>
@@ -131,7 +131,7 @@ export default function BarterPickerModal({
 						<AnimatePresence>
 							<motion.p
 								animate={{ opacity: 1, y: 0 }}
-								className="text-foreground py-6 text-center font-semibold"
+								className="text-foreground py-6 text-center"
 								exit={{ opacity: 0 }}
 								initial={{ opacity: 0, y: 8 }}
 								transition={{ duration: 0.18 }}
@@ -140,7 +140,7 @@ export default function BarterPickerModal({
 							</motion.p>
 						</AnimatePresence>
 					) : displayed.length === 0 ? (
-						<p className="text-foreground py-6 text-center font-semibold">
+						<p className="text-foreground py-6 text-center">
 							{t('buy.searchHint')}
 						</p>
 					) : (
@@ -180,7 +180,7 @@ export default function BarterPickerModal({
 												/>
 											)}
 											<p
-												className="truncate text-sm font-semibold"
+												className="truncate text-sm"
 												style={{
 													color:
 														infoColorMap[

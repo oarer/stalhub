@@ -37,10 +37,10 @@ export function CalendarMonthCard({
 		<Card.Root className="gap-0 overflow-hidden p-0">
 			<div className="border-primary/20 flex items-end justify-between gap-3 border-b px-4 py-3">
 				<div>
-					<h3 className="text-lg font-semibold capitalize">
+					<h3 className="text-lg capitalize">
 						{formatMonth(locale, month.year, month.month)}
 					</h3>
-					<p className="text-muted-foreground font-mono text-xs font-semibold">
+					<p className="text-muted-foreground font-mono text-xs">
 						{formatUnoValue(totalGrids, locale)}{' '}
 						{t('calendar.gridsCount').toLowerCase()}
 					</p>
@@ -54,7 +54,7 @@ export function CalendarMonthCard({
 			<div className="border-primary/15 bg-primary/5 grid grid-cols-7 border-b px-2 py-2 sm:px-3">
 				{weekdays.map((weekday) => (
 					<span
-						className="text-muted-foreground text-center font-mono text-[10px] font-semibold uppercase"
+						className="text-muted-foreground text-center font-mono text-[10px] uppercase"
 						key={weekday}
 					>
 						{weekday}
@@ -76,7 +76,7 @@ export function CalendarMonthCard({
 							key={dateKey}
 						>
 							<span
-								className={`font-mono text-xs font-semibold ${dateItems.length > 0 ? 'text-primary' : 'text-muted-foreground'}`}
+								className={`font-mono text-xs ${dateItems.length > 0 ? 'text-primary' : 'text-muted-foreground'}`}
 							>
 								{day}
 							</span>
@@ -84,13 +84,13 @@ export function CalendarMonthCard({
 								<div className="mt-2 space-y-1">
 									{dateItems.map((item) => (
 										<div
-											className="bg-primary/10 truncate rounded px-1.5 py-1 text-[10px] font-medium"
+											className="bg-primary/10 truncate rounded px-1.5 py-1 text-[10px]"
 											key={item.key}
 											title={formatMode(t, item.mode)}
 										>
 											{formatMode(t, item.mode)}
 											{item.gridsCount !== null && (
-												<span className="text-muted-foreground ml-1 font-mono font-semibold">
+												<span className="text-muted-foreground ml-1 font-mono">
 													×
 													{formatUnoValue(
 														item.gridsCount,

@@ -80,7 +80,7 @@ function refreshItems(
 
 				console.log(
 					`%cДанные были обновлены! Коммит: ${latestSHA}`,
-					'color: green; font-weight: bold'
+					'color: green'
 				)
 			} catch (e) {
 				console.log(e, 'error fetching items')

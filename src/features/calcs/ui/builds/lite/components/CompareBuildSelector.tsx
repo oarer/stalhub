@@ -42,7 +42,7 @@ export function CompareBuildSelector({
 						className="flex w-full cursor-pointer items-center justify-between rounded-lg bg-transparent px-2 py-1 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800"
 						onClick={() => onSelect(b.id)}
 					>
-						<p className="truncate font-semibold">{b.name}</p>
+						<p className="truncate">{b.name}</p>
 						{compareBuildId === b.id && (
 							<Icon
 								className="size-4 text-green-500"
@@ -67,19 +67,19 @@ export function CompareBuildSelector({
 						className="text-xl"
 						icon="lucide:git-compare-arrows"
 					/>
-					<p className="text-md font-medium">
+					<p className="text-md">
 						{t('buildsLite.compare')}
 					</p>
 				</Button>
 			) : (
 				<DropdownMenu
 					blur={false}
-					className="rounded-lg"
 					icon="lucide:git-compare-arrows"
 					items={items}
 					onlyIcon
 					placement="bottom-start"
 					title="buildsLite.compare"
+					titleClass="py-[11px]"
 					variant="secondary"
 				/>
 			)}
@@ -89,7 +89,7 @@ export function CompareBuildSelector({
 						className="text-primary shrink-0 text-lg"
 						icon="lucide:git-compare-arrows"
 					/>
-					<p className="max-w-44 truncate text-sm font-medium">
+					<p className="max-w-44 truncate text-sm">
 						{compareBuild.name}
 					</p>
 					<Button

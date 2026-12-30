@@ -225,7 +225,7 @@ export default function FilteredWorldMarkers({
 			const popup = popupRef.current
 				.setLatLng(latlng)
 				.setContent(
-					`<div class="world-popup-body font-semibold">${rows.join('')}</div>`
+					`<div class="world-popup-body">${rows.join('')}</div>`
 				)
 				.openOn(map)
 			const element = popup.getElement()

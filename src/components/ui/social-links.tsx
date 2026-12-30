@@ -66,7 +66,7 @@ export function SocialLinks({
 								variant: 'secondary',
 								size: 'sm',
 							}),
-							'gap-1.5 text-[0.625rem] font-light'
+							'gap-1.5 text-[0.625rem]'
 						)}
 						href={url.trim()}
 						key={network}

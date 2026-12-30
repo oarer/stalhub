@@ -27,10 +27,6 @@
 			"placeholder": "Choisissez une région",
 			"desc": "La région est utilisée pour la synchronisation du clan et des personnages"
 		},
-		"layout": {
-			"title": "Style de profil",
-			"desc": "Choisissez à quoi ressemblera votre profil"
-		},
 		"banner": {
 			"title": "Bannière",
 			"desc": "Configurez la bannière de votre profil"

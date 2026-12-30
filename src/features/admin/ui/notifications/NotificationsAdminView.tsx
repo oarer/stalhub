@@ -148,7 +148,7 @@ export default function NotificationsAdminView() {
 		return (
 			<div className="flex flex-col gap-6">
 				<div className="flex items-center justify-between">
-					<h1 className="text-2xl font-semibold">
+					<h1 className="text-2xl">
 						{t('admin.notifications.title')}
 					</h1>
 				</div>
@@ -162,7 +162,7 @@ export default function NotificationsAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex items-center justify-between">
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.notifications.title')}
 				</h1>
 			</div>
@@ -339,7 +339,7 @@ export default function NotificationsAdminView() {
 											.slice(0, 5)
 											.map((u) => (
 												<Button
-													className="justify-start px-2 py-1.5 text-left font-normal"
+													className="justify-start px-2 py-1.5 text-left"
 													key={u.id}
 													onClick={() => {
 														setSelectedUserId(u.id)
@@ -349,7 +349,7 @@ export default function NotificationsAdminView() {
 													}}
 													variant="ghost"
 												>
-													<span className="font-semibold">
+													<span>
 														{u.username}
 													</span>
 													{u.name && (
@@ -389,7 +389,7 @@ export default function NotificationsAdminView() {
 											className="size-4 text-green-400"
 											icon="lucide:check-circle"
 										/>
-										<span className="font-semibold">
+										<span>
 											{userSearch}
 										</span>
 										<Button
@@ -414,7 +414,7 @@ export default function NotificationsAdminView() {
 						/>
 
 						<div className="flex flex-col gap-1">
-							<span className="text-foreground text-sm font-semibold">
+							<span className="text-foreground text-sm">
 								{t('admin.notifications.contentLabel')}
 							</span>
 							<Textarea

@@ -45,13 +45,13 @@ function MegaItem({ item }: { item: NavItem }) {
 					/>
 					<span className="flex min-w-0 flex-col gap-1">
 						<span
-							className={`${mtsWide.className} text-foreground group-hover/link:text-primary truncate text-sm leading-tight font-semibold transition-colors`}
+							className={`${mtsWide.className} text-foreground group-hover/link:text-primary truncate text-sm leading-tight transition-colors`}
 						>
 							{t(item.labelKey)}
 						</span>
 						{item.descriptionKey && (
 							<span
-								className={`${mtsWide.className} text-muted-foreground line-clamp-3 text-xs leading-snug font-medium`}
+								className={`${mtsWide.className} text-muted-foreground line-clamp-3 text-xs leading-snug`}
 							>
 								{t(item.descriptionKey)}
 							</span>
@@ -67,13 +67,13 @@ function MegaItem({ item }: { item: NavItem }) {
 					/>
 					<span className="flex min-w-0 flex-col gap-1">
 						<span
-							className={`${mtsWide.className} text-foreground group-hover/link:text-primary truncate text-sm leading-tight font-semibold transition-colors`}
+							className={`${mtsWide.className} text-foreground group-hover/link:text-primary truncate text-sm leading-tight transition-colors`}
 						>
 							{t(item.labelKey)}
 						</span>
 						{item.descriptionKey && (
 							<span
-								className={`${mtsWide.className} text-muted-foreground line-clamp-3 text-xs leading-snug font-medium`}
+								className={`${mtsWide.className} text-muted-foreground line-clamp-3 text-xs leading-snug`}
 							>
 								{t(item.descriptionKey)}
 							</span>
@@ -86,7 +86,7 @@ function MegaItem({ item }: { item: NavItem }) {
 				<div className="border-border ml-3 flex flex-col gap-0.5 border-l pl-2">
 					{item.submenu.map((sub) => (
 						<CLink
-							className="group/sub text-muted-foreground hover:bg-accent/70 hover:text-foreground flex items-center justify-start gap-2 truncate rounded-md px-2 py-1 text-[13px] font-medium transition-colors"
+							className="group/sub text-muted-foreground hover:bg-accent/70 hover:text-foreground flex items-center justify-start gap-2 truncate rounded-md px-2 py-1 text-[13px] transition-colors"
 							externalIcon={false}
 							href={sub.href ?? '#'}
 							key={sub.key}
@@ -98,7 +98,7 @@ function MegaItem({ item }: { item: NavItem }) {
 								icon={sub.icon}
 							/>
 							<span
-								className={`${mtsWide.className} text-muted-foreground line-clamp-3 text-xs leading-snug font-medium`}
+								className={`${mtsWide.className} text-muted-foreground line-clamp-3 text-xs leading-snug`}
 							>
 								{t(sub.labelKey)}
 							</span>
@@ -140,7 +140,7 @@ export default function NavDropdown({
 				aria-expanded={isOpen}
 				aria-haspopup="menu"
 				className={cn(
-					`${mtsWide.className} flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-[15px] font-medium transition-all duration-200 outline-none`,
+					`${mtsWide.className} flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-[15px] transition-all duration-200 outline-none`,
 					isOpen
 						? 'bg-accent text-foreground'
 						: 'text-foreground hover:bg-accent/60 border-transparent'
@@ -197,7 +197,7 @@ export default function NavDropdown({
 									>
 										{(col.titleKey ?? col.title) && (
 											<p
-												className={`${mtsWide.className} text-muted-foreground truncate px-3 pt-1 pb-1.5 text-sm font-medium`}
+												className={`${mtsWide.className} text-muted-foreground truncate px-3 pt-1 pb-1.5 text-sm`}
 											>
 												{getCategoryTitle(t, col)}
 											</p>
@@ -215,7 +215,7 @@ export default function NavDropdown({
 							{group.href && (
 								<div className="border-primary/30 flex items-center justify-between gap-4 border-t px-5 py-3">
 									<CLink
-										className="group/more text-primary flex items-center gap-1.5 text-[13.5px] font-semibold transition-opacity hover:opacity-80"
+										className="group/more text-primary flex items-center gap-1.5 text-[13.5px] transition-opacity hover:opacity-80"
 										externalIcon={false}
 										href={group.href}
 									>

@@ -17,14 +17,14 @@ export default function PlayersCards({ popular, recent }: Props) {
 	return (
 		<div className="grid w-full grid-cols-1 gap-6 md:grid-cols-2">
 			<Card.Root className="w-full">
-				<Card.Header className="">
-					<Card.Title className="items-center">
+				<Card.Header>
+					<Card.Title as="h2" className="items-center">
 						<Icon icon="lucide:chart-column" />
-						<h1
-							className={`${mtsWide.className} text-[15px] font-medium tracking-tight uppercase`}
+						<span
+							className={`${mtsWide.className} text-[15px] tracking-tight uppercase`}
 						>
 							{t('playerSearch.popular_title')}
-						</h1>
+						</span>
 					</Card.Title>
 				</Card.Header>
 				<Card.Content className="border-primary border-t pt-2">
@@ -32,16 +32,20 @@ export default function PlayersCards({ popular, recent }: Props) {
 				</Card.Content>
 			</Card.Root>
 			<Card.Root className="w-full">
-				<Card.Header className="">
+				<Card.Header>
 					<Tooltip.Root>
-						<Tooltip.Trigger>
-							<Card.Title className="items-center">
+						<Tooltip.Trigger asChild>
+							<Card.Title
+								as="h2"
+								className="items-center"
+								tabIndex={0}
+							>
 								<Icon icon="lucide:clock-fading" />
-								<h1
-									className={`${mtsWide.className} text-[15px] font-medium tracking-tight uppercase`}
+								<span
+									className={`${mtsWide.className} text-[15px] tracking-tight uppercase`}
 								>
 									{t('playerSearch.recent_title')}
-								</h1>
+								</span>
 							</Card.Title>
 						</Tooltip.Trigger>
 						<Tooltip.Content>

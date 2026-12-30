@@ -35,7 +35,7 @@ export function GridDetailHeader({
 					className="text-muted-foreground"
 					icon="lucide:layout-grid"
 				/>
-				<span className="font-semibold tracking-wide uppercase">
+				<span className="tracking-wide uppercase">
 					{t('grids.modeTitle')}
 				</span>
 			</CLink>

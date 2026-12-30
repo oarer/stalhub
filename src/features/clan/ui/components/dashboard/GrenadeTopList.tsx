@@ -1,7 +1,9 @@
 'use client'
 
+import { Icon } from '@iconify/react'
+
 import { useTranslations } from 'next-intl'
-import { Section } from '@/shared/components/Section'
+import { Card } from '@/components/app-ui/card'
 import type { GrenadeStageEvent } from '@/types/clan/clan.type'
 
 interface GrenadeTopEntry {
@@ -21,11 +23,17 @@ export function GrenadeTopList({
 	const t = useTranslations()
 
 	return (
-		<Section icon="lucide:bomb" title={t('clan.dashboard.grenadesTitle')}>
+		<Card.Root className="flex flex-col gap-4 p-5 sm:p-7">
+			<div className="flex items-center gap-3">
+				<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+					<Icon className="text-base" icon="lucide:bomb" />
+				</span>
+				<h2 className="text-[0.8125rem] text-white">
+					{t('clan.dashboard.grenadesTitle')}
+				</h2>
+			</div>
 			{latestEvent && (
-				<p
-					className={`text-foreground font-mono text-[13px] font-medium`}
-				>
+				<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
 					{t('clan.dashboard.grenadesLine', {
 						count: latestEvent.stages.length,
 						date: latestEvent.raid_date
@@ -37,7 +45,7 @@ export function GrenadeTopList({
 				</p>
 			)}
 			{grenadeTop.length === 0 ? (
-				<p className="text-foreground text-sm font-medium">
+				<p className="text-muted-foreground py-4 text-center font-mono text-[0.625rem]">
 					{t('clan.dashboard.noGrenades')}
 				</p>
 			) : (
@@ -48,22 +56,20 @@ export function GrenadeTopList({
 							maxTotal > 0 ? (g.total / maxTotal) * 100 : 0
 						return (
 							<div
-								className="border-muted flex items-center gap-3 border-b py-2 last:border-b-0"
+								className="flex items-center gap-3 border-b border-white/6 py-3 last:border-b-0"
 								key={g.character}
 							>
 								<span
-									className={`text-foreground w-5 text-center font-mono text-xs font-medium`}
+									className={`text-foreground w-5 text-center font-mono text-xs`}
 								>
 									{i + 1}
 								</span>
 								<div className="flex-1">
 									<div className="flex items-center justify-between">
-										<span className="text-sm font-medium">
+										<span className="text-sm">
 											{g.character}
 										</span>
-										<span
-											className={`font-mono text-sm font-medium`}
-										>
+										<span className={`font-mono text-sm`}>
 											{g.total.toLocaleString()}
 										</span>
 									</div>
@@ -79,6 +85,6 @@ export function GrenadeTopList({
 					})}
 				</div>
 			)}
-		</Section>
+		</Card.Root>
 	)
 }

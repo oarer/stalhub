@@ -47,7 +47,7 @@ export function NomineeCard({
 			</div>
 
 			<h3
-				className="line-clamp-2 text-center text-sm font-semibold tracking-tight sm:text-base"
+				className="line-clamp-2 text-center text-sm tracking-tight sm:text-base"
 				style={{ color: weaponColor(candidate.color) }}
 			>
 				{candidate.name}

@@ -4,15 +4,14 @@ import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { mtsExtended } from '@/app/fonts'
 import { Alert } from '@/components/app-ui/alert'
 import { Badge } from '@/components/app-ui/badge'
 import { Button } from '@/components/app-ui/button'
-import { CopyButton } from '@/components/ui'
-import { Modal } from '@/components/ui'
-import { toast } from '@/components/ui'
+import { Card } from '@/components/app-ui/card'
+import { PageHeader } from '@/components/app-ui/page-header'
 import Avatar from '@/components/app-ui/user-avatar'
 import Username from '@/components/domain/user/Username'
+import { CopyButton, Modal, toast } from '@/components/ui'
 import { clanQueries, clanService } from '@/entities/clan'
 import { formatDate } from '@/lib/date'
 import { getQueryClient } from '@/providers/QueryProvider'
@@ -65,13 +64,24 @@ export default function ClanInvitesView() {
 
 	if (!isLeader) {
 		return (
-			<div className="bg-card flex flex-col items-center gap-4 rounded-xl p-8 text-center">
-				<Icon className="text-4xl" icon="lucide:shield-alert" />
-				<h1
-					className={`${mtsExtended.className} text-[22px] leading-none font-medium`}
-				>
-					{t('clan.invites.leaderOnly')}
-				</h1>
+			<div className="flex min-w-0 flex-col gap-7">
+				<PageHeader
+					crumbs={[
+						{ label: t('me.nav.home'), href: '/me' },
+						{ label: t('me.nav.clan'), href: '/me/clan' },
+						{ label: t('me.nav.invites') },
+					]}
+					title={t('clan.invites.title')}
+				/>
+				<Card.Root className="flex flex-col items-center gap-4 py-8 text-center">
+					<Icon
+						className="text-muted-foreground text-4xl"
+						icon="lucide:shield-alert"
+					/>
+					<h2 className="text-destructive text-[0.8125rem]">
+						{t('clan.invites.leaderOnly')}
+					</h2>
+				</Card.Root>
 			</div>
 		)
 	}
@@ -109,114 +119,115 @@ export default function ClanInvitesView() {
 	}
 
 	return (
-		<div className="flex flex-col gap-4">
-			<div className="flex items-center justify-between gap-2">
-				<div className="flex items-center gap-2">
-					<Icon className="text-2xl" icon="lucide:ticket" />
-					<h1
-						className={`${mtsExtended.className} text-[22px] leading-none font-medium`}
-					>
-						{t('clan.invites.title')}
-					</h1>
-				</div>
-				<Button onClick={openCreate} size="sm" variant="primary">
-					<Icon className="text-lg" icon="lucide:plus" />
-					{t('clan.invites.create')}
-				</Button>
-			</div>
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				actions={
+					<Button onClick={openCreate} size="sm" variant="primary">
+						<Icon className="text-lg" icon="lucide:plus" />
+						{t('clan.invites.create')}
+					</Button>
+				}
+				crumbs={[
+					{ label: t('me.nav.home'), href: '/me' },
+					{ label: t('me.nav.clan'), href: '/me/clan' },
+					{ label: t('me.nav.invites') },
+				]}
+				description={t('clan.invites.desc')}
+				title={t('clan.invites.title')}
+			/>
 
-			<p className="text-foreground text-sm font-medium">
-				{t('clan.invites.desc')}
-			</p>
+			<div className="flex flex-col gap-4">
+				{invites.length === 0 && (
+					<Card.Root className="flex flex-col items-center gap-2 py-8 text-center">
+						<Icon
+							className="text-muted-foreground text-3xl"
+							icon="lucide:ticket"
+						/>
+						<p className="text-muted-foreground font-mono text-[0.625rem]">
+							{t('clan.invites.empty')}
+						</p>
+					</Card.Root>
+				)}
 
-			{invites.length === 0 && (
-				<div className="bg-card flex flex-col items-center gap-2 rounded-xl p-8 text-center">
-					<Icon
-						className="text-foreground text-3xl"
-						icon="lucide:ticket"
-					/>
-					<p className="text-foreground font-semibold">
-						{t('clan.invites.empty')}
-					</p>
-				</div>
-			)}
-
-			{invites.map((invite) => (
-				<div
-					className="bg-card flex flex-col gap-3 rounded-xl px-5 py-4"
-					key={invite.id}
-				>
-					<div className="flex flex-wrap items-center justify-between gap-2">
-						<div className="flex items-center gap-2">
-							<span className="bg-muted rounded-md px-2 py-1 font-mono font-semibold tracking-widest">
-								{invite.code}
-							</span>
-							<Button
-								onClick={() => copy(invite.code)}
-								size="sm"
-								variant="ghost"
-							>
-								<Icon className="text-lg" icon="lucide:copy" />
-							</Button>
-						</div>
-						<div className="flex items-center gap-2">
-							{invite.claimed_at ? (
-								<Badge variant={'success'}>
-									<Icon
-										className="text-sm"
-										icon="lucide:check-circle-2"
-									/>
-									{t('clan.invites.claimed')}
-								</Badge>
-							) : (
-								<Badge>{t('clan.invites.pending')}</Badge>
-							)}
-							{invite.claimed_at && (
+				{invites.map((invite) => (
+					<Card.Root className="flex flex-col gap-4" key={invite.id}>
+						<div className="flex flex-wrap items-center justify-between gap-2">
+							<div className="flex items-center gap-2">
+								<span className="bg-muted rounded-md px-2 py-1 font-mono tracking-widest">
+									{invite.code}
+								</span>
 								<Button
-									loading={kickMutation.isPending}
-									onClick={() =>
-										kickMutation.mutate(invite.user_id)
-									}
+									onClick={() => copy(invite.code)}
 									size="sm"
 									variant="ghost"
 								>
 									<Icon
 										className="text-lg"
-										icon="lucide:user-x"
+										icon="lucide:copy"
 									/>
 								</Button>
-							)}
-							<Button
-								className="ring-0"
-								loading={revokeMutation.isPending}
-								onClick={() => revokeMutation.mutate(invite.id)}
-								size="sm"
-								variant={'danger'}
-							>
-								<Icon
-									className="text-lg"
-									icon="lucide:trash-2"
-								/>
-							</Button>
+							</div>
+							<div className="flex items-center gap-2">
+								{invite.claimed_at ? (
+									<Badge variant={'success'}>
+										<Icon
+											className="text-sm"
+											icon="lucide:check-circle-2"
+										/>
+										{t('clan.invites.claimed')}
+									</Badge>
+								) : (
+									<Badge>{t('clan.invites.pending')}</Badge>
+								)}
+								{invite.claimed_at && (
+									<Button
+										loading={kickMutation.isPending}
+										onClick={() =>
+											kickMutation.mutate(invite.user_id)
+										}
+										size="sm"
+										variant="ghost"
+									>
+										<Icon
+											className="text-lg"
+											icon="lucide:user-x"
+										/>
+									</Button>
+								)}
+								<Button
+									className="ring-0"
+									loading={revokeMutation.isPending}
+									onClick={() =>
+										revokeMutation.mutate(invite.id)
+									}
+									size="sm"
+									variant={'danger'}
+								>
+									<Icon
+										className="text-lg"
+										icon="lucide:trash-2"
+									/>
+								</Button>
+							</div>
 						</div>
-					</div>
 
-					<div className="text-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-						<span className="font-semibold">
-							<Username user={invite.user} />
-						</span>
-						<span className={`font-mono font-semibold`}>
-							{formatDate(invite.created_at, 'datetime')}
-						</span>
-						{invite.claimed_by && (
-							<span className={`font-mono font-medium`}>
-								{t('clan.invites.claimed_by')}:{' '}
-								{invite.claimed_by}
+						<div className="text-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+							<span>
+								<Username user={invite.user} />
 							</span>
-						)}
-					</div>
-				</div>
-			))}
+							<span className={`font-mono`}>
+								{formatDate(invite.created_at, 'datetime')}
+							</span>
+							{invite.claimed_by && (
+								<span className={`font-mono`}>
+									{t('clan.invites.claimedBy')}:{' '}
+									{invite.claimed_by}
+								</span>
+							)}
+						</div>
+					</Card.Root>
+				))}
+			</div>
 
 			<Modal.Root
 				onOpenChange={(open) => {
@@ -235,23 +246,23 @@ export default function ClanInvitesView() {
 					<Modal.Body className="flex flex-col gap-3">
 						{results === null ? (
 							<>
-								<p className="text-foreground font-semibold">
+								<p className="text-foreground">
 									{t('clan.invites.createdDesc')}
 								</p>
 								{unlinkedMembers.length === 0 ? (
-									<div className="bg-card flex flex-col items-center gap-2 rounded-xl p-6 text-center">
+									<div className="border-border/70 bg-card flex flex-col items-center gap-2 rounded-2xl border p-6 text-center">
 										<Icon
 											className="text-foreground text-3xl"
 											icon="lucide:user-check"
 										/>
-										<p className="text-foreground font-semibold">
+										<p className="text-foreground">
 											{t('clan.invites.noUnlinked')}
 										</p>
 									</div>
 								) : (
 									<>
 										<div className="flex items-center justify-between gap-2">
-											<span className="text-foreground text-sm font-semibold">
+											<span className="text-foreground text-sm">
 												{t(
 													'clan.invites.membersCount',
 													{
@@ -279,7 +290,7 @@ export default function ClanInvitesView() {
 										<div className="flex max-h-64 flex-col gap-1 overflow-y-auto pr-1">
 											{unlinkedMembers.map((m) => (
 												<label
-													className="bg-card hover:bg-accent/40 flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 transition-all"
+													className="border-border/70 hover:bg-accent/40 flex cursor-pointer items-center gap-3 rounded-xl border bg-white/2 px-3 py-2 transition-all"
 													key={m.id}
 												>
 													<input
@@ -302,13 +313,13 @@ export default function ClanInvitesView() {
 															width={28}
 														/>
 													) : (
-														<div className="bg-muted flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
+														<div className="bg-muted flex size-7 shrink-0 items-center justify-center rounded-full text-xs">
 															{m.name
 																.charAt(0)
 																.toUpperCase()}
 														</div>
 													)}
-													<span className="min-w-0 flex-1 truncate text-sm font-semibold">
+													<span className="min-w-0 flex-1 truncate text-sm">
 														{m.name}
 													</span>
 													<Badge
@@ -323,7 +334,7 @@ export default function ClanInvitesView() {
 											))}
 										</div>
 										<div className="flex items-center justify-between gap-2">
-											<span className="text-foreground text-sm font-semibold">
+											<span className="text-foreground text-sm">
 												{t(
 													'clan.invites.selectedCount',
 													{
@@ -356,7 +367,7 @@ export default function ClanInvitesView() {
 										{t('clan.invites.warning')}
 									</Alert.Description>
 								</Alert.Root>
-								<p className="text-foreground font-semibold">
+								<p className="text-foreground">
 									{t('clan.invites.resultsDesc', {
 										created: createdCount,
 										failed: failedCount,
@@ -370,7 +381,7 @@ export default function ClanInvitesView() {
 												key={i}
 											>
 												<div className="flex items-center justify-between gap-2">
-													<span className="font-semibold">
+													<span>
 														{result.nickname}
 													</span>
 												</div>
@@ -405,10 +416,8 @@ export default function ClanInvitesView() {
 												className="bg-destructive/10 flex items-center justify-between gap-2 rounded-lg p-3"
 												key={i}
 											>
-												<span className="font-semibold">
-													{result.nickname}
-												</span>
-												<span className="text-destructive text-xs font-semibold">
+												<span>{result.nickname}</span>
+												<span className="text-destructive text-xs">
 													{result.error}
 												</span>
 											</div>
@@ -440,14 +449,10 @@ function CopyRow({
 	value: string
 }) {
 	return (
-		<div className="bg-card/60 flex items-center justify-between gap-2 rounded-md px-2 py-1">
-			<span className="text-foreground text-sm font-semibold">
-				{label}
-			</span>
+		<div className="border-border/70 flex items-center justify-between gap-2 rounded-lg border bg-white/2 px-2 py-1">
+			<span className="text-foreground text-sm">{label}</span>
 			<span className="flex min-w-0 items-center gap-1">
-				<span className="truncate font-mono text-xs font-semibold">
-					{value}
-				</span>
+				<span className="truncate font-mono text-xs">{value}</span>
 				<CopyButton className="p-4" text={value} variant={'ghost'} />
 			</span>
 		</div>

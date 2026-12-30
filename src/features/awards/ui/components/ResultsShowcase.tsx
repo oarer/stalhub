@@ -99,7 +99,7 @@ export default function ResultsShowcase({
 
 			{rest.length > 0 && (
 				<div className="border-border/70 mt-2 border-t pt-6">
-					<p className="text-muted-foreground mb-4 text-xs font-semibold tracking-[0.2em] uppercase">
+					<p className="text-muted-foreground mb-4 text-xs tracking-[0.2em] uppercase">
 						{t('otherCategories')}
 					</p>
 					<div className="flex w-full flex-wrap justify-center gap-3">

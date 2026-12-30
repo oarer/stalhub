@@ -43,11 +43,11 @@ export const StatRow = memo(function StatRow({
 
 	return (
 		<p className="flex justify-between">
-			<span className="text-[13px] font-medium">{name}</span>
+			<span className="text-[13px]">{name}</span>
 			<span className="flex items-center gap-1.5">
 				<StatDelta delta={shownDelta} isPercent={isPercent} />
 				<span
-					className={`font-mono font-semibold`}
+					className={`font-mono text-[13.5px]`}
 					style={{ color: valueColor }}
 				>
 					{shownValue >= 0 && !color ? '+' : ''}

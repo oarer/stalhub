@@ -7,7 +7,10 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Badge } from '@/components/app-ui/badge'
-import { Button } from '@/components/app-ui/button'
+import {
+	Button,
+	buttonVariants,
+} from '@/components/app-ui/button'
 import { Card } from '@/components/app-ui/card'
 import { Combobox } from '@/components/app-ui/combobox'
 import Input from '@/components/app-ui/input'
@@ -126,12 +129,13 @@ export default function ClanAdminDetailView({ clanId }: Props) {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center gap-3">
-				<Link href="/admin/clans">
-					<Button size="sm" variant="ghost">
-						<Icon icon="lucide:arrow-left" />
-					</Button>
+				<Link
+					className={buttonVariants({ size: 'sm', variant: 'ghost' })}
+					href="/admin/clans"
+				>
+					<Icon icon="lucide:arrow-left" />
 				</Link>
-				<h1 className="text-2xl font-semibold break-all">
+				<h1 className="text-2xl break-all">
 					{clan?.name}
 					{clan?.tag && (
 						<span className="ml-2 text-lg text-neutral-400">
@@ -299,7 +303,7 @@ export default function ClanAdminDetailView({ clanId }: Props) {
 									<div className="flex flex-wrap gap-2 text-sm text-neutral-400">
 										<span>
 											{t('admin.clans.detail.level')}:{' '}
-											<span className="font-semibold text-neutral-200">
+											<span className="text-neutral-200">
 												{clan.level}
 											</span>
 										</span>
@@ -308,19 +312,19 @@ export default function ClanAdminDetailView({ clanId }: Props) {
 												'admin.clans.detail.level_points'
 											)}
 											:{' '}
-											<span className="font-semibold text-neutral-200">
+											<span className="text-neutral-200">
 												{clan.level_points}
 											</span>
 										</span>
 										<span>
 											{t('admin.clans.detail.leader')}:{' '}
-											<span className="font-semibold text-neutral-200">
+											<span className="text-neutral-200">
 												{clan.leader || '—'}
 											</span>
 										</span>
 										<span>
 											{t('admin.clans.detail.alliance')}:{' '}
-											<span className="font-semibold text-neutral-200">
+											<span className="text-neutral-200">
 												{clan.alliance || '—'}
 											</span>
 										</span>
@@ -494,7 +498,7 @@ export default function ClanAdminDetailView({ clanId }: Props) {
 									{members?.map((member) => (
 										<Table.Row key={member.id}>
 											<Table.Cell>
-												<span className="font-semibold">
+												<span>
 													{member.name}
 												</span>
 											</Table.Cell>

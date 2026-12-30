@@ -28,7 +28,11 @@
 			"title": "Boost selection",
 			"header": "Select a boost",
 			"pick_boost": "Select",
-			"boost_list": "Boost list",
+			"knife": "Knife",
+			"grenades": "Grenades",
+			"pick_knife": "Select a knife",
+			"pick_grenades": "Select a grenade",
+			"boost_list": "Consumables list",
 			"boost_info": "Information",
 			"sets": {
 				"title": "Sets",
@@ -58,6 +62,7 @@
 		"not_found": "Nothing found",
 		"loading": "Loading...",
 		"pages": "Pages",
+		"items": "Items",
 		"articles": "Articles"
 	}
 }

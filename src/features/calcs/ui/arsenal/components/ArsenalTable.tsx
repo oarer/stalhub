@@ -12,7 +12,7 @@ type Props = {
 export function ArsenalTable({ table }: Props) {
 	return (
 		<Card.Root>
-			<Table.Root className="w-full font-semibold">
+			<Table.Root className="w-full">
 				<Table.Header>
 					{table.getHeaderGroups().map((headerGroup) => (
 						<Table.Row

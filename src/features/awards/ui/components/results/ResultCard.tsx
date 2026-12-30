@@ -62,7 +62,7 @@ export function ResultCard({
 					<>
 						<div className="from-muted via-card to-muted absolute inset-0 bg-gradient-to-br" />
 						<div className="bg-background/40 absolute inset-0 backdrop-blur-sm" />
-						<span className="text-primary/60 relative text-2xl font-semibold">
+						<span className="text-primary/60 relative text-2xl">
 							?
 						</span>
 					</>
@@ -75,7 +75,7 @@ export function ResultCard({
 						src={avatar}
 					/>
 				) : (
-					<span className="text-primary text-2xl font-semibold">
+					<span className="text-primary text-2xl">
 						{name.slice(0, 1).toUpperCase()}
 					</span>
 				)}
@@ -88,7 +88,7 @@ export function ResultCard({
 					<>
 						<div className="flex flex-wrap items-center gap-2">
 							<p
-								className="truncate text-sm font-semibold sm:text-base"
+								className="truncate text-sm sm:text-base"
 								style={{
 									color: weaponColor(nominee?.color),
 								}}
@@ -130,7 +130,7 @@ export function ResultCard({
 				{showPlace ? (
 					<span
 						className={cn(
-							'text-sm font-semibold',
+							'text-sm',
 							highlight ? 'text-primary' : 'text-foreground'
 						)}
 					>

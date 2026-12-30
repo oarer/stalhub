@@ -24,9 +24,6 @@ export function UserCustomizationTab({
 	const t = useTranslations()
 	const queryClient = getQueryClient()
 
-	const [editLayout, setEditLayout] = useState(
-		user.customization?.layout ?? 'CLASSIC'
-	)
 	const [editCardBackground, setEditCardBackground] = useState(
 		user.customization?.card_background ?? 'NONE'
 	)
@@ -56,7 +53,6 @@ export function UserCustomizationTab({
 	const customizationMutation = useMutation({
 		mutationFn: () =>
 			adminUserService.updateCustomization(userId, {
-				layout: editLayout as 'CLASSIC' | 'MODERN' | 'COMPACT',
 				card_background: editCardBackground as
 					| 'COLOR'
 					| 'AVATAR'
@@ -115,25 +111,6 @@ export function UserCustomizationTab({
 				<Card.Content>
 					<div className="flex flex-col gap-4">
 						<div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-							<Combobox
-								onValueChange={setEditLayout}
-								options={[
-									{
-										value: 'CLASSIC',
-										label: 'admin.userDetail.customization.layoutClassic',
-									},
-									{
-										value: 'MODERN',
-										label: 'admin.userDetail.customization.layoutModern',
-									},
-									{
-										value: 'COMPACT',
-										label: 'admin.userDetail.customization.layoutCompact',
-									},
-								]}
-								placeholder="admin.userDetail.customization.layout"
-								value={editLayout}
-							/>
 							<Combobox
 								onValueChange={setEditCardBackground}
 								options={[
@@ -314,7 +291,7 @@ export function UserCustomizationTab({
 									}
 									value={bannerImage}
 								/>
-								<label className="border-primary hover:bg-accent flex w-fit cursor-pointer items-center gap-2 rounded-lg border-2 px-4 py-2 text-sm font-semibold transition-colors duration-300">
+								<label className="border-primary hover:bg-accent flex w-fit cursor-pointer items-center gap-2 rounded-lg border-2 px-4 py-2 text-sm transition-colors duration-300">
 									<Icon icon="lucide:upload" />
 									{t('admin.userDetail.banner.upload')}
 									<input

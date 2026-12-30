@@ -9,16 +9,19 @@ export default function LoadingItem() {
 			<div className="space-y-4 lg:col-span-7">
 				<Card.Root>
 					<Card.Header className="space-y-4">
-						<Card.Title className="mx-auto">
+						<div className="mx-auto">
 							<Skeleton className="h-32 w-32" />
-						</Card.Title>
+						</div>
 						<div className="flex flex-col items-center space-y-2">
 							<Skeleton className="h-6 w-32" />
 							<Skeleton className="h-6 w-52" />
 						</div>
 					</Card.Header>
 
-					<Card.Description className="flex flex-col items-center gap-3 py-3">
+					<Card.Description
+						as="div"
+						className="flex flex-col items-center gap-3 py-3"
+					>
 						<div className="flex gap-2">
 							<Skeleton className="h-5 w-12" />
 							<Skeleton className="h-5 w-8" />

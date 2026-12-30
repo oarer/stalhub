@@ -38,7 +38,7 @@ function AuthorCard({
 				width={84}
 			/>
 			<Link
-				className={`${unbounded.className} text-primary text-center text-lg font-bold tracking-widest uppercase`}
+				className={`${unbounded.className} text-primary text-center text-lg tracking-widest uppercase`}
 				href={`/users/${entry.user.username}`}
 			>
 				<Username user={entry.user} />
@@ -82,20 +82,20 @@ export default function Tops() {
 			>
 				<div className="flex flex-col gap-4">
 					<GradientText
-						className={`${unbounded.className} text-3xl font-bold tracking-tight text-balance md:text-5xl`}
+						className={`${unbounded.className} text-3xl tracking-tight text-balance md:text-5xl`}
 						colors={['var(--primary)', '#afc7d4']}
 						yoyo={false}
 					>
 						{t('landing.tops.title')}
 					</GradientText>
-					<p className="dark:text-foreground/90 text-center text-xl font-medium md:text-2xl">
+					<p className="dark:text-foreground/90 text-center text-xl md:text-2xl">
 						{t('landing.tops.description')}
 					</p>
 				</div>
 			</motion.div>
 			<div className="flex flex-col gap-4">
 				<h2
-					className={`${unbounded.className} text-center text-2xl font-bold`}
+					className={`${unbounded.className} text-center text-2xl`}
 				>
 					{t('landing.tops.week')}
 				</h2>
@@ -109,7 +109,7 @@ export default function Tops() {
 			</div>
 			<div className="flex flex-col gap-4">
 				<h2
-					className={`${unbounded.className} text-center text-2xl font-bold`}
+					className={`${unbounded.className} text-center text-2xl`}
 				>
 					{t('landing.tops.month')}
 				</h2>

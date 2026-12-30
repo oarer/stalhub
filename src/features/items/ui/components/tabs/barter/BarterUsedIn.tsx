@@ -18,7 +18,7 @@ export function BarterUsedIn({ items, locale }: Props) {
 		<>
 			<Divider />
 			<section className="flex flex-col gap-3">
-				<h2 className="text-sm font-semibold">
+				<h2 className="text-sm">
 					{t('barter.used_in')}:
 				</h2>
 
@@ -38,7 +38,7 @@ export function BarterUsedIn({ items, locale }: Props) {
 							/>
 
 							<p
-								className="max-w-24 truncate text-sm font-semibold"
+								className="max-w-24 truncate text-sm"
 								style={{
 									color:
 										infoColorMap[

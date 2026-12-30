@@ -4,14 +4,14 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { forwardRef } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Tooltip } from '@/components/ui'
 import Avatar from '@/components/app-ui/user-avatar'
 import Username from '@/components/domain/user/Username'
+import { Tooltip } from '@/components/ui'
 import type { UserBadge } from '@/entities/user'
 import type { UserCardProps } from '@/features/me/model/me.types'
 import { BgVariantSelector } from '@/features/me/ui/components/BgSelector'
-import { cn } from '@/shared/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
+import { cn } from '@/shared/lib/cn'
 
 export default forwardRef<HTMLDivElement, UserCardProps>(function UserCard(
 	{ user, cardBackground, cardColor, onCardChange, className, ...props },
@@ -21,7 +21,7 @@ export default forwardRef<HTMLDivElement, UserCardProps>(function UserCard(
 		<div
 			{...props}
 			className={cn(
-				'bg-card relative flex flex-col gap-2 overflow-hidden rounded-lg px-4 py-6',
+				'smooth bg-card border-border/70 relative flex flex-col gap-2 overflow-hidden rounded-3xl border px-5 py-6',
 				className
 			)}
 			ref={ref}
@@ -61,7 +61,7 @@ export default forwardRef<HTMLDivElement, UserCardProps>(function UserCard(
 					</div>
 
 					<h2
-						className={`${mtsExtended.className} truncate overflow-visible text-xl leading-none font-medium`}
+						className={`${mtsExtended.className} truncate overflow-visible text-xl leading-none`}
 					>
 						<Username
 							badges={user.badges}
@@ -72,7 +72,7 @@ export default forwardRef<HTMLDivElement, UserCardProps>(function UserCard(
 					</h2>
 
 					{user.name && (
-						<span className="text-foreground leading-none font-semibold">
+						<span className="text-foreground leading-none">
 							<Username
 								plain
 								roles={'roles' in user ? user.roles : undefined}
@@ -84,7 +84,7 @@ export default forwardRef<HTMLDivElement, UserCardProps>(function UserCard(
 
 				<div className="flex flex-col gap-2">
 					{user.badges.length > 0 && (
-						<div className="bg-card/50 flex w-fit items-center gap-2 rounded-md p-1 backdrop-blur-sm">
+						<div className="bg-card/50 flex w-fit items-center gap-2 rounded-xl border border-white/6 p-1 backdrop-blur-sm">
 							{user.badges.map((badge: UserBadge) => (
 								<Tooltip.Root key={badge.id}>
 									<Tooltip.Trigger asChild>
@@ -119,9 +119,7 @@ export default forwardRef<HTMLDivElement, UserCardProps>(function UserCard(
 							))}
 						</div>
 					)}
-					<p
-						className={`bg-card text-card-foreground rounded-lg px-2 py-2 font-mono text-sm leading-none font-semibold`}
-					>
+					<p className="bg-card/80 text-card-foreground w-fit rounded-lg border border-white/6 px-2 py-1.5 font-mono text-[0.625rem] leading-none">
 						ID: {user.id}
 					</p>
 				</div>

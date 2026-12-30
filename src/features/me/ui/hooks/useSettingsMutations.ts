@@ -58,17 +58,6 @@ export function useSettingsMutations(
 		},
 	})
 
-	const layoutMutation = useMutation({
-		mutationFn: (data: UpdateUserSettingsDto) => userService.patchMe(data),
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['user'] })
-			toast.success(t('me.settings.toastLayoutSaved'))
-		},
-		onError: () => {
-			toast.error(t('me.settings.toastLayoutSaveError'))
-		},
-	})
-
 	const regionMutation = useMutation({
 		mutationFn: (region: string) =>
 			userService.patchMe({ region } as UpdateUserSettingsDto),
@@ -260,7 +249,6 @@ export function useSettingsMutations(
 		updateMutation,
 		profileMutation,
 		bannerMutation,
-		layoutMutation,
 		regionMutation,
 		uploadBannerMutation,
 		avatarMutation,

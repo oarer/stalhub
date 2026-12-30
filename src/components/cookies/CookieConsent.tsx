@@ -40,7 +40,6 @@ export function CookieConsent() {
 				</p>
 				<div className="flex justify-end gap-3">
 					<Button
-						className="font-semibold"
 						onClick={() => decide('declined')}
 						variant="secondary"
 					>

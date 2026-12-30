@@ -1,6 +1,6 @@
 'use client'
 
-import { type ButtonHTMLAttributes, useState } from 'react'
+import { type ButtonHTMLAttributes, useId, useState } from 'react'
 import { cn } from '@/shared/lib/cn'
 
 export type SwitchSize = 'sm' | 'md' | 'lg'
@@ -50,6 +50,8 @@ export function Switch({
 	variant = 'default',
 	...props
 }: SwitchProps) {
+	const generatedId = useId()
+	const controlId = id ?? generatedId
 	const [internalChecked, setInternalChecked] = useState(defaultChecked)
 	const isControlled = controlledChecked !== undefined
 	const checked = isControlled ? controlledChecked : internalChecked
@@ -62,33 +64,35 @@ export function Switch({
 	}
 
 	const control = (
-		<button
-			aria-checked={checked}
-			aria-label={label}
-			className={cn(
-				'focus-visible:ring-ring focus-visible:ring-offset-background relative inline-flex shrink-0 items-center rounded-full p-0.5 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
-				trackSizes[size],
-				trackVariants[variant],
-				disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
-				className
-			)}
-			data-checked={checked}
-			disabled={disabled}
-			id={id}
-			onClick={toggle}
-			role="switch"
-			type="button"
-			value={value}
-			{...props}
-		>
-			<span
-				aria-hidden="true"
+		<>
+			<button
+				aria-checked={checked}
+				aria-label={label}
 				className={cn(
-					'bg-muted-foreground data-[checked=true]:bg-primary pointer-events-none block rounded-full shadow-md transition-transform duration-200 ease-in-out',
-					thumbSizes[size]
+					'focus-visible:ring-ring focus-visible:ring-offset-background relative inline-flex shrink-0 items-center rounded-full p-0.5 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
+					trackSizes[size],
+					trackVariants[variant],
+					disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
+					className
 				)}
 				data-checked={checked}
-			/>
+				disabled={disabled}
+				id={controlId}
+				onClick={toggle}
+				role="switch"
+				type="button"
+				value={value}
+				{...props}
+			>
+				<span
+					aria-hidden="true"
+					className={cn(
+						'bg-muted-foreground data-[checked=true]:bg-primary pointer-events-none block rounded-full shadow-md transition-transform duration-200 ease-in-out',
+						thumbSizes[size]
+					)}
+					data-checked={checked}
+				/>
+			</button>
 			{name ? (
 				<input
 					checked={checked}
@@ -100,7 +104,7 @@ export function Switch({
 					type="checkbox"
 				/>
 			) : null}
-		</button>
+		</>
 	)
 
 	if (!label) return control
@@ -110,11 +114,10 @@ export function Switch({
 			{control}
 			<label
 				className={cn(
-					'cursor-pointer text-xs leading-none font-light select-none',
+					'cursor-pointer text-xs leading-none select-none',
 					disabled && 'cursor-not-allowed opacity-50'
 				)}
-				htmlFor={id}
-				onClick={disabled ? undefined : toggle}
+				htmlFor={controlId}
 			>
 				{label}
 			</label>

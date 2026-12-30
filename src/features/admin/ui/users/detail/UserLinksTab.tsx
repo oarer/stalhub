@@ -20,7 +20,7 @@ function LinkedAccount({
 	return (
 		<div className="bg-card/50 flex items-center rounded-lg px-3 py-2">
 			<Icon className="text-muted-foreground shrink-0" icon={icon} />
-			<span className="mx-2 w-24 shrink-0 text-sm font-semibold">
+			<span className="mx-2 w-24 shrink-0 text-sm">
 				{name}
 			</span>
 			{value ? (

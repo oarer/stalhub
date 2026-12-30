@@ -87,7 +87,7 @@ export function ItemPickerDialog({
 				<div className="max-h-[60dvh]">
 					{status === 'loading' && (
 						<div aria-busy="true" className="space-y-2">
-							<p className="text-sm font-medium">
+							<p className="text-sm">
 								{t('items.comparison.catalogLoading')}
 							</p>
 							{SKELETON_ROWS.map((row) => (
@@ -102,7 +102,7 @@ export function ItemPickerDialog({
 								className="text-muted-foreground text-3xl"
 								icon="lucide:triangle-alert"
 							/>
-							<p className="text-sm font-medium">
+							<p className="text-sm">
 								{t('items.comparison.catalogError')}
 							</p>
 							<Button
@@ -125,7 +125,7 @@ export function ItemPickerDialog({
 								className="text-muted-foreground text-3xl"
 								icon="lucide:package-x"
 							/>
-							<p className="text-sm font-medium">
+							<p className="text-sm">
 								{t('items.comparison.catalogEmpty')}
 							</p>
 						</Card.Root>

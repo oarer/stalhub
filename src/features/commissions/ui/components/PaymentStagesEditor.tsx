@@ -54,10 +54,7 @@ export function PaymentStagesEditor({
 						)
 					)
 				return (
-					<Card.Root
-						className="ring-border/40 gap-3 ring-1"
-						key={stage.id}
-					>
+					<Card.Root className="flex flex-col gap-3" key={stage.id}>
 						<Field
 							label={t('paymentTitle')}
 							onChange={(title) => update({ title })}

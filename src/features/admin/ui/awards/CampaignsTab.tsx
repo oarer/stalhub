@@ -97,7 +97,7 @@ export default function CampaignsTab({
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="flex items-center justify-between">
-				<h2 className="text-xl font-semibold">
+				<h2 className="text-xl">
 					{t('admin.awards.campaigns')}
 				</h2>
 				<Button onClick={startCreate}>

@@ -239,7 +239,7 @@ export function Gallery({
 						</button>
 
 						<p
-							className={`bg-card/50 absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 font-mono text-xs font-semibold`}
+							className={`bg-card/50 absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 font-mono text-xs`}
 						>
 							{safeIndex + 1} / {normalized.length}
 						</p>

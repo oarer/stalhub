@@ -43,7 +43,7 @@ export function Countdown({
 		>
 			<span className="text-muted-foreground text-sm">{t('label')}</span>
 			<div className="flex items-center gap-1 sm:gap-1.5">
-				<span className="bg-muted flex min-h-8 items-baseline gap-1 rounded-lg px-2.5 py-1.5 text-sm font-semibold shadow-sm sm:min-h-9 sm:px-3 sm:text-base">
+				<span className="bg-muted flex min-h-8 items-baseline gap-1 rounded-lg px-2.5 py-1.5 text-sm shadow-sm sm:min-h-9 sm:px-3 sm:text-base">
 					{days}
 					<span className="text-foreground/70 text-xs sm:text-sm">
 						{t('days')}
@@ -54,7 +54,7 @@ export function Countdown({
 						className="flex items-center gap-1 sm:gap-1.5"
 						key={unit.label}
 					>
-						<span className="text-muted-foreground/50 px-0.5 text-sm font-semibold">
+						<span className="text-muted-foreground/50 px-0.5 text-sm">
 							:
 						</span>
 						<span className="flex items-center gap-0.5">
@@ -77,7 +77,7 @@ export function Countdown({
 
 function Digit({ digit }: { digit: string }) {
 	return (
-		<span className="bg-muted relative flex size-8 items-center justify-center overflow-hidden rounded-lg text-base font-semibold tabular-nums shadow-sm sm:size-9 sm:text-lg">
+		<span className="bg-muted relative flex size-8 items-center justify-center overflow-hidden rounded-lg text-base tabular-nums shadow-sm sm:size-9 sm:text-lg">
 			<AnimatePresence initial={false}>
 				<motion.span
 					animate={{ opacity: 1, y: '0%' }}

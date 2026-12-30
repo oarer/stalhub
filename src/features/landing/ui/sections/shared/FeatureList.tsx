@@ -23,13 +23,13 @@ export function FeatureList({
 					<div className="flex items-center gap-4">
 						<Icon className="text-xl" icon={feature.icon} />
 						<dt
-							className={`${unbounded.className} text-lg font-semibold`}
+							className={`${unbounded.className} text-lg`}
 						>
 							{t(`features.${feature.id}.title`)}
 						</dt>
 					</div>
 					<dd
-						className={`${mtsWide.className} text-foreground/80 text-sm font-medium`}
+						className={`${mtsWide.className} text-foreground/80 text-sm`}
 					>
 						{t(`features.${feature.id}.desc`)}
 					</dd>

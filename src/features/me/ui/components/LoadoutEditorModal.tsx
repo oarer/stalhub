@@ -88,7 +88,7 @@ function PickRow({
 
 	return (
 		<div className="flex min-w-0 items-center gap-2">
-			<span className="text-foreground w-42 shrink-0 text-sm font-semibold">
+			<span className="text-foreground w-42 shrink-0 text-sm">
 				{label}
 			</span>
 			<Button
@@ -100,7 +100,7 @@ function PickRow({
 				variant="outline"
 			>
 				<span
-					className={`min-w-0 truncate text-sm font-semibold ${!item && 'text-foreground'}`}
+					className={`min-w-0 truncate text-sm ${!item && 'text-foreground'}`}
 					style={
 						item
 							? { color: infoColorMap[item.color as InfoColor] }
@@ -162,7 +162,7 @@ function BuildPickRow({
 
 	return (
 		<div className="flex min-w-0 items-center gap-2">
-			<span className="text-foreground w-42 shrink-0 text-sm font-semibold">
+			<span className="text-foreground w-42 shrink-0 text-sm">
 				{label}
 			</span>
 			<div className="min-w-0 flex-1">

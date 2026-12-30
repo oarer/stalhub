@@ -21,7 +21,7 @@ export function PlayersList({ data }: { data: PlayerStatsResponse[] }) {
 						href={`/player/${p.region}/${p.username}`}
 					>
 						<Badge
-							className={`${unbounded.className} text-[10px] leading-relaxed font-semibold tracking-widest uppercase`}
+							className={`${unbounded.className} text-[10px] leading-relaxed tracking-widest uppercase`}
 						>
 							{p.region}
 						</Badge>
@@ -44,7 +44,7 @@ export function PlayersList({ data }: { data: PlayerStatsResponse[] }) {
 								/>
 
 								<span
-									className={`${unbounded.className} hidden text-[10px] leading-relaxed font-semibold tracking-widest uppercase sm:block`}
+									className={`${unbounded.className} hidden text-[10px] leading-relaxed tracking-widest uppercase sm:block`}
 								>
 									{t(ROLE_META[p.role].title)}
 								</span>

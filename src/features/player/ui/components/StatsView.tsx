@@ -47,7 +47,7 @@ export default function StatsView({ data }: { data: Stat[] }) {
 						className="text-xl"
 						icon="lucide:chart-no-axes-column"
 					/>
-					<h2 className="text-xl font-semibold">
+					<h2 className="text-xl">
 						{t('player.stats.title')}
 					</h2>
 					<Badge
@@ -60,7 +60,7 @@ export default function StatsView({ data }: { data: Stat[] }) {
 						})}
 					</Badge>
 				</div>
-				<p className="text-muted-foreground text-sm font-semibold">
+				<p className="text-muted-foreground text-sm">
 					{t('player.stats.description')}
 				</p>
 			</Card.Header>
@@ -88,7 +88,7 @@ export default function StatsView({ data }: { data: Stat[] }) {
 					>
 						<Button
 							aria-pressed={!category}
-							className="h-8 gap-2 px-3 font-semibold"
+							className="h-8 gap-2 px-3"
 							onClick={() => setCategory(undefined)}
 							size="sm"
 							variant={!category ? 'primary' : 'outline'}
@@ -99,7 +99,7 @@ export default function StatsView({ data }: { data: Stat[] }) {
 						{availableCategories.map((item) => (
 							<Button
 								aria-pressed={category === item}
-								className="h-8 gap-2 px-3 font-semibold"
+								className="h-8 gap-2 px-3"
 								key={item}
 								onClick={() => setCategory(item)}
 								size="sm"

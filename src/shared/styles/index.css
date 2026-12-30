@@ -75,7 +75,6 @@
 }
 
 @theme {
-	--font-body: 400;
 	--font-mono: var(--font-montserrat);
 }
 
@@ -257,7 +256,6 @@ html[data-dock-fade]::view-transition-new(root) {
 	--ui-text-scale: 1;
 	--ui-body-weight: 300;
 	--ui-heading-weight: 500;
-	--ui-medium-weight: 500;
 	--ui-mono-weight: 500;
 }
 
@@ -328,7 +326,6 @@ html[data-ui-text-size="xl"] {
 html[data-ui-readability="high"] {
 	--ui-body-weight: 400;
 	--ui-heading-weight: 600;
-	--ui-medium-weight: 600;
 	--ui-mono-weight: 600;
 }
 
@@ -342,19 +339,11 @@ h3,
 h4,
 h5,
 h6,
-[class*="font-[Unbounded]"],
+[class*="font-semibold"],
 [class*="mtsextended" i],
 [class*="mtswide" i],
 [class*="mtsultraextended" i] {
 	font-weight: var(--ui-heading-weight);
-}
-
-.font-light {
-	font-weight: var(--ui-body-weight);
-}
-
-.font-medium {
-	font-weight: var(--ui-medium-weight);
 }
 
 .font-mono {
@@ -365,7 +354,6 @@ h6,
 .readability-ignore {
 	--ui-body-weight: 300;
 	--ui-heading-weight: 400;
-	--ui-medium-weight: 500;
 	--ui-mono-weight: 500;
 	font-weight: var(--ui-body-weight);
 }

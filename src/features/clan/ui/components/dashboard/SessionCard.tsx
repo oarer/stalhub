@@ -10,7 +10,7 @@ export function SessionCard({ session }: { session: StageSession }) {
 	const t = useTranslations()
 
 	return (
-		<div className="border-primary/40 bg-card/30 rounded-lg border p-3">
+		<div className="border-border/70 smooth rounded-2xl border bg-white/2 p-3">
 			<div className="flex items-start justify-between">
 				<div className="flex flex-col gap-0.5">
 					<div className="flex items-center gap-2">
@@ -21,7 +21,7 @@ export function SessionCard({ session }: { session: StageSession }) {
 							{t(`clan.stage.${session.type}`)}
 						</Badge>
 						<span
-							className={`rounded px-1.5 py-0.5 text-xs font-semibold ${
+							className={`rounded px-1.5 py-0.5 text-xs ${
 								session.victory
 									? 'text-success bg-green-500/20'
 									: 'text-destructive bg-red-500/20'
@@ -31,13 +31,9 @@ export function SessionCard({ session }: { session: StageSession }) {
 								? t('clan.common.victory')
 								: t('clan.common.defeat')}
 						</span>
-						<span className="font-semibold">
-							{session.map_name}
-						</span>
+						<span>{session.map_name}</span>
 					</div>
-					<p
-						className={`text-foreground font-mono text-[11px] font-semibold`}
-					>
+					<p className={`text-foreground font-mono text-[11px]`}>
 						{formatDate(session.started_at)}
 					</p>
 				</div>

@@ -128,7 +128,7 @@ export function CategoryNominateClan({ categoryId }: { categoryId: string }) {
 
 	return (
 		<Card.Root>
-			<p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
+			<p className="text-primary text-xs tracking-[0.18em] uppercase">
 				{t('awards.nominateClan.title')}
 			</p>
 			<div className="flex flex-col gap-2 sm:flex-row sm:items-end">
@@ -165,7 +165,7 @@ export function CategoryNominateClan({ categoryId }: { categoryId: string }) {
 						transition={{ duration: 0.2 }}
 					>
 						<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-							<p className="truncate font-semibold">
+							<p className="truncate">
 								{selected.tag && (
 									<span>{`[${selected.tag}] `}</span>
 								)}
@@ -208,7 +208,7 @@ export function CategoryNominateClan({ categoryId }: { categoryId: string }) {
 						layout
 						transition={{ duration: 0.2 }}
 					>
-						<p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+						<p className="text-muted-foreground text-xs tracking-wide uppercase">
 							{candidates.length > 0
 								? t('awards.nominateClan.ambiguous')
 								: t('awards.nominateClan.search')}
@@ -239,7 +239,7 @@ export function CategoryNominateClan({ categoryId }: { categoryId: string }) {
 										<div className="flex min-w-0 flex-col gap-1">
 											<p
 												className={cn(
-													'truncate font-semibold',
+													'truncate',
 													color
 												)}
 											>

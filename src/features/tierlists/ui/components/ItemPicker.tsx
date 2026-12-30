@@ -44,13 +44,13 @@ export function ItemPicker({
 				onChange={(event) => setSearch(event.target.value)}
 				value={search}
 			/>
-			<div className="border-muted grid max-h-60 grid-cols-2 gap-1 overflow-y-auto rounded-lg border p-2 md:grid-cols-3">
+			<div className="border-border/70 grid max-h-60 grid-cols-2 gap-1 overflow-y-auto rounded-2xl border bg-white/2 p-2 md:grid-cols-3">
 				{filtered.map((item) => {
 					const name = getItemName(item, locale)
 					const added = existingIds.has(item.id)
 					return (
 						<button
-							className={`flex items-center gap-2 rounded-md px-2 py-1 text-left text-sm transition-colors ${added ? 'bg-primary/10 text-primary' : 'text-text hover:bg-accent/30'}`}
+							className={`smooth flex items-center gap-2 rounded-lg px-2 py-1 text-left text-sm transition-colors ${added ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:text-white'}`}
 							disabled={added}
 							key={item.id}
 							onClick={() => onAdd(item.id)}

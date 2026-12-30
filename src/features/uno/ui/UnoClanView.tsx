@@ -109,7 +109,7 @@ export default function UnoClanView({ clanId }: { clanId: string }) {
 										)}
 									>
 										{clan.tag && (
-											<span className="shrink-0 font-semibold">
+											<span className="shrink-0">
 												[{clan.tag}]{' '}
 											</span>
 										)}

@@ -17,7 +17,7 @@ import {
 	type NavItem,
 } from '@/constants/nav.const'
 import { userQueries } from '@/entities/user'
-import { filterTabsByRoles, tabGroups } from '@/features/me/model/me.types'
+import { filterTabsByRoles, tabGroups } from '@/features/me'
 import useSvg from '@/hooks/useSvg'
 import { cn } from '@/shared/lib/cn'
 import { useSidebarStore } from '@/stores/useSidebar.store'
@@ -131,10 +131,7 @@ function SidebarLink({
 			title={t(item.labelKey)}
 		>
 			<Icon className="size-5 shrink-0" icon={item.icon} />
-			<SlideLabel
-				className="truncate text-sm font-semibold"
-				collapsed={collapsed}
-			>
+			<SlideLabel className="truncate text-sm" collapsed={collapsed}>
 				{t(item.labelKey)}
 			</SlideLabel>
 		</Link>
@@ -249,7 +246,7 @@ export default function AppSidebar() {
 					width={32}
 				/>
 				<SlideLabel
-					className={`${unbounded.className} text-md font-bold tracking-widest`}
+					className={`${unbounded.className} text-md tracking-widest`}
 					collapsed={isCollapsed}
 				>
 					STALHUB
@@ -280,11 +277,9 @@ export default function AppSidebar() {
 						width={40}
 					/>
 					<SlideLabel className="min-w-0" collapsed={isCollapsed}>
-						<p className="truncate font-semibold">
-							{user.name || user.username}
-						</p>
+						<p className="truncate">{user.name || user.username}</p>
 						<p
-							className={`${montserrat.className} text-muted-foreground truncate text-xs font-semibold`}
+							className={`${montserrat.className} text-muted-foreground truncate text-xs`}
 						>
 							@{user.username}
 						</p>
@@ -293,7 +288,7 @@ export default function AppSidebar() {
 			) : (
 				<Link
 					className={cn(
-						'bg-primary text-primary-foreground mb-3 flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 font-semibold transition-opacity hover:opacity-85',
+						'bg-primary text-primary-foreground mb-3 flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 transition-opacity hover:opacity-85',
 						!isCollapsed && 'sm:justify-start'
 					)}
 					href="/auth"
@@ -324,7 +319,7 @@ export default function AppSidebar() {
 						{unreadCount != null && unreadCount > 0 && (
 							<span
 								className={cn(
-									'absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] leading-none font-bold',
+									'absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] leading-none',
 									isNotificationsRoute
 										? 'bg-primary-foreground text-primary'
 										: 'bg-primary text-primary-foreground'
@@ -335,7 +330,7 @@ export default function AppSidebar() {
 						)}
 					</span>
 					<SlideLabel
-						className="truncate text-sm font-semibold"
+						className="truncate text-sm"
 						collapsed={isCollapsed}
 					>
 						{t('me.nav.notifications')}
@@ -380,7 +375,7 @@ export default function AppSidebar() {
 					? NAV_STRUCTURE.map((group, groupIndex) => (
 							<section key={group.key}>
 								<GroupHeader
-									className={`${unbounded.className} text-muted-foreground hidden text-[10px] font-semibold tracking-[0.2em] uppercase sm:block`}
+									className={`${unbounded.className} text-muted-foreground hidden text-[10px] tracking-[0.2em] uppercase sm:block`}
 									collapsed={isCollapsed}
 									showDivider={groupIndex > 0}
 									title={
@@ -410,7 +405,7 @@ export default function AppSidebar() {
 								key={group.label ?? index}
 							>
 								<GroupHeader
-									className={`${unbounded.className} text-muted-foreground hidden text-[10px] font-semibold tracking-[0.2em] uppercase sm:block`}
+									className={`${unbounded.className} text-muted-foreground hidden text-[10px] tracking-[0.2em] uppercase sm:block`}
 									collapsed={isCollapsed}
 									showDivider={index > 0}
 									title={
@@ -439,7 +434,7 @@ export default function AppSidebar() {
 													icon={tab.icon}
 												/>
 												<SlideLabel
-													className="truncate text-sm font-semibold"
+													className="truncate text-sm"
 													collapsed={isCollapsed}
 												>
 													{t(tab.title)}
@@ -471,7 +466,7 @@ export default function AppSidebar() {
 				>
 					<Icon className="size-5 shrink-0" icon="lucide:settings" />
 					<SlideLabel
-						className="truncate text-sm font-semibold"
+						className="truncate text-sm"
 						collapsed={isCollapsed}
 					>
 						{t('nav.settings')}

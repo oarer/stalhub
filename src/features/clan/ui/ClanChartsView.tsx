@@ -6,9 +6,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Alert } from '@/components/app-ui/alert'
 import { Button } from '@/components/app-ui/button'
 import { clanQueries } from '@/entities/clan'
-import { cn } from '@/shared/lib/cn'
 import { mskDate } from '@/lib/date'
 import { getQueryClient } from '@/providers/QueryProvider'
+import { cn } from '@/shared/lib/cn'
 import {
 	ABSENCE_LOOKBACK_DAYS,
 	type AttendanceFilter,
@@ -137,11 +137,11 @@ function ClanChartsContent({ clanId }: { clanId: string }) {
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="flex flex-wrap items-center justify-between gap-3">
-				<div className="bg-card flex items-center gap-2 rounded-xl px-2 py-1.5">
+				<div className="border-border/70 flex items-center gap-2 rounded-xl border bg-white/2 p-1">
 					{([5, 10, 35] as const).map((n) => (
 						<Button
 							className={cn(
-								'text-card-foreground font-semibold',
+								'text-card-foreground',
 								topCount === n && 'bg-primary/40'
 							)}
 							key={n}

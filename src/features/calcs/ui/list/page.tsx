@@ -14,11 +14,11 @@ export default function ToolsListView() {
 	return (
 		<section className="mx-auto max-w-7xl space-y-12 px-4 pt-42 pb-12 sm:px-6">
 			<h1
-				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
 				{t('toolsList.title')}
 			</h1>
-			<p className="text-muted-foreground text-sm font-medium">
+			<p className="text-muted-foreground text-sm">
 				{t('toolsList.subtitle')}
 			</p>
 
@@ -48,14 +48,14 @@ export default function ToolsListView() {
 									/>
 								</div>
 								<p
-									className={`${mtsWide.className} text-xl font-medium text-neutral-800 dark:text-neutral-100`}
+									className={`${mtsWide.className} text-xl text-neutral-800 dark:text-neutral-100`}
 								>
 									{t(tool.title)}
 								</p>
 							</div>
 
 							<p
-								className={`font-mono text-[13px] font-medium text-neutral-600 dark:text-neutral-400`}
+								className={`font-mono text-[13px] text-neutral-600 dark:text-neutral-400`}
 							>
 								{t(tool.desc)}
 							</p>

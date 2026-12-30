@@ -190,9 +190,9 @@ export const DamageChart: React.FC<DamageChartProps> = ({ block }) => {
 	return (
 		<Card.Root className="h-80 w-full py-8">
 			<Card.Header>
-				<h1 className="text-center font-semibold">
+				<h2 className="text-center">
 					{t('ttk.page.charts.dist_damage')}
-				</h1>
+				</h2>
 			</Card.Header>
 
 			<Line

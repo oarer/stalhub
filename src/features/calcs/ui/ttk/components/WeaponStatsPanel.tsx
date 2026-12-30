@@ -89,7 +89,7 @@ const WeaponStatsPanel = memo(function Wsp({
 							{t(labelKey)}
 						</span>
 						<span
-							className={`font-mono text-[17px] font-semibold ${color}`}
+							className={`font-mono text-[17px] ${color}`}
 						>
 							{value}
 						</span>

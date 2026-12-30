@@ -1,12 +1,12 @@
 'use client'
 
+import { Icon } from '@iconify/react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Badge } from '@/components/app-ui/badge'
 import { Button } from '@/components/app-ui/button'
 import { Card } from '@/components/app-ui/card'
-import { Divider } from '@/components/ui'
 import { ListRowsSkeleton } from '@/components/ui'
 import {
 	commissionService as api,
@@ -40,15 +40,24 @@ export function OrderReputation({
 	})
 	if (!capabilities.data?.author) return null
 	return (
-		<Card.Root className="gap-3">
-			<h2 className="font-semibold">{t('rating')}</h2>
-			<p className="text-muted-foreground text-xs">
-				{t('ratingPrivate')}
-			</p>
+		<Card.Root className="flex flex-col gap-4">
+			<div className="flex items-center gap-3.5">
+				<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+					<Icon className="text-base" icon="lucide:star" />
+				</span>
+				<div className="flex min-w-0 flex-col gap-1">
+					<h2 className="text-[0.8125rem] text-white">
+						{t('rating')}
+					</h2>
+					<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
+						{t('ratingPrivate')}
+					</p>
+				</div>
+			</div>
 			<Feedback error={query.error || report.error} />
 			{query.data ? (
 				<>
-					<p>
+					<p className="text-[0.75rem]">
 						{query.data.total
 							? t('ratingSummary', {
 									average:
@@ -59,10 +68,9 @@ export function OrderReputation({
 					</p>
 					{query.data.data.map((review) => (
 						<article
-							className="flex flex-col gap-2"
+							className="flex flex-col gap-2 border-b border-white/6 pb-4 last:border-b-0 last:pb-0"
 							key={review.id}
 						>
-							<Divider />
 							<Badge className="w-fit" variant="primary">
 								{review.score}/5
 							</Badge>

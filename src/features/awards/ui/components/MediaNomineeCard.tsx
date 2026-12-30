@@ -85,7 +85,7 @@ export function MediaNomineeCard({
 				)}
 			</div>
 
-			<h3 className="line-clamp-2 text-center text-sm font-semibold tracking-tight sm:text-base">
+			<h3 className="line-clamp-2 text-center text-sm tracking-tight sm:text-base">
 				{candidate.name}
 			</h3>
 

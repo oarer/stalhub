@@ -101,8 +101,7 @@ export function HoverCardRoot({
 	)
 }
 
-export interface HoverCardTriggerProps
-	extends HTMLAttributes<HTMLDivElement> {
+export interface HoverCardTriggerProps extends HTMLAttributes<HTMLDivElement> {
 	asChild?: boolean
 }
 

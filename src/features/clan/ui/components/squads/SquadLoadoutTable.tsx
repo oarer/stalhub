@@ -64,14 +64,14 @@ export function SquadLoadoutTable({
 	return (
 		<div className={hideHeader ? '' : 'mt-4'}>
 			{!hideHeader && (
-				<p className="text-muted-foreground mb-2 flex items-center gap-2 text-sm font-semibold">
+				<p className="text-muted-foreground mb-2 flex items-center gap-2 text-sm">
 					<Icon className="text-base" icon="lucide:shirt" />
 					{t('clan.squads.loadoutTitle')}
 				</p>
 			)}
 			<div className="overflow-x-auto">
 				<div
-					className="border-primary text-muted-foreground grid min-w-160 items-center gap-2 border-b px-2 pb-1 text-xs font-semibold"
+					className="text-muted-foreground grid min-w-160 items-center gap-2 border-b border-white/6 px-2 pb-1 text-xs"
 					style={{ gridTemplateColumns: GRID_TEMPLATE }}
 				>
 					{HEADERS.map((h) => (
@@ -106,7 +106,7 @@ export function SquadLoadoutTable({
 
 					return (
 						<div
-							className={`border-primary grid min-w-160 items-center gap-2 border-b px-2 py-2 last:border-b-0 ${hasOverride ? 'bg-primary/5' : ''}`}
+							className={`grid min-w-160 items-center gap-2 border-b border-white/6 px-2 py-2 last:border-b-0 ${hasOverride ? 'bg-primary/5' : ''}`}
 							key={member.id}
 							style={{ gridTemplateColumns: GRID_TEMPLATE }}
 						>
@@ -126,7 +126,7 @@ export function SquadLoadoutTable({
 										: undefined
 								}
 							>
-								<span className="flex min-w-0 items-center gap-1 truncate text-sm font-medium">
+								<span className="flex min-w-0 items-center gap-1 truncate text-sm">
 									<span className="truncate">
 										{member.name}
 									</span>
@@ -186,7 +186,7 @@ export function SquadLoadoutTable({
 									}
 									title={
 										isOfficer && !isSelf
-											? t('clan.squads.editGearOverride')
+											? t('clan.memberCard.editGear')
 											: t('clan.squads.editLoadout')
 									}
 									variant={'ghost'}

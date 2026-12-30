@@ -3,6 +3,7 @@
 import { Icon } from '@iconify/react'
 import {
 	type ButtonHTMLAttributes,
+	type CSSProperties,
 	createContext,
 	type HTMLAttributes,
 	type InputHTMLAttributes,
@@ -14,6 +15,7 @@ import {
 	useRef,
 	useState,
 } from 'react'
+import { createPortal } from 'react-dom'
 import { cn } from '@/shared/lib/cn'
 
 interface ComboboxContextValue {
@@ -35,6 +37,7 @@ interface ComboboxContextValue {
 	listId: string
 	getOptionId: (value: string) => string
 	contentRef: React.RefObject<HTMLDivElement | null>
+	rootRef: React.RefObject<HTMLDivElement | null>
 	inputRef: React.RefObject<HTMLInputElement | null>
 	hasOptions: boolean
 	setHasOptions: (value: boolean) => void
@@ -75,6 +78,7 @@ export interface ComboboxRootProps extends HTMLAttributes<HTMLDivElement> {
 	onQueryChange?: (query: string) => void
 	disabled?: boolean
 	name?: string
+	labels?: Record<string, string>
 }
 
 export function ComboboxRoot({
@@ -93,6 +97,7 @@ export function ComboboxRoot({
 	onQueryChange,
 	disabled,
 	name,
+	labels,
 	className,
 	children,
 	...props
@@ -217,8 +222,9 @@ export function ComboboxRoot({
 	}, [])
 
 	const getLabel = useCallback(
-		(optionValue: string) => itemLabels[optionValue] ?? optionValue,
-		[itemLabels]
+		(optionValue: string) =>
+			itemLabels[optionValue] ?? labels?.[optionValue] ?? optionValue,
+		[itemLabels, labels]
 	)
 
 	const getOptionId = useCallback(
@@ -231,7 +237,13 @@ export function ComboboxRoot({
 		if (!open) return
 
 		const onPointerDown = (event: PointerEvent) => {
-			if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
+			const target = event.target as Node
+			if (
+				!rootRef.current?.contains(target) &&
+				!contentRef.current?.contains(target)
+			) {
+				setOpen(false)
+			}
 		}
 
 		document.addEventListener('pointerdown', onPointerDown)
@@ -278,6 +290,7 @@ export function ComboboxRoot({
 				listId,
 				getOptionId,
 				contentRef,
+				rootRef,
 				inputRef,
 				hasOptions,
 				setHasOptions,
@@ -420,8 +433,8 @@ export function ComboboxInput({
 			className={cn(
 				'smooth text-foreground placeholder:text-muted-foreground/60 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40',
 				multiple
-					? 'h-6 min-w-0 flex-1 bg-transparent text-[0.75rem] font-light'
-					: 'bg-card focus-visible:bg-accent/40 border-input focus-visible:border-ring focus-visible:ring-ring/40 h-10 w-full min-w-0 rounded-xl border pr-10 pl-9 text-[0.75rem] font-light focus-visible:ring-2',
+					? 'h-6 min-w-0 flex-1 bg-transparent text-[0.75rem]'
+					: 'bg-card focus-visible:bg-accent/40 border-input focus-visible:border-ring focus-visible:ring-ring/40 h-10 w-full min-w-0 rounded-xl border pr-10 pl-9 text-[0.75rem] focus-visible:ring-2',
 				className
 			)}
 			disabled={isDisabled}
@@ -558,7 +571,7 @@ export function ComboboxInput({
 				{iconElement}
 				<div
 					className={cn(
-						'smooth bg-card border-input focus-within:bg-accent/40 focus-within:border-ring focus-within:ring-ring/40 flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-xl border py-1.5 pr-10 pl-9 focus-within:ring-2',
+						'smooth bg-card border-input focus-within:bg-accent/40 focus-within:border-ring focus-within:ring-ring/40 flex min-h-10 w-full flex-wrap items-center gap-y-1 rounded-xl border py-1.5 pr-10 pl-9 focus-within:ring-2',
 						isDisabled && 'cursor-not-allowed opacity-40'
 					)}
 				>
@@ -567,7 +580,7 @@ export function ComboboxInput({
 						return (
 							<span
 								className={cn(
-									'bg-accent text-accent-foreground inline-flex h-6 max-w-44 items-center gap-1 rounded-lg pr-0.5 pl-2 text-[0.625rem] font-light',
+									'bg-accent text-accent-foreground mr-1.5 inline-flex h-6 max-w-44 items-center gap-1 rounded-lg pl-2 text-[0.625rem]',
 									chip.removing
 										? 'pointer-events-none animate-[pop-out_160ms_ease-in_forwards]'
 										: 'animate-[pop-in_160ms_ease-out]'
@@ -612,6 +625,7 @@ export interface ComboboxContentProps extends HTMLAttributes<HTMLDivElement> {}
 
 export function ComboboxContent({
 	className,
+	style,
 	children,
 	...props
 }: ComboboxContentProps) {
@@ -621,12 +635,14 @@ export function ComboboxContent({
 		multiple,
 		listId,
 		contentRef,
+		rootRef,
 		hasOptions,
 		setHasOptions,
 		emptySlot,
 	} = useCombobox()
 	const [mounted, setMounted] = useState(open)
 	const [closing, setClosing] = useState(false)
+	const [position, setPosition] = useState<CSSProperties | null>(null)
 
 	useEffect(() => {
 		if (open) {
@@ -647,6 +663,37 @@ export function ComboboxContent({
 	useEffect(() => {
 		if (!open) return
 
+		const update = () => {
+			const root = rootRef.current
+			if (!root) return
+			const rect = root.getBoundingClientRect()
+			const estimatedHeight = 264
+			const openUp =
+				rect.bottom + 8 + estimatedHeight > window.innerHeight &&
+				rect.top > estimatedHeight + 8
+
+			setPosition({
+				position: 'fixed',
+				left: rect.left,
+				width: rect.width,
+				...(openUp
+					? { bottom: window.innerHeight - rect.top + 8 }
+					: { top: rect.bottom + 8 }),
+			})
+		}
+
+		update()
+		window.addEventListener('resize', update)
+		window.addEventListener('scroll', update, true)
+		return () => {
+			window.removeEventListener('resize', update)
+			window.removeEventListener('scroll', update, true)
+		}
+	}, [open, rootRef])
+
+	useEffect(() => {
+		if (!open) return
+
 		const frame = requestAnimationFrame(() => {
 			setHasOptions(
 				Boolean(contentRef.current?.querySelector('[role="option"]'))
@@ -656,12 +703,14 @@ export function ComboboxContent({
 		return () => cancelAnimationFrame(frame)
 	}, [open, setHasOptions, contentRef])
 
-	return (
+	if (typeof document === 'undefined' || !mounted || !position) return null
+
+	return createPortal(
 		<div
 			aria-hidden={!open}
 			aria-multiselectable={multiple || undefined}
 			className={cn(
-				'border-border bg-popover text-popover-foreground absolute top-full left-0 z-50 mt-2 flex max-h-64 w-full flex-col gap-0.5 overflow-y-auto rounded-2xl border p-1.5 shadow-2xl shadow-black/50',
+				'border-border bg-popover text-popover-foreground fixed z-[10001] flex max-h-64 flex-col gap-0.5 overflow-y-auto rounded-2xl border p-1.5 shadow-2xl shadow-black/50',
 				closing
 					? 'pointer-events-none animate-[pop-out_160ms_ease-in_forwards]'
 					: 'animate-[pop-in_160ms_ease-out]',
@@ -673,15 +722,17 @@ export function ComboboxContent({
 			onMouseDown={(event) => event.preventDefault()}
 			ref={contentRef}
 			role="listbox"
+			style={{ ...position, ...style }}
 			{...props}
 		>
 			{!hasOptions && !emptySlot ? (
-				<div className="text-muted-foreground animate-[fade-in_120ms_ease-out] px-3 py-6 text-center font-[Unbounded] text-[0.625rem] font-light">
+				<div className="text-muted-foreground animate-[fade-in_120ms_ease-out] px-3 py-6 text-center text-[0.625rem] font-semibold">
 					Ничего не найдено
 				</div>
 			) : null}
 			{children}
-		</div>
+		</div>,
+		document.body
 	)
 }
 
@@ -712,12 +763,17 @@ export function ComboboxItem({
 		setHighlighted,
 		select,
 		getOptionId,
+		registerLabel,
 	} = useCombobox()
 
 	const text = label ?? (typeof children === 'string' ? children : value)
 	const haystack = normalize(`${text} ${value} ${keywords ?? ''}`)
 	const visible =
 		normalize(query) === '' || haystack.includes(normalize(query))
+
+	useEffect(() => {
+		registerLabel(value, text)
+	}, [registerLabel, text, value])
 
 	if (!visible) return null
 
@@ -729,7 +785,7 @@ export function ComboboxItem({
 			aria-disabled={disabled || undefined}
 			aria-selected={isItemSelected}
 			className={cn(
-				'smooth text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left font-[Unbounded] text-[0.6875rem] font-light focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40',
+				'smooth text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left text-[0.6875rem] font-semibold focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40',
 				isItemSelected && 'text-foreground',
 				isHighlighted && 'bg-accent text-accent-foreground',
 				className
@@ -790,7 +846,7 @@ export function ComboboxEmpty({
 	return (
 		<div
 			className={cn(
-				'text-muted-foreground px-3 py-6 text-center font-[Unbounded] text-[0.625rem] font-light',
+				'text-muted-foreground px-3 py-6 text-center text-[0.625rem] font-semibold',
 				className
 			)}
 			{...props}
@@ -807,7 +863,7 @@ export function ComboboxLabel({
 	return (
 		<div
 			className={cn(
-				'text-muted-foreground px-3 pt-2 pb-1 font-[Unbounded] text-[0.5rem] tracking-widest uppercase',
+				'text-muted-foreground px-3 pt-2 pb-1 text-[0.5rem] font-semibold tracking-widest uppercase',
 				className
 			)}
 			{...props}

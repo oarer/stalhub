@@ -78,7 +78,7 @@ export function ActionMenuItem({
 	return (
 		<motion.button
 			animate={{ opacity: 1 }}
-			className={`hover:bg-muted flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
+			className={`hover:bg-muted flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
 				danger ? 'text-destructive hover:bg-destructive/15' : ''
 			}`}
 			disabled={disabled}

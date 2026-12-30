@@ -105,10 +105,7 @@ export function TableFooter({
 }: HTMLAttributes<HTMLTableSectionElement>) {
 	return (
 		<tfoot
-			className={cn(
-				'border-border/60 bg-accent/40 border-t font-medium',
-				className
-			)}
+			className={cn('border-border/60 bg-accent/40 border-t', className)}
 			{...props}
 		/>
 	)
@@ -136,7 +133,7 @@ export function TableHead({
 	return (
 		<th
 			className={cn(
-				'text-muted-foreground h-9 px-3 text-left align-middle font-[Unbounded] text-[0.5625rem] font-normal tracking-widest uppercase',
+				'text-muted-foreground h-9 px-3 text-left align-middle text-[0.5625rem] font-semibold tracking-widest uppercase',
 				className
 			)}
 			{...props}
@@ -151,7 +148,7 @@ export function TableCell({
 	return (
 		<td
 			className={cn(
-				'px-3 py-2.5 align-middle font-mono text-[0.6875rem] font-light',
+				'px-3 py-2.5 align-middle font-mono text-[0.6875rem]',
 				className
 			)}
 			{...props}
@@ -190,7 +187,7 @@ export function SortableHeader<TData extends RowData>({
 	return (
 		<th
 			className={cn(
-				'text-muted-foreground hover:bg-accent/40 cursor-pointer p-3 text-left align-middle font-[Unbounded] text-[0.5625rem] font-normal tracking-widest uppercase transition-colors select-none',
+				'text-muted-foreground hover:bg-accent/40 cursor-pointer p-3 text-left align-middle text-[0.5625rem] font-semibold tracking-widest uppercase transition-colors select-none',
 				alignClasses[align],
 				className
 			)}

@@ -76,10 +76,7 @@ export function TooltipRoot({
 		<TooltipContext.Provider
 			value={{ open, setOpen, position, triggerRef }}
 		>
-			<div
-				className={cn('inline-flex w-fit', className)}
-				ref={triggerRef}
-			>
+			<div className={cn('contents', className)} ref={triggerRef}>
 				{children}
 			</div>
 		</TooltipContext.Provider>
@@ -98,23 +95,31 @@ export function TooltipTrigger({
 	asChild = false,
 }: TooltipTriggerProps) {
 	const { setOpen } = useTooltip()
-	const Comp = asChild ? Slot : 'span'
+
+	const handlers = {
+		onBlur: () => setOpen(false),
+		onFocus: () => setOpen(true),
+		onPointerEnter: () => setOpen(true),
+		onPointerLeave: () => setOpen(false),
+	}
+
+	if (asChild) {
+		return (
+			<Slot className="cursor-pointer" {...handlers}>
+				{children}
+			</Slot>
+		)
+	}
 
 	return (
-		<Comp
-			className={cn(
-				!asChild && underline && 'underline',
-				'cursor-pointer'
-			)}
-			onBlur={() => setOpen(false)}
+		<span
+			className={cn(underline && 'underline', 'cursor-pointer')}
 			onClick={() => setOpen(true)}
-			onFocus={() => setOpen(true)}
-			onPointerEnter={() => setOpen(true)}
-			onPointerLeave={() => setOpen(false)}
 			tabIndex={0}
+			{...handlers}
 		>
 			{children}
-		</Comp>
+		</span>
 	)
 }
 
@@ -149,7 +154,8 @@ export function TooltipContent({ children, className }: TooltipContentProps) {
 	}, [open, mounted])
 
 	const updatePosition = useCallback(() => {
-		const trigger = triggerRef.current
+		const trigger =
+			triggerRef.current?.firstElementChild ?? triggerRef.current
 		const tooltip = tooltipRef.current
 		if (!trigger || !tooltip) return
 
@@ -203,15 +209,15 @@ export function TooltipContent({ children, className }: TooltipContentProps) {
 	if (typeof document === 'undefined' || !mounted) return null
 
 	const arrowClass = {
-		top: 'top-full left-1/2 -translate-x-1/2 border-t-popover border-x-transparent border-b-transparent',
-		bottom: 'bottom-full left-1/2 -translate-x-1/2 border-b-popover border-x-transparent border-t-transparent',
-		left: 'left-full top-1/2 -translate-y-1/2 border-l-popover border-y-transparent border-r-transparent',
-		right: 'right-full top-1/2 -translate-y-1/2 border-r-popover border-y-transparent border-l-transparent',
+		top: 'bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rotate-45 border-r border-b',
+		bottom: 'top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45 border-t border-l',
+		left: 'top-1/2 right-0 -translate-y-1/2 translate-x-1/2 rotate-45 border-t border-r',
+		right: 'top-1/2 left-0 -translate-y-1/2 -translate-x-1/2 rotate-45 border-l border-b',
 	}[position]
 
 	return createPortal(
 		<div
-			className="pointer-events-none fixed z-[999999]"
+			className="pointer-events-none fixed z-99999"
 			ref={tooltipRef}
 			role="tooltip"
 			style={{
@@ -231,10 +237,15 @@ export function TooltipContent({ children, className }: TooltipContentProps) {
 				onPointerEnter={() => setOpen(true)}
 				onPointerLeave={() => setOpen(false)}
 			>
-				<p className="font-mono text-[0.6875rem] font-light">
+				<div className="font-mono text-[0.6875rem]">
 					{children}
-				</p>
-				<span className={cn('absolute h-0 w-0 border-8', arrowClass)} />
+				</div>
+				<span
+					className={cn(
+						'bg-popover border-border absolute size-2.5',
+						arrowClass
+					)}
+				/>
 			</div>
 		</div>,
 		document.body

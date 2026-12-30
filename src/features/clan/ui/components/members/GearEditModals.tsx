@@ -40,10 +40,10 @@ export function GearEditModals({ controller }: { controller: ClanGearEdit }) {
 									}
 									variant="secondary"
 								>
-									<span className="truncate text-sm font-semibold">
+									<span className="truncate text-sm">
 										{target.squadName}
 									</span>
-									<span className="text-muted-foreground shrink-0 font-mono text-xs font-semibold">
+									<span className="text-muted-foreground shrink-0 font-mono text-xs">
 										{t(
 											SQUAD_MAPS.find(
 												(m) => m.value === target.map

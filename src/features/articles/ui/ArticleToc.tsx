@@ -4,8 +4,8 @@ import { Icon } from '@iconify/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { type RefObject, useEffect, useState } from 'react'
-import { cn } from '@/shared/lib/cn'
 import { extractTocHeadings, type TocItem } from '@/lib/toc'
+import { cn } from '@/shared/lib/cn'
 
 const MIN_HEADINGS = 2
 
@@ -122,8 +122,8 @@ function TocList({
 								h.level === 3 && 'pl-6',
 								h.level === 4 && 'pl-9',
 								isActive
-									? 'text-primary font-semibold'
-									: 'text-foreground/60 hover:text-foreground font-medium'
+									? 'text-primary'
+									: 'text-foreground/60 hover:text-foreground'
 							)}
 							href={`#${h.id}`}
 							onClick={(e) => {
@@ -161,7 +161,7 @@ export function ArticleTocMobile({
 				onClick={() => setOpen((v) => !v)}
 				type="button"
 			>
-				<span className="flex items-center gap-2 text-sm font-semibold">
+				<span className="flex items-center gap-2 text-sm">
 					<Icon className="text-primary size-4" icon="lucide:list" />
 					{t('articles.toc.title')}
 				</span>
@@ -226,7 +226,7 @@ export function ArticleTocAbsolute({
 						transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
 					>
 						<div className="mb-3 flex items-center justify-between">
-							<p className="flex items-center gap-2 text-sm font-semibold">
+							<p className="flex items-center gap-2 text-sm">
 								<Icon
 									className="text-primary size-4"
 									icon="lucide:list"

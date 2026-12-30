@@ -135,12 +135,12 @@ export function SessionsTable({ rankings, bestMapId }: SessionsTableProps) {
 	return (
 		<Card.Root className="flex flex-col gap-4">
 			<Card.Header>
-				<Card.Title>
+				<Card.Title as="h2">
 					<Icon
 						className="text-xl text-neutral-700 dark:text-neutral-300"
 						icon="lucide:table"
 					/>
-					<h2>{t('sessions.comparison')}</h2>
+					{t('sessions.comparison')}
 				</Card.Title>
 			</Card.Header>
 
@@ -150,7 +150,7 @@ export function SessionsTable({ rankings, bestMapId }: SessionsTableProps) {
 						{t('sessions.select_maps_hint')}
 					</p>
 				) : (
-					<Table.Root className="font-medium">
+					<Table.Root>
 						<Table.Header>
 							{table.getHeaderGroups().map((headerGroup) => (
 								<Table.Row key={headerGroup.id}>
@@ -176,7 +176,7 @@ export function SessionsTable({ rankings, bestMapId }: SessionsTableProps) {
 									<Table.Row
 										className={cn(
 											isBest &&
-												'bg-primary/10 font-medium'
+												'bg-primary/10'
 										)}
 										key={row.id}
 									>

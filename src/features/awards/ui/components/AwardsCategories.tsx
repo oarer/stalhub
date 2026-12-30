@@ -34,13 +34,13 @@ export function AwardsCategories({
 		<div className="flex w-full flex-col gap-5">
 			<div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 				<div className="flex flex-col gap-1">
-					<p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase">
+					<p className="text-primary text-xs tracking-[0.2em] uppercase">
 						{published
 							? t('awards.results.title')
 							: t('awards.categories')}
 					</p>
 					<h2
-						className={`${mtsExtended.className} mt-1 text-2xl font-semibold tracking-tight sm:text-3xl`}
+						className={`${mtsExtended.className} mt-1 text-2xl tracking-tight sm:text-3xl`}
 					>
 						{published
 							? t('awards.results.categoriesTitle')
@@ -91,7 +91,7 @@ export function AwardsCategories({
 					</div>
 					{rest.length > 0 && (
 						<div className="border-border/70 mt-2 border-t pt-8">
-							<p className="text-muted-foreground mb-6 text-center text-xs font-semibold tracking-[0.2em] uppercase">
+							<p className="text-muted-foreground mb-6 text-center text-xs tracking-[0.2em] uppercase">
 								{t('awards.otherCategories')}
 							</p>
 							<div className="flex w-full flex-wrap justify-center gap-6">

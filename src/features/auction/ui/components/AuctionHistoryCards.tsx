@@ -28,7 +28,7 @@ export default function AuctionHistoryCards({
 		{
 			key: 'price',
 			label: t('arsenal.table.currentPrice'),
-			className: 'font-mono font-semibold text-primary',
+			className: 'font-mono text-primary',
 			width: '35%',
 			render: (lot) => (
 				<span className="flex items-center gap-2">

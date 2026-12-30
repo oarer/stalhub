@@ -4,6 +4,7 @@ import { Icon } from '@iconify/react'
 import {
 	type InputHTMLAttributes,
 	type ReactNode,
+	useId,
 	useRef,
 	useState,
 } from 'react'
@@ -20,12 +21,15 @@ export function Input({
 	className,
 	disabled,
 	icon,
+	id,
 	invalid,
 	label,
 	placeholder,
 	type = 'text',
 	...props
 }: InputProps) {
+	const generatedId = useId()
+	const inputId = id ?? generatedId
 	const inputRef = useRef<HTMLInputElement>(null)
 	const [passwordVisible, setPasswordVisible] = useState(false)
 
@@ -47,7 +51,7 @@ export function Input({
 	}
 
 	return (
-		<label
+		<div
 			className={cn(
 				'group relative block w-full',
 				disabled && 'cursor-not-allowed'
@@ -64,7 +68,7 @@ export function Input({
 			<input
 				aria-invalid={invalid || undefined}
 				className={cn(
-					'smooth bg-card placeholder:text-muted-foreground/60 focus-visible:bg-accent/40 w-full min-w-0 rounded-xl border text-[0.75rem] font-light tabular-nums focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40',
+					'smooth bg-card placeholder:text-muted-foreground/60 focus-visible:bg-accent/40 w-full min-w-0 rounded-xl border text-[0.75rem] tabular-nums focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40',
 					invalid
 						? 'border-destructive/40 text-destructive focus-visible:border-destructive focus-visible:ring-destructive/20'
 						: 'border-input text-foreground hover:border-ring/60 focus-visible:border-ring focus-visible:ring-ring/40',
@@ -77,6 +81,7 @@ export function Input({
 					className
 				)}
 				disabled={disabled}
+				id={inputId}
 				placeholder={label ? ' ' : placeholder}
 				ref={inputRef}
 				type={resolvedType}
@@ -121,10 +126,10 @@ export function Input({
 				</span>
 			) : null}
 			{label ? (
-				<span
+				<label
 					className={cn(
 						mtsExtended.className,
-						'pointer-events-none absolute top-1/2 -translate-y-1/2 text-[0.6875rem] font-normal! transition-all duration-200 ease-out',
+						'pointer-events-none absolute top-1/2 -translate-y-1/2 text-[0.6875rem] transition-all duration-200 ease-out',
 						icon ? 'left-9' : 'left-3.5',
 						invalid
 							? 'text-destructive group-has-[input:focus]:text-destructive'
@@ -133,10 +138,11 @@ export function Input({
 						'group-has-[input:not(:placeholder-shown)]:top-2 group-has-[input:not(:placeholder-shown)]:translate-y-0 group-has-[input:not(:placeholder-shown)]:text-[0.5rem] group-has-[input:not(:placeholder-shown)]:tracking-widest',
 						disabled && 'opacity-40'
 					)}
+					htmlFor={inputId}
 				>
 					{label}
-				</span>
+				</label>
 			) : null}
-		</label>
+		</div>
 	)
 }

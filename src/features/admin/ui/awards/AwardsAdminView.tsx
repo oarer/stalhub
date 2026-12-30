@@ -39,7 +39,7 @@ export default function AwardsAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.awards.title')}
 				</h1>
 				{data.items.length > 0 && (

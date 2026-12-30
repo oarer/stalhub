@@ -16,10 +16,10 @@ export function CompareClanCard({ clan }: { clan: UnoClanSummary }) {
 	return (
 		<Card.Root>
 			<Card.Header>
-				<p className="text-muted-foreground font-mono text-xs font-semibold">
+				<p className="text-muted-foreground font-mono text-xs">
 					{clan.tag ? `[${clan.tag}]` : clan.id}
 				</p>
-				<Card.Title className="text-xl font-semibold">
+				<Card.Title className="text-xl">
 					{clan.name}
 				</Card.Title>
 				<Card.Description className="mt-1">

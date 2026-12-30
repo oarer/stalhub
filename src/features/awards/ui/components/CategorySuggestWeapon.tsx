@@ -81,7 +81,7 @@ export function CategorySuggestWeapon({ categoryId }: { categoryId: string }) {
 	return (
 		<Card.Root>
 			<div className="flex flex-col gap-1">
-				<p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
+				<p className="text-primary text-xs tracking-[0.18em] uppercase">
 					{t('awards.suggestWeapon.title')}
 				</p>
 				<p className="text-muted-foreground text-xs">
@@ -125,7 +125,7 @@ export function CategorySuggestWeapon({ categoryId }: { categoryId: string }) {
 							src={selected.icon_url}
 						/>
 						<p
-							className="truncate font-semibold"
+							className="truncate"
 							style={{ color: weaponColor(selected.color) }}
 						>
 							{selected.name}
@@ -167,7 +167,7 @@ export function CategorySuggestWeapon({ categoryId }: { categoryId: string }) {
 								src={option.icon_url}
 							/>
 							<span
-								className="truncate font-semibold"
+								className="truncate"
 								style={{
 									color: weaponColor(option.color),
 								}}

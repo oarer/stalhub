@@ -66,7 +66,7 @@ export default function DisputeDetailView({ caseId }: { caseId: string }) {
 
 			<div className="flex flex-wrap items-center gap-3">
 				<h1
-					className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+					className={`${mtsExtended.className} text-[28px] leading-none`}
 				>
 					{entry.order.title}
 				</h1>
@@ -78,7 +78,7 @@ export default function DisputeDetailView({ caseId }: { caseId: string }) {
 
 			<Card.Root className="gap-3">
 				<div className="flex flex-wrap items-center justify-between gap-2">
-					<h2 className="flex items-center gap-2 font-semibold">
+					<h2 className="flex items-center gap-2">
 						<Icon
 							className="text-muted-foreground"
 							icon={
@@ -142,7 +142,7 @@ export default function DisputeDetailView({ caseId }: { caseId: string }) {
 
 			<Card.Root className="gap-3">
 				<div className="flex flex-wrap items-center gap-2">
-					<h2 className="text-lg font-semibold">
+					<h2 className="text-lg">
 						{t('admin.disputes.order')}
 					</h2>
 					<Status value={entry.order.status} />
@@ -217,7 +217,7 @@ export default function DisputeDetailView({ caseId }: { caseId: string }) {
 						</span>
 						{entry.order.files.map((file) => (
 							<Button
-								className="w-fit justify-start p-0 text-left text-sm font-normal underline underline-offset-4"
+								className="w-fit justify-start p-0 text-left text-sm underline underline-offset-4"
 								key={file.id}
 								onClick={() => void download(file)}
 								type="button"
@@ -233,7 +233,7 @@ export default function DisputeDetailView({ caseId }: { caseId: string }) {
 
 			<div className="grid gap-5 lg:grid-cols-2">
 				<Card.Root className="gap-3">
-					<h2 className="text-lg font-semibold">{tc('payments')}</h2>
+					<h2 className="text-lg">{tc('payments')}</h2>
 					{entry.order.payments.length === 0 && (
 						<p className="text-muted-foreground text-sm">
 							{t('admin.disputes.empty')}
@@ -265,7 +265,7 @@ export default function DisputeDetailView({ caseId }: { caseId: string }) {
 					))}
 				</Card.Root>
 				<Card.Root className="gap-3">
-					<h2 className="text-lg font-semibold">{tc('refunds')}</h2>
+					<h2 className="text-lg">{tc('refunds')}</h2>
 					{entry.order.refunds.length === 0 && (
 						<p className="text-muted-foreground text-sm">
 							{t('admin.disputes.empty')}
@@ -295,7 +295,7 @@ export default function DisputeDetailView({ caseId }: { caseId: string }) {
 
 			{entry.decisions.length > 0 && (
 				<Card.Root className="gap-3">
-					<h2 className="text-lg font-semibold">
+					<h2 className="text-lg">
 						{t('admin.disputes.decisions')}
 					</h2>
 					{entry.decisions.map((decision) => (
@@ -304,7 +304,7 @@ export default function DisputeDetailView({ caseId }: { caseId: string }) {
 							key={decision.id}
 						>
 							<div className="flex flex-wrap items-center justify-between gap-2">
-								<h3 className="font-semibold">
+								<h3>
 									{tc(`outcomes.${decision.outcome}`)}
 								</h3>
 								<span className="text-muted-foreground text-xs">

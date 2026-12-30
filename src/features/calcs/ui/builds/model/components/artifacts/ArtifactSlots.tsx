@@ -91,14 +91,14 @@ export function ArtifactSlots({
 									/>
 									<div className="flex flex-col items-center">
 										<p
-											className="max-w-16 truncate text-center text-xs font-semibold transition-colors"
+											className="max-w-16 truncate text-center text-xs transition-colors"
 											style={{ color: colorHex }}
 										>
 											{messageToString(item.name, locale)}
 										</p>
 										{art?.potential !== 0 && (
 											<span
-												className={`font-mono text-xs font-semibold transition-colors`}
+												className={`font-mono text-xs transition-colors`}
 												style={{ color: colorHex }}
 											>
 												+{art?.potential}

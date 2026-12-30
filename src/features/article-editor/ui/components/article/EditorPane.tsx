@@ -22,12 +22,12 @@ export function EditorPane({
 	return (
 		<div
 			className={cn(
-				'border-primary/20 bg-card my-2 ml-2 min-h-0 flex-1 rounded-lg border-2',
+				'border-border/70 bg-card my-2 ml-2 min-h-0 flex-1 overflow-hidden rounded-3xl border',
 				mobileTab !== 'write' && 'hidden md:flex md:flex-col'
 			)}
 		>
 			<Textarea
-				className="placeholder:text-foreground/40 h-full w-full resize-none border-0 bg-transparent p-4 font-mono leading-relaxed font-normal"
+				className="placeholder:text-foreground/40 h-full w-full resize-none border-0 bg-transparent p-4 font-mono leading-relaxed"
 				onChange={(e) => onChange(e.target.value)}
 				onScroll={onScroll}
 				placeholder={t('me.articleEditor.placeholder')}

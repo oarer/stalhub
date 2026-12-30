@@ -2,6 +2,7 @@
 
 import {
 	type ButtonHTMLAttributes,
+	type CSSProperties,
 	createContext,
 	type HTMLAttributes,
 	type ReactNode,
@@ -11,44 +12,56 @@ import {
 	useRef,
 	useState,
 } from 'react'
+import { createPortal } from 'react-dom'
 import { cn } from '@/shared/lib/cn'
 
 interface DropdownContextValue {
 	open: boolean
 	setOpen: (open: boolean) => void
 	contentId: string
+	rootRef: React.RefObject<HTMLDivElement | null>
+	contentRef: React.RefObject<HTMLDivElement | null>
 }
 
 const DropdownContext = createContext<DropdownContextValue | null>(null)
 
-function useDropdown() {
+export function useDropdown() {
 	const context = useContext(DropdownContext)
 	if (!context) {
-		throw new Error('Dropdown components must be used inside <Dropdown>')
+		throw new Error(
+			'Dropdown components must be used inside <Dropdown.Root>'
+		)
 	}
 	return context
 }
 
-export interface DropdownProps {
+export interface DropdownRootProps {
 	children: ReactNode
 	className?: string
 	defaultOpen?: boolean
 }
 
-export function Dropdown({
+export function DropdownRoot({
 	children,
 	className,
 	defaultOpen = false,
-}: DropdownProps) {
+}: DropdownRootProps) {
 	const [open, setOpen] = useState(defaultOpen)
 	const contentId = useId()
 	const rootRef = useRef<HTMLDivElement>(null)
+	const contentRef = useRef<HTMLDivElement>(null)
 
 	useEffect(() => {
 		if (!open) return
 
 		const onPointerDown = (event: PointerEvent) => {
-			if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
+			const target = event.target as Node
+			if (
+				!rootRef.current?.contains(target) &&
+				!contentRef.current?.contains(target)
+			) {
+				setOpen(false)
+			}
 		}
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key === 'Escape') setOpen(false)
@@ -63,7 +76,9 @@ export function Dropdown({
 	}, [open])
 
 	return (
-		<DropdownContext.Provider value={{ open, setOpen, contentId }}>
+		<DropdownContext.Provider
+			value={{ open, setOpen, contentId, rootRef, contentRef }}
+		>
 			<div className={cn('relative', className)} ref={rootRef}>
 				{children}
 			</div>
@@ -111,12 +126,14 @@ export function DropdownContent({
 	align = 'start',
 	side = 'bottom',
 	className,
+	style,
 	children,
 	...props
 }: DropdownContentProps) {
-	const { open, contentId } = useDropdown()
+	const { open, contentId, rootRef, contentRef } = useDropdown()
 	const [mounted, setMounted] = useState(open)
 	const [closing, setClosing] = useState(false)
+	const [position, setPosition] = useState<CSSProperties | null>(null)
 
 	useEffect(() => {
 		if (open) {
@@ -134,17 +151,41 @@ export function DropdownContent({
 		return () => clearTimeout(timeout)
 	}, [open, mounted])
 
-	if (!mounted) return null
+	useEffect(() => {
+		if (!open) return
 
-	return (
+		const update = () => {
+			const root = rootRef.current
+			if (!root) return
+			const rect = root.getBoundingClientRect()
+			setPosition({
+				position: 'fixed',
+				...(side === 'top'
+					? { bottom: window.innerHeight - rect.top + 8 }
+					: { top: rect.bottom + 8 }),
+				...(align === 'end'
+					? { right: window.innerWidth - rect.right }
+					: { left: rect.left }),
+			})
+		}
+
+		update()
+		window.addEventListener('resize', update)
+		window.addEventListener('scroll', update, true)
+		return () => {
+			window.removeEventListener('resize', update)
+			window.removeEventListener('scroll', update, true)
+		}
+	}, [open, side, align, rootRef])
+
+	if (typeof document === 'undefined' || !mounted || !position) return null
+
+	return createPortal(
 		<div
 			aria-hidden={!open}
 			className={cn(
-				'border-border bg-popover text-popover-foreground absolute z-50 flex min-w-48 flex-col gap-0.5 rounded-2xl border p-1.5 shadow-2xl shadow-black/50',
-				side === 'top'
-					? 'bottom-full mb-2 origin-bottom'
-					: 'top-full mt-2 origin-top',
-				align === 'end' ? 'right-0' : 'left-0',
+				'border-border bg-popover text-popover-foreground fixed z-[10001] flex min-w-48 flex-col gap-0.5 rounded-2xl border p-1.5 shadow-2xl shadow-black/50',
+				side === 'top' ? 'origin-bottom' : 'origin-top',
 				closing
 					? 'pointer-events-none animate-[pop-out_160ms_ease-in_forwards]'
 					: 'animate-[pop-in_160ms_ease-out]',
@@ -152,11 +193,14 @@ export function DropdownContent({
 			)}
 			id={contentId}
 			inert={!open}
+			ref={contentRef}
 			role="menu"
+			style={{ ...position, ...style }}
 			{...props}
 		>
 			{children}
-		</div>
+		</div>,
+		document.body
 	)
 }
 
@@ -184,7 +228,7 @@ export function DropdownItem({
 	return (
 		<button
 			className={cn(
-				'smooth text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left font-[Unbounded] text-[0.6875rem] font-light focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40',
+				'smooth text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left text-[0.6875rem] font-semibold focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40',
 				selected && 'bg-accent text-accent-foreground',
 				danger && 'text-destructive hover:bg-destructive/10',
 				className
@@ -217,6 +261,40 @@ export function DropdownItem({
 	)
 }
 
+export interface DropdownMenuItemProps extends HTMLAttributes<HTMLDivElement> {
+	children: ReactNode
+	disabled?: boolean
+}
+
+export function DropdownMenuItem({
+	children,
+	className,
+	disabled,
+	onClick,
+	...props
+}: DropdownMenuItemProps) {
+	const { setOpen } = useDropdown()
+
+	return (
+		<div
+			aria-disabled={disabled || undefined}
+			className={cn(
+				'smooth text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left text-[0.6875rem] font-semibold focus-visible:outline-none',
+				disabled && 'pointer-events-none opacity-40',
+				className
+			)}
+			onClick={(event) => {
+				onClick?.(event)
+				if (!event.defaultPrevented) setOpen(false)
+			}}
+			role="menuitem"
+			{...props}
+		>
+			<div className="min-w-0 flex-1">{children}</div>
+		</div>
+	)
+}
+
 export function DropdownLabel({
 	className,
 	...props
@@ -224,7 +302,7 @@ export function DropdownLabel({
 	return (
 		<div
 			className={cn(
-				'text-muted-foreground px-3 pt-2 pb-1 font-[Unbounded] text-[0.5rem] tracking-widest uppercase',
+				'text-muted-foreground px-3 pt-2 pb-1 text-[0.5rem] font-semibold tracking-widest uppercase',
 				className
 			)}
 			{...props}
@@ -239,4 +317,14 @@ export function DropdownSeparator({
 	return (
 		<div className={cn('bg-border/60 my-1 h-px', className)} {...props} />
 	)
+}
+
+export const Dropdown = {
+	Root: DropdownRoot,
+	Trigger: DropdownTrigger,
+	Content: DropdownContent,
+	Item: DropdownItem,
+	MenuItem: DropdownMenuItem,
+	Label: DropdownLabel,
+	Separator: DropdownSeparator,
 }

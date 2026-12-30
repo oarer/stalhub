@@ -55,7 +55,7 @@ export function BgVariantSelector({
 	}
 
 	return (
-		<div className="relative" ref={menuRef}>
+		<div className="absolute top-4" ref={menuRef}>
 			<input
 				className="sr-only"
 				defaultValue={color}

@@ -53,14 +53,14 @@ export function AssignLeaderModal({
 									variant={'secondary'}
 								>
 									<div className="flex items-center gap-2">
-										<div className="bg-card flex size-8 items-center justify-center rounded-full text-sm font-semibold">
+										<div className="border-border/70 flex size-8 items-center justify-center rounded-full border bg-white/2 text-sm">
 											{m.member.name.charAt(0)}
 										</div>
 										<div className="flex flex-col text-left">
-											<p className="text-sm font-semibold">
+											<p className="text-sm">
 												{m.member.name}
 											</p>
-											<p className="text-muted-foreground text-xs font-semibold">
+											<p className="text-muted-foreground text-xs">
 												{m.member.rank}
 											</p>
 										</div>

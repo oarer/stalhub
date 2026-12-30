@@ -25,7 +25,7 @@ export function BalanceItemCard({ item }: { item: BalanceItemChange }) {
 	return (
 		<Card.Root>
 			<h3
-				className={`font-mono text-lg font-medium`}
+				className={`font-mono text-lg`}
 				style={itemColor ? { color: itemColor } : undefined}
 			>
 				{item.name}
@@ -39,31 +39,31 @@ export function BalanceItemCard({ item }: { item: BalanceItemChange }) {
 						)}
 						key={`${change.label}-${index}`}
 					>
-						<span className="font-medium">{change.label}</span>
+						<span>{change.label}</span>
 						<span
 							className={`flex items-center gap-2 font-mono tabular-nums sm:ml-auto`}
 						>
 							{change.type === 'removed' ? (
-								<span className="font-medium line-through opacity-80">
+								<span className="line-through opacity-80">
 									{change.oldValue}
 								</span>
 							) : change.type === 'changed' ? (
 								<>
-									<span className="text-muted-foreground font-medium line-through opacity-80">
+									<span className="text-muted-foreground line-through opacity-80">
 										{change.oldValue}
 									</span>
 									<Icon
 										className="text-lg"
 										icon="lucide:move-right"
 									/>
-									<span className="font-medium">
+									<span>
 										{typeof change.newValue === 'number'
 											? change.newValue.toFixed(2)
 											: (change.newValue ?? '—')}
 									</span>
 								</>
 							) : (
-								<span className="font-medium">
+								<span>
 									+{change.newValue}
 								</span>
 							)}

@@ -98,7 +98,7 @@ export function LightBoxTrigger({
 	}
 	return (
 		<Button
-			className={cn('cursor-pointer font-medium', className)}
+			className={cn('cursor-pointer', className)}
 			onClick={open}
 			variant={variant}
 		>

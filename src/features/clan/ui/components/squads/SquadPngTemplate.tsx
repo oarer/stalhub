@@ -21,7 +21,7 @@ export const SquadPngTemplate = forwardRef<
 	return (
 		<div className="bg-card w-7xl p-8 text-white" ref={ref}>
 			<h1
-				className={`${unbounded.className} text-primary text-2xl font-semibold tracking-[3] uppercase`}
+				className={`${unbounded.className} text-primary text-2xl tracking-[3] uppercase`}
 			>
 				stalhub.dev
 			</h1>
@@ -35,20 +35,20 @@ export const SquadPngTemplate = forwardRef<
 					<div
 						className={`bg-card rounded-lg px-4 py-1 text-right font-mono`}
 					>
-						<p className="text-foreground text-[13px] font-medium">
+						<p className="text-foreground text-[13px]">
 							{t('clan.squads.png.squadCount')}
 						</p>
-						<p className="text-primary font-mono text-lg font-semibold">
+						<p className="text-primary font-mono text-lg">
 							{squads.length}
 						</p>
 					</div>
 					<div
 						className={`bg-card rounded-lg px-4 py-1 text-right font-mono`}
 					>
-						<p className="text-foreground text-[13px] font-medium">
+						<p className="text-foreground text-[13px]">
 							{t('clan.squads.png.membersCount')}
 						</p>
-						<p className="text-primary font-mono text-lg font-semibold">
+						<p className="text-primary font-mono text-lg">
 							{squads.reduce(
 								(sum, s) => sum + s.members.length,
 								0
@@ -58,7 +58,7 @@ export const SquadPngTemplate = forwardRef<
 				</div>
 			</header>
 			<div
-				className={`bg-card mb-6 flex w-fit items-center gap-6 rounded-lg px-4 py-2 font-mono text-xs font-semibold`}
+				className={`bg-card mb-6 flex w-fit items-center gap-6 rounded-lg px-4 py-2 font-mono text-xs`}
 			>
 				<span className="text-foreground flex items-center gap-2">
 					<span className="size-3 rounded border border-amber-500/60 bg-amber-500/10" />
@@ -95,22 +95,18 @@ function SquadPngCard({
 		<div className="bg-card/50 ring-primary/50 flex flex-col gap-3 rounded-lg p-5 ring-2">
 			<div className="flex items-center justify-between gap-2">
 				<p
-					className={`${unbounded.className} text-md truncate font-semibold tracking-widest uppercase`}
+					className={`${unbounded.className} text-md truncate tracking-widest uppercase`}
 				>
 					{squad.name}
 				</p>
-				<span
-					className={`text-foreground font-mono text-sm font-medium`}
-				>
+				<span className={`text-foreground font-mono text-sm`}>
 					{squad.members.length}/5
 				</span>
 			</div>
 			{squad.leader && (
 				<div className="flex items-center gap-1.5 text-amber-500">
 					<Icon className="text-sm" icon="lucide:crown" />
-					<span
-						className={`truncate font-mono text-sm font-semibold`}
-					>
+					<span className={`truncate font-mono text-sm`}>
 						{squad.leader.member.name}
 					</span>
 				</div>
@@ -162,17 +158,15 @@ function SquadSlotPng({
 		>
 			{member ? (
 				<>
-					<p className={`truncate font-mono text-sm font-semibold`}>
+					<p className={`truncate font-mono text-sm`}>
 						{member.member.name}
 					</p>
-					<p className="text-foreground font-mono text-xs font-semibold">
+					<p className="text-foreground font-mono text-xs">
 						{t(`player.rank.${member.member.rank}`)}
 					</p>
 				</>
 			) : (
-				<p
-					className={`text-foreground/70 font-mono text-sm font-semibold`}
-				>
+				<p className={`text-foreground/70 font-mono text-sm`}>
 					{t('clan.squads.png.empty')}
 				</p>
 			)}

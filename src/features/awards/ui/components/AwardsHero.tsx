@@ -26,14 +26,14 @@ export function AwardsHero({
 			initial={{ opacity: 0, y: 24 }}
 			transition={{ duration: 0.6 }}
 		>
-			<span className="bg-card/70 text-primary ring-primary/30 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium ring-2 backdrop-blur">
+			<span className="bg-card/70 text-primary ring-primary/30 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm ring-2 backdrop-blur">
 				<Icon className="text-lg" icon="lucide:trophy" />
 				{campaign.title}
 			</span>
 
 			<GradientText
 				animationSpeed={4}
-				className={`${mtsExtended.className} text-4xl leading-10 font-bold tracking-tight sm:text-6xl`}
+				className={`${mtsExtended.className} text-4xl leading-10 tracking-tight sm:text-6xl`}
 				colors={['var(--primary)', '#ffff']}
 				yoyo={false}
 			>
@@ -45,7 +45,7 @@ export function AwardsHero({
 			</GradientText>
 
 			{!published && (
-				<p className="text-muted-foreground max-w-2xl text-sm font-medium text-balance sm:text-lg">
+				<p className="text-muted-foreground max-w-2xl text-sm text-balance sm:text-lg">
 					{t('awards.heroTagline')}
 				</p>
 			)}

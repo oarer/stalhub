@@ -61,7 +61,7 @@ export function Checkbox({
 	const [internalChecked, setInternalChecked] = useState(defaultChecked)
 	const isControlled = controlledChecked !== undefined
 	const checked = isControlled ? controlledChecked : internalChecked
-	const shouldFill = typeof filled === 'boolean' ? filled : size === 'xs'
+	const shouldFill = filled ?? true
 
 	const toggle = () => {
 		if (disabled) return
@@ -71,37 +71,40 @@ export function Checkbox({
 	}
 
 	const checkbox = (
-		<button
-			aria-checked={checked}
-			className={cn(
-				'focus-visible:ring-ring focus-visible:ring-offset-background relative flex shrink-0 items-center justify-center border-2 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
-				sizes[size],
-				variants[variant],
-				checked &&
-					shouldFill &&
-					'border-primary bg-primary text-primary-foreground',
-				disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
-				className
-			)}
-			data-checked={checked}
-			disabled={disabled}
-			id={id}
-			onClick={toggle}
-			role="checkbox"
-			type="button"
-			{...props}
-		>
-			{showCheckmark ? (
-				<Icon
-					aria-hidden="true"
-					className={cn(
-						'block transition-all duration-200',
-						iconSizes[size],
-						checked ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
-					)}
-					icon="lucide:check"
-				/>
-			) : null}
+		<>
+			<button
+				aria-checked={checked}
+				className={cn(
+					'focus-visible:ring-ring focus-visible:ring-offset-background relative flex shrink-0 items-center justify-center border-2 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
+					sizes[size],
+					checked
+						? shouldFill
+							? 'border-primary bg-primary text-primary-foreground'
+							: 'border-primary text-primary'
+						: variants[variant],
+					disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
+					className
+				)}
+				data-checked={checked}
+				disabled={disabled}
+				id={id}
+				onClick={toggle}
+				role="checkbox"
+				type="button"
+				{...props}
+			>
+				{showCheckmark ? (
+					<Icon
+						aria-hidden="true"
+						className={cn(
+							'block transition-all duration-200',
+							iconSizes[size],
+							checked ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
+						)}
+						icon="lucide:check"
+					/>
+				) : null}
+			</button>
 			{name ? (
 				<input
 					checked={checked}
@@ -114,7 +117,7 @@ export function Checkbox({
 					value={value}
 				/>
 			) : null}
-		</button>
+		</>
 	)
 
 	if (!label && !description) return checkbox
@@ -134,12 +137,12 @@ export function Checkbox({
 			{checkbox}
 			<div className="flex flex-col gap-1">
 				{label ? (
-					<span className="text-xs font-light select-none">
+					<span className="text-foreground text-xs select-none">
 						{label}
 					</span>
 				) : null}
 				{description ? (
-					<p className="text-muted-foreground text-[0.6875rem] font-light">
+					<p className="text-muted-foreground text-[0.6875rem]">
 						{description}
 					</p>
 				) : null}

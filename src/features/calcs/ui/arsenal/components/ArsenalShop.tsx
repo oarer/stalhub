@@ -31,7 +31,7 @@ export function ArsenalShop({
 					key={g.rep}
 				>
 					<div className="flex items-center justify-between gap-2">
-						<h3 className="text-primary font-mono text-lg font-semibold">
+						<h3 className="text-primary font-mono text-lg">
 							{g.rep.toLocaleString()}
 						</h3>
 						<Button
@@ -55,7 +55,7 @@ export function ArsenalShop({
 									src={it.icon}
 									width={36}
 								/>
-								<span className="text-xs font-medium">
+								<span className="text-xs">
 									{it.ru}
 								</span>
 							</div>
@@ -66,7 +66,7 @@ export function ArsenalShop({
 
 			<div className="border-primary/20 bg-card flex flex-col gap-3 rounded-xl border-2 p-5">
 				<div className="flex items-center justify-between gap-2">
-					<h3 className="text-primary font-mono text-lg font-semibold">
+					<h3 className="text-primary font-mono text-lg">
 						{(30_000).toLocaleString()}
 					</h3>
 					<Button
@@ -87,7 +87,7 @@ export function ArsenalShop({
 								{ex.give.map((g, index) => (
 									<Fragment key={g.id}>
 										{index > 0 && (
-											<span className="text-muted-foreground font-bold">
+											<span className="text-muted-foreground">
 												/
 											</span>
 										)}
@@ -117,7 +117,7 @@ export function ArsenalShop({
 									src={ex.get.icon}
 									width={28}
 								/>
-								<span className="text-xs font-semibold">
+								<span className="text-xs">
 									{ex.get.ru}
 								</span>
 							</span>

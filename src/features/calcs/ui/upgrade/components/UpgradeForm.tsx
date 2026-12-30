@@ -56,7 +56,7 @@ function LevelPicker({
 					type="button"
 					variant={value === level ? 'primary' : 'outline'}
 				>
-					<span className={`text-md font-mono font-medium`}>
+					<span className={`text-md font-mono`}>
 						{level}
 					</span>
 				</Button>
@@ -78,7 +78,7 @@ function Field({
 		<div className="flex flex-col gap-2">
 			<div className="flex items-center gap-2">
 				<Icon className="text-lg text-neutral-400" icon={icon} />
-				<p className="text-sm font-medium">{label}</p>
+				<p className="text-sm">{label}</p>
 			</div>
 			{children}
 		</div>

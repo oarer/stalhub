@@ -18,9 +18,9 @@ export default function ClanHistoryView({
 			<Card.Header>
 				<div className="flex items-center gap-2">
 					<Icon className="text-xl" icon="lucide:history" />
-					<h1 className="text-xl font-semibold">
+					<h2 className="text-xl">
 						{t('player.clanHistory.title')}
-					</h1>
+					</h2>
 				</div>
 			</Card.Header>
 			<Card.Content className="space-y-2">
@@ -30,7 +30,7 @@ export default function ClanHistoryView({
 						key={h.id}
 					>
 						<div className="flex flex-col gap-0.5">
-							<span className="text-sm font-semibold">
+							<span className="text-sm">
 								{h.clan_name}
 								{h.clan_tag ? ` [${h.clan_tag}]` : ''}
 							</span>
@@ -38,7 +38,7 @@ export default function ClanHistoryView({
 								{t(`player.rank.${h.rank}`)} · {h.region}
 							</span>
 						</div>
-						<span className="text-foreground font-mono text-xs font-semibold">
+						<span className="text-foreground font-mono text-xs">
 							{formatDate(h.seen_at)}
 						</span>
 					</div>

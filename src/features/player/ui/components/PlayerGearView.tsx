@@ -184,14 +184,13 @@ function GearModuleAttributes({
 				>
 					<div className="flex items-center justify-between gap-2">
 						<span
-							className="truncate text-[11px] font-semibold"
+							className="truncate text-[11px]"
 							style={{ color: row.color }}
 						>
 							{row.name}
 						</span>
 						<span className="flex shrink-0 items-center gap-1.5 font-mono text-[10px]">
 							<span
-								className="font-semibold"
 								style={{ color: row.color }}
 							>
 								{row.pct.toFixed(2)}%
@@ -211,7 +210,7 @@ function GearModuleAttributes({
 							</span>
 							<span
 								className={cn(
-									'font-mono font-semibold',
+									'font-mono',
 									stat.sign === '+'
 										? 'text-success'
 										: 'text-destructive'
@@ -252,7 +251,7 @@ function AttachmentRow({ attachment }: { attachment: PlayerGearAttachment }) {
 				<div className="min-w-0 flex-1">
 					{href ? (
 						<Link
-							className="block truncate text-sm font-semibold transition-opacity hover:opacity-80"
+							className="block truncate text-sm transition-opacity hover:opacity-80"
 							href={href}
 							style={{ color }}
 						>
@@ -260,7 +259,7 @@ function AttachmentRow({ attachment }: { attachment: PlayerGearAttachment }) {
 						</Link>
 					) : (
 						<p
-							className="truncate text-xs font-semibold"
+							className="truncate text-xs"
 							style={{ color }}
 						>
 							{name}
@@ -271,7 +270,6 @@ function AttachmentRow({ attachment }: { attachment: PlayerGearAttachment }) {
 				<div className="text-muted-foreground flex shrink-0 items-center gap-1.5 font-mono text-[12px]">
 					{percent != null && (
 						<span
-							className="font-semibold"
 							style={{ color }}
 							title={t('player.gear.percent')}
 						>
@@ -280,7 +278,6 @@ function AttachmentRow({ attachment }: { attachment: PlayerGearAttachment }) {
 					)}
 					{attachment.potential != null && (
 						<span
-							className="font-semibold"
 							title={t('player.gear.potential')}
 						>
 							+{attachment.potential}
@@ -325,13 +322,13 @@ function GearItemCard({ item }: { item: PlayerGearItem }) {
 			<div className="flex min-w-0 items-start gap-3">
 				<GearIcon db={item.db} />
 				<div className="min-w-0 flex-1">
-					<p className="text-muted-foreground text-[10px] font-semibold tracking-wide uppercase">
+					<p className="text-muted-foreground text-[10px] tracking-wide uppercase">
 						{slotLabel}
 					</p>
 					<div className="mt-0.5 flex min-w-0 items-center gap-1.5">
 						{href ? (
 							<Link
-								className="truncate text-sm font-semibold transition-opacity hover:opacity-80"
+								className="truncate text-sm transition-opacity hover:opacity-80"
 								href={href}
 								style={{ color }}
 								title={name}
@@ -346,7 +343,7 @@ function GearItemCard({ item }: { item: PlayerGearItem }) {
 							</Link>
 						) : (
 							<p
-								className="truncate text-sm font-semibold"
+								className="truncate text-sm"
 								style={{ color }}
 								title={name}
 							>
@@ -396,7 +393,7 @@ function GearItemCard({ item }: { item: PlayerGearItem }) {
 
 			{attachments.length > 0 && (
 				<div className="border-primary/20 mt-3 space-y-1 border-t pt-2">
-					<p className="text-muted-foreground mb-1 text-[10px] font-semibold tracking-wide uppercase">
+					<p className="text-muted-foreground mb-1 text-[10px] tracking-wide uppercase">
 						{t('player.gear.attachments')}
 					</p>
 					{attachments.map((attachment) => (
@@ -474,11 +471,11 @@ export default function PlayerGearView({
 			<Card.Header className="gap-1">
 				<div className="flex flex-wrap items-center gap-2">
 					<Icon className="text-xl" icon="lucide:shirt" />
-					<h2 className="text-xl font-semibold">
+					<h2 className="text-xl">
 						{t('player.gear.title')}
 					</h2>
 				</div>
-				<p className="text-muted-foreground text-sm font-semibold">
+				<p className="text-muted-foreground text-sm">
 					{t('player.gear.description')}
 				</p>
 			</Card.Header>
@@ -491,7 +488,7 @@ export default function PlayerGearView({
 							icon="lucide:triangle-alert"
 						/>
 						<div>
-							<p className="font-semibold">
+							<p>
 								{t('player.gear.error')}
 							</p>
 							<p className="text-muted-foreground text-sm">
@@ -514,7 +511,7 @@ export default function PlayerGearView({
 							icon="lucide:package-open"
 						/>
 						<div>
-							<p className="font-semibold">
+							<p>
 								{t('player.gear.empty')}
 							</p>
 							<p className="text-muted-foreground text-sm">

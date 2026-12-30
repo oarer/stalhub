@@ -1,5 +1,5 @@
 import { type AxiosError } from 'axios'
-import { GITHUB_RAW_BASE } from '@/constants/github.const'
+import { GITHUB_RAW_BASE, withDbCacheBust } from '@/constants/github.const'
 import type { Item } from '@/entities/items'
 import { apiClient } from '@/shared/api/client'
 import { httpClient } from '@/shared/api/http'
@@ -9,7 +9,7 @@ import type { BarterResponse } from '@/types/barter.type'
 class ItemService {
 	async getByGithubUrl(githubUrl: string) {
 		const { data } = await httpClient.get<Item>(
-			`${GITHUB_RAW_BASE}/items/${githubUrl}`
+			withDbCacheBust(`${GITHUB_RAW_BASE}/items/${githubUrl}`)
 		)
 		return data
 	}

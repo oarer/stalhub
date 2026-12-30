@@ -101,7 +101,7 @@ export function GradientText({
 	return (
 		<div
 			className={cn(
-				'relative mx-auto flex max-w-fit flex-row items-center justify-center overflow-hidden font-[Unbounded] font-light',
+				'relative mx-auto flex max-w-fit flex-row items-center justify-center overflow-hidden font-semibold',
 				showBorder && 'px-3 py-1.5',
 				className
 			)}

@@ -25,7 +25,7 @@ export function StatsSection({ title, icon, stats }: StatsSectionProps) {
 				<div className="bg-primary/15 text-primary rounded-lg p-1.5">
 					<Icon aria-hidden="true" icon={icon} />
 				</div>
-				<h3 className="text-lg font-semibold" id={`stats-${title}`}>
+				<h3 className="text-lg" id={`stats-${title}`}>
 					{t(`player.category.${title}`)}
 				</h3>
 				<span className={`text-muted-foreground font-mono text-xs`}>
@@ -42,13 +42,13 @@ export function StatsSection({ title, icon, stats }: StatsSectionProps) {
 							key={stat.id}
 						>
 							<p
-								className="text-muted-foreground truncate text-sm font-semibold"
+								className="text-muted-foreground truncate text-sm"
 								title={name}
 							>
 								{name}
 							</p>
 							<p
-								className={`font-mono text-base font-semibold wrap-break-word`}
+								className={`font-mono text-base wrap-break-word`}
 							>
 								{formatStatValue(stat, locale, t)}
 							</p>

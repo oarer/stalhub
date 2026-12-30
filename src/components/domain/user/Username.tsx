@@ -436,7 +436,7 @@ export default function Username({
 		<span
 			{...props}
 			className={cn(
-				'username-fx relative inline-block font-medium',
+				'username-fx relative inline-block',
 				className
 			)}
 			style={style}

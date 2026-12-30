@@ -188,7 +188,7 @@ export default function NomineesTab({ campaign }: Props) {
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="flex flex-wrap items-end justify-between gap-2">
-				<h2 className="text-xl font-semibold">
+				<h2 className="text-xl">
 					{t('admin.awards.nominees')}
 				</h2>
 				<div className="flex items-center gap-4">
@@ -292,7 +292,7 @@ export default function NomineesTab({ campaign }: Props) {
 												}
 											/>
 										)}
-										<span className="font-medium">
+										<span>
 											{n.name}
 										</span>
 									</div>
@@ -401,7 +401,7 @@ export default function NomineesTab({ campaign }: Props) {
 							value={name}
 						/>
 						<div className="flex flex-col gap-2">
-							<p className="text-sm font-semibold">
+							<p className="text-sm">
 								{t('admin.awards.avatar')}
 							</p>
 							<AwardImageUpload

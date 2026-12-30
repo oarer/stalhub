@@ -45,7 +45,7 @@ export default function ArtsAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.arts.title')}
 				</h1>
 				<div className="flex items-center gap-2">
@@ -115,7 +115,7 @@ export default function ArtsAdminView() {
 									</Table.Cell>
 									<Table.Cell>
 										<Link
-											className="font-semibold text-sky-400 hover:underline"
+											className="text-sky-400 hover:underline"
 											href={`/arts/${art.id}`}
 											target="_blank"
 										>
@@ -132,7 +132,7 @@ export default function ArtsAdminView() {
 									<Table.Cell>
 										<span
 											className={cn(
-												'rounded-full px-2 py-0.5 text-xs font-semibold',
+												'rounded-full px-2 py-0.5 text-xs',
 												art.type === ArtType.NSFW
 													? 'bg-red-500/20 text-red-400'
 													: 'bg-border/20 text-primary'

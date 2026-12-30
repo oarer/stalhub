@@ -47,7 +47,7 @@ export function SeasonCard({ season }: { season: SeasonEntry }) {
 			tabIndex={0}
 		>
 			<div className="flex items-start justify-between gap-3">
-				<h2 className="mt-1 text-xl font-semibold">{title}</h2>
+				<h2 className="mt-1 text-xl">{title}</h2>
 				{season.isCurrent && (
 					<Badge variant="success">{t('seasons.current')}</Badge>
 				)}
@@ -57,7 +57,7 @@ export function SeasonCard({ season }: { season: SeasonEntry }) {
 					<p className="text-muted-foreground text-xs">
 						{t('seasons.starts')}
 					</p>
-					<p className="mt-1 font-medium">
+					<p className="mt-1">
 						{formatDate(season.period[0], 'date', locale)}
 					</p>
 				</div>
@@ -65,7 +65,7 @@ export function SeasonCard({ season }: { season: SeasonEntry }) {
 					<p className="text-muted-foreground text-xs">
 						{t('seasons.ends')}
 					</p>
-					<p className="mt-1 font-medium">
+					<p className="mt-1">
 						{formatDate(season.period[1], 'date', locale)}
 					</p>
 				</div>

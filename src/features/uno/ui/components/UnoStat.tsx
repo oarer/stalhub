@@ -13,8 +13,8 @@ export function UnoStat({
 			<p
 				className={
 					accent
-						? 'text-primary text-2xl font-semibold'
-						: 'text-2xl font-semibold'
+						? 'text-primary text-2xl'
+						: 'text-2xl'
 				}
 			>
 				{value}

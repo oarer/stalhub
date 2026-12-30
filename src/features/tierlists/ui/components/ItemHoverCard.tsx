@@ -73,7 +73,7 @@ export function ItemHoverCard({
 						width={32}
 					/>
 					<span
-						className={`truncate font-mono text-sm font-semibold`}
+						className={`truncate font-mono text-sm`}
 						style={{ color: infoColorMap[item.color as InfoColor] }}
 					>
 						{name}
@@ -81,11 +81,11 @@ export function ItemHoverCard({
 				</div>
 
 				{ttk !== undefined && (
-					<div className="border-primary/20 bg-primary/5 flex items-center justify-between rounded-md border px-2 py-1 text-xs">
-						<span className="text-foreground font-semibold">
+					<div className="border-border/70 flex items-center justify-between rounded-xl border bg-white/2 px-2.5 py-1.5 text-xs">
+						<span className="text-muted-foreground font-mono text-[0.625rem]">
 							TTK
 						</span>
-						<span className="text-primary font-mono font-semibold">
+						<span className="text-primary font-mono">
 							{ttkText} с
 						</span>
 					</div>
@@ -96,16 +96,16 @@ export function ItemHoverCard({
 				)}
 
 				{rankChange && rankChange.prev !== rankChange.curr && (
-					<div className="border-muted bg-card/60 flex items-center gap-2 rounded-md border px-2 py-1 text-xs">
+					<div className="border-border/70 flex items-center gap-2 rounded-xl border bg-white/2 px-2.5 py-1.5 text-xs">
 						<span className="text-foreground">Tier</span>
 						<span
-							className={`inline-flex h-5 w-7 items-center justify-center rounded font-semibold ${TIER_RANK_COLORS[rankChange.prev].bg} ${TIER_RANK_COLORS[rankChange.prev].text}`}
+							className={`inline-flex h-5 w-7 items-center justify-center rounded ${TIER_RANK_COLORS[rankChange.prev].bg} ${TIER_RANK_COLORS[rankChange.prev].text}`}
 						>
 							{rankChange.prev}
 						</span>
 						<span className="text-foreground/60">→</span>
 						<span
-							className={`inline-flex h-5 w-7 items-center justify-center rounded font-semibold ${TIER_RANK_COLORS[rankChange.curr].bg} ${TIER_RANK_COLORS[rankChange.curr].text}`}
+							className={`inline-flex h-5 w-7 items-center justify-center rounded ${TIER_RANK_COLORS[rankChange.curr].bg} ${TIER_RANK_COLORS[rankChange.curr].text}`}
 						>
 							{rankChange.curr}
 						</span>

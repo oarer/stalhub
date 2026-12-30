@@ -64,7 +64,7 @@ export const TierListPngTemplate = forwardRef<
 			ref={ref}
 		>
 			<h1
-				className={`${unbounded.className} text-primary text-2xl font-bold uppercase`}
+				className={`${unbounded.className} text-primary text-2xl uppercase`}
 			>
 				stalhub.dev
 			</h1>
@@ -78,7 +78,7 @@ export const TierListPngTemplate = forwardRef<
 					return (
 						<div className="flex gap-2" key={rank}>
 							<div
-								className={`flex size-14 shrink-0 items-center justify-center rounded-lg text-xl font-bold ring-2 ${colors.bg} ${colors.text} ${colors.ring}`}
+								className={`flex size-14 shrink-0 items-center justify-center rounded-lg text-xl ring-2 ${colors.bg} ${colors.text} ${colors.ring}`}
 							>
 								{rank}
 							</div>
@@ -101,7 +101,7 @@ export const TierListPngTemplate = forwardRef<
 											/>
 										)}
 										<span
-											className={`truncate font-mono font-semibold`}
+											className={`truncate font-mono`}
 											style={{
 												color: getItemColor(entry),
 											}}

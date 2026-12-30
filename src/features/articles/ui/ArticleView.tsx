@@ -9,9 +9,9 @@ import { useTranslations } from 'next-intl'
 import { MDXRemote } from 'next-mdx-remote'
 import { useEffect, useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import BlogCover from '@/components/blog/BlogCover'
 import { Button } from '@/components/app-ui/button'
 import Avatar from '@/components/app-ui/user-avatar'
+import BlogCover from '@/components/blog/BlogCover'
 import HoverUserCard from '@/components/domain/user/HoverUserCard'
 import Username from '@/components/domain/user/Username'
 import { useMDXComponents } from '@/components/wiki/mdx-components'
@@ -92,20 +92,20 @@ export default function ArticleView({
 		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
 			<header className="flex flex-col gap-4 pb-6">
 				<Link
-					className="text-foreground hover:text-primary text-sm font-medium transition-colors"
+					className="text-foreground hover:text-primary text-sm transition-colors"
 					href={backHref}
 				>
 					{t(backLabelKey)}
 				</Link>
 
 				<h1
-					className={`${mtsExtended.className} text-primary text-3xl font-semibold`}
+					className={`${mtsExtended.className} text-primary text-3xl`}
 				>
 					{article.title}
 				</h1>
 
 				{article.image_url ? (
-					<div className="relative aspect-video w-full overflow-hidden rounded-lg">
+					<div className="border-border/70 relative aspect-video w-full overflow-hidden rounded-3xl border">
 						<Image
 							alt={article.title}
 							className="object-cover"
@@ -126,7 +126,7 @@ export default function ArticleView({
 					/>
 				)}
 
-				<div className="flex flex-wrap items-center gap-4 text-sm font-medium">
+				<div className="flex flex-wrap items-center gap-4 text-sm">
 					<div className="flex items-center gap-2">
 						<Avatar
 							height={42}
@@ -136,7 +136,7 @@ export default function ArticleView({
 						/>
 						<HoverUserCard id={article.author.id}>
 							<Username
-								className={`font-mono text-xs font-medium`}
+								className={`font-mono text-xs`}
 								user={article.author}
 							/>
 						</HoverUserCard>
@@ -144,21 +144,21 @@ export default function ArticleView({
 
 					<div className="text-foreground flex items-center gap-1">
 						<Icon icon="lucide:eye" />
-						<span className={`font-mono text-xs font-medium`}>
+						<span className={`font-mono text-xs`}>
 							{article.views}
 						</span>
 					</div>
 
 					<div className="text-foreground flex items-center gap-1">
 						<Icon icon="lucide:calendar" />
-						<span className={`font-mono text-xs font-medium`}>
+						<span className={`font-mono text-xs`}>
 							{formatDate(article.created_at, 'datetime')}
 						</span>
 					</div>
 
 					{article.faction && (
 						<span
-							className={`rounded-md px-2 py-0.5 text-xs font-medium ${FACTION_META[article.faction as Faction]?.color ?? ''}`}
+							className={`rounded-md px-2 py-0.5 text-xs ${FACTION_META[article.faction as Faction]?.color ?? ''}`}
 						>
 							{FACTION_META[article.faction as Faction]?.label ??
 								article.faction}
@@ -185,7 +185,7 @@ export default function ArticleView({
 								}
 								icon="lucide:star"
 							/>
-							<span className="font-mono font-semibold">
+							<span className="font-mono">
 								{article.stars_count}
 							</span>
 						</Button>
@@ -203,7 +203,7 @@ export default function ArticleView({
 					<div className="flex flex-wrap gap-1.5">
 						{tags.map((tag) => (
 							<span
-								className="bg-border-secondary text-foreground rounded-md px-2 py-0.5 text-xs font-medium"
+								className="bg-border-secondary text-foreground rounded-md px-2 py-0.5 text-xs"
 								key={tag}
 							>
 								{tag}
@@ -214,9 +214,9 @@ export default function ArticleView({
 			</header>
 
 			{article.type === ArticleType.QUEST && (
-				<section className="border-primary/20 bg-card grid gap-4 rounded-xl border-2 p-5 md:grid-cols-2">
+				<section className="smooth border-border/70 bg-card grid gap-4 rounded-3xl border px-5 py-4 md:grid-cols-2">
 					<div className="flex flex-col gap-2">
-						<h2 className="text-xl font-semibold">
+						<h2 className="text-xl">
 							{article.quest_name ?? t('articles.quest.details')}
 						</h2>
 						<span className="text-foreground">
@@ -226,7 +226,7 @@ export default function ArticleView({
 						</span>
 						{article.reward_text && <p>{article.reward_text}</p>}
 						{article.reward_money != null && (
-							<p className="font-medium">
+							<p>
 								{t('articles.quest.money')}:{' '}
 								{article.reward_money.toLocaleString()}
 							</p>
@@ -254,9 +254,7 @@ export default function ArticleView({
 									className="size-4"
 									icon="lucide:alert-triangle"
 								/>
-								<span className="font-medium">
-									{t('articles.loadError')}
-								</span>
+								<span>{t('articles.loadError')}</span>
 							</div>
 						) : (
 							<div className="flex items-center justify-center gap-2 py-16">
@@ -264,7 +262,7 @@ export default function ArticleView({
 									className="text-foreground size-5 animate-spin"
 									icon="lucide:loader-circle"
 								/>
-								<span className="text-foreground text-sm font-medium">
+								<span className="text-foreground text-sm">
 									{t('articles.loading')}
 								</span>
 							</div>
@@ -288,7 +286,7 @@ export default function ArticleView({
 				/>
 			</div>
 
-			<div className="border-primary border-t pt-6">
+			<div className="border-border/70 border-t pt-6">
 				<ArticleComments articleId={articleId} />
 			</div>
 		</section>

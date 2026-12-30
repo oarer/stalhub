@@ -98,11 +98,11 @@ export default function BuildsPublicView() {
 	return (
 		<section className="mx-auto max-w-380 space-y-6 px-4 pt-32 pb-12 sm:px-6">
 			<h1
-				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
 				{t('buildsPublic.title')}
 			</h1>
-			<p className="text-muted-foreground text-sm font-medium">
+			<p className="text-muted-foreground text-sm">
 				{t('buildsPublic.total', {
 					count: data?.total_count ?? 0,
 				})}
@@ -123,7 +123,7 @@ export default function BuildsPublicView() {
 					/>
 
 					<div className="flex items-center gap-2">
-						<span className="text-foreground text-sm font-medium">
+						<span className="text-foreground text-sm">
 							{t('buildsPublic.price')}
 						</span>
 						<Input
@@ -183,7 +183,7 @@ export default function BuildsPublicView() {
 					/>
 
 					<div className="flex items-center gap-2">
-						<span className="text-foreground text-sm font-medium">
+						<span className="text-foreground text-sm">
 							{t('buildsPublic.quality')}
 						</span>
 						<Combobox
@@ -211,7 +211,7 @@ export default function BuildsPublicView() {
 				</div>
 
 				<div className="flex items-center gap-2">
-					<span className="text-foreground text-sm font-medium">
+					<span className="text-foreground text-sm">
 						{t('buildsPublic.sort')}
 					</span>
 					{BUILD_SORTS.map((value) => (
@@ -231,7 +231,7 @@ export default function BuildsPublicView() {
 			</div>
 
 			{builds.length === 0 ? (
-				<p className="text-foreground text-sm font-medium">
+				<p className="text-foreground text-sm">
 					{t('me.builds.noBuilds')}
 				</p>
 			) : (

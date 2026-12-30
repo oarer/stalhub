@@ -1,7 +1,4 @@
-import {
-	GridCardsSkeleton,
-	PageTitleSkeleton,
-} from '@/components/ui'
+import { GridCardsSkeleton, PageTitleSkeleton } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 
 export default function LoadingModels() {

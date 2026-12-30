@@ -98,7 +98,7 @@ export default function CategoriesTab({
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="flex justify-between">
-				<h2 className="text-xl font-semibold">
+				<h2 className="text-xl">
 					{t('admin.awards.categories')}
 				</h2>
 				<Button onClick={() => reset()}>{t('ui.create')}</Button>
@@ -133,7 +133,7 @@ export default function CategoriesTab({
 												}
 											/>
 										)}
-										<span className="font-medium">
+										<span>
 											{c.title_i18n.ru ?? c.slug}
 										</span>
 									</div>
@@ -225,7 +225,7 @@ export default function CategoriesTab({
 								/>
 							)}
 						<div className="flex flex-col gap-2">
-							<p className="text-sm font-semibold">
+							<p className="text-sm">
 								{t('admin.awards.image')} *
 							</p>
 							<AwardImageUpload

@@ -105,7 +105,7 @@ export default function Nav() {
 								width={28}
 							/>
 							<p
-								className={`${mtsWide.className} hidden text-xl font-medium lg:block`}
+								className={`${mtsWide.className} hidden text-xl lg:block`}
 							>
 								Stalhub
 							</p>

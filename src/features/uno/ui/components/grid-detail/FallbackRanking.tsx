@@ -47,7 +47,7 @@ export function FallbackRanking({ clans }: { clans: UnoGridClan[] }) {
 										)}
 										<Link
 											className={cn(
-												'truncate text-[13px] font-medium hover:opacity-80',
+												'truncate text-[13px] hover:opacity-80',
 												clanColor(clan.faction)
 											)}
 											href={`/uno/clans/${clan.id}`}

@@ -40,7 +40,7 @@ export default function Hero() {
 			<div className="mx-auto grid w-full items-center gap-14 lg:grid-cols-[1.1fr_0.95fr] lg:gap-16">
 				<div className="flex min-w-0 flex-col gap-6">
 					<motion.h1
-						className={`${mtsWide.className} text-foreground text-[34px] leading-[1.06] font-semibold tracking-tight text-balance sm:text-5xl xl:text-[56px]`}
+						className={`${mtsWide.className} text-foreground text-[34px] leading-[1.06] tracking-tight text-balance sm:text-5xl xl:text-[56px]`}
 						{...rise(0.06)}
 					>
 						{t.rich('title', {
@@ -51,7 +51,7 @@ export default function Hero() {
 					</motion.h1>
 
 					<motion.p
-						className={`${mtsExtended.className} text-muted-foreground max-w-xl text-[15px] leading-relaxed font-medium sm:text-base`}
+						className={`${mtsExtended.className} text-muted-foreground max-w-xl text-[15px] leading-relaxed sm:text-base`}
 						{...rise(0.14)}
 					>
 						{t('news')}
@@ -62,7 +62,7 @@ export default function Hero() {
 						{...rise(0.22)}
 					>
 						<CLink
-							className={`${mtsExtended.className} w-full justify-center gap-2 rounded-xl border-2 font-semibold sm:w-auto`}
+							className={`${mtsExtended.className} w-full justify-center gap-2 rounded-xl border-2 sm:w-auto`}
 							href="/awards"
 							size="lg"
 							variant="primary"

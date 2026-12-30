@@ -13,7 +13,7 @@ import {
 	type NavItem,
 } from '@/constants/nav.const'
 import { userQueries } from '@/entities/user'
-import { filterTabsByRoles, tabGroups } from '@/features/me/model/me.types'
+import { filterTabsByRoles, tabGroups } from '@/features/me'
 import { cn } from '@/shared/lib/cn'
 
 function isHrefActive(pathname: string, href?: string) {
@@ -52,7 +52,7 @@ function SheetRow({
 			onClick={onNavigate}
 		>
 			<Icon className="size-5 shrink-0" icon={icon} />
-			<span className="truncate text-sm font-semibold">{label}</span>
+			<span className="truncate text-sm">{label}</span>
 		</Link>
 	)
 }
@@ -177,7 +177,7 @@ export default function MobileNavbar() {
 									className="size-6 shrink-0"
 									icon={tab.icon}
 								/>
-								<span className="max-w-full truncate text-[10px] leading-none font-semibold">
+								<span className="max-w-full truncate text-[10px] leading-none">
 									{tab.label}
 								</span>
 							</Link>
@@ -198,7 +198,7 @@ export default function MobileNavbar() {
 							className="size-6 shrink-0"
 							icon="lucide:more-horizontal"
 						/>
-						<span className="max-w-full truncate text-[10px] leading-none font-semibold">
+						<span className="max-w-full truncate text-[10px] leading-none">
 							{t('me.menu')}
 						</span>
 					</button>
@@ -251,9 +251,7 @@ export default function MobileNavbar() {
 							>
 								<div className="bg-muted-foreground/40 mx-auto mt-2 h-1 w-10 rounded-full" />
 								<div className="flex items-center justify-between px-4 pt-1 pb-1">
-									<p className="text-sm font-semibold">
-										{t('me.menu')}
-									</p>
+									<p className="text-sm">{t('me.menu')}</p>
 									<button
 										aria-label={t('me.menu')}
 										className="text-muted-foreground hover:bg-muted/70 flex size-9 cursor-pointer items-center justify-center rounded-xl"
@@ -276,7 +274,7 @@ export default function MobileNavbar() {
 												key={group.label ?? groupIndex}
 											>
 												{group.label && (
-													<p className="text-muted-foreground px-3 pt-1 text-[10px] font-semibold tracking-[0.2em] uppercase">
+													<p className="text-muted-foreground px-3 pt-1 text-[10px] tracking-[0.2em] uppercase">
 														{t(group.label)}
 													</p>
 												)}
@@ -303,7 +301,7 @@ export default function MobileNavbar() {
 												className="flex flex-col gap-1"
 												key={group.key}
 											>
-												<p className="text-muted-foreground px-3 pt-1 text-[10px] font-semibold tracking-[0.2em] uppercase">
+												<p className="text-muted-foreground px-3 pt-1 text-[10px] tracking-[0.2em] uppercase">
 													{t(group.titleKey)}
 												</p>
 												{getGroupItems(group).map(
@@ -342,7 +340,7 @@ export default function MobileNavbar() {
 										className="size-5 shrink-0"
 										icon="lucide:settings"
 									/>
-									<span className="truncate text-sm font-semibold">
+									<span className="truncate text-sm">
 										{t('nav.settings')}
 									</span>
 								</Link>

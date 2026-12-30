@@ -115,7 +115,7 @@ export default function FeedView() {
 				<div className="flex min-w-0 flex-col gap-5">
 					<header className="flex flex-col gap-4">
 						<h1
-							className={`${mtsExtended.className} text-primary text-4xl font-semibold`}
+							className={`${mtsExtended.className} text-primary text-4xl`}
 						>
 							{t('feed.title')}
 						</h1>
@@ -146,7 +146,7 @@ export default function FeedView() {
 								<span className="text-muted-foreground min-w-0 flex-1 truncate text-sm">
 									{t('feed.composer.login')}
 								</span>
-								<span className="text-primary shrink-0 text-sm font-medium">
+								<span className="text-primary shrink-0 text-sm">
 									{t('auth.login')}
 								</span>
 							</Link>
@@ -159,7 +159,7 @@ export default function FeedView() {
 								className="text-foreground size-10"
 								icon="lucide:list-filter"
 							/>
-							<p className="text-foreground text-sm font-medium">
+							<p className="text-foreground text-sm">
 								{t('feed.noTypes')}
 							</p>
 						</div>
@@ -185,7 +185,7 @@ export default function FeedView() {
 								className="text-foreground size-10"
 								icon="lucide:cloud-off"
 							/>
-							<p className="text-foreground text-sm font-medium">
+							<p className="text-foreground text-sm">
 								{t('feed.error')}
 							</p>
 						</div>
@@ -195,7 +195,7 @@ export default function FeedView() {
 								className="text-foreground size-10"
 								icon="lucide:radio-tower"
 							/>
-							<p className="text-foreground text-sm font-medium">
+							<p className="text-foreground text-sm">
 								{t('feed.empty')}
 							</p>
 						</div>
@@ -370,7 +370,7 @@ function PostCard({
 		>
 			{post.title && (
 				<Link href={href}>
-					<h2 className="text-sm font-semibold sm:text-base">
+					<h2 className="text-sm sm:text-base">
 						{post.title}
 					</h2>
 				</Link>
@@ -516,7 +516,7 @@ function ArtCard({
 					</div>
 				)}
 				{art.title && (
-					<h2 className="mt-2.5 text-base leading-snug font-semibold">
+					<h2 className="mt-2.5 text-base leading-snug">
 						{art.title}
 					</h2>
 				)}
@@ -674,7 +674,7 @@ function BuildOrTierListCard({
 						/>
 					</div>
 				)}
-				<h2 className="mt-2.5 text-base leading-snug font-semibold">
+				<h2 className="mt-2.5 text-base leading-snug">
 					{title}
 				</h2>
 				{!isBuild && content.description && (

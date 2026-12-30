@@ -20,7 +20,7 @@ export function GridCard({ grid }: { grid: UnoGridSummary }) {
 			href={`/uno/grids/${grid.id}`}
 		>
 			<div className="flex items-start justify-between gap-3">
-				<h2 className="group-hover:text-primary mt-1 text-lg font-semibold transition-colors">
+				<h2 className="group-hover:text-primary mt-1 text-lg transition-colors">
 					{grid.mode
 						? t(UNO_MODE_KEYS[grid.mode] ?? 'unknown')
 						: t('unknown')}
@@ -40,13 +40,13 @@ export function GridCard({ grid }: { grid: UnoGridSummary }) {
 					<p className="text-muted-foreground text-xs">
 						{t('grids.date')}
 					</p>
-					<p className="mt-1 font-medium">{grid.date ?? '—'}</p>
+					<p className="mt-1">{grid.date ?? '—'}</p>
 				</div>
 				<div>
 					<p className="text-muted-foreground text-xs">
 						{t('grids.time')}
 					</p>
-					<p className="mt-1 font-mono font-semibold">
+					<p className="mt-1 font-mono">
 						{formatDate(grid.time)}
 					</p>
 				</div>
@@ -54,7 +54,7 @@ export function GridCard({ grid }: { grid: UnoGridSummary }) {
 					<p className="text-muted-foreground text-xs">
 						{t('grids.number')}
 					</p>
-					<p className="mt-1 font-mono font-semibold">
+					<p className="mt-1 font-mono">
 						{formatUnoValue(grid.number, locale)}
 					</p>
 				</div>
@@ -62,7 +62,7 @@ export function GridCard({ grid }: { grid: UnoGridSummary }) {
 					<p className="text-muted-foreground text-xs">
 						{t('grids.groups')}
 					</p>
-					<p className="mt-1 font-mono font-semibold">
+					<p className="mt-1 font-mono">
 						{formatUnoValue(grid.groupsCount, locale)}
 					</p>
 				</div>

@@ -72,7 +72,7 @@ export function TTKView({ variant = 'page' }: TTKViewProps) {
 					<div className="flex items-center gap-2">
 						<Icon className="text-lg" icon="lucide:crosshair" />
 						<p
-							className={`${mtsWide.className} text-md font-semibold`}
+							className={`${mtsWide.className} text-md`}
 						>
 							{t('ttk.page.weapon')}
 						</p>
@@ -147,7 +147,7 @@ export function TTKView({ variant = 'page' }: TTKViewProps) {
 									className="text-neutral-400"
 									icon="lucide:plus"
 								/>
-								<p className="text-sm font-medium text-neutral-400">
+								<p className="text-sm text-neutral-400">
 									{t('ttk.page.weapon_add')}
 								</p>
 							</Button>
@@ -159,7 +159,7 @@ export function TTKView({ variant = 'page' }: TTKViewProps) {
 					<div className="flex items-center gap-2">
 						<Icon className="text-lg" icon="lucide:bar-chart-2" />
 						<p
-							className={`${mtsWide.className} text-md font-semibold`}
+							className={`${mtsWide.className} text-md`}
 							style={{ color: focusedItemColor }}
 						>
 							{focusedWeapon
@@ -196,7 +196,7 @@ export function TTKView({ variant = 'page' }: TTKViewProps) {
 			{ttkSeries.length > 0 && (
 				<Card.Root>
 					<HitZoneButtons hitZone={hitZone} onChange={setHitZone} />
-					<Card.Content className="h-72 font-medium">
+					<Card.Content className="h-72">
 						<TTKChart maxDist={maxDist} series={ttkSeries} />
 					</Card.Content>
 				</Card.Root>

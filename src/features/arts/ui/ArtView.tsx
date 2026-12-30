@@ -8,18 +8,16 @@ import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
 import { Badge } from '@/components/app-ui/badge'
 import { Button } from '@/components/app-ui/button'
-import { CopyButton } from '@/components/ui'
-import { Divider } from '@/components/ui'
 import HoverUserCard from '@/components/domain/user/HoverUserCard'
-import { SocialLinks } from '@/components/ui'
 import Username from '@/components/domain/user/Username'
+import { CopyButton, Divider, SocialLinks } from '@/components/ui'
 import { Gallery } from '@/components/wiki/gallery'
 import { ArtType, artQueries, artService, getArtImages } from '@/entities/art'
 import { useAuthStore } from '@/entities/session'
-import { cn } from '@/shared/lib/cn'
 import { formatDate } from '@/lib/date'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import { getQueryClient } from '@/providers/QueryProvider'
+import { cn } from '@/shared/lib/cn'
 import ArtComments from './ArtComments'
 import ArtistOrderLink from './ArtistOrderLink'
 
@@ -82,7 +80,7 @@ export default function ArtView({ artId }: ArtViewProps) {
 	return (
 		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-				<div className="bg-card ring-primary/40 min-w-0 overflow-hidden rounded-xl ring-2">
+				<div className="smooth border-border/70 bg-card min-w-0 overflow-hidden rounded-3xl border">
 					{artImages.length > 0 ? (
 						<Gallery
 							alt={art.title || 'art'}
@@ -111,15 +109,13 @@ export default function ArtView({ artId }: ArtViewProps) {
 						<div className="flex flex-col gap-0">
 							{art.title && (
 								<h1
-									className={`${mtsExtended.className} text-primary min-w-0 text-2xl font-semibold`}
+									className={`${mtsExtended.className} text-primary min-w-0 text-2xl`}
 								>
 									{art.title}
 								</h1>
 							)}
 							{art.description && (
-								<h2
-									className={`min-w-0 font-mono text-sm font-medium`}
-								>
+								<h2 className={`min-w-0 font-mono text-sm`}>
 									{art.description}
 								</h2>
 							)}
@@ -173,21 +169,21 @@ export default function ArtView({ artId }: ArtViewProps) {
 					{art.author.id !== null && art.author.username && (
 						<ArtistOrderLink username={art.author.username} />
 					)}
-					<div className="bg-card ring-primary/40 flex flex-col gap-2 rounded-xl p-4 ring-2">
+					<div className="smooth border-border/70 bg-card flex flex-col gap-2 rounded-3xl border px-5 py-4">
 						<div className="flex items-center justify-between">
-							<span className="text-foreground text-sm font-medium">
+							<span className="text-foreground text-sm">
 								{t('arts.author')}
 							</span>
 							{art.author.id !== null ? (
 								<HoverUserCard id={art.author.id}>
 									<Username
-										className={`cursor-pointer font-mono text-sm font-medium`}
+										className={`cursor-pointer font-mono text-sm`}
 										user={art.author}
 									/>
 								</HoverUserCard>
 							) : (
 								<Username
-									className={`font-mono text-sm font-medium`}
+									className={`font-mono text-sm`}
 									user={art.author}
 								/>
 							)}
@@ -197,44 +193,44 @@ export default function ArtView({ artId }: ArtViewProps) {
 
 						<div className="grid grid-cols-3 gap-4">
 							<div>
-								<p className="text-foreground text-xs font-medium">
+								<p className="text-foreground text-xs">
 									{t('arts.stars')}
 								</p>
 								<p
-									className={`text-foreground font-mono text-sm font-medium`}
+									className={`text-foreground font-mono text-sm`}
 								>
 									{art.stars_count}
 								</p>
 							</div>
 
 							<div>
-								<p className="text-foreground text-xs font-medium">
+								<p className="text-foreground text-xs">
 									{t('arts.views')}
 								</p>
 								<p
-									className={`text-foreground font-mono text-sm font-medium`}
+									className={`text-foreground font-mono text-sm`}
 								>
 									{art.views}
 								</p>
 							</div>
 
 							<div>
-								<p className="text-foreground text-xs font-medium">
+								<p className="text-foreground text-xs">
 									{t('arts.comments.aside')}
 								</p>
 								<p
-									className={`text-foreground font-mono text-sm font-medium`}
+									className={`text-foreground font-mono text-sm`}
 								>
 									{art.comments_count ?? 0}
 								</p>
 							</div>
 
 							<div className="col-span-2">
-								<p className="text-foreground text-xs font-medium">
+								<p className="text-foreground text-xs">
 									{t('arts.publishedAt')}
 								</p>
 								<p
-									className={`text-foreground font-mono text-sm font-medium`}
+									className={`text-foreground font-mono text-sm`}
 								>
 									{formatDate(art.created_at)}
 								</p>
@@ -251,7 +247,7 @@ export default function ArtView({ artId }: ArtViewProps) {
 						<div className="flex flex-wrap gap-1.5">
 							{art.tags.map((tag) => (
 								<Link
-									className="bg-border-secondary text-foreground hover:text-primary rounded-md px-2 py-0.5 text-xs font-medium transition-colors"
+									className="bg-border-secondary text-foreground hover:text-primary rounded-md px-2 py-0.5 text-xs transition-colors"
 									href={`/arts?search=${encodeURIComponent(tag)}`}
 									key={tag}
 								>
@@ -277,7 +273,7 @@ export default function ArtView({ artId }: ArtViewProps) {
 			</div>
 
 			<div
-				className="border-primary flex scroll-mt-28 flex-col gap-4 border-t pt-6"
+				className="border-border/70 flex scroll-mt-28 flex-col gap-4 border-t pt-6"
 				id="art-comments"
 			>
 				<ArtComments artId={artId} />

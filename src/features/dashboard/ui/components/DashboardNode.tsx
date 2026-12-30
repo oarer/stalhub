@@ -38,7 +38,7 @@ const DashboardNodeView = memo(function DashboardNodeView({
 							className="text-primary shrink-0 text-lg"
 							icon={def.icon}
 						/>
-						<p className="truncate text-sm font-semibold">
+						<p className="truncate text-sm">
 							{t(def.titleKey)}
 						</p>
 					</div>

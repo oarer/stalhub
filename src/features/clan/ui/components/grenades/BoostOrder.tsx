@@ -8,9 +8,8 @@ import { Alert } from '@/components/app-ui/alert'
 import { Button } from '@/components/app-ui/button'
 import { Combobox } from '@/components/app-ui/combobox'
 import Input from '@/components/app-ui/input'
-import { Modal } from '@/components/ui'
 import { Table } from '@/components/app-ui/table'
-import { toast } from '@/components/ui'
+import { Modal, toast } from '@/components/ui'
 import { clanQueries, clanService } from '@/entities/clan'
 import type { ClanSettings } from '@/types/clan/clan.type'
 import { useClanRoles } from '../../hooks/useClanRoles'
@@ -141,14 +140,14 @@ export function BoostOrder({ settings }: Props) {
 										<Table.Body>
 											{orders.map((order, i) => (
 												<Table.Row key={order.id}>
-													<Table.Cell className="font-semibold">
+													<Table.Cell>
 														{order.player.name}
 													</Table.Cell>
-													<Table.Cell className="font-semibold">
+													<Table.Cell>
 														{order.item_name}
 													</Table.Cell>
 													<Table.Cell
-														className={`text-center font-mono font-semibold`}
+														className={`text-center font-mono`}
 													>
 														{order.count}/шт
 													</Table.Cell>
@@ -175,7 +174,7 @@ export function BoostOrder({ settings }: Props) {
 								)}
 
 								<div className="flex flex-col gap-2">
-									<h4 className="text-sm font-semibold">
+									<h4 className="text-sm">
 										{t('clan.boosts.addOrder')}
 									</h4>
 									<Input
@@ -214,7 +213,7 @@ export function BoostOrder({ settings }: Props) {
 													<Table.Row
 														key={item.itemId}
 													>
-														<Table.Cell className="font-semibold">
+														<Table.Cell>
 															{item.itemName}
 														</Table.Cell>
 														<Table.Cell>

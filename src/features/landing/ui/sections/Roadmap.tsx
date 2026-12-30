@@ -34,7 +34,7 @@ function RoadmapContent({
 			<time
 				className={cn(
 					mtsExtended.className,
-					'text-xs font-bold',
+					'text-xs',
 					item.status === 'planned'
 						? 'text-neutral-200'
 						: 'text-foreground'
@@ -47,7 +47,7 @@ function RoadmapContent({
 			<h3
 				className={cn(
 					mtsExtended.className,
-					'text-[16px] font-bold tracking-widest uppercase dark:text-white'
+					'text-[16px] tracking-widest uppercase dark:text-white'
 				)}
 			>
 				{t(item.title)}
@@ -55,7 +55,7 @@ function RoadmapContent({
 
 			{item.description && (
 				<p
-					className={`${mtsExtended.className} text-muted-foreground w-full max-w-xl text-xs font-medium`}
+					className={`${mtsExtended.className} text-muted-foreground w-full max-w-xl text-xs`}
 				>
 					{t(item.description)}
 				</p>
@@ -104,7 +104,7 @@ export default function Roadmap() {
 				whileInView={{ y: 0, opacity: 1 }}
 			>
 				<h2
-					className={`${mtsWide.className} text-[40px] leading-none font-semibold sm:text-5xl`}
+					className={`${mtsWide.className} text-[40px] leading-none sm:text-5xl`}
 				>
 					{t.rich('title', {
 						primary: (chunks) => (
@@ -115,7 +115,7 @@ export default function Roadmap() {
 					})}
 				</h2>
 				<p
-					className={`${mtsExtended.className} text-foreground text-md mx-auto max-w-md font-medium`}
+					className={`${mtsExtended.className} text-foreground text-md mx-auto max-w-md`}
 				>
 					{t('description')}
 				</p>

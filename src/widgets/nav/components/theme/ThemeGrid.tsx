@@ -64,7 +64,7 @@ export default function ThemeGrid({ onThemeChanged }: ThemeGridProps) {
 
 	return (
 		<div className="flex flex-col gap-2">
-			<p className="text-muted-foreground text-xs font-semibold">
+			<p className="text-muted-foreground text-xs">
 				{t('themes.colorThemes')}
 			</p>
 			<div className="grid grid-cols-2 gap-2">
@@ -88,7 +88,7 @@ export default function ThemeGrid({ onThemeChanged }: ThemeGridProps) {
 								<Icon className="text-base" icon="lucide:x" />
 							</Button>
 						</div>
-						<p className="max-w-20 truncate text-sm font-semibold">
+						<p className="max-w-20 truncate text-sm">
 							{theme.name}
 						</p>
 					</div>

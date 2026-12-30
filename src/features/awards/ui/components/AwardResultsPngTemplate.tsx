@@ -50,7 +50,7 @@ function Frame({
 			<div className="relative z-10 flex h-full flex-col">
 				<header className="flex items-center justify-between gap-6 px-2">
 					<span
-						className={`${mtsWide.className} text-lg font-medium tracking-[0.28em] text-white/40 uppercase`}
+						className={`${mtsWide.className} text-lg tracking-[0.28em] text-white/40 uppercase`}
 					>
 						{campaignTitle}
 					</span>
@@ -207,7 +207,7 @@ function ResultCard({
 
 				<span
 					className={cn(
-						'bg-primary text-primary-foreground z-1 inline-flex items-center rounded-full font-semibold',
+						'bg-primary text-primary-foreground z-1 inline-flex items-center rounded-full',
 						compact
 							? 'mt-2.5 gap-1 px-2 py-0.5 text-[10px]'
 							: 'mt-4 gap-1.5 px-3 py-1 text-xs'
@@ -233,7 +233,7 @@ function ResultCard({
 					/>
 					<p
 						className={cn(
-							'line-clamp-1 font-medium uppercase',
+							'line-clamp-1 uppercase',
 							compact
 								? 'text-[9px] tracking-[0.16em]'
 								: 'text-[10px] tracking-[0.2em]'
@@ -252,7 +252,7 @@ function ResultCard({
 				<h3
 					className={cn(
 						mtsExtended.className,
-						'line-clamp-2 font-bold tracking-tight text-balance',
+						'line-clamp-2 tracking-tight text-balance',
 						compact ? 'mt-1.5 text-base' : 'mt-2 text-2xl'
 					)}
 				>
@@ -285,7 +285,7 @@ function ResultCard({
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
 	return (
-		<p className="text-xs font-semibold tracking-[0.2em] text-white/40 uppercase">
+		<p className="text-xs tracking-[0.2em] text-white/40 uppercase">
 			{children}
 		</p>
 	)
@@ -357,7 +357,7 @@ export const AwardCategoryResultsPngTemplate = forwardRef<
 	return (
 		<Frame campaignTitle={campaignTitle} ref={ref}>
 			<h1
-				className={`${mtsExtended.className} mt-4 line-clamp-2 max-w-235 text-[56px] font-bold text-balance`}
+				className={`${mtsExtended.className} mt-4 line-clamp-2 max-w-235 text-[56px] text-balance`}
 			>
 				{category.title}
 			</h1>
@@ -463,7 +463,7 @@ export const AwardOverallResultsPngTemplate = forwardRef<
 	return (
 		<Frame campaignTitle={campaignTitle} ref={ref}>
 			<h1
-				className={`${mtsExtended.className} mt-4 text-[56px] font-bold text-balance`}
+				className={`${mtsExtended.className} mt-4 text-[56px] text-balance`}
 			>
 				{t('results.overall')}
 			</h1>

@@ -42,7 +42,7 @@ export function PaintSettingsCard({
 				>
 					{currentPaintName || t('notSelected')}
 				</Button>
-				<span className="text-muted-foreground text-sm font-semibold">
+				<span className="text-muted-foreground text-sm">
 					{t('scale')}
 				</span>
 				<Input

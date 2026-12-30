@@ -56,7 +56,7 @@ export default function BalanceView() {
 	return (
 		<section className="mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
 			<h1
-				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
 				{t('balance.title')}
 			</h1>
@@ -78,7 +78,7 @@ export default function BalanceView() {
 						className="text-muted-foreground text-4xl"
 						icon="lucide:check-check"
 					/>
-					<p className="text-muted-foreground font-medium">
+					<p className="text-muted-foreground">
 						{t('balance.empty')}
 					</p>
 				</div>
@@ -94,7 +94,7 @@ export default function BalanceView() {
 									className="text-primary text-xl"
 									icon={CATEGORY_ICONS[group.category]}
 								/>
-								<h2 className="text-xl font-medium">
+								<h2 className="text-xl">
 									{t(`balance.categories.${group.category}`)}
 								</h2>
 								<Badge className="ml-2" variant="secondary">

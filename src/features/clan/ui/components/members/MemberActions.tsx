@@ -107,7 +107,7 @@ export function MemberActions({
 						</Modal.Title>
 					</Modal.Header>
 					<Modal.Body>
-						<p className="text-sm font-semibold">
+						<p className="text-sm">
 							{t('clan.members.deleteConfirm', {
 								name: member.name,
 							})}

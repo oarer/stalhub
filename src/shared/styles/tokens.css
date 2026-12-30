@@ -36,6 +36,7 @@
 	--color-sidebar-ring: var(--sidebar-ring);
 }
 
+:root,
 .dark {
 	--background: oklch(0.16 0.001 230.91);
 	--foreground: oklch(0.9 0.005 230.91);

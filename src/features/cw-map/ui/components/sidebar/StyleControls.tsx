@@ -47,7 +47,7 @@ export function StyleControls({
 					/>
 				</label>
 			</div>
-			<p className="text-muted-foreground text-xs font-semibold">
+			<p className="text-muted-foreground text-xs">
 				{t('cwMap.style.thickness')} {lineWidth}px
 			</p>
 			<input

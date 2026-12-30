@@ -33,7 +33,7 @@ export const SeasonTiersPngTemplate = forwardRef<
 	return (
 		<div className="dark bg-background w-7xl p-8 text-white" ref={ref}>
 			<h1
-				className={`${unbounded.className} text-primary text-2xl font-bold tracking-[3px] uppercase`}
+				className={`${unbounded.className} text-primary text-2xl tracking-[3px] uppercase`}
 			>
 				stalhub.dev
 			</h1>
@@ -44,7 +44,7 @@ export const SeasonTiersPngTemplate = forwardRef<
 					{seasonTitle}
 				</h2>
 				<div className="flex flex-col items-end gap-1 text-right">
-					<span className="text-foreground text-lg font-semibold">
+					<span className="text-foreground text-lg">
 						{tierLabel}
 					</span>
 					{periodLabel && (
@@ -61,7 +61,7 @@ export const SeasonTiersPngTemplate = forwardRef<
 						<div className="flex w-16 shrink-0 items-start justify-center">
 							<span
 								className={cn(
-									'text-5xl leading-none font-black',
+									'text-5xl leading-none',
 									unoRankColor(tier.rank)
 								)}
 							>
@@ -73,7 +73,7 @@ export const SeasonTiersPngTemplate = forwardRef<
 								<div className="flex gap-2" key={subtier.label}>
 									<span
 										className={cn(
-											'w-9 shrink-0 pt-2 text-right text-xs font-semibold',
+											'w-9 shrink-0 pt-2 text-right text-xs',
 											unoRankColor(tier.rank)
 										)}
 									>
@@ -111,10 +111,10 @@ function TierClanChip({ clan }: { clan: UnoSeasonTierClan }) {
 			className="border-primary/50 bg-card/40 flex h-10 w-52 items-center gap-1 overflow-hidden rounded-lg border px-3"
 			style={{ color: accent }}
 		>
-			<span className="shrink-0 text-xs font-bold">
+			<span className="shrink-0 text-xs">
 				{clan.tag ? `[${clan.tag}]` : ''}
 			</span>
-			<span className="truncate text-sm font-semibold">{clan.name}</span>
+			<span className="truncate text-sm">{clan.name}</span>
 		</div>
 	)
 }

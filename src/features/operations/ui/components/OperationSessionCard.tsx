@@ -30,7 +30,7 @@ export default function OperationSessionCard({
 							className="shrink-0 text-xl"
 							icon="lucide:siren"
 						/>
-						<h2 className="truncate font-medium">
+						<h2 className="truncate">
 							{t(`player.operations.type.${session.map}`)}
 						</h2>
 					</div>
@@ -42,7 +42,7 @@ export default function OperationSessionCard({
 					</Badge>
 				</div>
 
-				<div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold">
+				<div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
 					<span className={`flex items-center gap-1 font-mono`}>
 						<Icon className="text-base" icon="lucide:calendar" />
 						{formatDate(session.startTime, 'datetime')}
@@ -55,7 +55,7 @@ export default function OperationSessionCard({
 						<Icon className="text-base" icon="lucide:gift" />
 						{session.difficultyReward}
 					</span>
-					<span className="flex items-center gap-1 font-medium">
+					<span className="flex items-center gap-1">
 						<Icon className="text-base" icon="lucide:users" />
 						{t('player.operations.participants', {
 							count: session.participants.length,
@@ -67,7 +67,7 @@ export default function OperationSessionCard({
 					<div className="flex flex-wrap gap-1">
 						{session.participants.map((p) => (
 							<span
-								className="bg-card text-foreground rounded-md px-1.5 py-0.5 text-xs font-medium"
+								className="bg-card text-foreground rounded-md px-1.5 py-0.5 text-xs"
 								key={p.username}
 							>
 								{p.username}

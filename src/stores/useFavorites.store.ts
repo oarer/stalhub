@@ -11,6 +11,7 @@ export type FavoriteType =
 	| 'armor'
 	| 'weapon'
 	| 'ammo'
+	| 'grenade'
 	| 'positive-effect'
 	| 'negative-effect'
 	| 'effect'

@@ -38,7 +38,7 @@ export function AwardClanCard({
 		>
 			<p className={cn('flex items-center gap-1', factionColor)}>
 				{nominee.clan_tag && <span>[{nominee.clan_tag}]</span>}
-				<span className="font-medium">
+				<span>
 					{nominee.clan_name ?? nominee.name}
 				</span>
 			</p>

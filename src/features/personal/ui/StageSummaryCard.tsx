@@ -19,9 +19,11 @@ export function StageSummaryCard({
 
 	if (!stageStats || stageStats.appearances === 0) {
 		return (
-			<Card.Root className="flex flex-col gap-2 p-5">
-				<h3 className="font-semibold">{t('stagesTitle')}</h3>
-				<p className="text-muted-foreground text-sm">
+			<Card.Root className="flex flex-col gap-2">
+				<h3 className="text-[0.8125rem] text-white">
+					{t('stagesTitle')}
+				</h3>
+				<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
 					{t('stagesEmpty')}
 				</p>
 			</Card.Root>
@@ -29,9 +31,11 @@ export function StageSummaryCard({
 	}
 
 	return (
-		<Card.Root className="flex flex-col gap-3 p-5">
+		<Card.Root className="flex flex-col gap-4">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h3 className="font-semibold">{t('stagesTitle')}</h3>
+				<h3 className="text-[0.8125rem] text-white">
+					{t('stagesTitle')}
+				</h3>
 				<div className="flex flex-wrap items-center gap-2">
 					<Badge variant="secondary">
 						K/D{' '}
@@ -54,7 +58,7 @@ export function StageSummaryCard({
 					</Badge>
 				</div>
 			</div>
-			<p className="text-muted-foreground text-sm">
+			<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
 				{t('stagesHint', {
 					sessions: stageStats.sessions,
 					appearances: stageStats.appearances,
@@ -68,7 +72,7 @@ export function StageSummaryCard({
 				</Tabs.List>
 				<Tabs.Content value="clans">
 					{stageStats.per_clan.length > 0 ? (
-						<Table.Root className="font-mono font-semibold">
+						<Table.Root className="font-mono">
 							<Table.Header>
 								<Table.Row className="text-foreground text-left">
 									<Table.Head>{t('stagesClan')}</Table.Head>
@@ -103,16 +107,16 @@ export function StageSummaryCard({
 												: (c.name ??
 													t('stagesPersonal'))}
 										</Table.Cell>
-										<Table.Cell className="text-foreground text-center font-medium">
+										<Table.Cell className="text-foreground text-center">
 											{c.sessions}
 										</Table.Cell>
-										<Table.Cell className="text-foreground text-center font-medium">
+										<Table.Cell className="text-foreground text-center">
 											{c.kills}
 										</Table.Cell>
-										<Table.Cell className="text-foreground text-center font-medium">
+										<Table.Cell className="text-foreground text-center">
 											{c.deaths}
 										</Table.Cell>
-										<Table.Cell className="text-foreground text-center font-medium">
+										<Table.Cell className="text-foreground text-center">
 											{c.assists}
 										</Table.Cell>
 										<Table.Cell

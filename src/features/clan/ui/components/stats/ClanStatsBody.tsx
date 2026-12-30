@@ -3,6 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
+import { Card } from '@/components/app-ui/card'
 import { formatKd } from '@/entities/clan'
 import type { LoadoutData } from '@/entities/loadout'
 import type {
@@ -154,21 +155,23 @@ export function ClanStatsBody({
 			</div>
 
 			{mapRows.length > 0 && (
-				<div className="bg-card rounded-xl px-5 py-4">
+				<Card.Root>
 					<MapStatsTable rows={mapRows} />
-				</div>
+				</Card.Root>
 			)}
 
 			{players.length === 0 ? (
-				<div className="bg-card flex flex-col items-center gap-2 rounded-xl px-5 py-4">
-					<Icon className="text-4xl" icon="lucide:bar-chart-3" />
-					<h3 className="text-lg font-semibold">
+				<Card.Root className="flex flex-col items-center gap-4 py-8 text-center">
+					<span className="border-border/70 text-muted-foreground flex size-12 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+						<Icon className="text-xl" icon="lucide:bar-chart-3" />
+					</span>
+					<h3 className="text-[0.8125rem] text-white">
 						{t('clan.stats.emptyTitle')}
 					</h3>
-					<p className="text-md font-semibold">
+					<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
 						{t('clan.stats.emptyDesc')}
 					</p>
-				</div>
+				</Card.Root>
 			) : clanId ? (
 				<PlayerListWithGear
 					clanId={clanId}

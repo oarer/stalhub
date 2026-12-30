@@ -4,8 +4,9 @@ import { Icon } from '@iconify/react'
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { mtsExtended } from '@/app/fonts'
 import { Button } from '@/components/app-ui/button'
+import { Card } from '@/components/app-ui/card'
+import { PageHeader } from '@/components/app-ui/page-header'
 import { Skeleton } from '@/components/ui'
 import { clanQueries } from '@/entities/clan'
 import type { StageType, UserClanProfile } from '@/types/clan/clan.type'
@@ -62,104 +63,118 @@ function ClanSessionsContent({
 			: sessions.filter((s) => s.type === filter)
 	}, [sessions, filter])
 
-	if (isLoading) {
-		return (
-			<div className="flex flex-col gap-2">
-				{[...Array(3)].map((_, i) => (
-					<Skeleton className="h-24 w-full" key={i} />
-				))}
-			</div>
-		)
-	}
-
 	return (
-		<div className="flex flex-col gap-3">
-			<div className="flex items-center justify-between">
-				<div className="flex items-center gap-2">
-					<h1
-						className={`${mtsExtended.className} text-[22px] leading-none font-medium`}
-					>
-						{t('clan.sessions.title')}
-					</h1>
-					{isFetching && (
-						<Icon
-							className="text-foreground animate-spin text-base"
-							icon="lucide:loader-circle"
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				actions={
+					<>
+						{isFetching && (
+							<Icon
+								className="text-muted-foreground animate-spin text-base"
+								icon="lucide:loader-circle"
+							/>
+						)}
+						<UploadScreenshotModal
+							detected={detected}
+							onDateChange={setUploadDate}
+							onFilesChange={setUploadFiles}
+							onOpenChange={handleUploadOpenChange}
+							onStageChange={setUploadStage}
+							onTypeChange={handleTypeChange}
+							onUpload={() =>
+								uploadFiles &&
+								uploadMutation.mutate(uploadFiles)
+							}
+							open={uploadOpen}
+							uploadDate={uploadDate}
+							uploadFiles={uploadFiles}
+							uploading={uploading || uploadMutation.isPending}
+							uploadStage={uploadStage}
+							uploadType={uploadType}
 						/>
-					)}
-				</div>
-				<UploadScreenshotModal
-					detected={detected}
-					onDateChange={setUploadDate}
-					onFilesChange={setUploadFiles}
-					onOpenChange={handleUploadOpenChange}
-					onStageChange={setUploadStage}
-					onTypeChange={handleTypeChange}
-					onUpload={() =>
-						uploadFiles && uploadMutation.mutate(uploadFiles)
-					}
-					open={uploadOpen}
-					uploadDate={uploadDate}
-					uploadFiles={uploadFiles}
-					uploading={uploading || uploadMutation.isPending}
-					uploadStage={uploadStage}
-					uploadType={uploadType}
-				/>
-			</div>
+					</>
+				}
+				crumbs={[
+					{ label: t('me.nav.home'), href: '/me' },
+					{ label: t('me.nav.clan'), href: '/me/clan' },
+					{ label: t('me.nav.sessions') },
+				]}
+				title={t('clan.sessions.title')}
+			/>
 
-			<div className="flex flex-wrap items-center gap-2">
-				<Button
-					className="font-semibold"
-					key="all"
-					onClick={() => setFilter('ALL')}
-					size="sm"
-					variant={filter === 'ALL' ? 'primary' : 'ghost'}
-				>
-					{t('clan.filters.ALL')}
-				</Button>
-				{STAGE_TYPES.map((stageType) => (
-					<Button
-						className="gap-2 font-semibold"
-						key={stageType.value}
-						onClick={() =>
-							setFilter(stageType.value as SessionFilter)
-						}
-						size="sm"
-						variant={
-							filter === stageType.value ? 'primary' : 'ghost'
-						}
-					>
-						<Icon className="text-base" icon={stageType.icon} />
-						{t(stageType.label)}
-					</Button>
-				))}
-			</div>
-
-			{!sessions || sessions.length === 0 ? (
-				<div className="bg-card flex flex-col items-center gap-2 rounded-xl px-5 py-4">
-					<Icon className="text-4xl" icon="lucide:swords" />
-					<h3 className="text-lg font-semibold">
-						{t('clan.common.noGames')}
-					</h3>
-					<p className="text-md font-semibold">
-						{t('clan.sessions.noGamesDesc')}
-					</p>
-				</div>
-			) : filteredSessions.length === 0 ? (
-				<div className="bg-card flex flex-col items-center gap-2 rounded-xl px-5 py-4">
-					<Icon className="text-4xl" icon="lucide:filter-x" />
-					<h3 className="text-lg font-semibold">
-						{t('clan.common.noGames')}
-					</h3>
+			{isLoading ? (
+				<div className="flex flex-col gap-2">
+					{[...Array(3)].map((_, i) => (
+						<Skeleton className="h-24 w-full" key={i} />
+					))}
 				</div>
 			) : (
-				filteredSessions.map((session) => (
-					<SessionRow
-						key={session.id}
-						onUpload={invalidateSessions}
-						session={session}
-					/>
-				))
+				<div className="flex flex-col gap-4">
+					<div className="flex flex-wrap items-center gap-2">
+						<Button
+							key="all"
+							onClick={() => setFilter('ALL')}
+							size="sm"
+							variant={filter === 'ALL' ? 'primary' : 'ghost'}
+						>
+							{t('clan.filters.ALL')}
+						</Button>
+						{STAGE_TYPES.map((stageType) => (
+							<Button
+								className="gap-2"
+								key={stageType.value}
+								onClick={() =>
+									setFilter(stageType.value as SessionFilter)
+								}
+								size="sm"
+								variant={
+									filter === stageType.value
+										? 'primary'
+										: 'ghost'
+								}
+							>
+								<Icon
+									className="text-base"
+									icon={stageType.icon}
+								/>
+								{t(stageType.label)}
+							</Button>
+						))}
+					</div>
+
+					{!sessions || sessions.length === 0 ? (
+						<Card.Root className="flex flex-col items-center gap-2 py-8 text-center">
+							<Icon
+								className="text-muted-foreground text-4xl"
+								icon="lucide:swords"
+							/>
+							<h3 className="text-[0.8125rem] text-white">
+								{t('clan.common.noGames')}
+							</h3>
+							<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
+								{t('clan.sessions.noGamesDesc')}
+							</p>
+						</Card.Root>
+					) : filteredSessions.length === 0 ? (
+						<Card.Root className="flex flex-col items-center gap-2 py-8 text-center">
+							<Icon
+								className="text-muted-foreground text-4xl"
+								icon="lucide:filter-x"
+							/>
+							<h3 className="text-[0.8125rem] text-white">
+								{t('clan.common.noGames')}
+							</h3>
+						</Card.Root>
+					) : (
+						filteredSessions.map((session) => (
+							<SessionRow
+								key={session.id}
+								onUpload={invalidateSessions}
+								session={session}
+							/>
+						))
+					)}
+				</div>
 			)}
 		</div>
 	)

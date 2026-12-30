@@ -25,7 +25,7 @@ function WorkTile({
 				className="focus-visible:outline-primary focus-visible:outline-2"
 			>
 				<button
-					className={`relative ${aspect} bg-muted w-full cursor-zoom-in overflow-hidden rounded-lg`}
+					className={`relative ${aspect} bg-muted border-border/70 w-full cursor-zoom-in overflow-hidden rounded-xl border`}
 					type="button"
 				>
 					{src && (

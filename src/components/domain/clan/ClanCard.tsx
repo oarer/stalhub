@@ -108,7 +108,7 @@ export default function ClanCard({ clan, className }: ClanCardProps) {
 			)}
 		>
 			<div className="flex items-center justify-between gap-2">
-				<p className={`text-md truncate font-mono font-medium`}>
+				<p className={`text-md truncate font-mono`}>
 					[{clan.tag}] {clan.name}
 				</p>
 				{clan.recruiting && (
@@ -125,11 +125,11 @@ export default function ClanCard({ clan, className }: ClanCardProps) {
 							className="text-foreground size-4 shrink-0"
 							icon={field.icon}
 						/>
-						<span className="text-foreground text-[13px] font-medium">
+						<span className="text-foreground text-[13px]">
 							{t(field.label)}:
 						</span>
 						<span
-							className={`truncate font-mono text-[13px] font-medium`}
+							className={`truncate font-mono text-[13px]`}
 						>
 							{field.value}
 						</span>
@@ -148,11 +148,11 @@ export default function ClanCard({ clan, className }: ClanCardProps) {
 								className="text-foreground size-4 shrink-0"
 								icon={field.icon}
 							/>
-							<span className="text-foreground text-[13px] font-medium">
+							<span className="text-foreground text-[13px]">
 								{t(field.label)}:
 							</span>
 							<span
-								className={`truncate font-mono text-[13px] font-medium`}
+								className={`truncate font-mono text-[13px]`}
 							>
 								{field.value}
 							</span>
@@ -168,11 +168,11 @@ export default function ClanCard({ clan, className }: ClanCardProps) {
 							className="text-foreground size-4 shrink-0"
 							icon="lucide:calendar-days"
 						/>
-						<span className="text-foreground text-[13px] font-medium">
+						<span className="text-foreground text-[13px]">
 							{t('clans.schedule')}
 						</span>
 						<span
-							className={`truncate font-mono text-[13px] font-medium`}
+							className={`truncate font-mono text-[13px]`}
 						>
 							{TOURNAMENT_DAYS + clan.schedule.brawls_per_week} /
 							7
@@ -183,11 +183,11 @@ export default function ClanCard({ clan, className }: ClanCardProps) {
 							className="text-foreground size-4 shrink-0"
 							icon="lucide:calendar-days"
 						/>
-						<span className="text-foreground text-[13px] font-medium">
+						<span className="text-foreground text-[13px]">
 							{t('clans.brawls')}
 						</span>
 						<span
-							className={`truncate font-mono text-[13px] font-medium`}
+							className={`truncate font-mono text-[13px]`}
 						>
 							{clan.schedule.brawls_mandatory
 								? t('clans.brawls_mandatory')

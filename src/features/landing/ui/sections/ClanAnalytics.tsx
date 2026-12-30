@@ -20,7 +20,7 @@ export default function LandingClan() {
 				<div className="flex flex-col gap-4 lg:self-start">
 					<motion.h2
 						animate={{ y: 0, opacity: 1 }}
-						className={`${mtsWide.className} text-[40px] leading-none font-semibold sm:text-5xl`}
+						className={`${mtsWide.className} text-[40px] leading-none sm:text-5xl`}
 						initial={{ y: shouldReduceMotion ? 0 : 30, opacity: 0 }}
 						transition={{ duration: 0.6, delay: 0.3 }}
 					>
@@ -34,7 +34,7 @@ export default function LandingClan() {
 					</motion.h2>
 					<motion.p
 						animate={{ y: 0, opacity: 1 }}
-						className={`${mtsExtended.className} text-foreground text-md font-medium`}
+						className={`${mtsExtended.className} text-foreground text-md`}
 						initial={{ y: shouldReduceMotion ? 0 : 30, opacity: 0 }}
 						transition={{ duration: 0.6, delay: 0.5 }}
 					>

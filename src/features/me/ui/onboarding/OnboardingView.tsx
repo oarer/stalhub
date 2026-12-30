@@ -15,7 +15,6 @@ import type {
 	BannerMode,
 	BannerType,
 	CardBackground,
-	Layout,
 	User,
 } from '@/entities/user'
 import { userQueries, userService } from '@/entities/user'
@@ -23,7 +22,6 @@ import {
 	BANNER_MODES,
 	BANNER_TYPES,
 	findLabel,
-	LAYOUT_TYPES,
 } from '@/features/me/ui/components/settings/constants'
 import { OptionDropdown } from '@/features/me/ui/components/settings/OptionDropdown'
 import { getQueryClient } from '@/providers/QueryProvider'
@@ -51,7 +49,6 @@ type StepKey =
 	| 'name'
 	| 'username'
 	| 'region'
-	| 'layout'
 	| 'banner'
 	| 'card'
 	| 'finish'
@@ -61,57 +58,9 @@ const stepIcons: Record<StepKey, string> = {
 	name: 'lucide:user',
 	username: 'lucide:at-sign',
 	region: 'lucide:globe',
-	layout: 'lucide:layout-template',
 	banner: 'lucide:image',
 	card: 'lucide:credit-card',
 	finish: 'lucide:sparkles',
-}
-
-function LayoutThumb({ layout }: { layout: Layout }) {
-	return (
-		<div className="bg-card flex h-20 w-full items-start gap-1.5 rounded-lg p-2">
-			{layout === 'CLASSIC' && (
-				<>
-					<div className="flex h-full w-14 flex-col gap-1.5">
-						<div className="bg-border-secondary size-7 shrink-0 rounded-sm" />
-						<div className="bg-border-secondary h-1.5 w-10 rounded" />
-						<div className="bg-border-secondary h-1.5 w-8 rounded" />
-					</div>
-					<div className="flex flex-1 flex-col gap-1.5">
-						<div className="bg-border-secondary h-2 w-16 rounded" />
-						<div className="bg-border-secondary h-1.5 w-full rounded" />
-						<div className="bg-border-secondary h-1.5 w-full rounded" />
-						<div className="bg-border-secondary h-1.5 w-3/4 rounded" />
-					</div>
-				</>
-			)}
-			{layout === 'MODERN' && (
-				<div className="flex h-full w-full flex-col gap-1.5">
-					<div className="bg-accent/40 flex w-full items-center gap-1.5 rounded-sm p-1.5">
-						<div className="bg-border-secondary size-7 shrink-0 rounded-sm" />
-						<div className="bg-border-secondary h-2 w-20 rounded" />
-					</div>
-					<div className="bg-border-secondary h-1.5 w-full rounded" />
-					<div className="bg-border-secondary h-1.5 w-full rounded" />
-				</div>
-			)}
-			{layout === 'COMPACT' && (
-				<div className="flex h-full w-full gap-1.5">
-					<div className="bg-accent/40 flex w-8 flex-col gap-1.5 rounded-sm p-1.5">
-						<div className="bg-border-secondary size-5 shrink-0 rounded-sm" />
-						<div className="bg-border-secondary h-1.5 w-full rounded" />
-						<div className="bg-border-secondary h-1.5 w-full rounded" />
-					</div>
-					<div className="flex flex-1 flex-col gap-1.5">
-						<div className="bg-border-secondary h-5 w-full rounded-sm" />
-						<div className="bg-border-secondary h-2 w-16 rounded" />
-						<div className="bg-border-secondary h-1.5 w-full rounded" />
-						<div className="bg-border-secondary h-1.5 w-3/4 rounded" />
-					</div>
-				</div>
-			)}
-		</div>
-	)
 }
 
 export default function OnboardingView({ user: userProp }: { user?: User }) {
@@ -128,9 +77,6 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 	const [name, setName] = useState(user.name ?? '')
 	const [username, setUsername] = useState(user.username)
 	const [region, setRegion] = useState<string>('')
-	const [layout, setLayout] = useState<Layout>(
-		(user.customization?.layout as Layout) ?? 'CLASSIC'
-	)
 	const [bannerMode, setBannerMode] = useState<BannerMode>(
 		user.customization?.banner_mode ?? 'NONE'
 	)
@@ -159,7 +105,6 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 			'name',
 			'username',
 			...(hasExbo ? (['region'] as const) : []),
-			'layout',
 			'banner',
 			'card',
 			'finish',
@@ -176,7 +121,6 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 		name: name.trim().length > 0,
 		username: USERNAME_PATTERN.test(username),
 		region: region.length > 0,
-		layout: true,
 		banner: true,
 		card: true,
 		finish: true,
@@ -188,7 +132,6 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 				name: name.trim() || undefined,
 				username: username !== user.username ? username : undefined,
 				region: hasExbo ? region : undefined,
-				layout,
 				banner_mode: bannerMode,
 				banner_type: bannerType,
 				banner_color: bannerColor,
@@ -251,13 +194,13 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 						<div className="flex items-center gap-2">
 							<Icon className="text-2xl" icon="lucide:sparkles" />
 							<h1
-								className={`${mtsExtended.className} text-lg leading-none font-medium`}
+								className={`${mtsExtended.className} text-lg leading-none`}
 							>
 								{t('onboarding.title')}
 							</h1>
 						</div>
 						{!isWelcome && (
-							<span className="text-foreground font-mono text-sm font-medium">
+							<span className="text-foreground font-mono text-sm">
 								{t('onboarding.stepOf', {
 									current: step + 1,
 									total: steps.length,
@@ -279,7 +222,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 					</div>
 				</header>
 
-				<div className="bg-card ring-primary/50 relative flex min-h-85 overflow-hidden rounded-xl p-6 ring-1">
+				<div className="smooth border-border/70 bg-card relative flex min-h-85 overflow-hidden rounded-3xl border p-6">
 					<AnimatePresence initial={false} mode="wait">
 						<motion.div
 							animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -298,11 +241,11 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 										/>
 									</div>
 									<h1
-										className={`${mtsExtended.className} text-[22px] leading-none font-medium`}
+										className={`${mtsExtended.className} text-[22px] leading-none`}
 									>
 										{t('onboarding.welcome.title')}
 									</h1>
-									<p className="text-foreground text-sm font-medium">
+									<p className="text-foreground text-sm">
 										{t('onboarding.welcome.subtitle')}
 									</p>
 								</div>
@@ -315,7 +258,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 											className="text-xl"
 											icon={stepIcons[currentStep]}
 										/>
-										<h2 className="text-lg font-semibold">
+										<h2 className="text-lg">
 											{t(
 												`onboarding.step.${currentStep}.title`
 											)}
@@ -324,7 +267,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 
 									{currentStep === 'name' && (
 										<>
-											<p className="text-foreground text-sm font-semibold">
+											<p className="text-foreground text-sm">
 												{t('onboarding.step.name.desc')}
 											</p>
 											<Input
@@ -341,7 +284,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 
 									{currentStep === 'username' && (
 										<>
-											<p className="text-foreground text-sm font-semibold">
+											<p className="text-foreground text-sm">
 												{t(
 													'onboarding.step.username.desc'
 												)}
@@ -358,7 +301,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 											{!USERNAME_PATTERN.test(
 												username
 											) && (
-												<p className="text-destructive text-xs font-semibold">
+												<p className="text-destructive text-xs">
 													{t(
 														'me.settings.usernameInvalid'
 													)}
@@ -369,7 +312,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 
 									{currentStep === 'region' && (
 										<>
-											<p className="text-foreground text-sm font-semibold">
+											<p className="text-foreground text-sm">
 												{t(
 													'onboarding.step.region.desc'
 												)}
@@ -383,60 +326,15 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 										</>
 									)}
 
-									{currentStep === 'layout' && (
-										<>
-											<p className="text-foreground text-sm font-semibold">
-												{t(
-													'onboarding.step.layout.desc'
-												)}
-											</p>
-											<div className="flex flex-col gap-2">
-												{LAYOUT_TYPES.map((option) => (
-													<button
-														className={`cursor-pointer rounded-lg p-1.5 ring-2 transition-colors ${
-															layout ===
-															option.value
-																? 'bg-accent/50 ring-accent'
-																: 'ring-primary/40 hover:bg-accent/30'
-														}`}
-														key={option.value}
-														onClick={() =>
-															setLayout(
-																option.value
-															)
-														}
-														type="button"
-													>
-														<LayoutThumb
-															layout={
-																option.value
-															}
-														/>
-														<span className="flex items-center gap-1.5 px-1 pt-1.5 text-sm font-semibold">
-															{layout ===
-																option.value && (
-																<Icon
-																	className="text-base"
-																	icon="lucide:check"
-																/>
-															)}
-															{t(option.label)}
-														</span>
-													</button>
-												))}
-											</div>
-										</>
-									)}
-
 									{currentStep === 'banner' && (
 										<>
-											<p className="text-foreground text-sm font-semibold">
+											<p className="text-foreground text-sm">
 												{t(
 													'onboarding.step.banner.desc'
 												)}
 											</p>
-											<div className="bg-accent/50 flex items-center justify-between rounded-lg p-2">
-												<span className="text-sm font-semibold">
+											<div className="flex items-center justify-between rounded-xl border border-white/6 bg-white/2 p-2">
+												<span className="text-sm">
 													{t(
 														'me.settings.bannerType'
 													)}
@@ -454,8 +352,8 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 													value={bannerMode}
 												/>
 											</div>
-											<div className="bg-accent/50 flex items-center justify-between rounded-lg p-2">
-												<span className="text-sm font-semibold">
+											<div className="flex items-center justify-between rounded-xl border border-white/6 bg-white/2 p-2">
+												<span className="text-sm">
 													{t(
 														'me.settings.bannerPlacement'
 													)}
@@ -474,8 +372,8 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 												/>
 											</div>
 											{bannerMode === 'COLOR' && (
-												<div className="bg-accent/50 flex items-center justify-between rounded-lg p-2">
-													<span className="text-sm font-semibold">
+												<div className="flex items-center justify-between rounded-xl border border-white/6 bg-white/2 p-2">
+													<span className="text-sm">
 														{t(
 															'me.settings.banner_color'
 														)}
@@ -488,7 +386,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 																	bannerColor,
 															}}
 														/>
-														<span className="text-foreground font-mono text-sm font-medium">
+														<span className="text-foreground font-mono text-sm">
 															{bannerColor}
 														</span>
 														<input
@@ -506,8 +404,8 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 												</div>
 											)}
 											{bannerMode === 'IMAGE' && (
-												<div className="bg-accent/50 flex items-center justify-between rounded-lg p-2">
-													<span className="text-sm font-semibold">
+												<div className="flex items-center justify-between rounded-xl border border-white/6 bg-white/2 p-2">
+													<span className="text-sm">
 														{t(
 															'me.settings.bannerImage'
 														)}
@@ -547,18 +445,18 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 
 									{currentStep === 'card' && (
 										<>
-											<p className="text-foreground text-sm font-semibold">
+											<p className="text-foreground text-sm">
 												{t('onboarding.step.card.desc')}
 											</p>
 											<div className="flex flex-col gap-2">
 												{CARD_BACKGROUNDS.map(
 													(option) => (
 														<button
-															className={`flex cursor-pointer items-center justify-between rounded-lg p-3 ring-2 transition-colors ${
+															className={`flex cursor-pointer items-center justify-between rounded-xl border p-3 transition-colors ${
 																cardBackground ===
 																option.value
-																	? 'bg-accent/50 ring-accent'
-																	: 'bg-accent/50 hover:ring-primary/50 ring-transparent'
+																	? 'border-white/20 bg-white/4'
+																	: 'border-white/6 bg-white/2 hover:bg-white/4'
 															}`}
 															key={option.value}
 															onClick={() =>
@@ -568,7 +466,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 															}
 															type="button"
 														>
-															<span className="flex items-center gap-2 text-sm font-semibold">
+															<span className="flex items-center gap-2 text-sm">
 																{cardBackground ===
 																	option.value && (
 																	<Icon
@@ -584,8 +482,8 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 													)
 												)}
 												{cardBackground === 'COLOR' && (
-													<div className="bg-accent/50 flex items-center justify-between rounded-lg p-2">
-														<span className="text-sm font-semibold">
+													<div className="flex items-center justify-between rounded-xl border border-white/6 bg-white/2 p-2">
+														<span className="text-sm">
 															{t(
 																'me.settings.card_color'
 															)}
@@ -598,7 +496,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 																		cardColor,
 																}}
 															/>
-															<span className="text-foreground font-mono text-sm font-medium">
+															<span className="text-foreground font-mono text-sm">
 																{cardColor}
 															</span>
 															<input
@@ -623,38 +521,38 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 
 									{currentStep === 'finish' && (
 										<>
-											<p className="text-foreground text-sm font-semibold">
+											<p className="text-foreground text-sm">
 												{t(
 													'onboarding.step.finish.desc'
 												)}
 											</p>
-											<div className="bg-accent/50 flex flex-col gap-1.5 rounded-lg p-3">
+											<div className="flex flex-col gap-1.5 rounded-xl border border-white/6 bg-white/2 p-3">
 												<div className="flex items-center justify-between">
-													<span className="text-sm font-semibold">
+													<span className="text-sm">
 														{t('me.settings.name')}
 													</span>
-													<span className="text-foreground font-mono text-sm font-medium">
+													<span className="text-foreground font-mono text-sm">
 														{name}
 													</span>
 												</div>
 												<div className="flex items-center justify-between">
-													<span className="text-sm font-semibold">
+													<span className="text-sm">
 														{t(
 															'me.settings.username'
 														)}
 													</span>
-													<span className="text-foreground font-mono text-sm font-medium">
+													<span className="text-foreground font-mono text-sm">
 														{username}
 													</span>
 												</div>
 												{hasExbo && (
 													<div className="flex items-center justify-between">
-														<span className="text-sm font-semibold">
+														<span className="text-sm">
 															{t(
 																'me.settings.regionLabel'
 															)}
 														</span>
-														<span className="text-foreground font-mono text-sm font-medium">
+														<span className="text-foreground font-mono text-sm">
 															{t(
 																'region.' +
 																	region

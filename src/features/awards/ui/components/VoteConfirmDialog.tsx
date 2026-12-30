@@ -35,7 +35,7 @@ export function VoteConfirmDialog({
 					<Modal.Title>{t('awards.voteConfirm')}</Modal.Title>
 				</Modal.Header>
 				<Modal.Body className="flex flex-col gap-1.5">
-					<p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+					<p className="text-muted-foreground text-xs tracking-wide uppercase">
 						{t('awards.voteFor')}
 					</p>
 					<p
@@ -45,7 +45,7 @@ export function VoteConfirmDialog({
 						)}
 					>
 						{nominee.clan_tag && <span>[{nominee.clan_tag}]</span>}
-						<span className="font-medium">
+						<span>
 							{nominee.clan_name ?? nominee.name}
 						</span>
 					</p>

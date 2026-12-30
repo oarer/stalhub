@@ -10,8 +10,7 @@ import {
 	useState,
 } from 'react'
 import { Button } from '@/components/app-ui/button'
-import { Modal } from '@/components/ui'
-import { Slider } from '@/components/ui'
+import { Modal, Slider } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
 
 type EditorTool = 'crop' | 'brush' | 'fill'
@@ -545,7 +544,7 @@ export function ImageEditorModal({
 												className="text-lg"
 												icon={item.icon}
 											/>
-											<span className="text-xs font-semibold">
+											<span className="text-xs">
 												{item.label}
 											</span>
 										</Button>
@@ -564,7 +563,7 @@ export function ImageEditorModal({
 											className="text-lg"
 											icon="lucide:undo-2"
 										/>
-										<span className="hidden text-xs font-semibold sm:inline">
+										<span className="hidden text-xs sm:inline">
 											{t('me.settings.editorUndo')}
 										</span>
 									</Button>
@@ -578,7 +577,7 @@ export function ImageEditorModal({
 											className="text-lg"
 											icon="lucide:rotate-ccw"
 										/>
-										<span className="hidden text-xs font-semibold sm:inline">
+										<span className="hidden text-xs sm:inline">
 											{t('me.settings.editorReset')}
 										</span>
 									</Button>
@@ -619,7 +618,7 @@ export function ImageEditorModal({
 												step={1}
 												value={brushSize}
 											/>
-											<span className="w-9 text-right text-xs font-semibold">
+											<span className="w-9 text-right text-xs">
 												{brushSize}
 											</span>
 										</div>
@@ -639,7 +638,7 @@ export function ImageEditorModal({
 
 							{tool === 'crop' && (
 								<div className="flex items-center justify-between">
-									<span className="text-foreground text-xs font-semibold">
+									<span className="text-foreground text-xs">
 										{t('me.settings.editorCropHint')}
 									</span>
 									<Button
@@ -652,7 +651,7 @@ export function ImageEditorModal({
 											className="text-lg"
 											icon="lucide:scissors"
 										/>
-										<span className="text-xs font-semibold">
+										<span className="text-xs">
 											{t('me.settings.editorApplyCrop')}
 										</span>
 									</Button>

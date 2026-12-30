@@ -45,7 +45,7 @@ export function MannequinControls({ prime }: { prime: number }) {
 		<div className="flex flex-col gap-4">
 			<div className="flex items-center gap-2">
 				<Icon className="text-lg" icon="lucide:person-standing" />
-				<p className={`${mtsWide.className} text-md font-semibold`}>
+				<p className={`${mtsWide.className} text-md`}>
 					{t('ttk.page.mannequin')}
 				</p>
 			</div>
@@ -111,7 +111,7 @@ export function MannequinControls({ prime }: { prime: number }) {
 						<span className="text-sm text-neutral-400">
 							{t('build.stats.prime')}
 						</span>
-						<span className="text-primary font-mono text-sm font-semibold">
+						<span className="text-primary font-mono text-sm">
 							{prime.toFixed(1)}
 						</span>
 					</div>
