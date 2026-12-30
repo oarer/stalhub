@@ -35,5 +35,16 @@
 	"newyearSnowman": "Snowman",
 	"newyearUpdated": "Updated (MSK)",
 	"newyearEmpty": "No results",
-	"newyearError": "Failed to load the leaderboard"
+	"newyearError": "Failed to load the leaderboard",
+	"newyearTopMetric": "Top",
+	"newyearTop250": "Top 250",
+	"newyearTop1000": "Top 1000",
+	"newyearMinScore": "Minimum",
+	"newyearMaxScore": "Top",
+	"newyearGrowth": "Growth",
+	"newyearGrowthPeriod": "Growth over",
+	"newyearPeriod1h": "1h",
+	"newyearPeriod10m": "10m",
+	"newyearPeriod5m": "5m",
+	"newyearPeriod1m": "1m"
 }

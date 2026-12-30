@@ -8,6 +8,7 @@ export default async function NewYearLeaderboardPage() {
 
 	await Promise.allSettled([
 		queryClient.fetchQuery(serverOnlineQueries.newyear('ru', 100, 0)),
+		queryClient.fetchQuery(serverOnlineQueries.newyearMetrics('ru')),
 	])
 
 	return (

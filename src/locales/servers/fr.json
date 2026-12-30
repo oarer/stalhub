@@ -35,5 +35,16 @@
 	"newyearSnowman": "Bonhomme de neige",
 	"newyearUpdated": "Mis à jour (MSK)",
 	"newyearEmpty": "Aucun résultat",
-	"newyearError": "Impossible de charger le classement"
+	"newyearError": "Impossible de charger le classement",
+	"newyearTopMetric": "Top",
+	"newyearTop250": "Top 250",
+	"newyearTop1000": "Top 1000",
+	"newyearMinScore": "Minimum",
+	"newyearMaxScore": "Maximum",
+	"newyearGrowth": "Croissance",
+	"newyearGrowthPeriod": "Croissance sur",
+	"newyearPeriod1h": "1 h",
+	"newyearPeriod10m": "10 min",
+	"newyearPeriod5m": "5 min",
+	"newyearPeriod1m": "1 min"
 }

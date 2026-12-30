@@ -2,8 +2,9 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { mtsExtended } from '@/app/fonts'
+import { Card } from '@/components/ui/Card'
 import Input from '@/components/ui/Input'
 import { Pagination } from '@/components/ui/Pagination'
 import { Skeleton } from '@/components/ui/Skeleton'
@@ -17,34 +18,146 @@ import {
 } from '@/components/ui/Table'
 import { Tabs } from '@/components/ui/Tabs'
 import { serverOnlineQueries } from '@/entities/server-online'
+import { cn } from '@/lib/cn'
 import { formatDate } from '@/lib/date'
-import type { NewYearEntry } from '@/types/server-online.type'
+import type {
+	NewYearCohortMetric,
+	NewYearEntry,
+	NewYearMetricsPeriod,
+} from '@/types/server-online.type'
 
 const NEWYEAR_PAGE_SIZE = 100
 const NEWYEAR_REGIONS = ['RU', 'EU'] as const
+const NEWYEAR_METRIC_PERIODS = [
+	{ value: '1h', label: 'servers.newyearPeriod1h' },
+	{ value: '10m', label: 'servers.newyearPeriod10m' },
+	{ value: '5m', label: 'servers.newyearPeriod5m' },
+	{ value: '1m', label: 'servers.newyearPeriod1m' },
+] as const satisfies readonly {
+	value: NewYearMetricsPeriod
+	label: string
+}[]
+
+function GrowthValue({ value }: { value: number | null | undefined }) {
+	if (value === null || value === undefined) {
+		return <span className="text-muted-foreground font-mono">—</span>
+	}
+
+	return (
+		<span
+			className={cn(
+				'font-mono font-semibold',
+				value > 0 && 'text-emerald-500',
+				value < 0 && 'text-red-500',
+				value === 0 && 'text-muted-foreground'
+			)}
+		>
+			{value > 0 ? '+' : ''}
+			{value.toLocaleString()}
+		</span>
+	)
+}
+
+function MetricCard({
+	title,
+	loading,
+	failed,
+	errorText,
+	children,
+}: {
+	title: string
+	loading: boolean
+	failed: boolean
+	errorText: string
+	children: ReactNode
+}) {
+	return (
+		<Card.Root>
+			<Card.Header>
+				<Card.Title className="text-muted-foreground text-sm font-semibold tracking-wide uppercase">
+					{title}
+				</Card.Title>
+			</Card.Header>
+			<Card.Content className="flex flex-1 flex-col justify-center">
+				{loading ? (
+					<Skeleton className="h-20 w-full" />
+				) : failed ? (
+					<span className="text-muted-foreground text-sm">
+						{errorText}
+					</span>
+				) : (
+					children
+				)}
+			</Card.Content>
+		</Card.Root>
+	)
+}
+
+function CohortMetricContent({
+	metric,
+	period,
+}: {
+	metric: NewYearCohortMetric | undefined
+	period: NewYearMetricsPeriod
+}) {
+	const t = useTranslations()
+
+	return (
+		<div className="space-y-3">
+			<div className="grid grid-cols-2 gap-3">
+				<div>
+					<div className="text-muted-foreground text-xs tracking-wide uppercase">
+						{t('servers.newyearMinScore')}
+					</div>
+					<div className="font-mono text-xl font-semibold">
+						{metric?.minScore != null
+							? metric.minScore.toLocaleString()
+							: '—'}
+					</div>
+				</div>
+				<div>
+					<div className="text-muted-foreground text-xs tracking-wide uppercase">
+						{t('servers.newyearMaxScore')}
+					</div>
+					<div className="text-primary font-mono text-xl font-semibold">
+						{metric?.topScore != null
+							? metric.topScore.toLocaleString()
+							: '—'}
+					</div>
+				</div>
+			</div>
+			<div className="text-muted-foreground flex items-center gap-1 text-sm">
+				<span>{t('servers.newyearGrowth')}:</span>
+				<GrowthValue value={metric?.growth[period] ?? null} />
+			</div>
+		</div>
+	)
+}
 
 export default function NewYearLeaderboardView() {
 	const t = useTranslations()
 	const [region, setRegion] = useState('RU')
 	const [page, setPage] = useState(1)
 	const [search, setSearch] = useState('')
+	const [metricsPeriod, setMetricsPeriod] =
+		useState<NewYearMetricsPeriod>('1h')
 
 	const { data, isPending, isError } = useQuery(
 		serverOnlineQueries.newyear(
 			region.toLowerCase(),
 			NEWYEAR_PAGE_SIZE,
-			(page - 1) * NEWYEAR_PAGE_SIZE
+			(page - 1) * NEWYEAR_PAGE_SIZE,
+			search.trim()
 		)
 	)
+	const metricsQuery = useQuery(
+		serverOnlineQueries.newyearMetrics(region.toLowerCase())
+	)
+	const metrics = metricsQuery.data
+	const metricsLoading = metricsQuery.isPending
+	const metricsFailed = metricsQuery.isError || Boolean(metrics?.error)
 
-	const rows = useMemo(() => {
-		const players = data?.players ?? []
-		const query = search.trim().toLowerCase()
-		if (!query) return players
-		return players.filter((entry) =>
-			entry.nickname.toLowerCase().includes(query)
-		)
-	}, [data?.players, search])
+	const rows = data?.players ?? []
 
 	const columns = useMemo<ColumnDef<NewYearEntry>[]>(
 		() => [
@@ -143,6 +256,78 @@ export default function NewYearLeaderboardView() {
 						))}
 					</Tabs.List>
 				</Tabs.Root>
+			</div>
+
+			<div className="flex flex-wrap items-center justify-between gap-3">
+				<span className="text-muted-foreground text-sm">
+					{t('servers.newyearGrowthPeriod')}
+				</span>
+				<Tabs.Root
+					onValueChange={(value) =>
+						setMetricsPeriod(value as NewYearMetricsPeriod)
+					}
+					value={metricsPeriod}
+				>
+					<Tabs.List className="ring-primary/30 ring-2">
+						{NEWYEAR_METRIC_PERIODS.map((item) => (
+							<Tabs.Trigger key={item.value} value={item.value}>
+								{t(item.label)}
+							</Tabs.Trigger>
+						))}
+					</Tabs.List>
+				</Tabs.Root>
+			</div>
+
+			<div className="grid gap-4 md:grid-cols-3">
+				<MetricCard
+					errorText={t('servers.newyearError')}
+					failed={metricsFailed}
+					loading={metricsLoading}
+					title={t('servers.newyearTopMetric')}
+				>
+					{metrics?.top ? (
+						<div className="space-y-2">
+							<div className="truncate text-lg font-semibold">
+								{metrics.top.nickname}
+							</div>
+							<div className="text-primary font-mono text-2xl font-semibold">
+								{metrics.top.score.toLocaleString()}
+							</div>
+							<div className="text-muted-foreground flex items-center gap-1 text-sm">
+								<span>{t('servers.newyearGrowth')}:</span>
+								<GrowthValue
+									value={
+										metrics.top.growth[metricsPeriod]
+									}
+								/>
+							</div>
+						</div>
+					) : (
+						<span className="text-muted-foreground">—</span>
+					)}
+				</MetricCard>
+				<MetricCard
+					errorText={t('servers.newyearError')}
+					failed={metricsFailed}
+					loading={metricsLoading}
+					title={t('servers.newyearTop250')}
+				>
+					<CohortMetricContent
+						metric={metrics?.top250}
+						period={metricsPeriod}
+					/>
+				</MetricCard>
+				<MetricCard
+					errorText={t('servers.newyearError')}
+					failed={metricsFailed}
+					loading={metricsLoading}
+					title={t('servers.newyearTop1000')}
+				>
+					<CohortMetricContent
+						metric={metrics?.top1000}
+						period={metricsPeriod}
+					/>
+				</MetricCard>
 			</div>
 
 			<div className="bg-card ring-primary/50 md:bg-card/50 space-y-4 rounded-xl px-5 py-4 shadow-lg ring-2 md:backdrop-blur-md">
@@ -247,13 +432,11 @@ export default function NewYearLeaderboardView() {
 								)}
 							</Table.Body>
 						</Table.Root>
-						{search.trim() === '' ? (
-							<Pagination
-								onPageChange={setPage}
-								page={page}
-								totalPages={totalPages}
-							/>
-						) : null}
+						<Pagination
+							onPageChange={setPage}
+							page={page}
+							totalPages={totalPages}
+						/>
 					</>
 				)}
 			</div>

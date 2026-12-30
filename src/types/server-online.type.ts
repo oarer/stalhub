@@ -63,3 +63,38 @@ export type NewYearLeaderboard = {
 	observedAt: string | null
 	error: string | null
 }
+
+export type NewYearMetricsPeriod = '1m' | '5m' | '10m' | '1h'
+
+export type NewYearGrowthMetrics = Record<
+	NewYearMetricsPeriod,
+	number | null
+>
+
+export type NewYearComparedAt = Record<NewYearMetricsPeriod, string | null>
+
+export type NewYearTopMetric = {
+	position: number
+	nickname: string
+	score: number
+	growth: NewYearGrowthMetrics
+}
+
+export type NewYearCohortMetric = {
+	size: number
+	minScore: number | null
+	topScore: number | null
+	scoreSum: number | null
+	growth: NewYearGrowthMetrics
+}
+
+export type NewYearMetrics = {
+	region: string
+	top: NewYearTopMetric | null
+	top250: NewYearCohortMetric
+	top1000: NewYearCohortMetric
+	updatedAt: string | null
+	observedAt: string | null
+	comparedAt: NewYearComparedAt
+	error: string | null
+}

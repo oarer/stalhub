@@ -2,6 +2,7 @@ import { queryOptions } from '@tanstack/react-query'
 import type {
 	EmissionInfo,
 	NewYearLeaderboard,
+	NewYearMetrics,
 	ServerOnlineEntry,
 	ServerOnlineHistoryPoint,
 	ServerOnlinePeak,
@@ -54,11 +55,34 @@ class ServerOnlineQueries {
 		})
 	}
 
-	newyear(region: string, limit: number, offset: number) {
+	newyear(
+		region: string,
+		limit: number,
+		offset: number,
+		search = ''
+	) {
 		return queryOptions<NewYearLeaderboard>({
-			queryKey: ['server-online', 'newyear', region, limit, offset],
-			queryFn: () => serverOnlineService.newyear(region, limit, offset),
+			queryKey: [
+				'server-online',
+				'newyear',
+				region,
+				limit,
+				offset,
+				search,
+			],
+			queryFn: () =>
+				serverOnlineService.newyear(region, limit, offset, search),
 			staleTime: 1000 * 60 * 5,
+			refetchInterval: 1000 * 60 * 5,
+		})
+	}
+
+	newyearMetrics(region: string) {
+		return queryOptions<NewYearMetrics>({
+			queryKey: ['server-online', 'newyear', 'metrics', region],
+			queryFn: () => serverOnlineService.newyearMetrics(region),
+			staleTime: 1000 * 60,
+			refetchInterval: 1000 * 60,
 		})
 	}
 }

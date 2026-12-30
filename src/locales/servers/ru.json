@@ -35,5 +35,16 @@
 	"newyearSnowman": "Снеговик",
 	"newyearUpdated": "Обновлено (МСК)",
 	"newyearEmpty": "Ничего не найдено",
-	"newyearError": "Не удалось загрузить рейтинг"
+	"newyearError": "Не удалось загрузить рейтинг",
+	"newyearTopMetric": "Топ",
+	"newyearTop250": "Топ 250",
+	"newyearTop1000": "Топ 1000",
+	"newyearMinScore": "Минималка",
+	"newyearMaxScore": "Топ",
+	"newyearGrowth": "Прирост",
+	"newyearGrowthPeriod": "Прирост за",
+	"newyearPeriod1h": "1 ч",
+	"newyearPeriod10m": "10 мин",
+	"newyearPeriod5m": "5 мин",
+	"newyearPeriod1m": "1 мин"
 }

@@ -35,5 +35,16 @@
 	"newyearSnowman": "눈사람",
 	"newyearUpdated": "업데이트 (MSK)",
 	"newyearEmpty": "결과 없음",
-	"newyearError": "순위를 불러오지 못했습니다"
+	"newyearError": "순위를 불러오지 못했습니다",
+	"newyearTopMetric": "탑",
+	"newyearTop250": "탑 250",
+	"newyearTop1000": "탑 1000",
+	"newyearMinScore": "최소 점수",
+	"newyearMaxScore": "최고 점수",
+	"newyearGrowth": "성장",
+	"newyearGrowthPeriod": "성장 기간",
+	"newyearPeriod1h": "1시간",
+	"newyearPeriod10m": "10분",
+	"newyearPeriod5m": "5분",
+	"newyearPeriod1m": "1분"
 }
