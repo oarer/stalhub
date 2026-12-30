@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { mtsWide } from '@/app/fonts'
-import { Table } from '@/components/app-ui/table'
+import { Card } from '@/components/ui'
+import { Table } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
 import { allianceColors } from '@/types/player.type'
 import type { UnoClanSummary } from '@/types/uno/uno.type'
@@ -18,7 +19,7 @@ export function LeaderboardTable({ clans }: { clans: UnoClanSummary[] }) {
 	const router = useRouter()
 
 	return (
-		<div className="border-primary/25 bg-card/50 rounded-2xl border-2 backdrop-blur-md">
+		<Card.Root className="overflow-hidden p-0 backdrop-blur-md">
 			<Table.Root>
 				<Table.Header>
 					<Table.Row>
@@ -93,6 +94,6 @@ export function LeaderboardTable({ clans }: { clans: UnoClanSummary[] }) {
 					})}
 				</Table.Body>
 			</Table.Root>
-		</div>
+		</Card.Root>
 	)
 }

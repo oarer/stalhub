@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { CLink, CopyButton } from '@/components/ui'
 import type { BotGuild, BotLinkToken } from '@/types/clan/clan.type'
 import { SettingsPanel, SettingsPanelRow } from './SettingsPanel'

@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { CopyButton } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
 

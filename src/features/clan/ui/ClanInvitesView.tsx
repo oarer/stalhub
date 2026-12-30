@@ -4,12 +4,12 @@ import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Alert } from '@/components/app-ui/alert'
-import { Badge } from '@/components/app-ui/badge'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import { PageHeader } from '@/components/app-ui/page-header'
-import Avatar from '@/components/app-ui/user-avatar'
+import { Alert } from '@/components/ui'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { UserAvatar as Avatar } from '@/components/ui'
 import Username from '@/components/domain/user/Username'
 import { CopyButton, Modal, toast } from '@/components/ui'
 import { clanQueries, clanService } from '@/entities/clan'
@@ -250,7 +250,7 @@ export default function ClanInvitesView() {
 									{t('clan.invites.createdDesc')}
 								</p>
 								{unlinkedMembers.length === 0 ? (
-									<div className="border-border/70 bg-card flex flex-col items-center gap-2 rounded-2xl border p-6 text-center">
+									<Card.Root className="flex flex-col items-center gap-2 p-6 text-center">
 										<Icon
 											className="text-foreground text-3xl"
 											icon="lucide:user-check"
@@ -258,7 +258,7 @@ export default function ClanInvitesView() {
 										<p className="text-foreground">
 											{t('clan.invites.noUnlinked')}
 										</p>
-									</div>
+									</Card.Root>
 								) : (
 									<>
 										<div className="flex items-center justify-between gap-2">
@@ -290,7 +290,7 @@ export default function ClanInvitesView() {
 										<div className="flex max-h-64 flex-col gap-1 overflow-y-auto pr-1">
 											{unlinkedMembers.map((m) => (
 												<label
-													className="border-border/70 hover:bg-accent/40 flex cursor-pointer items-center gap-3 rounded-xl border bg-white/2 px-3 py-2 transition-all"
+													className="border-border/70 bg-card hover:border-primary/40 flex cursor-pointer items-center gap-3 rounded-2xl border px-3 py-2 transition-all"
 													key={m.id}
 												>
 													<input

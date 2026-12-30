@@ -2,7 +2,7 @@
 
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { PageHeader } from '@/components/app-ui/page-header'
+import { PageHeader } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 import { clanQueries } from '@/entities/clan'
 import ClanChartsView from './ClanChartsView'

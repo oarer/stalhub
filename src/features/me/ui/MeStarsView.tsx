@@ -4,8 +4,8 @@ import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/app-ui/card'
-import { PageHeader } from '@/components/app-ui/page-header'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
 import { userQueries } from '@/entities/user'
 import { formatDate } from '@/lib/date'
 
@@ -32,7 +32,7 @@ export default function MeStarsView() {
 					</Card.Content>
 				</Card.Root>
 			) : (
-				<Card.Root className="overflow-hidden">
+				<Card.Root className="overflow-hidden p-0">
 					{stars?.data.map((item) => (
 						<Link
 							className="flex items-center gap-3 border-b border-white/6 px-5 py-4 transition-colors last:border-b-0 hover:bg-white/2 sm:px-7"

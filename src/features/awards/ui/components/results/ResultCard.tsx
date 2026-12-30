@@ -49,10 +49,10 @@ export function ResultCard({
 		<motion.div
 			animate={{ opacity: 1, y: 0 }}
 			className={cn(
-				'flex min-h-24 items-stretch gap-3 rounded-2xl border p-2.5 sm:min-h-28 sm:p-3',
+				'flex min-h-24 items-stretch gap-3 rounded-3xl border p-2.5 sm:min-h-28 sm:p-3',
 				highlight
 					? 'border-primary/60 bg-primary/10'
-					: 'border-primary/20 bg-card/50'
+					: 'border-border/70 bg-card'
 			)}
 			initial={{ opacity: 0, y: 16 }}
 			transition={{ delay, duration: 0.35, ease: 'easeOut' }}

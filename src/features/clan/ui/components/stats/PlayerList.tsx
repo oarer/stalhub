@@ -16,9 +16,9 @@ import { useTheme } from 'next-themes'
 import { useMemo } from 'react'
 import { Bar } from 'react-chartjs-2'
 import { montserrat } from '@/app/fonts'
-import { Badge } from '@/components/app-ui/badge'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import {
 	alignClass,
 	type ColumnAlign,
@@ -27,7 +27,7 @@ import {
 	getColumnAlign,
 	Table,
 	useTableSort,
-} from '@/components/app-ui/table'
+} from '@/components/ui'
 import { Modal } from '@/components/ui'
 import {
 	formatKd,

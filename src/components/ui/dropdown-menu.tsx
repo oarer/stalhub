@@ -10,11 +10,11 @@ import {
 	DropdownMenuItem,
 	DropdownSeparator,
 	DropdownTrigger,
-} from '@/components/ui'
+} from './dropdown'
 import { cn } from '@/shared/lib/cn'
 import type {
-	DropdownProps,
 	DropdownItem as LegacyDropdownItem,
+	DropdownProps,
 } from '@/types/ui/dropdown.type'
 
 function renderContent(
@@ -58,7 +58,7 @@ function renderItems(
 	})
 }
 
-export default function DropdownMenu({
+export function DropdownMenu({
 	title,
 	items,
 	icon,
@@ -123,3 +123,5 @@ export default function DropdownMenu({
 		</Dropdown.Root>
 	)
 }
+
+export default DropdownMenu

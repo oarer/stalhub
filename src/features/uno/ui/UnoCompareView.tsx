@@ -4,8 +4,8 @@ import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Card } from '@/components/app-ui/card'
-import Input from '@/components/app-ui/input'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { CLink } from '@/components/ui'
 import { unoQueries } from '@/entities/uno'
 import { CompareAggregate } from './components/compare/CompareAggregate'
@@ -41,7 +41,7 @@ export default function UnoCompareView({
 		: []
 
 	return (
-		<section className="mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<UnoPageHeader
 				backHref="/uno"
 				description={t('compare.description')}
@@ -102,6 +102,6 @@ export default function UnoCompareView({
 					)}
 				</UnoFeedback>
 			)}
-		</section>
+		</div>
 	)
 }

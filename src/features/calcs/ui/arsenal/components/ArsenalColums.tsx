@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import type { ColumnDef } from '@/components/app-ui/table'
+import type { ColumnDef } from '@/components/ui'
 import type { Locale, Message } from '@/entities/items'
 import { messageToString } from '@/utils/itemUtils'
 import type { ArsenalRow } from './ArsenalCalc'

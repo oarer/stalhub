@@ -6,10 +6,10 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { Suspense, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import { Combobox } from '@/components/app-ui/combobox'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 import { playerService } from '@/entities/player'
 import { Regions } from '@/types/api.type'
@@ -79,7 +79,7 @@ function OperationsContent() {
 	}
 
 	return (
-		<section className="mx-auto flex max-w-4xl flex-col gap-4 px-4 pt-32 pb-12 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="text-center">
 				<h1
 					className={`${mtsExtended.className} text-primary mb-2 text-3xl tracking-tight md:text-3xl xl:text-4xl`}
@@ -184,7 +184,7 @@ function OperationsContent() {
 					)}
 				</div>
 			)}
-		</section>
+		</div>
 	)
 }
 

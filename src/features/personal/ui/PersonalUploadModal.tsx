@@ -2,9 +2,9 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Alert } from '@/components/app-ui/alert'
-import { Button } from '@/components/app-ui/button'
-import Input from '@/components/app-ui/input'
+import { Alert } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Modal, Tabs } from '@/components/ui'
 import type { DetectedStage } from '@/constants/stageSchedule'
 import { cn } from '@/shared/lib/cn'

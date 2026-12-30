@@ -108,7 +108,7 @@ function TierClanChip({ clan }: { clan: UnoSeasonTierClan }) {
 
 	return (
 		<div
-			className="border-primary/50 bg-card/40 flex h-10 w-52 items-center gap-1 overflow-hidden rounded-lg border px-3"
+			className="border-border/70 bg-card/40 flex h-10 w-52 items-center gap-1 overflow-hidden rounded-2xl border px-3"
 			style={{ color: accent }}
 		>
 			<span className="shrink-0 text-xs">

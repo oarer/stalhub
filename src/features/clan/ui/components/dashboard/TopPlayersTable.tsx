@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/app-ui/card'
-import { Table } from '@/components/app-ui/table'
+import { Card } from '@/components/ui'
+import { Table } from '@/components/ui'
 import { formatKd, kdClass } from '@/entities/clan'
 
 interface TopPlayer {

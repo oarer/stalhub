@@ -3,6 +3,7 @@
 import type { useTranslations } from 'next-intl'
 import { forwardRef, useMemo } from 'react'
 import { unbounded } from '@/app/fonts'
+import { Card } from '@/components/ui'
 import type { SavedBuild } from '@/entities/build'
 import {
 	InfoColor,
@@ -154,7 +155,7 @@ export const BuildLitePngTemplate = forwardRef<
 					{buildName}
 				</h2>
 				<div className={`flex gap-3 text-right font-mono`}>
-					<div className="bg-card rounded-lg px-4 py-1">
+					<div className="border-border/70 bg-card rounded-2xl border px-4 py-1">
 						<p className="text-foreground text-xs">
 							{t('build.stats.prime')}
 						</p>
@@ -162,13 +163,13 @@ export const BuildLitePngTemplate = forwardRef<
 							{prime}
 						</p>
 					</div>
-					<div className="bg-card rounded-lg px-4 py-1">
+					<div className="border-border/70 bg-card rounded-2xl border px-4 py-1">
 						<p className="text-foreground text-xs">
 							{t('build.stats.regen')}
 						</p>
 						<p className="text-primary text-lg">{hps}%</p>
 					</div>
-					<div className="bg-card rounded-lg px-4 py-1">
+					<div className="border-border/70 bg-card rounded-2xl border px-4 py-1">
 						<p className="text-foreground text-xs">
 							{t('build.stats.stopping')}
 						</p>
@@ -181,7 +182,7 @@ export const BuildLitePngTemplate = forwardRef<
 
 			<div className="grid grid-cols-[40%_1fr] gap-8">
 				<div className="space-y-5">
-					<section className="bg-card ring-primary/50 flex flex-col gap-4 rounded-lg p-5 ring-2">
+					<Card.Root className="flex flex-col gap-4 p-5">
 						<h1
 							className={`${unbounded.className} text-md tracking-widest uppercase`}
 						>
@@ -217,7 +218,7 @@ export const BuildLitePngTemplate = forwardRef<
 
 									return (
 										<div
-											className="border-primary/50 bg-card/40 flex items-center gap-3 rounded-lg border px-2 py-1.5"
+											className="border-border/70 bg-card/40 flex items-center gap-3 rounded-2xl border px-2 py-1.5"
 											key={`${index}-${instanceId ?? 'empty'}`}
 										>
 											{item ? (
@@ -313,7 +314,7 @@ export const BuildLitePngTemplate = forwardRef<
 							</p>
 						)}
 						{totalPrice > 0 && (
-							<div className="bg-card flex items-center justify-between rounded-lg px-4 py-1">
+							<div className="border-border/70 bg-card flex items-center justify-between rounded-2xl border px-4 py-1">
 								<p className="text-foreground text-xs">
 									{t('build.price_total')}
 								</p>
@@ -324,9 +325,9 @@ export const BuildLitePngTemplate = forwardRef<
 								</p>
 							</div>
 						)}
-					</section>
+					</Card.Root>
 
-					<section className="bg-card ring-primary/50 flex flex-col gap-4 rounded-lg p-5 ring-2">
+					<Card.Root className="flex flex-col gap-4 p-5">
 						<h1
 							className={`${unbounded.className} text-md tracking-widest uppercase`}
 						>
@@ -364,9 +365,9 @@ export const BuildLitePngTemplate = forwardRef<
 								</p>
 							)}
 						</div>
-					</section>
+					</Card.Root>
 					{consumableSlots.length > 0 && (
-						<section className="bg-card ring-primary/50 flex flex-col gap-4 rounded-lg p-5 ring-2">
+						<Card.Root className="flex flex-col gap-4 p-5">
 							<h1
 								className={`${unbounded.className} text-md tracking-widest uppercase`}
 							>
@@ -376,7 +377,7 @@ export const BuildLitePngTemplate = forwardRef<
 							<div className="grid grid-cols-4 gap-2">
 								{consumableSlots.map(({ key, item }) => (
 									<div
-										className="bg-card flex size-14 items-center justify-center rounded-lg"
+										className="border-border/70 bg-card flex size-14 items-center justify-center rounded-2xl border"
 										key={key}
 									>
 										<img
@@ -392,11 +393,11 @@ export const BuildLitePngTemplate = forwardRef<
 									</div>
 								))}
 							</div>
-						</section>
+						</Card.Root>
 					)}
 				</div>
 
-				<section className="bg-card ring-primary/50 flex flex-col gap-4 rounded-lg p-5 ring-2">
+						<Card.Root className="flex flex-col gap-4 p-5">
 					<h1
 						className={`${unbounded.className} text-md tracking-widest uppercase`}
 					>
@@ -413,7 +414,7 @@ export const BuildLitePngTemplate = forwardRef<
 									className="flex flex-col gap-1"
 									key={group.key}
 								>
-									<p className="border-primary text-muted-foreground border-b pb-1 text-xs tracking-wider uppercase">
+									<p className="border-border/70 text-muted-foreground border-b pb-1 text-xs tracking-wider uppercase">
 										{t(
 											`build.stats.categories.${group.key}`
 										)}
@@ -430,7 +431,7 @@ export const BuildLitePngTemplate = forwardRef<
 							))
 						)}
 					</div>
-				</section>
+						</Card.Root>
 			</div>
 		</div>
 	)

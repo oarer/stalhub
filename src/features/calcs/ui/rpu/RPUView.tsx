@@ -6,11 +6,7 @@ import { mtsExtended } from '@/app/fonts'
 import { RPUForm } from './components/RPUForm'
 import { calculateRpu, formatRpu, rpuDefaults } from './utils/rpu'
 
-type RPUViewProps = {
-	variant?: 'page' | 'widget'
-}
-
-export function RPUView({ variant = 'page' }: RPUViewProps) {
+export function RPUView() {
 	const t = useTranslations()
 
 	const [hours, setHours] = useState(rpuDefaults.hours)
@@ -24,25 +20,17 @@ export function RPUView({ variant = 'page' }: RPUViewProps) {
 	)
 
 	return (
-		<section
-			className={
-				variant === 'widget'
-					? 'flex flex-col gap-4'
-					: 'mx-auto flex max-w-3xl flex-col gap-4 px-4 pt-32 lg:pt-36'
-			}
-		>
-			{variant === 'page' && (
-				<div className="flex flex-col gap-2">
-					<h1
-						className={`${mtsExtended.className} text-[28px] leading-none`}
-					>
-						{t('rpu.title')}
-					</h1>
-					<p className="text-muted-foreground text-sm">
-						{t('rpu.sub_title')}
-					</p>
-				</div>
-			)}
+		<div className="flex min-w-0 flex-col gap-7">
+			<div className="flex flex-col gap-2">
+				<h1
+					className={`${mtsExtended.className} text-[28px] leading-none`}
+				>
+					{t('rpu.title')}
+				</h1>
+				<p className="text-muted-foreground text-sm">
+					{t('rpu.sub_title')}
+				</p>
+			</div>
 
 			<RPUForm
 				donate={donate}
@@ -55,6 +43,6 @@ export function RPUView({ variant = 'page' }: RPUViewProps) {
 				onKdChange={setKd}
 				result={result}
 			/>
-		</section>
+		</div>
 	)
 }

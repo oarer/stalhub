@@ -73,7 +73,7 @@ export function SessionsView() {
 	const setIds = (ids: string[]) => setSelected(new Set(ids))
 
 	return (
-		<section className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-32 pb-12 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<h1
 				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
@@ -111,6 +111,6 @@ export function SessionsView() {
 				bestMapId={best?.map.id ?? null}
 				rankings={rankings}
 			/>
-		</section>
+		</div>
 	)
 }

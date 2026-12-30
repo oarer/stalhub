@@ -2,6 +2,7 @@
 
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
+import { Card } from '@/components/ui'
 import AchievementBadge from '@/components/domain/user/AchievementBadge'
 import { achievementQueries } from '@/entities/achievement'
 
@@ -17,7 +18,7 @@ export default function UserAchievements({ userId }: { userId: number }) {
 				{t('users.achievements.title')}
 			</h2>
 			{achievements.length > 0 ? (
-				<div className="bg-card flex flex-wrap gap-2 rounded-lg p-3">
+				<Card.Root className="flex flex-wrap gap-2 p-3">
 					{achievements.map(({ achievement, unlocked_at }) => (
 						<AchievementBadge
 							achievement={achievement}
@@ -25,7 +26,7 @@ export default function UserAchievements({ userId }: { userId: number }) {
 							unlockedAt={unlocked_at}
 						/>
 					))}
-				</div>
+				</Card.Root>
 			) : (
 				<p className="text-foreground text-sm">
 					{t('users.achievements.empty')}

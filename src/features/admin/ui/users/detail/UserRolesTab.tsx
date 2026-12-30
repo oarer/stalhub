@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { Modal } from '@/components/ui'
 import { toast } from '@/components/ui'
 import {

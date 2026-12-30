@@ -5,8 +5,9 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Badge } from '@/components/app-ui/badge'
-import { Button } from '@/components/app-ui/button'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 import { balanceDiffQueries } from '@/entities/balance'
 import type { BalanceItemCategory } from '@/types/balance-diff.type'
@@ -54,7 +55,7 @@ export default function BalanceView() {
 	})).filter((group) => group.items.length > 0)
 
 	return (
-		<section className="mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<h1
 				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
@@ -73,7 +74,7 @@ export default function BalanceView() {
 					<Skeleton className="h-32 w-full" />
 				</div>
 			) : total === 0 ? (
-				<div className="bg-card ring-primary/50 md:bg-card/50 flex flex-col items-center gap-2 rounded-xl px-5 py-12 shadow-lg ring-2 md:backdrop-blur-md">
+				<Card.Root className="flex flex-col items-center gap-2 py-12">
 					<Icon
 						className="text-muted-foreground text-4xl"
 						icon="lucide:check-check"
@@ -81,7 +82,7 @@ export default function BalanceView() {
 					<p className="text-muted-foreground">
 						{t('balance.empty')}
 					</p>
-				</div>
+				</Card.Root>
 			) : (
 				<div className="space-y-8">
 					{grouped.map((group) => (
@@ -113,6 +114,6 @@ export default function BalanceView() {
 					))}
 				</div>
 			)}
-		</section>
+		</div>
 	)
 }

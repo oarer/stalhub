@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Badge } from '@/components/app-ui/badge'
+import { Badge } from '@/components/ui'
 import { getSafeHref } from '@/lib/safe-href'
 import type { PlayerMusic } from '@/types/player.type'
 

@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { Badge } from '@/components/app-ui/badge'
+import { Badge } from '@/components/ui'
 import { LightBox } from '@/components/ui'
 import type { ArtistProfile } from '@/entities/commission'
 import { resolveImageUrl } from '@/lib/imageUrl'

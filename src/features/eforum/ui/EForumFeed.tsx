@@ -5,8 +5,9 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/app-ui/button'
-import { Combobox } from '@/components/app-ui/combobox'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 import { devTrackerQueries } from '@/entities/eforum'
 import { formatDate } from '@/lib/date'
@@ -42,7 +43,7 @@ export default function EForumFeed() {
 	const items = data?.items ?? []
 
 	return (
-		<section className="mx-auto max-w-380 space-y-6 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="flex flex-wrap items-center gap-3">
 				<h1
 					className={`${mtsExtended.className} text-[28px] leading-none`}
@@ -88,9 +89,9 @@ export default function EForumFeed() {
 					))}
 				</div>
 			) : items.length === 0 ? (
-				<p className="bg-card text-muted-foreground rounded-xl px-5 py-8 text-center text-sm">
+				<Card.Root className="text-muted-foreground px-5 py-8 text-center text-sm">
 					{t('devTracker.empty')}
-				</p>
+				</Card.Root>
 			) : (
 				<div className="space-y-4">
 					{items.map((comment) => (
@@ -111,6 +112,6 @@ export default function EForumFeed() {
 					</Button>
 				</div>
 			)}
-		</section>
+		</div>
 	)
 }

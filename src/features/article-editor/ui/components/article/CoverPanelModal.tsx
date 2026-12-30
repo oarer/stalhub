@@ -1,8 +1,8 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { CheckBox } from '@/components/app-ui/checkbox'
-import Input from '@/components/app-ui/input'
+import { CheckBox } from '@/components/ui'
+import { Input } from '@/components/ui'
 import BlogCover from '@/components/blog/BlogCover'
 import { Modal, Slider } from '@/components/ui'
 import type {
@@ -329,7 +329,7 @@ export function CoverPanelModal({
 
 								{draft.rows.map((row, i) => (
 									<div
-										className="flex flex-col gap-2 rounded-2xl border border-white/6 bg-white/2 p-3"
+										className="border-border/70 bg-card flex flex-col gap-2 rounded-3xl border p-3"
 										key={i}
 									>
 										<span className="text-sm">

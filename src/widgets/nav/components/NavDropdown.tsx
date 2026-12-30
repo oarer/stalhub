@@ -173,7 +173,7 @@ export default function NavDropdown({
 						transition={{ duration: 0.18, ease: 'easeOut' }}
 					>
 						<div
-							className="border-primary/30 bg-card shadow-muted max-h-[calc(100dvh-7.5rem)] overflow-y-auto rounded-2xl border-2 shadow-2xl backdrop-blur-xl"
+							className="border-border/70 bg-card max-h-[calc(100dvh-7.5rem)] overflow-y-auto rounded-2xl border backdrop-blur-xl"
 							onMouseLeave={onClose}
 							role="menu"
 						>
@@ -181,7 +181,7 @@ export default function NavDropdown({
 								className={cn(
 									'grid',
 									colCount > 1 &&
-										'divide-primary/30 divide-x',
+										'divide-border/70 divide-x',
 									colCount === 1 && 'grid-cols-1',
 									colCount === 2 && 'grid-cols-2',
 									colCount === 3 &&

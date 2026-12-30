@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Combobox, type ComboboxOption } from '@/components/app-ui/combobox'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Combobox, type ComboboxOption } from '@/components/ui'
+import { Input } from '@/components/ui'
 import {
 	getModuleGroupByAttributeType,
 	useModulesData,

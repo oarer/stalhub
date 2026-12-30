@@ -4,9 +4,9 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Modal } from '@/components/ui'
 import type { Item, Locale, NumericElement } from '@/entities/items'
 import { cn } from '@/shared/lib/cn'
@@ -205,7 +205,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 
 					return (
 						<button
-							className="border-primary/40 bg-card/40 hover:border-text-accent/50 flex w-full cursor-pointer items-center gap-3 rounded-lg border-2 p-2 text-left transition-colors"
+							className="border-border/70 bg-card hover:border-primary/40 flex w-full cursor-pointer items-center gap-3 rounded-2xl border p-2 text-left transition-colors"
 							key={slotKey}
 							onClick={() => openSlot(slotKey)}
 							type="button"
@@ -224,7 +224,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 									width={36}
 								/>
 							) : (
-								<div className="border-primary/60 text-foreground flex size-9 shrink-0 items-center justify-center rounded-md border-2 border-dashed">
+								<div className="border-border/70 text-foreground flex size-9 shrink-0 items-center justify-center rounded-md border border-dashed">
 									<Icon icon="lucide:plus" />
 								</div>
 							)}

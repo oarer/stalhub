@@ -7,11 +7,7 @@ import { DPIForm } from './components/DPIForm'
 import { convertSens } from './utils/conversion'
 import { games } from './utils/dpi.const'
 
-type DPIViewProps = {
-	variant?: 'page' | 'widget'
-}
-
-export function DPIView({ variant = 'page' }: DPIViewProps) {
+export function DPIView() {
 	const t = useTranslations()
 
 	const [sens, setSens] = useState(1)
@@ -26,25 +22,17 @@ export function DPIView({ variant = 'page' }: DPIViewProps) {
 	}, [sens, fromGame, toGame])
 
 	return (
-		<section
-			className={
-				variant === 'widget'
-					? 'flex flex-col gap-4'
-					: 'mx-auto flex max-w-3xl flex-col gap-10 px-4 pt-32 lg:pt-36'
-			}
-		>
-			{variant === 'page' && (
-				<>
-					<h1
-						className={`${mtsExtended.className} text-[28px] leading-none`}
-					>
-						{t('dpi.title')}
-					</h1>
-					<p className="text-muted-foreground text-sm">
-						{t('dpi.sub_title')}
-					</p>
-				</>
-			)}
+		<div className="flex min-w-0 flex-col gap-7">
+			<div className="flex flex-col gap-2">
+				<h1
+					className={`${mtsExtended.className} text-[28px] leading-none`}
+				>
+					{t('dpi.title')}
+				</h1>
+				<p className="text-muted-foreground text-sm">
+					{t('dpi.sub_title')}
+				</p>
+			</div>
 
 			<DPIForm
 				fromGame={fromGame}
@@ -55,6 +43,6 @@ export function DPIView({ variant = 'page' }: DPIViewProps) {
 				sens={sens}
 				toGame={toGame}
 			/>
-		</section>
+		</div>
 	)
 }

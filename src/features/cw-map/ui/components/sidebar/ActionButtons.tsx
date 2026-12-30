@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 
 interface ActionButtonsProps {
 	onUndo: () => void

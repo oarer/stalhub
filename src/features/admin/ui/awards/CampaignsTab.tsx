@@ -2,13 +2,13 @@
 
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Badge } from '@/components/app-ui/badge'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import { CheckBox } from '@/components/app-ui/checkbox'
-import Input from '@/components/app-ui/input'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Modal } from '@/components/ui'
-import { Table } from '@/components/app-ui/table'
+import { Table } from '@/components/ui'
 import { toast } from '@/components/ui'
 import {
 	useCreateAwardCampaign,

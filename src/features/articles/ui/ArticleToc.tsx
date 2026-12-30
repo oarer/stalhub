@@ -4,6 +4,7 @@ import { Icon } from '@iconify/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { type RefObject, useEffect, useState } from 'react'
+import { Card } from '@/components/ui'
 import { extractTocHeadings, type TocItem } from '@/lib/toc'
 import { cn } from '@/shared/lib/cn'
 
@@ -154,7 +155,7 @@ export function ArticleTocMobile({
 	if (headings.length < MIN_HEADINGS) return null
 
 	return (
-		<div className="border-primary/20 bg-card rounded-xl border-2 xl:hidden">
+		<Card.Root className="overflow-hidden p-0 xl:hidden">
 			<button
 				aria-expanded={open}
 				className="flex w-full cursor-pointer items-center justify-between p-4"
@@ -193,7 +194,7 @@ export function ArticleTocMobile({
 					</motion.div>
 				)}
 			</AnimatePresence>
-		</div>
+		</Card.Root>
 	)
 }
 
@@ -219,33 +220,34 @@ export function ArticleTocAbsolute({
 					<motion.nav
 						animate={{ opacity: 1, x: 0 }}
 						aria-label={t('articles.toc.title')}
-						className="border-primary/20 bg-card max-h-[calc(100dvh-9rem)] overflow-y-auto rounded-xl border-2 p-4 shadow-lg"
 						exit={{ opacity: 0, x: 48 }}
 						initial={{ opacity: 0, x: 48 }}
 						key="toc-panel"
 						transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
 					>
-						<div className="mb-3 flex items-center justify-between">
-							<p className="flex items-center gap-2 text-sm">
-								<Icon
-									className="text-primary size-4"
-									icon="lucide:list"
-								/>
-								{t('articles.toc.title')}
-							</p>
-							<button
-								aria-label={t('articles.toc.collapse')}
-								className="text-foreground hover:text-primary cursor-pointer rounded-md p-1 transition-colors"
-								onClick={onToggle}
-								type="button"
-							>
-								<Icon
-									className="size-4"
-									icon="lucide:chevron-right"
-								/>
-							</button>
-						</div>
-						<TocList activeId={activeId} headings={headings} />
+						<Card.Root className="max-h-[calc(100dvh-9rem)] overflow-y-auto p-4">
+							<div className="mb-3 flex items-center justify-between">
+								<p className="flex items-center gap-2 text-sm">
+									<Icon
+										className="text-primary size-4"
+										icon="lucide:list"
+									/>
+									{t('articles.toc.title')}
+								</p>
+								<button
+									aria-label={t('articles.toc.collapse')}
+									className="text-foreground hover:text-primary cursor-pointer rounded-md p-1 transition-colors"
+									onClick={onToggle}
+									type="button"
+								>
+									<Icon
+										className="size-4"
+										icon="lucide:chevron-right"
+									/>
+								</button>
+							</div>
+							<TocList activeId={activeId} headings={headings} />
+						</Card.Root>
 					</motion.nav>
 				) : (
 					<motion.button

@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import Avatar from '@/components/app-ui/user-avatar'
+import { UserAvatar as Avatar } from '@/components/ui'
 import HoverUserCard from '@/components/domain/user/HoverUserCard'
 import Username from '@/components/domain/user/Username'
 import type { UserBadge } from '@/entities/user'
@@ -144,17 +144,11 @@ export function ContentDetailHeader({
 
 export function DetailShell({
 	children,
-	wide = false,
 }: {
 	children: ReactNode
-	wide?: boolean
 }) {
 	return (
-		<section
-			className={`mx-auto flex ${wide ? 'max-w-380' : 'max-w-250'} flex-col gap-6 px-4 pt-32 pb-12 md:px-8 xl:pt-36`}
-		>
-			{children}
-		</section>
+		<div className="flex w-full min-w-0 flex-col gap-6">{children}</div>
 	)
 }
 

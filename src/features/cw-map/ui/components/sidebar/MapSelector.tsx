@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
 import { MAPS } from '../../types'
 

@@ -1,7 +1,8 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { mtsExtended } from '@/app/fonts'
-import Avatar from '@/components/app-ui/user-avatar'
+import { Card } from '@/components/ui'
+import { UserAvatar as Avatar } from '@/components/ui'
 import Username from '@/components/domain/user/Username'
 import { Tooltip } from '@/components/ui'
 import type { BannerMode, BannerType, User, UserBadge } from '@/entities/user'
@@ -33,7 +34,7 @@ export default function CompactHeader({
 				/>
 			)}
 
-			<div className="smooth border-border/70 bg-secondary relative h-44 overflow-hidden rounded-3xl border">
+			<Card.Root className="bg-secondary relative h-44 overflow-hidden p-0">
 				{bannerType === 'HEADER' && (
 					<MeBanner
 						bannerColor={bannerColor}
@@ -105,7 +106,7 @@ export default function CompactHeader({
 						</p>
 					</div>
 				</div>
-			</div>
+			</Card.Root>
 		</>
 	)
 }

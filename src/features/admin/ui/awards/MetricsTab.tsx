@@ -14,7 +14,7 @@ import {
 import { useLocale, useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 import { Line } from 'react-chartjs-2'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { adminAwardsQueries } from '@/entities/admin'
 import { getChartColors } from '@/lib/chart-theme'
 import type { AdminAwardCampaign, AdminAwardMetrics } from '@/types/admin.type'

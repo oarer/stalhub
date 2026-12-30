@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { CLink } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { MarkdownContent } from '@/features/feed'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { Post } from '@/types/post.type'
@@ -19,8 +19,8 @@ export default function UserPosts({ posts }: { posts: Post[] }) {
 				{posts.map((post) => {
 					const image = resolveImageUrl(post.image_urls?.[0]) ?? null
 					return (
-						<CLink
-							className="border-muted bg-card hover:border-primary/30 flex gap-3 rounded-lg border p-3 transition-colors"
+						<Card.Link
+							className="hover:border-primary/30 flex gap-3 p-3 transition-colors"
 							href={`/posts/${post.external_id}`}
 							key={post.external_id}
 						>
@@ -63,7 +63,7 @@ export default function UserPosts({ posts }: { posts: Post[] }) {
 									src={image}
 								/>
 							)}
-						</CLink>
+						</Card.Link>
 					)
 				})}
 			</div>

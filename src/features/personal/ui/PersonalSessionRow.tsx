@@ -4,7 +4,8 @@ import { Icon } from '@iconify/react'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
-import { Badge } from '@/components/app-ui/badge'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { Divider, Modal, Skeleton, toast } from '@/components/ui'
 import { personalService } from '@/entities/personal'
 import { formatDate } from '@/lib/date'
@@ -86,7 +87,7 @@ export function PersonalSessionRow({
 	const shotCount = session._count?.screenshots ?? 0
 
 	return (
-		<div className="smooth border-border/70 bg-card rounded-2xl border px-4 py-4">
+		<Card.Root className="p-4">
 			<div className="flex items-start justify-between">
 				<button
 					className="flex-1 cursor-pointer text-left"
@@ -257,7 +258,7 @@ export function PersonalSessionRow({
 					)}
 				</div>
 			)}
-		</div>
+		</Card.Root>
 	)
 }
 

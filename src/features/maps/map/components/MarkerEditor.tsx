@@ -3,9 +3,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useMap, useMapEvents } from 'react-leaflet'
-import { Button } from '@/components/app-ui/button'
-import { Combobox, type ComboboxOption } from '@/components/app-ui/combobox'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Combobox, type ComboboxOption } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Textarea } from '@/components/ui'
 import type { MarkerPoint, MarkerPolygon, MarkersFile } from '@/types/map.type'
 

@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { unbounded } from '@/app/fonts'
 import { GradientText } from '@/components/ui'
-import Avatar from '@/components/app-ui/user-avatar'
+import { UserAvatar as Avatar } from '@/components/ui'
 import Username from '@/components/domain/user/Username'
 
 import { tierListQueries } from '@/entities/tier-list'

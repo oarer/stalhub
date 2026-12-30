@@ -7,6 +7,7 @@ import {
 	DOCK_OPTIONS,
 	useDashboardSettings,
 } from '@/components/dashboard-sidebar'
+import { Card } from '@/components/ui'
 import { Switch } from '@/components/ui'
 import { type TextSize, useUiSettings } from '@/components/ui-settings'
 import { cn } from '@/shared/lib/cn'
@@ -231,10 +232,10 @@ export default function SettingsPage() {
 					</h1>
 				</div>
 			</div>
-			<div className="smooth border-border/70 bg-card overflow-hidden rounded-3xl border">
+			<Card.Root className="overflow-hidden p-0">
 				<InterfaceSettings />
 				<NavigationSettings />
-			</div>
+			</Card.Root>
 		</div>
 	)
 }

@@ -9,7 +9,7 @@ import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { montserrat, unbounded } from '@/app/fonts'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { Divider } from '@/components/ui'
 import {
 	getGroupItems,

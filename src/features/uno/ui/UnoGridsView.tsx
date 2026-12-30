@@ -24,7 +24,7 @@ export default function UnoGridsView({
 	const items = query.data?.items ?? []
 
 	return (
-		<section className="mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<UnoPageHeader
 				backHref="/uno"
 				description={t('grids.description')}
@@ -55,6 +55,6 @@ export default function UnoGridsView({
 					</div>
 				)}
 			</UnoFeedback>
-		</section>
+		</div>
 	)
 }

@@ -3,8 +3,8 @@
 import { useTranslations } from 'next-intl'
 import React from 'react'
 import { Accordion } from '@/components/ui'
-import { Card } from '@/components/app-ui/card'
-import Input from '@/components/app-ui/input'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import type {
 	GroupedBlock,
 	InfoBlock,
@@ -198,7 +198,7 @@ const BlockAccordion: React.FC<BlockAccordionProps> = ({
 	]
 	return (
 		<Accordion
-			className="bg-card ring-primary/30 rounded-lg px-2 ring-2"
+			className="border-border/70 bg-card rounded-2xl border px-2"
 			items={items}
 			selectionMode="multiple"
 			size="sm"
@@ -208,12 +208,6 @@ const BlockAccordion: React.FC<BlockAccordionProps> = ({
 	)
 }
 
-/**
- * Game tooltips ship two layout modes per grouped block: compact and detailed,
- * and the compact content is always a subset of the detailed one. Rendering
- * both would show every stat twice, so compact lists that are fully covered
- * by the detailed lists are skipped.
- */
 const translationKey = (msg: unknown): string | null =>
 	typeof msg === 'object' &&
 	msg !== null &&

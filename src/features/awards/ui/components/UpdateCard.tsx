@@ -3,7 +3,8 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { CLink } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
@@ -27,10 +28,10 @@ export function UpdateCard({
 	const avatar = resolveImageUrl(candidate.avatar_url)
 
 	return (
-		<article
+		<Card.Root
 			className={cn(
-				'bg-card ring-primary/20 grid overflow-hidden rounded-2xl shadow-lg ring-2 transition-all duration-300 md:grid-cols-[minmax(0,220px)_1fr]',
-				selected && 'bg-primary/10 ring-primary'
+				'grid overflow-hidden p-0 transition-all duration-300 md:grid-cols-[minmax(0,220px)_1fr]',
+				selected && 'bg-primary/10 ring-primary ring-2'
 			)}
 		>
 			<div className="bg-muted relative aspect-16/10 overflow-hidden md:aspect-auto md:min-h-44">
@@ -117,6 +118,6 @@ export function UpdateCard({
 					</Button>
 				</div>
 			</div>
-		</article>
+		</Card.Root>
 	)
 }

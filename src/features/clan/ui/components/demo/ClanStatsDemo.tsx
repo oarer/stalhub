@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Alert } from '@/components/app-ui/alert'
+import { Alert } from '@/components/ui'
 import { ClanStatsBody } from '../stats/ClanStatsBody'
 import { buildClanDemoData } from './demoStats'
 

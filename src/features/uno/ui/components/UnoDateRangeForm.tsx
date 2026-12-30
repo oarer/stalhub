@@ -2,10 +2,10 @@
 
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import { Combobox, type ComboboxOption } from '@/components/app-ui/combobox'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox, type ComboboxOption } from '@/components/ui'
+import { Input } from '@/components/ui'
 import type { UnoDateRangeParams } from '@/types/uno/uno.type'
 import { UNO_MODE_KEYS } from '../utils/uno.const'
 

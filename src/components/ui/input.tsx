@@ -1,6 +1,7 @@
 'use client'
 
 import { Icon } from '@iconify/react'
+import { useTranslations } from 'next-intl'
 import {
 	type InputHTMLAttributes,
 	type ReactNode,
@@ -11,13 +12,13 @@ import {
 import { mtsExtended } from '@/app/fonts'
 import { cn } from '@/shared/lib/cn'
 
-export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+interface BaseInputProps extends InputHTMLAttributes<HTMLInputElement> {
 	invalid?: boolean
 	label?: ReactNode
 	icon?: ReactNode
 }
 
-export function Input({
+function InputBase({
 	className,
 	disabled,
 	icon,
@@ -27,7 +28,7 @@ export function Input({
 	placeholder,
 	type = 'text',
 	...props
-}: InputProps) {
+}: BaseInputProps) {
 	const generatedId = useId()
 	const inputId = id ?? generatedId
 	const inputRef = useRef<HTMLInputElement>(null)
@@ -146,3 +147,41 @@ export function Input({
 		</div>
 	)
 }
+
+export interface InputProps extends BaseInputProps {
+	containerClass?: string
+	showStepper?: boolean
+}
+
+export function Input({
+	containerClass,
+	showStepper: _showStepper,
+	label,
+	className,
+	...props
+}: InputProps) {
+	const t = useTranslations() as unknown as ((key: string) => string) & {
+		has?: (key: string) => boolean
+	}
+
+	let translatedLabel = label
+	if (typeof label === 'string') {
+		try {
+			translatedLabel = t.has
+				? t.has(label)
+					? t(label)
+					: label
+				: t(label)
+		} catch {
+			translatedLabel = label
+		}
+	}
+
+	return (
+		<div className={cn(containerClass)}>
+			<InputBase className={className} label={translatedLabel} {...props} />
+		</div>
+	)
+}
+
+export default Input

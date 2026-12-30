@@ -5,7 +5,7 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import Username from '@/components/domain/user/Username'
 import { Pagination } from '@/components/ui'
 import { ArticleType, articleQueries } from '@/entities/article'
@@ -22,7 +22,7 @@ export default function ArticlesView() {
 	const totalPages = data ? Math.ceil(data.total_count / take) : 1
 
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<h1 className={`${mtsExtended.className} text-[28px] leading-none`}>
 				{t('articles.title')}
 			</h1>
@@ -108,6 +108,6 @@ export default function ArticlesView() {
 				page={page}
 				totalPages={totalPages}
 			/>
-		</section>
+		</div>
 	)
 }

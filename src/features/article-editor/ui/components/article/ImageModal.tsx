@@ -1,8 +1,8 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Modal, toast } from '@/components/ui'
 
 interface ImageModalProps {

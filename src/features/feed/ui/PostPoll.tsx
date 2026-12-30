@@ -4,7 +4,8 @@ import { Icon } from '@iconify/react'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { postService } from '@/entities/post'
 import { getQueryClient } from '@/providers/QueryProvider'
 import type { PostPoll as PostPollType } from '@/types/post.type'
@@ -40,8 +41,8 @@ export function PostPoll({
 	const total = Math.max(poll.total_votes, 1)
 
 	return (
-		<div
-			className="border-primary/25 bg-card/60 flex flex-col gap-3 rounded-lg border p-4"
+		<Card.Root
+			className="flex flex-col gap-3 p-4"
 			onClick={(event) => event.stopPropagation()}
 		>
 			<div className="text-primary flex items-center gap-2">
@@ -123,6 +124,6 @@ export function PostPoll({
 					</Button>
 				</div>
 			</div>
-		</div>
+		</Card.Root>
 	)
 }

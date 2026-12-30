@@ -17,7 +17,7 @@ const CWMapEditor = dynamic(() => import('./CWMapEditor'), {
 
 export default function CWMapView() {
 	return (
-		<div className="flex min-h-screen flex-col pt-28">
+		<div className="flex h-[calc(100dvh-4rem)] min-w-0 flex-col lg:h-[calc(100dvh-5rem)]">
 			<CWMapEditor />
 		</div>
 	)

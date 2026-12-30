@@ -3,18 +3,14 @@
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Alert } from '@/components/app-ui/alert'
+import { Alert } from '@/components/ui'
 import { MODULE_GROUP_KEYS, useModulesStore } from '@/features/modules'
 import type { ModuleGroupKey } from '@/types/module.type'
 import { ModuleGroupCard } from './components/ModuleGroupCard'
 import ModuleSelector from './components/ModuleSelector'
 import { ModuleSummary } from './components/ModuleSummary'
 
-type ModulesViewProps = {
-	variant?: 'page' | 'widget'
-}
-
-export function ModulesView({ variant = 'page' }: ModulesViewProps) {
+export function ModulesView() {
 	const t = useTranslations()
 	const { slots, setModule, setQuality, resetGroup, load, status } =
 		useModulesStore()
@@ -39,25 +35,17 @@ export function ModulesView({ variant = 'page' }: ModulesViewProps) {
 	)
 
 	return (
-		<section
-			className={
-				variant === 'widget'
-					? 'flex flex-col gap-4'
-					: 'mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-32 pb-12 lg:pt-36'
-			}
-		>
-			{variant === 'page' && (
-				<div className="text-center">
-					<h1
-						className={`${mtsExtended.className} text-[28px] leading-none`}
-					>
-						{t('modules.title')}
-					</h1>
-					<p className="text-muted-foreground text-sm">
-						{t('modules.sub_title')}
-					</p>
-				</div>
-			)}
+		<div className="flex min-w-0 flex-col gap-7">
+			<div className="text-center">
+				<h1
+					className={`${mtsExtended.className} text-[28px] leading-none`}
+				>
+					{t('modules.title')}
+				</h1>
+				<p className="text-muted-foreground text-sm">
+					{t('modules.sub_title')}
+				</p>
+			</div>
 
 			{status === 'error' && (
 				<Alert.Root variant="warning">
@@ -85,6 +73,6 @@ export function ModulesView({ variant = 'page' }: ModulesViewProps) {
 			</div>
 
 			<ModuleSummary slots={slots} />
-		</section>
+		</div>
 	)
 }

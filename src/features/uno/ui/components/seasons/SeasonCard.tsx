@@ -2,8 +2,8 @@
 
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/app-ui/badge'
-import { Card } from '@/components/app-ui/card'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { CLink } from '@/components/ui'
 import { formatDate } from '@/lib/date'
 import { useUnoLocale } from '../../hooks/useUnoLocale'

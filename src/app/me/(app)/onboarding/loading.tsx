@@ -1,9 +1,9 @@
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 
 export default function LoadingOnboarding() {
 	return (
-		<div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pt-32 pb-12">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="flex flex-col items-center gap-2">
 				<Skeleton className="h-9 w-64" />
 				<Skeleton className="h-5 w-80" />

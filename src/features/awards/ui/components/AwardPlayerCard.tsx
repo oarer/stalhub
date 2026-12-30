@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { CLink } from '@/components/ui'
 import { normalizeUnoFaction, UnoFaction } from '@/features/uno'
 import { cn } from '@/shared/lib/cn'

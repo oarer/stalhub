@@ -32,7 +32,7 @@ export default function UnoCalendarView({
 	)
 
 	return (
-		<section className="mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<UnoPageHeader
 				backHref="/uno"
 				description={t('calendar.description')}
@@ -73,6 +73,6 @@ export default function UnoCalendarView({
 					</div>
 				)}
 			</UnoFeedback>
-		</section>
+		</div>
 	)
 }

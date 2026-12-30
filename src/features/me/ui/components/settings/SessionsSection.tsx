@@ -2,7 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { Tooltip } from '@/components/ui'
 import type { Session } from '@/entities/user'
 import { formatDate } from '@/lib/date'
@@ -41,9 +42,9 @@ export function SessionsSection({
 
 				<div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
 					{sessions?.map((session) => (
-						<div
+						<Card.Root
 							className={cn(
-								'flex flex-col gap-3 rounded-xl border border-white/6 bg-white/2 p-4',
+								'flex flex-col gap-3 p-4',
 								session.is_self && 'border-primary/50'
 							)}
 							key={session.id}
@@ -84,7 +85,7 @@ export function SessionsSection({
 									icon="lucide:x"
 								/>
 							</Button>
-						</div>
+						</Card.Root>
 					))}
 				</div>
 			</div>

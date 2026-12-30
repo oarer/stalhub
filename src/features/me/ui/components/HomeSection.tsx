@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import Link from 'next/link'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 
 export function HomeSection({
 	title,

@@ -3,8 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Button } from '@/components/app-ui/button'
-import DropdownMenu from '@/components/app-ui/dropdown-menu'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { DropdownMenu } from '@/components/ui'
 import type { SavedBuild } from '@/entities/build'
 import type { DropdownItem } from '@/types/ui/dropdown.type'
 
@@ -84,7 +85,7 @@ export function CompareBuildSelector({
 				/>
 			)}
 			{compareBuild && (
-				<div className="bg-card/50 ring-primary/50 flex min-w-0 items-center gap-1 rounded-lg px-2 py-2 ring-2">
+				<Card.Root className="flex min-w-0 items-center gap-1 p-2">
 					<Icon
 						className="text-primary shrink-0 text-lg"
 						icon="lucide:git-compare-arrows"
@@ -101,7 +102,7 @@ export function CompareBuildSelector({
 					>
 						<Icon className="size-4" icon="lucide:x" />
 					</Button>
-				</div>
+				</Card.Root>
 			)}
 		</div>
 	)

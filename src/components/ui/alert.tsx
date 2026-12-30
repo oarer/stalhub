@@ -114,7 +114,7 @@ export interface AlertProps extends Omit<AlertRootProps, 'children' | 'title'> {
 	children?: ReactNode
 }
 
-export function Alert({ title, description, children, ...props }: AlertProps) {
+export function AlertBanner({ title, description, children, ...props }: AlertProps) {
 	return (
 		<AlertRoot {...props}>
 			{title ? <AlertTitle>{title}</AlertTitle> : null}
@@ -124,4 +124,10 @@ export function Alert({ title, description, children, ...props }: AlertProps) {
 			{children}
 		</AlertRoot>
 	)
+}
+
+export const Alert = {
+	Root: AlertRoot,
+	Title: AlertTitle,
+	Description: AlertDescription,
 }

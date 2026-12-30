@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/app-ui/badge'
-import { Card } from '@/components/app-ui/card'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { HoverCard } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
 import { roundNumber } from '@/utils/itemUtils'

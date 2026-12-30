@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { PageHeader } from '@/components/app-ui/page-header'
+import { PageHeader } from '@/components/ui'
 import { ConsumablesSection } from './components/settings/ConsumablesSection'
 import { DiscordBotSection } from './components/settings/DiscordBotSection'
 import { FreezeSection } from './components/settings/FreezeSection'

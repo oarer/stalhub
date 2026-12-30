@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Alert } from '@/components/app-ui/alert'
-import Input from '@/components/app-ui/input'
+import { Alert } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Switch } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 

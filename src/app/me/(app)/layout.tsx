@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import { Card } from '@/components/ui'
 import { MeLayout } from '@/features/me'
 
 export const metadata: Metadata = {
@@ -15,8 +16,8 @@ export default function RootLayout({
 		<Suspense
 			fallback={
 				<section className="mx-auto flex w-full max-w-6xl flex-col gap-7 px-2 pb-4 sm:px-4 lg:px-0">
-					<div className="smooth border-border/70 bg-card h-48 animate-pulse rounded-3xl border" />
-					<div className="smooth border-border/70 bg-card h-64 animate-pulse rounded-3xl border" />
+					<Card.Root className="h-48 animate-pulse" />
+					<Card.Root className="h-64 animate-pulse" />
 				</section>
 			}
 		>

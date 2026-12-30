@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Badge } from '@/components/app-ui/badge'
-import { Card } from '@/components/app-ui/card'
-import { type ColumnDef, Table, useTableSort } from '@/components/app-ui/table'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { type ColumnDef, Table, useTableSort } from '@/components/ui'
 import type { GrenadeBoxEntry, GrenadeStageEvent } from '@/types/clan/clan.type'
 
 function formatDate(raid_date: string) {

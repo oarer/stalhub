@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 import { playerQueries } from '@/entities/player'
 import { OperationSessionCard } from '@/features/operations'

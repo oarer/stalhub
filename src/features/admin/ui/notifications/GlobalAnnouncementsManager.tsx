@@ -4,10 +4,10 @@ import { Icon } from '@iconify/react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Alert } from '@/components/app-ui/alert'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import Input from '@/components/app-ui/input'
+import { Alert } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Textarea } from '@/components/ui'
 import { toast } from '@/components/ui'
 import {
@@ -427,8 +427,8 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 							</div>
 
 							{parts.map((part, index) => (
-								<div
-									className="border-primary/20 bg-background/30 flex flex-col gap-3 rounded-lg border p-3"
+								<Card.Root
+									className="flex flex-col gap-3 p-3"
 									key={`${part.type}-${index}`}
 								>
 									<div className="flex items-center justify-between gap-2">
@@ -532,7 +532,7 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 											/>
 										</div>
 									)}
-								</div>
+								</Card.Root>
 							))}
 						</div>
 
@@ -583,8 +583,8 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 								isCurrentlyActive(announcement)
 
 							return (
-								<div
-									className="border-primary/20 bg-background/30 flex flex-col gap-3 rounded-lg border p-4"
+								<Card.Root
+									className="flex flex-col gap-3 p-4"
 									key={announcement.id}
 								>
 									<div className="flex flex-wrap items-start justify-between gap-3">
@@ -673,7 +673,7 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 									<AnnouncementPreview
 										content={announcement.content}
 									/>
-								</div>
+								</Card.Root>
 							)
 						})}
 					</div>

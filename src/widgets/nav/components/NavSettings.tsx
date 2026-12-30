@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { useEffect, useRef, useState } from 'react'
 
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { Divider } from '@/components/ui'
 import { Switch } from '@/components/ui'
 import { themes } from '@/constants/themes.const'
@@ -80,7 +80,7 @@ export default function NavSettings() {
 				{isMenuOpen && (
 					<motion.div
 						animate={{ opacity: 1 }}
-						className="bg-card/95 ring-primary/30 absolute top-12 right-0 z-20 flex max-h-[calc(100dvh-6rem)] origin-top-right flex-row items-stretch gap-4 overflow-y-auto rounded-2xl p-4 shadow-lg ring-2 backdrop-blur-xl"
+						className="border-border/70 bg-card/95 absolute top-12 right-0 z-20 flex max-h-[calc(100dvh-6rem)] origin-top-right flex-row items-stretch gap-4 overflow-y-auto rounded-2xl border p-4 backdrop-blur-xl"
 						exit={{ opacity: 0 }}
 						initial={{ opacity: 0 }}
 						transition={{ duration: 0.2, ease: 'easeOut' }}

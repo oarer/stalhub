@@ -4,7 +4,8 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { AwardResultsCategory } from '@/types/awards.type'
 
@@ -37,11 +38,21 @@ export function ResultsCategorySelect({
 					const image = resolveImageUrl(category.image_url)
 
 					return (
-						<button
-							className="group border-border/70 bg-card/60 hover:border-primary/50 flex flex-col overflow-hidden rounded-2xl border text-left transition-colors"
+						<Card.Root
+							className="group hover:border-primary/50 flex flex-col overflow-hidden p-0 text-left transition-colors"
 							key={category.id}
 							onClick={() => onStartCategory(category.slug)}
-							type="button"
+							onKeyDown={(event) => {
+								if (
+									event.key === 'Enter' ||
+									event.key === ' '
+								) {
+									event.preventDefault()
+									onStartCategory(category.slug)
+								}
+							}}
+							role="button"
+							tabIndex={0}
 						>
 							<div className="bg-muted relative aspect-video w-full overflow-hidden">
 								{image ? (
@@ -70,7 +81,7 @@ export function ResultsCategorySelect({
 									icon="lucide:chevron-right"
 								/>
 							</div>
-						</button>
+						</Card.Root>
 					)
 				})}
 			</div>

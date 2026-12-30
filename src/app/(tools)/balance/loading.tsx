@@ -1,10 +1,10 @@
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { PageTitleSkeleton } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 
 export default function LoadingBalance() {
 	return (
-		<section className="mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<PageTitleSkeleton />
 			<Skeleton className="h-10 w-full max-w-md" />
 			<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -20,6 +20,6 @@ export default function LoadingBalance() {
 					</Card.Root>
 				))}
 			</div>
-		</section>
+		</div>
 	)
 }

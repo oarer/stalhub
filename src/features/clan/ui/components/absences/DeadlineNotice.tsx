@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Alert } from '@/components/app-ui/alert'
+import { Alert } from '@/components/ui'
 import { mskTimeString } from '@/lib/date'
 import { DEADLINE_MSK_HOUR_STRING } from './absence.const'
 

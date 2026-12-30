@@ -2,7 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/app-ui/badge'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { allianceBackground } from '@/entities/user'
 import { cn } from '@/shared/lib/cn'
 import type { PublicClan } from '@/types/clan/clan.type'
@@ -100,9 +101,9 @@ export default function ClanCard({ clan, className }: ClanCardProps) {
 		: []
 
 	return (
-		<div
+		<Card.Root
 			className={cn(
-				'flex w-full flex-col gap-3 rounded-xl px-4 py-5',
+				'flex w-full flex-col gap-3 px-4 py-5',
 				allianceBackground[clan.alliance],
 				className
 			)}
@@ -196,6 +197,6 @@ export default function ClanCard({ clan, className }: ClanCardProps) {
 					</div>
 				</>
 			)}
-		</div>
+		</Card.Root>
 	)
 }

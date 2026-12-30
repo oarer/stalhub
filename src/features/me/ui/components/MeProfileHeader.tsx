@@ -3,7 +3,8 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { mtsExtended } from '@/app/fonts'
-import Avatar from '@/components/app-ui/user-avatar'
+import { Card } from '@/components/ui'
+import { UserAvatar as Avatar } from '@/components/ui'
 import Username from '@/components/domain/user/Username'
 import { Tooltip } from '@/components/ui'
 import type { User, UserBadge } from '@/entities/user'
@@ -31,7 +32,7 @@ export default function MeProfileHeader({ user }: { user: User }) {
 				/>
 			)}
 
-			<div className="smooth border-border/70 bg-card relative overflow-hidden rounded-2xl border sm:rounded-3xl">
+			<Card.Root className="relative overflow-hidden p-0">
 				{cardBackground === 'AVATAR' && (
 					<>
 						<Image
@@ -141,7 +142,7 @@ export default function MeProfileHeader({ user }: { user: User }) {
 						)}
 					</div>
 				</div>
-			</div>
+			</Card.Root>
 		</>
 	)
 }

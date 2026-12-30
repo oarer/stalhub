@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 
 export function UnoEmpty({ children }: { children?: React.ReactNode }) {
 	const t = useTranslations('uno')

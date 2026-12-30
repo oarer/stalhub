@@ -3,6 +3,7 @@
 import type { useTranslations } from 'next-intl'
 import { forwardRef } from 'react'
 import { mtsExtended } from '@/app/fonts'
+import { Card } from '@/components/ui'
 import { GITHUB_RAW_BASE } from '@/constants/github.const'
 import type { BuyListItem } from '@/entities/buy'
 import { infoColorMap, type Locale } from '@/entities/items'
@@ -45,7 +46,7 @@ export const BuyPngTemplate = forwardRef<HTMLDivElement, BuyPngTemplateProps>(
 								{t('buy.discord')}
 							</p>
 							<p
-								className={`bg-card text-primary rounded-lg px-4 py-1 font-mono text-sm`}
+								className={`border-border/70 bg-card text-primary rounded-2xl border px-4 py-1 font-mono text-sm`}
 							>
 								{discord}
 							</p>
@@ -54,14 +55,12 @@ export const BuyPngTemplate = forwardRef<HTMLDivElement, BuyPngTemplateProps>(
 				</div>
 
 				{items.length === 0 ? (
-					<p
-						className={`bg-card text-foreground rounded-lg p-8 text-center font-mono`}
-					>
+					<Card.Root className="p-8 text-center font-mono">
 						{t('buy.emptyTable')}
-					</p>
+					</Card.Root>
 				) : (
-					<div className="ring-primary/50 overflow-hidden rounded-lg ring-2">
-						<div className="border-primary/50 bg-card grid grid-cols-[3rem_1fr_14rem] items-center border-b px-4 py-2">
+					<Card.Root className="overflow-hidden p-0">
+						<div className="border-border/70 bg-card grid grid-cols-[3rem_1fr_14rem] items-center border-b px-4 py-2">
 							<p
 								className={`text-foreground font-mono text-xs uppercase`}
 							>
@@ -88,7 +87,7 @@ export const BuyPngTemplate = forwardRef<HTMLDivElement, BuyPngTemplateProps>(
 
 							return (
 								<div
-									className="border-primary/30 bg-card/40 grid grid-cols-[3rem_1fr_14rem] items-center border-b px-4 py-2 last:border-b-0"
+									className="border-border/70 bg-card/40 grid grid-cols-[3rem_1fr_14rem] items-center border-b px-4 py-2 last:border-b-0"
 									key={entry.key}
 								>
 									<p
@@ -119,7 +118,7 @@ export const BuyPngTemplate = forwardRef<HTMLDivElement, BuyPngTemplateProps>(
 								</div>
 							)
 						})}
-					</div>
+					</Card.Root>
 				)}
 
 				<p

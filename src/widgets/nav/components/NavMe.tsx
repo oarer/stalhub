@@ -10,7 +10,7 @@ import { useRef, useState } from 'react'
 import { mtsWide } from '@/app/fonts'
 import { HoverCard } from '@/components/ui'
 import { CLink } from '@/components/ui'
-import Avatar from '@/components/app-ui/user-avatar'
+import { UserAvatar as Avatar } from '@/components/ui'
 import { globalNotificationQueries } from '@/entities/global-notification'
 import { userQueries, userService } from '@/entities/user'
 import useClickOutside from '@/hooks/useClickOutside'
@@ -159,12 +159,12 @@ function GuestNotifications({
 				{open && (
 					<motion.div
 						animate={{ opacity: 1 }}
-						className="border-primary/40 bg-card/95 absolute top-12 right-0 z-20 flex w-80 origin-top-right flex-col rounded-2xl border-2 shadow-lg backdrop-blur-lg"
+						className="border-border/70 bg-card/95 absolute top-12 right-0 z-20 flex w-80 origin-top-right flex-col rounded-2xl border backdrop-blur-lg"
 						exit={{ opacity: 0 }}
 						initial={{ opacity: 0 }}
 						transition={{ duration: 0.2, ease: 'easeOut' }}
 					>
-						<div className="border-primary/40 border-b px-4 py-3">
+						<div className="border-border/70 border-b px-4 py-3">
 							<span className="text-sm">
 								{t('me.notifications.title')}
 							</span>
@@ -278,12 +278,12 @@ export default function NavMe() {
 				{open && (
 					<motion.div
 						animate={{ opacity: 1 }}
-						className="border-primary/40 bg-card/95 absolute top-12 right-0 z-20 flex w-80 origin-top-right flex-col rounded-2xl border-2 shadow-lg backdrop-blur-lg"
+						className="border-border/70 bg-card/95 absolute top-12 right-0 z-20 flex w-80 origin-top-right flex-col rounded-2xl border backdrop-blur-lg"
 						exit={{ opacity: 0 }}
 						initial={{ opacity: 0 }}
 						transition={{ duration: 0.2, ease: 'easeOut' }}
 					>
-						<div className="border-primary/40 flex items-center justify-between border-b px-4 py-3">
+						<div className="border-border/70 flex items-center justify-between border-b px-4 py-3">
 							<span className="text-sm">
 								{t('me.nav.notifications')}
 							</span>

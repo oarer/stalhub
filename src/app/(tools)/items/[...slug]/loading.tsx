@@ -1,11 +1,11 @@
 'use client'
 
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 
 export default function LoadingItem() {
 	return (
-		<div className="mx-auto grid max-w-360 grid-cols-1 flex-col gap-12 px-4 pt-42 pb-12 sm:px-6 md:px-8 lg:grid-cols-12">
+		<div className="grid min-w-0 grid-cols-1 gap-7 lg:grid-cols-12">
 			<div className="space-y-4 lg:col-span-7">
 				<Card.Root>
 					<Card.Header className="space-y-4">

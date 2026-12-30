@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { mtsWide } from '@/app/fonts'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Tooltip } from '@/components/ui'
 import type { PlayerStatsResponse } from '@/types/player.type'
 import { PlayersList } from './PlayersList'

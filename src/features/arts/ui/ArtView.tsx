@@ -6,8 +6,9 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Badge } from '@/components/app-ui/badge'
-import { Button } from '@/components/app-ui/button'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import HoverUserCard from '@/components/domain/user/HoverUserCard'
 import Username from '@/components/domain/user/Username'
 import { CopyButton, Divider, SocialLinks } from '@/components/ui'
@@ -78,9 +79,9 @@ export default function ArtView({ artId }: ArtViewProps) {
 	})
 
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-				<div className="smooth border-border/70 bg-card min-w-0 overflow-hidden rounded-3xl border">
+				<Card.Root className="min-w-0 overflow-hidden p-0">
 					{artImages.length > 0 ? (
 						<Gallery
 							alt={art.title || 'art'}
@@ -102,7 +103,7 @@ export default function ArtView({ artId }: ArtViewProps) {
 							/>
 						</div>
 					)}
-				</div>
+				</Card.Root>
 
 				<aside className="flex min-w-0 flex-col gap-4">
 					<div className="flex items-center justify-between gap-2">
@@ -169,7 +170,7 @@ export default function ArtView({ artId }: ArtViewProps) {
 					{art.author.id !== null && art.author.username && (
 						<ArtistOrderLink username={art.author.username} />
 					)}
-					<div className="smooth border-border/70 bg-card flex flex-col gap-2 rounded-3xl border px-5 py-4">
+					<Card.Root className="flex flex-col gap-2">
 						<div className="flex items-center justify-between">
 							<span className="text-foreground text-sm">
 								{t('arts.author')}
@@ -241,7 +242,7 @@ export default function ArtView({ artId }: ArtViewProps) {
 							links={art.author.social_links}
 							withDivider
 						/>
-					</div>
+					</Card.Root>
 
 					{art.tags.length > 0 && (
 						<div className="flex flex-wrap gap-1.5">
@@ -278,6 +279,6 @@ export default function ArtView({ artId }: ArtViewProps) {
 			>
 				<ArtComments artId={artId} />
 			</div>
-		</section>
+		</div>
 	)
 }

@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Divider } from '@/components/ui'
 import type { Locale, Message } from '@/entities/items'
 import { messageToString } from '@/utils/itemUtils'

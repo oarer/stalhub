@@ -9,7 +9,7 @@ import {
 	useRef,
 	useState,
 } from 'react'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { Modal, Slider } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
 

@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { mtsWide } from '@/app/fonts'
-import { Badge } from '@/components/app-ui/badge'
-import { Card } from '@/components/app-ui/card'
-import { Table } from '@/components/app-ui/table'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Table } from '@/components/ui'
 import {
 	armorUpgradeLevels,
 	artefactUpgradeLevels,

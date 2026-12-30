@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import { Combobox } from '@/components/app-ui/combobox'
+import { Combobox } from '@/components/ui'
 import type { Locale } from '@/entities/items'
 import type { BarterRecipeResult, CurrencyType } from '@/types/barter.type'
 import {

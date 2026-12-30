@@ -1,4 +1,4 @@
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
 
 export function ChartCard({

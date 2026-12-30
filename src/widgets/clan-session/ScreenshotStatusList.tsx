@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { LightBox } from '@/components/ui'
 import type { StageScreenshot } from '@/types/clan/clan.type'
 import { SCREENSHOT_STATUS } from './session.const'

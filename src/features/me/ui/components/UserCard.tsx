@@ -4,7 +4,8 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { forwardRef } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import Avatar from '@/components/app-ui/user-avatar'
+import { Card } from '@/components/ui'
+import { UserAvatar as Avatar } from '@/components/ui'
 import Username from '@/components/domain/user/Username'
 import { Tooltip } from '@/components/ui'
 import type { UserBadge } from '@/entities/user'
@@ -18,10 +19,10 @@ export default forwardRef<HTMLDivElement, UserCardProps>(function UserCard(
 	ref
 ) {
 	return (
-		<div
+		<Card.Root
 			{...props}
 			className={cn(
-				'smooth bg-card border-border/70 relative flex flex-col gap-2 overflow-hidden rounded-3xl border px-5 py-6',
+				'relative flex flex-col gap-2 overflow-hidden py-6',
 				className
 			)}
 			ref={ref}
@@ -124,6 +125,6 @@ export default forwardRef<HTMLDivElement, UserCardProps>(function UserCard(
 					</p>
 				</div>
 			</div>
-		</div>
+		</Card.Root>
 	)
 })

@@ -2,8 +2,8 @@ import { Skeleton } from '@/components/ui'
 
 export default function LoadingMap() {
 	return (
-		<section className="relative mx-auto mt-26 mb-12 flex max-w-380 flex-col gap-10 px-4 pt-12 xl:mt-0">
-			<div className="mx-auto flex items-center gap-4 xl:pt-42.5 xl:pb-15">
+		<div className="flex min-w-0 flex-col gap-7">
+			<div className="flex items-center justify-center gap-4">
 				<Skeleton className="h-9 w-64" />
 			</div>
 			<Skeleton className="h-[70vh] w-full" />
@@ -12,6 +12,6 @@ export default function LoadingMap() {
 				<Skeleton className="h-10 w-40" />
 				<Skeleton className="h-10 w-40" />
 			</div>
-		</section>
+		</div>
 	)
 }

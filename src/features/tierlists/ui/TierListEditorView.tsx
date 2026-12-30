@@ -7,11 +7,11 @@ import Image from 'next/image'
 import { useParams, usePathname, useRouter } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useMemo, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import { Combobox } from '@/components/app-ui/combobox'
-import Input from '@/components/app-ui/input'
-import { PageHeader } from '@/components/app-ui/page-header'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
 import { Skeleton, toast } from '@/components/ui'
 import { GITHUB_RAW_BASE, withDbCacheBust } from '@/constants/github.const'
 import {
@@ -124,9 +124,9 @@ function DraggableEntry({
 	const name = item ? getItemName(item, locale) : entry.item_id
 
 	const content = (
-		<div
+		<Card.Root
 			{...draggableProps}
-			className={`group border-border/70 bg-card hover:border-primary/30 smooth flex items-center gap-2 rounded-xl border px-3 py-2 text-sm transition-colors ${
+			className={`group hover:border-primary/30 flex items-center gap-2 px-3 py-2 text-sm transition-colors ${
 				isDragging ? 'opacity-50' : ''
 			}`}
 		>
@@ -157,7 +157,7 @@ function DraggableEntry({
 			>
 				<Icon className="size-3" icon="lucide:x" />
 			</Button>
-		</div>
+		</Card.Root>
 	)
 
 	if (!item) return content

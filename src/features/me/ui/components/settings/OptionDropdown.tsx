@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import DropdownMenu from '@/components/app-ui/dropdown-menu'
+import { DropdownMenu } from '@/components/ui'
 import type { DropdownItem } from '@/types/ui/dropdown.type'
 
 export function OptionDropdown<T extends string>({

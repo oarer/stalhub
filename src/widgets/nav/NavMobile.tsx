@@ -171,7 +171,7 @@ export default function NavMobile() {
 								>
 									<div className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain pb-4">
 										<div className="flex flex-col gap-4 p-1">
-											<div className="bg-card ring-primary/50 flex flex-col gap-4 rounded-xl p-6 shadow-lg ring-2">
+											<div className="border-border/70 bg-card flex flex-col gap-4 rounded-2xl border p-6">
 												<Link
 													className="flex items-center justify-center gap-3 transition-all duration-500 hover:opacity-80 active:scale-95"
 													href="/"
@@ -193,7 +193,7 @@ export default function NavMobile() {
 												</Link>
 											</div>
 
-											<div className="bg-card ring-primary/50 flex flex-col gap-4 rounded-xl p-4 shadow-lg ring-2">
+											<div className="border-border/70 bg-card flex flex-col gap-4 rounded-2xl border p-4">
 												<Link
 													className="flex items-center gap-3 transition-all duration-300 hover:opacity-70 active:opacity-50"
 													href={szReport.href}
@@ -220,7 +220,7 @@ export default function NavMobile() {
 												</Link>
 											</div>
 
-											<div className="bg-card ring-primary/50 flex flex-col gap-4 rounded-xl p-4 shadow-lg ring-2">
+											<div className="border-border/70 bg-card flex flex-col gap-4 rounded-2xl border p-4">
 												<Accordion
 													className="flex flex-col gap-4"
 													disableEntranceAnimation
@@ -229,11 +229,11 @@ export default function NavMobile() {
 													size="sm"
 												/>
 											</div>
-											<div className="bg-card ring-primary/50 flex flex-col gap-4 rounded-xl p-4 shadow-lg ring-2">
+											<div className="border-border/70 bg-card flex flex-col gap-4 rounded-2xl border p-4">
 												<ItemSearchModal
 													trigger={
 														<button
-															className="border-primary/30 bg-accent/60 flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border-2 px-4 py-2 text-left transition-all duration-300 hover:opacity-70 active:opacity-50"
+															className="border-border/70 bg-accent/60 flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-left transition-all duration-300 hover:opacity-70 active:opacity-50"
 															type="button"
 														>
 															<span className="flex items-center gap-3">
@@ -284,7 +284,7 @@ export default function NavMobile() {
 												</div>
 												<WinterToggle />
 											</div>
-											<div className="bg-card ring-primary/50 flex flex-col gap-4 rounded-xl p-4 shadow-lg ring-2">
+											<div className="border-border/70 bg-card flex flex-col gap-4 rounded-2xl border p-4">
 												{MobileLinks.map((link) => (
 													<Link
 														className="flex items-center gap-2 transition-all duration-300 hover:opacity-70 active:opacity-50"

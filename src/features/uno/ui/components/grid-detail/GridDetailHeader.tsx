@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/app-ui/badge'
-import { Button } from '@/components/app-ui/button'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
 import { CLink } from '@/components/ui'
 import type { UnoGridSummary } from '@/types/uno/uno.type'
 import { GridNavLink } from './GridNavLink'

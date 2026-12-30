@@ -3,7 +3,7 @@ import { Skeleton } from '@/components/ui'
 
 export default function LoadingPlayerSearch() {
 	return (
-		<section className="mx-auto flex max-w-4xl flex-col gap-8 px-4 pt-32 pb-12 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<PageTitleSkeleton center />
 			<div className="flex w-full flex-col gap-4">
 				<div className="grid w-full grid-cols-[80px_1fr] gap-2">
@@ -17,6 +17,6 @@ export default function LoadingPlayerSearch() {
 					<Skeleton className="h-20 w-full" key={i} />
 				))}
 			</div>
-		</section>
+		</div>
 	)
 }

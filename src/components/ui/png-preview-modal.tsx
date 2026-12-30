@@ -51,7 +51,7 @@ export function PngPreviewModal({
 								<Image
 									alt={alt}
 									className={cn(
-										'border-border rounded-xl border',
+										'border-border/70 rounded-2xl border',
 										imageClassName
 									)}
 									height={600}

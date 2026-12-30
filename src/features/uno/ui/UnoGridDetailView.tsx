@@ -3,7 +3,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useRef, useState } from 'react'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { unoQueries } from '@/entities/uno'
 import { cn } from '@/shared/lib/cn'
 import { BracketBoard } from './components/grid-detail/BracketBoard'
@@ -46,7 +46,7 @@ export default function UnoGridDetailView({ gridId }: { gridId: string }) {
 	)
 
 	return (
-		<section className="mx-auto max-w-380 px-4 pt-42 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<UnoFeedback
 				error={query.error}
 				isError={query.isError}
@@ -107,6 +107,6 @@ export default function UnoGridDetailView({ gridId }: { gridId: string }) {
 					</Card.Root>
 				)}
 			</UnoFeedback>
-		</section>
+		</div>
 	)
 }

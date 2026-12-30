@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import type { PaintMaskMode } from '@/app/calcs/builds/model/paint'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { Tooltip } from '@/components/ui'
 import type { ModelItem } from '../../model/models.type'
 import ModelViewer from '../ModelViewer'

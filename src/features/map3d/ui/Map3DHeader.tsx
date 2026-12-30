@@ -1,7 +1,7 @@
 'use client'
 import { Icon } from '@iconify/react'
 import Link from 'next/link'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 
 const classNames = {
 	focus: 'focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[3px]',

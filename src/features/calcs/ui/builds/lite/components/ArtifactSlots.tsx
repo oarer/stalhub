@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { Divider } from '@/components/ui'
 import {
 	InfoColor,

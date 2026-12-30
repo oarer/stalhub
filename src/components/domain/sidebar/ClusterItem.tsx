@@ -7,7 +7,7 @@ import { useState } from 'react'
 import type { Locale } from '@/entities/items'
 import { getLocale } from '@/lib/getLocale'
 import type { MarkerClusterFull as MarkerClusterType } from '@/types/map.type'
-import { CheckBox } from '@/components/app-ui/checkbox'
+import { CheckBox } from '@/components/ui'
 
 type TranslatedText = Partial<Record<Locale, string>>
 

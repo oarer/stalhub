@@ -2,8 +2,9 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Combobox } from '@/components/app-ui/combobox'
-import Input from '@/components/app-ui/input'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Textarea } from '@/components/ui'
 import { Faction, QuestType } from '@/entities/article'
 
@@ -36,7 +37,7 @@ export function QuestArticleFields({
 	]
 
 	return (
-		<section className="border-border/70 bg-card mx-2 flex flex-col gap-4 rounded-3xl border p-5">
+		<Card.Root className="mx-2 flex flex-col gap-4 p-5">
 			<div className="flex items-center gap-3">
 				<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
 					<Icon className="text-base" icon="lucide:map-pinned" />
@@ -86,6 +87,6 @@ export function QuestArticleFields({
 				placeholder={t('rewardText')}
 				value={value.reward_text}
 			/>
-		</section>
+		</Card.Root>
 	)
 }

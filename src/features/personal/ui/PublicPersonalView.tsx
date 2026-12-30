@@ -5,8 +5,8 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { personalQueries } from '@/entities/personal'
 import { usePersonalLabels } from './hooks/usePersonalLabels'
 import { MetricSelect } from './MetricSelect'
@@ -77,7 +77,7 @@ export function PublicPersonalView({ username }: { username: string }) {
 		data.snapshots[data.snapshots.length - 1]?.profile?.alliance ?? null
 
 	return (
-		<div className="mx-auto flex max-w-4xl flex-col gap-5 px-2 pt-28 pb-12 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<Card.Root className="flex flex-col gap-3">
 				<div className="flex items-center gap-3.5">
 					<div className="border-border/70 flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-white/2">

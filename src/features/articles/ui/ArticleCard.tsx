@@ -1,9 +1,9 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/app-ui/badge'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
 import Username from '@/components/domain/user/Username'
 import {
 	type Article,
@@ -31,8 +31,8 @@ export function ArticleCard({ article }: ArticleCardProps) {
 		'updated_at' in article ? article.updated_at : article.created_at
 
 	return (
-		<Link
-			className="group/card smooth border-border/70 bg-card hover:border-border flex flex-col gap-2.5 rounded-3xl border px-5 py-4 transition-colors"
+		<Card.Link
+			className="group/card hover:border-border flex flex-col gap-2.5 px-5 py-4 transition-colors"
 			href={
 				isOwn
 					? `/me/articles/${article.id}/edit`
@@ -84,6 +84,6 @@ export function ArticleCard({ article }: ArticleCardProps) {
 					)}
 				</div>
 			)}
-		</Link>
+		</Card.Link>
 	)
 }

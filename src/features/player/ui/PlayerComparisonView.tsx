@@ -12,8 +12,8 @@ import {
 	useState,
 } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 import { StatComparisonTable } from '@/components/domain/StatComparisonTable'
 import { Switch } from '@/components/ui'
@@ -269,7 +269,7 @@ export default function PlayerComparisonView() {
 	}
 
 	return (
-		<section className="mx-auto max-w-360 space-y-6 px-4 pt-32 pb-12 md:px-8 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<header className="space-y-2">
 				<div className="flex flex-wrap items-end justify-between gap-3">
 					<h1
@@ -354,6 +354,6 @@ export default function PlayerComparisonView() {
 				open={pickerTarget !== null}
 				region={pickerRegion}
 			/>
-		</section>
+		</div>
 	)
 }

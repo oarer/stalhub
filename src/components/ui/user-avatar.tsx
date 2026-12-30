@@ -1,16 +1,12 @@
 import type { ImageProps } from 'next/image'
-import { Avatar } from '@/components/ui'
+import { Avatar } from './avatar'
 
-interface AvatarCardProps extends Omit<ImageProps, 'src' | 'alt' | 'id'> {
+interface UserAvatarProps extends Omit<ImageProps, 'src' | 'alt' | 'id'> {
 	username: string
 	id: number
 }
 
-export default function UserAvatar({
-	username,
-	id,
-	...props
-}: AvatarCardProps) {
+export function UserAvatar({ username, id, ...props }: UserAvatarProps) {
 	return (
 		<Avatar
 			{...props}
@@ -20,3 +16,5 @@ export default function UserAvatar({
 		/>
 	)
 }
+
+export default UserAvatar

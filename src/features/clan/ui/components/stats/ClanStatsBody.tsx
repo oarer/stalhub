@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { formatKd } from '@/entities/clan'
 import type { LoadoutData } from '@/entities/loadout'
 import type {

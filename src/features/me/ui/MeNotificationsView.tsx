@@ -4,9 +4,9 @@ import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import { PageHeader } from '@/components/app-ui/page-header'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
 import { Pagination, toast } from '@/components/ui'
 import { userQueries, userService } from '@/entities/user'
 import { getQueryClient } from '@/providers/QueryProvider'
@@ -110,7 +110,7 @@ export default function MeNotificationsView() {
 					</Card.Content>
 				</Card.Root>
 			) : (
-				<Card.Root className="overflow-hidden">
+				<Card.Root className="overflow-hidden p-0">
 					{notifications.map((notification) => (
 						<NotificationItem
 							key={notification.id}

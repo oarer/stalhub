@@ -1,7 +1,8 @@
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import Input from '@/components/app-ui/input'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { GITHUB_RAW_BASE } from '@/constants/github.const'
 import type { Item } from '@/entities/items'
 import { getItemIcon } from '@/lib/itemIcon'
@@ -44,7 +45,7 @@ export function ItemPicker({
 				onChange={(event) => setSearch(event.target.value)}
 				value={search}
 			/>
-			<div className="border-border/70 grid max-h-60 grid-cols-2 gap-1 overflow-y-auto rounded-2xl border bg-white/2 p-2 md:grid-cols-3">
+			<Card.Root className="grid max-h-60 grid-cols-2 gap-1 overflow-y-auto p-2 md:grid-cols-3">
 				{filtered.map((item) => {
 					const name = getItemName(item, locale)
 					const added = existingIds.has(item.id)
@@ -72,7 +73,7 @@ export function ItemPicker({
 						{t('tierlists.empty')}
 					</p>
 				)}
-			</div>
+			</Card.Root>
 		</div>
 	)
 }

@@ -1,9 +1,9 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { UnoFaction } from '../UnoFaction'
 
 export function LeaderboardFilters({

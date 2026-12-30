@@ -13,13 +13,9 @@ import {
 	toISODate,
 } from './utils/bp'
 
-type BPViewProps = {
-	variant?: 'page' | 'widget'
-}
-
 const DAY_MS = 86_400_000
 
-export function BPView({ variant = 'page' }: BPViewProps) {
+export function BPView() {
 	const t = useTranslations()
 	const today = useMemo(() => new Date(), [])
 	const todayISO = toISODate(today)
@@ -67,25 +63,17 @@ export function BPView({ variant = 'page' }: BPViewProps) {
 	)
 
 	return (
-		<section
-			className={
-				variant === 'widget'
-					? 'flex flex-col gap-4'
-					: 'mx-auto flex max-w-7xl flex-col gap-6 px-4 pt-32 pb-12 lg:pt-36'
-			}
-		>
-			{variant === 'page' && (
-				<div className="flex flex-col gap-2">
-					<h1
-						className={`${mtsExtended.className} text-[28px] leading-none`}
-					>
-						{t('bp.title')}
-					</h1>
-					<p className="text-muted-foreground text-sm">
-						{t('bp.sub_title')}
-					</p>
-				</div>
-			)}
+		<div className="flex min-w-0 flex-col gap-7">
+			<div className="flex flex-col gap-2">
+				<h1
+					className={`${mtsExtended.className} text-[28px] leading-none`}
+				>
+					{t('bp.title')}
+				</h1>
+				<p className="text-muted-foreground text-sm">
+					{t('bp.sub_title')}
+				</p>
+			</div>
 			<div className="grid items-start gap-4 lg:grid-cols-[35%_65%]">
 				<BPDashboardForm
 					onChange={onChange}
@@ -95,6 +83,6 @@ export function BPView({ variant = 'page' }: BPViewProps) {
 				/>
 				<BPForecast sim={sim} state={state} todayISO={todayISO} />
 			</div>
-		</section>
+		</div>
 	)
 }

@@ -6,9 +6,9 @@ import axios from 'axios'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Badge } from '@/components/app-ui/badge'
-import { Card } from '@/components/app-ui/card'
-import { PageHeader } from '@/components/app-ui/page-header'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
 import Username from '@/components/domain/user/Username'
 import { CLink, Pagination, Skeleton } from '@/components/ui'
 import { useAuthStore } from '@/entities/session'
@@ -69,13 +69,7 @@ export default function TierListsView({ mine = false }: { mine?: boolean }) {
 		)
 
 	return (
-		<section
-			className={
-				mine
-					? 'flex min-w-0 flex-col gap-7'
-					: 'mx-auto flex max-w-380 flex-col gap-7 px-4 pt-32 pb-12 md:px-8 xl:pt-36'
-			}
-		>
+		<div className="flex min-w-0 flex-col gap-7">
 			{mine ? (
 				<PageHeader
 					actions={
@@ -349,6 +343,6 @@ export default function TierListsView({ mine = false }: { mine?: boolean }) {
 					)}
 				</>
 			)}
-		</section>
+		</div>
 	)
 }

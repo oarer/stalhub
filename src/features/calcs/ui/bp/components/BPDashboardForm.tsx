@@ -3,10 +3,10 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { Accordion } from '@/components/ui'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import { CheckBox } from '@/components/app-ui/checkbox'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Slider } from '@/components/ui'
 import { BP_TARGET_PRESETS, BP_TASK_PRESETS } from '../utils/bp'
 import type { BPFormState } from './bp-form-state'
@@ -314,7 +314,7 @@ export function BPDashboardForm({
 										</div>
 									</div>
 
-									<div className="bg-card flex items-center justify-between gap-3 rounded-lg px-3 py-2.5">
+									<Card.Root className="flex items-center justify-between gap-3 p-3">
 										<CheckBox
 											checked={state.boostOn}
 											description={t('bp.boost_3d_desc')}
@@ -323,7 +323,7 @@ export function BPDashboardForm({
 												onChange({ boostOn: checked })
 											}
 										/>
-									</div>
+									</Card.Root>
 
 									{state.boostOn && (
 										<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

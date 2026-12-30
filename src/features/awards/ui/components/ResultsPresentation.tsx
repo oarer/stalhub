@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { Modal } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
 import type { AwardResults } from '@/types/awards.type'

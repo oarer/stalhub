@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Input from '@/components/app-ui/input'
+import { Input } from '@/components/ui'
 import { Modal } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
 

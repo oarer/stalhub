@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { CLink } from '@/components/ui'
 import { Modal } from '@/components/ui'
 

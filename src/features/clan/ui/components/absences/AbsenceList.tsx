@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/app-ui/badge'
-import { Card } from '@/components/app-ui/card'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
 import type { Absence } from '@/types/clan/clan.type'
 import { EVENT_OPTIONS } from './absence.const'
 

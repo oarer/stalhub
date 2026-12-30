@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Combobox, type ComboboxOption } from '@/components/app-ui/combobox'
+import { Button } from '@/components/ui'
+import { Combobox, type ComboboxOption } from '@/components/ui'
 import { Modal } from '@/components/ui'
 import type { BuildApi } from '@/entities/build-api'
 import {

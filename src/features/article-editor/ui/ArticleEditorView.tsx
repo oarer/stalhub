@@ -6,8 +6,8 @@ import NextLink from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Tabs, toast } from '@/components/ui'
 import {
 	ARTICLE_STATUS_META,

@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Tabs } from '@/components/ui'
 import type { Lot, LotHistory } from '@/entities/items'
 import type { HotAuctionLotsResult } from '@/hooks/useHotAuctionLots'

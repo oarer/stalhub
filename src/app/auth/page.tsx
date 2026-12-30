@@ -7,9 +7,10 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Alert } from '@/components/app-ui/alert'
-import { Button } from '@/components/app-ui/button'
-import Input from '@/components/app-ui/input'
+import { Alert } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { userService } from '@/entities/user'
 import { authService } from '@/services/auth/auth.service'
 import {
@@ -220,7 +221,7 @@ export default function Page() {
 						</Alert.Root>
 					</header>
 
-					<div className="bg-card ring-primary/50 relative flex min-h-58 overflow-hidden rounded-xl p-6 ring-2">
+					<Card.Root className="relative flex min-h-58 overflow-hidden p-6">
 						<AnimatePresence initial={false} mode="wait">
 							<motion.div
 								animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -371,7 +372,7 @@ export default function Page() {
 								)}
 							</motion.div>
 						</AnimatePresence>
-					</div>
+					</Card.Root>
 
 					<div className="flex items-center justify-between gap-2">
 						<Button

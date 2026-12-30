@@ -8,9 +8,10 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Badge } from '@/components/app-ui/badge'
-import { Button } from '@/components/app-ui/button'
-import Input from '@/components/app-ui/input'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { CLink, Modal } from '@/components/ui'
 import { ArtType, artQueries, getArtImages } from '@/entities/art'
 import { useDebounce } from '@/hooks/useDebounce'
@@ -68,7 +69,7 @@ export default function ArtsView() {
 	const unblurNsfw = tab === 'nsfw' && ageConfirmed
 
 	return (
-		<section className="mx-auto max-w-380 space-y-6 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="flex flex-wrap items-end justify-between gap-3">
 				<div className="space-y-1">
 					<h1
@@ -153,8 +154,8 @@ export default function ArtsView() {
 			{isPending ? (
 				<div className="columns-2 gap-3 sm:columns-4">
 					{Array.from({ length: take }).map((_, i) => (
-						<div
-							className="smooth border-border/70 bg-card mb-3 aspect-square animate-pulse rounded-3xl border"
+						<Card.Root
+							className="mb-3 aspect-square animate-pulse p-0"
 							key={i}
 						/>
 					))}
@@ -175,8 +176,8 @@ export default function ArtsView() {
 					)}
 				>
 					{arts.map((art) => (
-						<Link
-							className="group border-border/70 bg-card hover:border-border relative mb-3 block cursor-pointer break-inside-avoid overflow-hidden rounded-3xl border duration-200"
+						<Card.Link
+							className="group hover:border-border relative mb-3 block cursor-pointer break-inside-avoid overflow-hidden duration-200"
 							href={`/arts/${art.id}`}
 							key={art.id}
 							onClick={
@@ -295,7 +296,7 @@ export default function ArtsView() {
 									</span>
 								)}
 							</div>
-						</Link>
+						</Card.Link>
 					))}
 				</div>
 			)}
@@ -381,6 +382,6 @@ export default function ArtsView() {
 					</Modal.Footer>
 				</Modal.Content>
 			</Modal.Root>
-		</section>
+		</div>
 	)
 }

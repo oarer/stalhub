@@ -4,6 +4,7 @@ import { Icon } from '@iconify/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { forwardRef } from 'react'
 import { mtsExtended, mtsWide, unbounded } from '@/app/fonts'
+import { Card } from '@/components/ui'
 import { normalizeUnoFaction } from '@/features/uno'
 import { cn } from '@/shared/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
@@ -184,10 +185,10 @@ function ResultCard({
 	const compact = size === 'compact'
 
 	return (
-		<div
+		<Card.Root
 			className={cn(
-				'relative flex h-full w-full flex-col overflow-hidden border border-white/10 bg-white/5 text-center',
-				compact ? 'rounded-2xl p-3' : 'rounded-3xl p-5'
+				'relative flex h-full w-full flex-col overflow-hidden text-center',
+				compact ? 'p-3' : 'p-5'
 			)}
 		>
 			<div
@@ -279,7 +280,7 @@ function ResultCard({
 					) : null}
 				</div>
 			</div>
-		</div>
+		</Card.Root>
 	)
 }
 
@@ -363,9 +364,9 @@ export const AwardCategoryResultsPngTemplate = forwardRef<
 			</h1>
 
 			{ranked.length === 0 ? (
-				<p className="mt-4 rounded-2xl border border-white/10 bg-white/5 p-8 text-center text-white/50">
+				<Card.Root className="mt-4 p-8 text-center text-white/50">
 					{t('results.noWinner')}
-				</p>
+				</Card.Root>
 			) : (
 				<>
 					<div className="mt-2 flex flex-wrap gap-4">

@@ -154,7 +154,7 @@ export function Gallery({
 	return (
 		<div
 			className={cn(
-				'not-prose border-primary/50 my-6 w-full overflow-hidden rounded-xl border',
+				'not-prose border-border/70 my-6 w-full overflow-hidden rounded-2xl border',
 				className
 			)}
 		>

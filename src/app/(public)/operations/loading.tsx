@@ -1,10 +1,10 @@
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { PageTitleSkeleton } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 
 export default function LoadingOperations() {
 	return (
-		<section className="mx-auto flex max-w-4xl flex-col gap-4 px-4 pt-32 pb-12 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<PageTitleSkeleton center />
 			<div className="flex flex-col gap-3">
 				{Array.from({ length: 5 }).map((_, i) => (
@@ -20,6 +20,6 @@ export default function LoadingOperations() {
 					</Card.Root>
 				))}
 			</div>
-		</section>
+		</div>
 	)
 }

@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import Input from '@/components/app-ui/input'
+import { Input } from '@/components/ui'
 import { Modal } from '@/components/ui'
 
 interface TagsModalProps {

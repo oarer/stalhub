@@ -4,7 +4,7 @@ import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { toPng } from 'html-to-image'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Divider, PngPreviewModal, toast } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 import { buildApiService } from '@/entities/build-api'
@@ -85,13 +85,7 @@ async function imageToDataUrl(url: string, timeoutMs = 4000) {
 	}
 }
 
-type BuildsLiteViewProps = {
-	variant?: 'page' | 'widget'
-}
-
-export default function BuildsLiteView({
-	variant = 'page',
-}: BuildsLiteViewProps) {
+export default function BuildsLiteView() {
 	const savedBuilds = useBuildStore((s) => s.savedBuilds)
 	const currentBuildId = useBuildStore((s) => s.currentBuildId)
 	const resetBuild = useBuildStore((s) => s.resetBuild)

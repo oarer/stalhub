@@ -4,9 +4,9 @@ import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/app-ui/button'
-import { Combobox } from '@/components/app-ui/combobox'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Pagination } from '@/components/ui'
 import {
 	BUILD_QUALITY_TIERS,
@@ -96,7 +96,7 @@ export default function BuildsPublicView() {
 	const totalPages = data ? Math.ceil(data.total_count / take) : 1
 
 	return (
-		<section className="mx-auto max-w-380 space-y-6 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<h1
 				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
@@ -254,6 +254,6 @@ export default function BuildsPublicView() {
 				page={page}
 				totalPages={totalPages}
 			/>
-		</section>
+		</div>
 	)
 }

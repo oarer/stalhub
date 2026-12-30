@@ -5,9 +5,9 @@ import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import { PageHeader } from '@/components/app-ui/page-header'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
 import { toast } from '@/components/ui'
 import {
 	ArticleStatus,

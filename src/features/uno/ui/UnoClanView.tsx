@@ -74,7 +74,7 @@ export default function UnoClanView({ clanId }: { clanId: string }) {
 	)
 
 	return (
-		<section className="mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<UnoFeedback
 				error={clanQuery.error ?? analyticsQuery.error}
 				isError={isError}
@@ -160,6 +160,6 @@ export default function UnoClanView({ clanId }: { clanId: string }) {
 					</>
 				)}
 			</UnoFeedback>
-		</section>
+		</div>
 	)
 }

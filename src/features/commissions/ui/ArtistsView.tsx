@@ -4,10 +4,10 @@ import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Badge } from '@/components/app-ui/badge'
-import { Card } from '@/components/app-ui/card'
-import { PageHeader } from '@/components/app-ui/page-header'
-import Avatar from '@/components/app-ui/user-avatar'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { UserAvatar as Avatar } from '@/components/ui'
 import {
 	Accordion,
 	CLink,
@@ -28,7 +28,7 @@ export function ArtistsView() {
 	const [page, setPage] = useState(1)
 	const query = useQuery(queries.artists(page, search))
 	return (
-		<section className="mx-auto flex max-w-380 min-w-0 flex-col gap-7 px-4 pt-32 pb-12 md:px-8">
+		<div className="flex min-w-0 flex-col gap-7">
 			<PageHeader title={t('catalog')} />
 			<Field
 				label={t('search')}
@@ -109,7 +109,7 @@ export function ArtistsView() {
 				size={12}
 				total={query.data?.total ?? 0}
 			/>
-		</section>
+		</div>
 	)
 }
 
@@ -117,7 +117,7 @@ export function ArtistView({ username }: { username: string }) {
 	const t = useTranslations('commissions')
 	const query = useQuery(queries.artist(username))
 	return (
-		<section className="mx-auto flex max-w-380 min-w-0 flex-col gap-7 px-4 pt-32 pb-12 md:px-8">
+		<div className="flex min-w-0 flex-col gap-7">
 			<CLink
 				className="text-primary w-fit px-0"
 				href="/artists"
@@ -201,6 +201,6 @@ export function ArtistView({ username }: { username: string }) {
 					</div>
 				</>
 			)}
-		</section>
+		</div>
 	)
 }

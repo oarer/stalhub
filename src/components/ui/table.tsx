@@ -64,7 +64,7 @@ export interface TableProps extends HTMLAttributes<HTMLTableElement> {
 	containerClassName?: string
 }
 
-export function Table({ className, containerClassName, ...props }: TableProps) {
+export function TableRoot({ className, containerClassName, ...props }: TableProps) {
 	return (
 		<div className={cn('w-full overflow-auto', containerClassName)}>
 			<table
@@ -234,6 +234,19 @@ export function useTableSort<TData extends RowData>(
 	})
 
 	return { table, sorting, setSorting }
+}
+
+export const Table = {
+	Root: TableRoot,
+	Header: TableHeader,
+	Body: TableBody,
+	Footer: TableFooter,
+	Head: TableHead,
+	Row: TableRow,
+	Cell: TableCell,
+	Caption: TableCaption,
+	SortableHeader,
+	flexRender,
 }
 
 export { flexRender }

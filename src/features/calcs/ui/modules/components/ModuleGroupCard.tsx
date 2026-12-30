@@ -3,11 +3,11 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import { Combobox } from '@/components/app-ui/combobox'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
 import { Divider } from '@/components/ui'
-import Input from '@/components/app-ui/input'
+import { Input } from '@/components/ui'
 import { Slider } from '@/components/ui'
 import {
 	getGroupModules,

@@ -5,8 +5,9 @@ import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { HoverCard } from '@/components/ui'
 import {
 	type BoostSet,
@@ -323,8 +324,8 @@ function BoostSetsPanel({
 							)
 
 							return (
-								<div
-									className="border-primary/20 bg-card flex flex-col gap-2 rounded-lg border-2 p-2"
+								<Card.Root
+									className="flex flex-col gap-2 p-2"
 									key={boostSet.id}
 								>
 									<p
@@ -387,7 +388,7 @@ function BoostSetsPanel({
 											/>
 										</Button>
 									</div>
-								</div>
+								</Card.Root>
 							)
 						})}
 					</div>

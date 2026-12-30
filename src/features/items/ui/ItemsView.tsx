@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { CLink } from '@/components/ui'
 import {
 	type DamageDistanceInfoBlock,
@@ -157,7 +157,7 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 	}, [data.infoBlocks, locale])
 
 	return (
-		<section className="mx-auto grid max-w-360 grid-cols-1 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 lg:grid-cols-[60%_40%] lg:pt-36">
+		<div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[60%_40%]">
 			<div className="space-y-4">
 				<Card.Root>
 					<Card.Header className="space-y-4">
@@ -278,6 +278,6 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 					statOverrides={statOverrides}
 				/>
 			</div>
-		</section>
+		</div>
 	)
 }

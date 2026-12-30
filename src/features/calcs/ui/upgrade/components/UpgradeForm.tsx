@@ -3,10 +3,10 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import { CheckBox } from '@/components/app-ui/checkbox'
-import { Combobox, type ComboboxOption } from '@/components/app-ui/combobox'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Combobox, type ComboboxOption } from '@/components/ui'
 import { Tabs } from '@/components/ui'
 import { MAX_UPGRADE_LEVEL } from '@/constants/upgrade.const'
 import { cn } from '@/shared/lib/cn'
@@ -175,12 +175,10 @@ export function UpgradeForm({
 							icon="lucide:flask-conical"
 							label={t('upgrade.cost.amplifier')}
 						>
-							<div
+							<Card.Root
 								className={cn(
-									'bg-card/70 flex h-full flex-col gap-3 rounded-lg px-3 py-2.5 ring-2',
-									costs.useAmplifier
-										? 'ring-primary/60'
-										: 'ring-primary/15'
+									'flex h-full flex-col gap-3 p-3',
+									costs.useAmplifier && 'border-primary/60'
 								)}
 							>
 								<CheckBox
@@ -193,7 +191,7 @@ export function UpgradeForm({
 										})
 									}
 								/>
-							</div>
+							</Card.Root>
 						</Field>
 					</div>
 				)}

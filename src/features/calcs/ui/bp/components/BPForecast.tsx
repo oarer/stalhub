@@ -3,10 +3,10 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Badge } from '@/components/app-ui/badge'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import { Table } from '@/components/app-ui/table'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Table } from '@/components/ui'
 import { Tabs } from '@/components/ui'
 import { type BPSimInput, type BPSimResult, simulateBP } from '../utils/bp'
 import { BPProgressChart } from './BPProgressChart'
@@ -111,8 +111,8 @@ function CompareTab({ base }: { base: BPSimInput }) {
 			{scenarios.map(({ key, sim }) => {
 				const ok = sim.deficitLevels <= 0
 				return (
-					<div
-						className="bg-card ring-primary/15 flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 ring-2"
+					<Card.Root
+						className="flex items-center justify-between gap-3 p-3"
 						key={key}
 					>
 						<span className="text-sm">
@@ -128,7 +128,7 @@ function CompareTab({ base }: { base: BPSimInput }) {
 									: `−${fmtInt(sim.deficitLevels)}`}
 							</Badge>
 						</span>
-					</div>
+					</Card.Root>
 				)
 			})}
 		</div>

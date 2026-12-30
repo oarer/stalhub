@@ -7,7 +7,7 @@ import {
 
 export default function LoadingBuilds() {
 	return (
-		<section className="mx-auto max-w-380 space-y-6 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<PageTitleSkeleton subtitleClass="h-5 w-56" titleClass="h-9 w-48" />
 			<FilterBarSkeleton />
 			<GridCardsSkeleton
@@ -16,6 +16,6 @@ export default function LoadingBuilds() {
 				count={4}
 			/>
 			<PaginationSkeleton />
-		</section>
+		</div>
 	)
 }

@@ -1,9 +1,10 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
-import { CheckBox } from '@/components/app-ui/checkbox'
-import { Combobox } from '@/components/app-ui/combobox'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Combobox } from '@/components/ui'
 import type { FeedCategory, FeedContentType, FeedSort } from '@/types/feed.type'
 import { FEED_CONTENT_TYPES } from '@/types/feed.type'
 
@@ -30,7 +31,7 @@ export function FeedFilters({
 
 	return (
 		<aside className="flex flex-col gap-4 lg:sticky lg:top-32 lg:self-start">
-			<div className="border-primary/20 bg-card/40 rounded-2xl border p-5">
+			<Card.Root className="p-5">
 				<h2 className="mb-4 text-base">
 					{t('feed.filters.title')}
 				</h2>
@@ -91,7 +92,7 @@ export function FeedFilters({
 						))}
 					</div>
 				</div>
-			</div>
+			</Card.Root>
 		</aside>
 	)
 }

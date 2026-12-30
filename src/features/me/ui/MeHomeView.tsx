@@ -3,8 +3,8 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { Component, Suspense } from 'react'
-import { Card } from '@/components/app-ui/card'
-import { PageHeader } from '@/components/app-ui/page-header'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
 import { articleQueries } from '@/entities/article'
 import { buildApiQueries } from '@/entities/build-api'
 import { exboQueries } from '@/entities/exbo'
@@ -124,8 +124,8 @@ function CharactersSkeleton() {
 		<HomeSection title={t('me.home.characters')}>
 			<div className="flex flex-col gap-3">
 				{Array.from({ length: 2 }).map((_, i) => (
-					<div
-						className="flex animate-pulse items-center gap-3 rounded-2xl border border-white/6 bg-white/2 p-4"
+					<Card.Root
+						className="flex animate-pulse items-center gap-3 p-4"
 						key={i}
 					>
 						<div className="bg-accent size-9 rounded-xl" />
@@ -133,7 +133,7 @@ function CharactersSkeleton() {
 							<div className="bg-accent h-3 w-32 rounded" />
 							<div className="bg-accent h-2.5 w-20 rounded" />
 						</div>
-					</div>
+					</Card.Root>
 				))}
 			</div>
 		</HomeSection>

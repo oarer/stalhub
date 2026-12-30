@@ -1,4 +1,4 @@
-import type { BadgeVariant } from '@/components/app-ui/badge'
+import type { BadgeVariant } from '@/components/ui'
 import { Role } from './player.type'
 
 export type RoleMeta = {

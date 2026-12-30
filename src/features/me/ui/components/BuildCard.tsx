@@ -6,7 +6,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import HoverUserCard from '@/components/domain/user/HoverUserCard'
 import Username from '@/components/domain/user/Username'
 import { Divider, toast } from '@/components/ui'
@@ -102,9 +103,9 @@ export function BuildCard({
 	})
 
 	return (
-		<div
+		<Card.Root
 			className={cn(
-				'group relative flex min-w-0 cursor-pointer flex-col gap-3 overflow-hidden rounded-2xl border border-white/6 bg-white/2 p-4 transition-colors hover:bg-white/4',
+				'group relative flex min-w-0 cursor-pointer flex-col gap-3 overflow-hidden p-4 transition-colors hover:bg-white/4',
 				isOwner && 'border-primary/40'
 			)}
 			onClick={() => router.push(`/calcs/builds/lite?build=${build.id}`)}
@@ -297,6 +298,6 @@ export function BuildCard({
 					))}
 				</div>
 			)}
-		</div>
+		</Card.Root>
 	)
 }

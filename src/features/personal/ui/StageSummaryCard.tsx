@@ -1,9 +1,9 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/app-ui/badge'
-import { Card } from '@/components/app-ui/card'
-import { Table } from '@/components/app-ui/table'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Table } from '@/components/ui'
 import { Tabs } from '@/components/ui'
 import { formatKd, formatKda, kdClass } from '@/entities/clan'
 import type { PersonalStageStats } from '@/types/personal/personal.type'

@@ -28,7 +28,7 @@ const docs = [
 
 export default function LegalIndexPage() {
 	return (
-		<section className="mx-auto w-full max-w-4xl px-4 pt-34 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<h1 className="text-2xl">Документы</h1>
 			<div className="mt-6 flex flex-col gap-4">
 				{docs.map((doc) => (
@@ -44,6 +44,6 @@ export default function LegalIndexPage() {
 					</Link>
 				))}
 			</div>
-		</section>
+		</div>
 	)
 }

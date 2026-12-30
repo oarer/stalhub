@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useEffect } from 'react'
 import { mtsWide } from '@/app/fonts'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { useTTKStore } from '@/entities/ttk'
 import { useModulesStore } from '@/features/modules'
 import { messageToString } from '@/utils/itemUtils'
@@ -19,11 +19,7 @@ import { useTTKComputations } from './hooks/useTTKComputations'
 import { useTTKData } from './hooks/useTTKData'
 import { useTTKWeaponSlots } from './hooks/useTTKWeaponSlots'
 
-type TTKViewProps = {
-	variant?: 'page' | 'widget'
-}
-
-export function TTKView({ variant = 'page' }: TTKViewProps) {
+export function TTKView() {
 	const ttkData = useTTKData()
 	const modulesLoad = useModulesStore((s) => s.load)
 	const { locale, t, allAmmo } = ttkData
@@ -58,13 +54,7 @@ export function TTKView({ variant = 'page' }: TTKViewProps) {
 	}, [modulesLoad])
 
 	return (
-		<section
-			className={
-				variant === 'widget'
-					? 'flex flex-col gap-4'
-					: 'mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-32 pb-12 lg:pt-36'
-			}
-		>
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
 				<MannequinControls prime={prime} />
 
@@ -201,6 +191,6 @@ export function TTKView({ variant = 'page' }: TTKViewProps) {
 					</Card.Content>
 				</Card.Root>
 			)}
-		</section>
+		</div>
 	)
 }

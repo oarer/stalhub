@@ -3,6 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
+import { Card } from '@/components/ui'
 import ClanCard from '@/components/domain/clan/ClanCard'
 import { CLink } from '@/components/ui'
 import type { Item } from '@/entities/items'
@@ -68,7 +69,7 @@ export default function UserProfileView({
 	const buildById = new Map((user.builds ?? []).map((b) => [String(b.id), b]))
 
 	return (
-		<section className="mx-auto grid max-w-285 grid-cols-1 gap-6 px-4 pt-42 pb-12 md:grid-cols-[27%_70%] md:px-8 xl:pt-36">
+		<div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-[27%_70%]">
 			<div className="flex h-fit flex-col gap-4">
 				<UserCard
 					cardBackground={bgVariant}
@@ -94,45 +95,45 @@ export default function UserProfileView({
 							{t('clan.squads.loadoutTitle')}
 						</h2>
 						<div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+							<Card.Root className="flex items-center justify-between p-3">
 								<span className="text-foreground text-sm">
 									{t(
 										'clan.squads.loadoutFields.primaryWeapon'
 									)}
 								</span>
 								{renderItem(loadout.data.weapon_primary)}
-							</div>
-							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+							</Card.Root>
+							<Card.Root className="flex items-center justify-between p-3">
 								<span className="text-foreground text-sm">
 									{t('users.secondaryWeapon')}
 								</span>
 								{renderItem(loadout.data.weapon_secondary)}
-							</div>
-							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+							</Card.Root>
+							<Card.Root className="flex items-center justify-between p-3">
 								<span className="text-foreground text-sm">
 									{t('clan.squads.loadoutFields.pistol')}
 								</span>
 								{renderItem(loadout.data.weapon_pistol)}
-							</div>
-							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+							</Card.Root>
+							<Card.Root className="flex items-center justify-between p-3">
 								<span className="text-foreground text-sm">
 									{t('clan.squads.loadoutFields.meleeWeapon')}
 								</span>
 								{renderItem(loadout.data.weapon_melee)}
-							</div>
-							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+							</Card.Root>
+							<Card.Root className="flex items-center justify-between p-3">
 								<span className="text-foreground text-sm">
 									{t('clan.squads.loadoutFields.armor')}
 								</span>
 								{renderItem(loadout.data.armor)}
-							</div>
-							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+							</Card.Root>
+							<Card.Root className="flex items-center justify-between p-3">
 								<span className="text-foreground text-sm">
 									{t('users.bioArmor')}
 								</span>
 								{renderItem(loadout.data.bio_armor)}
-							</div>
-							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+							</Card.Root>
+							<Card.Root className="flex items-center justify-between p-3">
 								<span className="text-foreground text-sm">
 									{t('users.fatBuild')}
 								</span>
@@ -165,8 +166,8 @@ export default function UserProfileView({
 										—
 									</span>
 								)}
-							</div>
-							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+							</Card.Root>
+							<Card.Root className="flex items-center justify-between p-3">
 								<span className="text-foreground text-sm">
 									{t('users.speedBuild')}
 								</span>
@@ -199,7 +200,7 @@ export default function UserProfileView({
 										—
 									</span>
 								)}
-							</div>
+							</Card.Root>
 						</div>
 					</section>
 				)}
@@ -211,8 +212,8 @@ export default function UserProfileView({
 						</h2>
 						<div className="flex flex-col gap-2">
 							{user.clan_history.map((h) => (
-								<div
-									className="bg-card flex items-center justify-between rounded-lg p-3"
+								<Card.Root
+									className="flex items-center justify-between p-3"
 									key={h.id}
 								>
 									<div className="flex flex-col gap-0.5">
@@ -229,7 +230,7 @@ export default function UserProfileView({
 									<span className="text-foreground text-xs">
 										{h.seen_at.slice(0, 10)}
 									</span>
-								</div>
+								</Card.Root>
 							))}
 						</div>
 					</section>
@@ -298,30 +299,29 @@ export default function UserProfileView({
 
 						<div className="grid grid-cols-1 gap-2 md:grid-cols-2">
 							{tierLists.data.map((tl) => (
-								<CLink
+								<Card.Link
+									className="hover:border-primary/30 flex items-center gap-3 p-3 transition-colors"
 									href={`/tierlists/${tl.external_id}`}
 									key={tl.id}
 								>
-									<div className="border-muted bg-card hover:border-primary/30 flex items-center gap-3 rounded-lg border p-3 transition-colors">
-										<div className="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-lg text-lg">
-											<Icon
-												className="size-5"
-												icon="lucide:layout-list"
-											/>
-										</div>
-										<div className="min-w-0 flex-1">
-											<p className="truncate text-sm">
-												{tl.title}
-											</p>
-											<p className="text-foreground text-xs">
-												{tl.entry_count ??
-													tl.entries?.length ??
-													0}{' '}
-												items · {tl.item_kind}
-											</p>
-										</div>
+									<div className="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-lg text-lg">
+										<Icon
+											className="size-5"
+											icon="lucide:layout-list"
+										/>
 									</div>
-								</CLink>
+									<div className="min-w-0 flex-1">
+										<p className="truncate text-sm">
+											{tl.title}
+										</p>
+										<p className="text-foreground text-xs">
+											{tl.entry_count ??
+												tl.entries?.length ??
+												0}{' '}
+											items · {tl.item_kind}
+										</p>
+									</div>
+								</Card.Link>
 							))}
 						</div>
 					</section>
@@ -330,6 +330,6 @@ export default function UserProfileView({
 				<UserAchievements userId={user.id} />
 				<UserComments userId={user.id} />
 			</div>
-		</section>
+		</div>
 	)
 }

@@ -3,7 +3,8 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { PageHeader } from '@/components/app-ui/page-header'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
 import { buildApiQueries } from '@/entities/build-api'
 import { itemsQueries } from '@/entities/items'
 import { loadoutQueries } from '@/entities/loadout'
@@ -38,9 +39,9 @@ function SettingsCategory({
 			<h2 className="text-muted-foreground text-[0.6875rem] font-semibold tracking-[0.18em] uppercase">
 				{title}
 			</h2>
-			<div className="smooth border-border/70 bg-card overflow-hidden rounded-3xl border">
+			<Card.Root className="overflow-hidden p-0">
 				{children}
-			</div>
+			</Card.Root>
 		</div>
 	)
 }

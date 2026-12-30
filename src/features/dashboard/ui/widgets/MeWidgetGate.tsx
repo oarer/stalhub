@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { buttonVariants } from '@/components/app-ui/button'
+import { buttonVariants } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 import { userQueries } from '@/entities/user'
 

@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { unbounded } from '@/app/fonts'
-import { Badge } from '@/components/app-ui/badge'
+import { Badge } from '@/components/ui'
 import { Modal } from '@/components/ui'
 import { Tooltip } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'

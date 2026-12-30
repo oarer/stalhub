@@ -1,7 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/app-ui/badge'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { STAGE_TYPE_COLORS } from '@/features/clan/ui/clan.const'
 import { formatDate } from '@/lib/date'
 import type { StageSession } from '@/types/clan/clan.type'
@@ -10,7 +11,7 @@ export function SessionCard({ session }: { session: StageSession }) {
 	const t = useTranslations()
 
 	return (
-		<div className="border-border/70 smooth rounded-2xl border bg-white/2 p-3">
+		<Card.Root className="p-3">
 			<div className="flex items-start justify-between">
 				<div className="flex flex-col gap-0.5">
 					<div className="flex items-center gap-2">
@@ -38,6 +39,6 @@ export function SessionCard({ session }: { session: StageSession }) {
 					</p>
 				</div>
 			</div>
-		</div>
+		</Card.Root>
 	)
 }

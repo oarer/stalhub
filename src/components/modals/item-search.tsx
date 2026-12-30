@@ -15,7 +15,8 @@ import {
 	useState,
 } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Card, Input, Modal, Skeleton } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input, Modal, Skeleton } from '@/components/ui'
 import type { Article } from '@/entities/article'
 import { infoColorMap } from '@/entities/items'
 import { useDebounce } from '@/hooks/useDebounce'
@@ -80,7 +81,7 @@ const ItemCard = ({
 			href={item.data.replace(/\.json$/, '')}
 			onClick={close}
 		>
-			<Card className="group smooth border-border/60 bg-card/60 hover:border-ring/50 hover:bg-card flex flex-row items-center gap-3 px-3 py-2.5">
+			<Card.Root className="group hover:border-ring/50 hover:bg-card flex flex-row items-center gap-3 px-3 py-2.5">
 				<span
 					className="border-border/60 bg-background/40 flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border"
 					style={{ color }}
@@ -107,7 +108,7 @@ const ItemCard = ({
 						{item.data}
 					</span>
 				</span>
-			</Card>
+			</Card.Root>
 		</NextLink>
 	)
 }
@@ -118,7 +119,7 @@ const PageCard = ({ page, close }: { page: SitePage; close: () => void }) => (
 		href={page.href}
 		onClick={close}
 	>
-		<Card className="group smooth border-border/60 bg-card/60 hover:border-ring/50 hover:bg-card flex flex-row items-center gap-3 px-3 py-2.5">
+		<Card.Root className="group hover:border-ring/50 hover:bg-card flex flex-row items-center gap-3 px-3 py-2.5">
 			<span className="border-border/60 bg-background/40 text-foreground flex size-11 shrink-0 items-center justify-center rounded-xl border">
 				<Icon className="size-5" icon={page.icon} />
 			</span>
@@ -134,7 +135,7 @@ const PageCard = ({ page, close }: { page: SitePage; close: () => void }) => (
 					</span>
 				)}
 			</span>
-		</Card>
+		</Card.Root>
 	</NextLink>
 )
 
@@ -150,7 +151,7 @@ const ArticleCard = ({
 		href={`/articles/${article.id}`}
 		onClick={close}
 	>
-		<Card className="group smooth border-border/60 bg-card/60 hover:border-ring/50 hover:bg-card flex flex-row items-center gap-3 px-3 py-2.5">
+		<Card.Root className="group hover:border-ring/50 hover:bg-card flex flex-row items-center gap-3 px-3 py-2.5">
 			<span className="border-border/60 bg-background/40 text-foreground flex size-11 shrink-0 items-center justify-center rounded-xl border">
 				<Icon className="size-5" icon="lucide:file-text" />
 			</span>
@@ -168,7 +169,7 @@ const ArticleCard = ({
 					)}
 				</span>
 			</span>
-		</Card>
+		</Card.Root>
 	</NextLink>
 )
 

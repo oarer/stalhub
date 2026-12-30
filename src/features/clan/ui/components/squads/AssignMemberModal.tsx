@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { Modal } from '@/components/ui'
 import type { ClanMember } from '@/types/clan/clan.type'
 

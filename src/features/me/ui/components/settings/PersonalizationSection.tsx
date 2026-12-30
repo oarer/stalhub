@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { Switch } from '@/components/ui'
 import { SettingRow } from './SettingRow'
 import { SettingsSection } from './SettingsSection'

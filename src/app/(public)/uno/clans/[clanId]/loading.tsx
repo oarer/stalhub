@@ -2,7 +2,7 @@ import { Skeleton } from '@/components/ui'
 
 export default function UnoClanLoading() {
 	return (
-		<section className="mx-auto max-w-380 space-y-6 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<Skeleton className="h-56 w-full" />
 			<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
 				<Skeleton className="h-20" />
@@ -14,6 +14,6 @@ export default function UnoClanLoading() {
 				<Skeleton className="h-72" />
 				<Skeleton className="h-72" />
 			</div>
-		</section>
+		</div>
 	)
 }

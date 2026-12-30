@@ -5,7 +5,8 @@ import { type Node, type NodeProps, NodeResizer } from '@xyflow/react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { cn } from '@/shared/lib/cn'
 import { useDashboardStore } from '../../model/dashboard.store'
 import { getWidgetDef } from '../widgets/registry'
@@ -31,8 +32,8 @@ const DashboardNodeView = memo(function DashboardNodeView({
 				minWidth={def.minWidth}
 			/>
 
-			<div className="group bg-card ring-primary/60 relative flex h-full w-full flex-col overflow-hidden rounded-xl shadow-lg ring-2">
-				<div className="border-primary flex shrink-0 cursor-move touch-none items-center justify-between gap-2 border-b px-3 py-2 select-none">
+			<Card.Root className="group relative flex h-full w-full flex-col overflow-hidden p-0">
+				<div className="border-border/70 flex shrink-0 cursor-move touch-none items-center justify-between gap-2 border-b px-3 py-2 select-none">
 					<div className="flex min-w-0 items-center gap-2">
 						<Icon
 							className="text-primary shrink-0 text-lg"
@@ -77,7 +78,7 @@ const DashboardNodeView = memo(function DashboardNodeView({
 				>
 					<WidgetBody widgetId={data.widgetId} />
 				</div>
-			</div>
+			</Card.Root>
 		</>
 	)
 })

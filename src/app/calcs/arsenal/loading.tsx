@@ -1,9 +1,9 @@
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 
 export default function LoadingArsenal() {
 	return (
-		<section className="mx-auto max-w-7xl space-y-6 px-4 pt-42 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="space-y-2">
 				<Skeleton className="h-9 w-40" />
 				<Skeleton className="h-5 w-32" />
@@ -22,6 +22,6 @@ export default function LoadingArsenal() {
 					))}
 				</div>
 			</Card.Root>
-		</section>
+		</div>
 	)
 }

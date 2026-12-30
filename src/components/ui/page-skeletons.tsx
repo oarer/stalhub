@@ -54,10 +54,7 @@ export function ArticleCardsSkeleton({ count = 4 }: { count?: number }) {
 	return (
 		<div className="grid grid-cols-1 gap-3 md:grid-cols-2">
 			{Array.from({ length: count }).map((_, index) => (
-				<div
-					className="border-border bg-card flex flex-col gap-3 rounded-2xl border p-4"
-					key={index}
-				>
+				<Card.Root className="flex flex-col gap-3 p-4" key={index}>
 					<Skeleton className="h-6 w-3/4" />
 					<div className="flex items-center gap-3">
 						<Skeleton className="h-4 w-24" />
@@ -65,7 +62,7 @@ export function ArticleCardsSkeleton({ count = 4 }: { count?: number }) {
 					</div>
 					<Skeleton className="h-4 w-full" />
 					<Skeleton className="h-4 w-2/3" />
-				</div>
+				</Card.Root>
 			))}
 		</div>
 	)
@@ -97,7 +94,7 @@ export function TableSkeleton({
 	cols?: number
 }) {
 	return (
-		<Card>
+		<Card.Root>
 			<CardContent className="flex flex-col gap-3 p-4">
 				<div className="flex gap-4">
 					{Array.from({ length: cols }).map((_, index) => (
@@ -112,7 +109,7 @@ export function TableSkeleton({
 					</div>
 				))}
 			</CardContent>
-		</Card>
+		</Card.Root>
 	)
 }
 
@@ -129,7 +126,7 @@ export function PaginationSkeleton() {
 
 export function FormSkeleton({ fields = 5 }: { fields?: number }) {
 	return (
-		<Card>
+		<Card.Root>
 			<CardContent className="flex flex-col gap-4 p-4">
 				{Array.from({ length: fields }).map((_, index) => (
 					<div className="flex flex-col gap-2" key={index}>
@@ -139,7 +136,7 @@ export function FormSkeleton({ fields = 5 }: { fields?: number }) {
 				))}
 				<Skeleton className="h-10 w-40" />
 			</CardContent>
-		</Card>
+		</Card.Root>
 	)
 }
 

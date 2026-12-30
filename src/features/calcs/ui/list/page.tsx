@@ -2,9 +2,9 @@
 
 import { Icon } from '@iconify/react'
 import { motion } from 'motion/react'
-import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { mtsExtended, mtsWide } from '@/app/fonts'
+import { Card } from '@/components/ui'
 import { toolsList } from '@/constants/tools.const'
 import { cn } from '@/shared/lib/cn'
 
@@ -12,7 +12,7 @@ export default function ToolsListView() {
 	const t = useTranslations()
 
 	return (
-		<section className="mx-auto max-w-7xl space-y-12 px-4 pt-42 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<h1
 				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
@@ -22,7 +22,7 @@ export default function ToolsListView() {
 				{t('toolsList.subtitle')}
 			</p>
 
-			<div className="ring-primary/30 grid max-w-355 grid-cols-1 gap-px overflow-hidden rounded-2xl ring-2 md:grid-cols-2 lg:grid-cols-3">
+			<div className="grid max-w-355 grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
 				{toolsList.map((tool, index) => (
 					<motion.div
 						className="h-full"
@@ -32,9 +32,9 @@ export default function ToolsListView() {
 						viewport={{ once: true }}
 						whileInView={{ y: 0, opacity: 1 }}
 					>
-						<Link
+						<Card.Link
 							className={cn(
-								'bg-card/80 ring-primary/20 flex h-full w-full flex-col justify-start gap-3 p-10 text-left ring duration-400 hover:brightness-125',
+								'flex h-full w-full flex-col justify-start gap-3 p-10 text-left duration-400 hover:brightness-125',
 								index % 2 === 0 &&
 									'bg-[radial-gradient(105.38%_145.07%_at_41.4%_40.19%,#38bdf82b_0,#ff6aa900_65%)]'
 							)}
@@ -59,10 +59,10 @@ export default function ToolsListView() {
 							>
 								{t(tool.desc)}
 							</p>
-						</Link>
+						</Card.Link>
 					</motion.div>
 				))}
 			</div>
-		</section>
+		</div>
 	)
 }

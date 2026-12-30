@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { useCustomTheme } from '@/hooks/useCustomTheme'
 import type { TweakcnTheme } from '@/themes/type'
 import AddThemeModal from './AddThemeModal'
@@ -70,10 +70,10 @@ export default function ThemeGrid({ onThemeChanged }: ThemeGridProps) {
 			<div className="grid grid-cols-2 gap-2">
 				{themeList.map((theme) => (
 					<div
-						className={`group bg-card hover:bg-accent/20 relative flex cursor-pointer flex-col gap-2 rounded-lg border-2 px-3 py-2 text-sm transition-colors ${
+						className={`group bg-card hover:bg-accent/20 relative flex cursor-pointer flex-col gap-2 rounded-2xl border px-3 py-2 text-sm transition-colors ${
 							store.active === theme.name
 								? 'border-primary/80'
-								: 'border-accent/20'
+								: 'border-border/70'
 						}`}
 						key={theme.name}
 						onClick={() => handleSelect(theme.name)}

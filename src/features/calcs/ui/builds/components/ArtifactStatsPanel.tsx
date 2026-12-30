@@ -3,11 +3,12 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
-import { mtsExtended } from '@/app/fonts'
-import { Combobox, type ComboboxOption } from '@/components/app-ui/combobox'
-import DropdownMenu from '@/components/app-ui/dropdown-menu'
-import Input from '@/components/app-ui/input'
+import { Alert } from '@/components/ui'
 import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox, type ComboboxOption } from '@/components/ui'
+import { DropdownMenu } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 import type { ArtQuality, Locale, Message } from '@/entities/items'
 import { InfoColor, infoColorMap } from '@/entities/items'
@@ -79,17 +80,19 @@ export const ArtifactStatsPanel = memo(function ArtifactStatsPanel({
 
 	if (!art || !stats || Object.keys(stats).length === 0) {
 		return (
-			<div className="text-center">
-				<p className="text-muted-foreground text-lg">
-					{t('modals.builds.no_data')}
-				</p>
-
-				{!container && (
-					<p className="mt-2 text-lg text-red-400">
-						{t('build.needed_cont')}
+			<Alert.Root variant="default">
+				<Alert.Description>
+					<p className="text-muted-foreground text-lg">
+						{t('modals.builds.no_data')}
 					</p>
-				)}
-			</div>
+
+					{!container && (
+						<p className="text-destructive mt-2 text-lg">
+							{t('build.needed_cont')}
+						</p>
+					)}
+				</Alert.Description>
+			</Alert.Root>
 		)
 	}
 
@@ -105,8 +108,9 @@ export const ArtifactStatsPanel = memo(function ArtifactStatsPanel({
 								InfoColor.DEFAULT,
 						}}
 					/>
-					<h3
-						className={`${mtsExtended.className} text-primary max-w-67 truncate text-lg leading-none`}
+					<Card.Title
+						as="h3"
+						className="text-primary max-w-67 truncate text-lg leading-none"
 						style={{
 							color:
 								infoColorMap[color as ArtQuality] ||
@@ -114,7 +118,7 @@ export const ArtifactStatsPanel = memo(function ArtifactStatsPanel({
 						}}
 					>
 						{messageToString(itemName, locale)}
-					</h3>
+					</Card.Title>
 				</div>
 				<div className="flex items-center gap-2">
 					<QualityDropdown
@@ -169,13 +173,15 @@ export const ArtifactStatsPanel = memo(function ArtifactStatsPanel({
 				<div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
 					<div className="grid w-full grid-cols-3 gap-2 md:w-auto">
 						{percentButtons.map((p) => (
-							<button
-								className={`w-full min-w-12 cursor-pointer rounded-md px-3 text-center font-mono ring-1 md:w-fit ${p.color} smooth`}
+							<Button
+								className="w-full min-w-12 font-mono md:w-auto"
 								key={p.value}
 								onClick={() => onPercentChange(p.value)}
+								size="sm"
+								variant="secondary"
 							>
-								<p className="text-sm">{p.value}</p>
-							</button>
+								<span className="text-sm">{p.value}</span>
+							</Button>
 						))}
 					</div>
 					<Input
@@ -199,10 +205,10 @@ export const ArtifactStatsPanel = memo(function ArtifactStatsPanel({
 								className="w-full min-w-9 font-mono md:w-auto"
 								key={p}
 								onClick={() => onPotentialChange(p)}
-								size={'sm'}
-								variant={'secondary'}
+								size="sm"
+								variant="secondary"
 							>
-								<p className="text-sm">{p}</p>
+								<span className="text-sm">{p}</span>
 							</Button>
 						))}
 					</div>
@@ -267,9 +273,10 @@ function QualityDropdown({
 		return {
 			key: q,
 			content: (
-				<button
-					className="flex w-full cursor-pointer items-center justify-between"
+				<Button
+					className="h-auto w-full justify-between px-0 text-current hover:bg-transparent"
 					onClick={() => onQualitySelect(instanceId, q as ArtQuality)}
+					variant="ghost"
 				>
 					<div className="flex items-center gap-2">
 						<div
@@ -284,7 +291,7 @@ function QualityDropdown({
 					{current === q && (
 						<Icon className="text-lg" icon="lucide:check" />
 					)}
-				</button>
+				</Button>
 			),
 		}
 	})

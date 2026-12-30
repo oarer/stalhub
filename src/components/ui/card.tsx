@@ -1,4 +1,5 @@
-import type { ComponentProps } from 'react'
+import Link from 'next/link'
+import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/shared/lib/cn'
 
 type CardTitleTag = 'h1' | 'h2' | 'h3'
@@ -40,7 +41,7 @@ export function CardDescription({
 	return <p className={classes} {...props} />
 }
 
-export function Card({ className, ...props }: ComponentProps<'div'>) {
+export function CardRoot({ className, ...props }: ComponentProps<'div'>) {
 	return (
 		<div
 			className={cn(
@@ -75,4 +76,32 @@ export function CardFooter({ className, ...props }: ComponentProps<'div'>) {
 			{...props}
 		/>
 	)
+}
+
+interface CardLinkProps extends ComponentProps<typeof Link> {
+	children: ReactNode
+}
+
+function CardLink({ className, children, ...props }: CardLinkProps) {
+	return (
+		<Link
+			className={cn(
+				'smooth border-border/70 bg-card text-card-foreground block rounded-3xl border',
+				className
+			)}
+			{...props}
+		>
+			{children}
+		</Link>
+	)
+}
+
+export const Card = {
+	Root: CardRoot,
+	Link: CardLink,
+	Header: CardHeader,
+	Title: CardTitle,
+	Description: CardDescription,
+	Content: CardContent,
+	Footer: CardFooter,
 }

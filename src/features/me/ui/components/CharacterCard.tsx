@@ -2,10 +2,11 @@
 
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
-import Link from 'next/link'
 import { useTranslations } from 'next-intl'
+import { Card } from '@/components/ui'
 import { allianceBackground } from '@/entities/user'
 import type { Regions } from '@/types/api.type'
+import { cn } from '@/shared/lib/cn'
 import type { PlayerResponse } from '@/types/player.type'
 
 interface Props {
@@ -17,8 +18,11 @@ export function CharacterCard({ character, region }: Props) {
 	const t = useTranslations()
 
 	return (
-		<Link
-			className={`${allianceBackground[character.alliance] ?? 'bg-white/2'} flex items-center gap-3 rounded-2xl border border-white/6 p-3 transition-all hover:brightness-110`}
+		<Card.Link
+			className={cn(
+				allianceBackground[character.alliance],
+				'flex items-center gap-3 p-3 transition-all hover:brightness-110'
+			)}
 			href={`/player/${region}/${character.username}`}
 		>
 			<div className="bg-card/60 rounded-xl border border-white/6 p-1.5">
@@ -46,6 +50,6 @@ export function CharacterCard({ character, region }: Props) {
 					</span>
 				)}
 			</div>
-		</Link>
+		</Card.Link>
 	)
 }

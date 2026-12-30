@@ -5,11 +5,11 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Alert } from '@/components/app-ui/alert'
-import { Card } from '@/components/app-ui/card'
-import Input from '@/components/app-ui/input'
-import type { ColumnDef } from '@/components/app-ui/table'
-import { flexRender, Table, useTableSort } from '@/components/app-ui/table'
+import { Alert } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import type { ColumnDef } from '@/components/ui'
+import { flexRender, Table, useTableSort } from '@/components/ui'
 import { type DonateItem, donateQueries } from '@/entities/donate'
 import { getLocale } from '@/lib/getLocale'
 import { messageToString } from '@/utils/itemUtils'
@@ -115,7 +115,7 @@ export default function DonateCalcView() {
 	])
 
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-6 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<h1
 				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
@@ -195,6 +195,6 @@ export default function DonateCalcView() {
 					</Alert.Description>
 				</Alert.Root>
 			)}
-		</section>
+		</div>
 	)
 }

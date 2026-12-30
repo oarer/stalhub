@@ -1,8 +1,8 @@
 'use client'
 
 import { flexRender, type ReactTable } from '@tanstack/react-table'
-import { Card } from '@/components/app-ui/card'
-import { Table, type TableFeatures } from '@/components/app-ui/table'
+import { Card } from '@/components/ui'
+import { Table, type TableFeatures } from '@/components/ui'
 import type { ArsenalRow } from './ArsenalCalc'
 
 type Props = {

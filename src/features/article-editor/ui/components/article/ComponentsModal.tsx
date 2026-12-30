@@ -108,7 +108,7 @@ export function ComponentsModal({
 					<Modal.Body>
 						<div className="grid grid-cols-2 gap-2">
 							<button
-								className="flex cursor-pointer items-center gap-3 rounded-2xl border border-white/6 bg-white/2 p-3 text-left transition-colors hover:bg-white/4"
+								className="border-border/70 bg-card hover:border-primary/40 flex cursor-pointer items-center gap-3 rounded-3xl border p-3 text-left transition-colors"
 								onClick={() => setQuestMapOpen(true)}
 								type="button"
 							>
@@ -119,7 +119,7 @@ export function ComponentsModal({
 								<p className="text-sm">Quest map</p>
 							</button>
 							<button
-								className="flex cursor-pointer items-center gap-3 rounded-2xl border border-white/6 bg-white/2 p-3 text-left transition-colors hover:bg-white/4"
+								className="border-border/70 bg-card hover:border-primary/40 flex cursor-pointer items-center gap-3 rounded-3xl border p-3 text-left transition-colors"
 								disabled={isUploadingGallery}
 								onClick={() => galleryInputRef.current?.click()}
 								type="button"

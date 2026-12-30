@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { Divider, Modal } from '@/components/ui'
 import {
 	TOOLBAR_ACTION_CONFIGS,

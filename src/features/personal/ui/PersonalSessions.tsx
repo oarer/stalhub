@@ -4,8 +4,8 @@ import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 import { personalQueries } from '@/entities/personal'
 import { STAGE_TYPES } from '@/widgets/clan-session'
@@ -115,16 +115,16 @@ export function PersonalSessions({ region }: { region: string }) {
 			</div>
 
 			{!sessions || sessions.length === 0 ? (
-				<div className="border-border/70 flex flex-col items-center gap-2 rounded-2xl border bg-white/2 px-5 py-8 text-center">
+				<Card.Root className="flex flex-col items-center gap-2 px-5 py-8 text-center">
 					<Icon className="text-4xl" icon="lucide:swords" />
 					<h3 className="text-lg">{t('personal.noSessions')}</h3>
 					<p className="text-md">{t('personal.noSessionsHint')}</p>
-				</div>
+				</Card.Root>
 			) : filtered.length === 0 ? (
-				<div className="border-border/70 flex flex-col items-center gap-2 rounded-2xl border bg-white/2 px-5 py-8 text-center">
+				<Card.Root className="flex flex-col items-center gap-2 px-5 py-8 text-center">
 					<Icon className="text-4xl" icon="lucide:filter-x" />
 					<h3 className="text-lg">{t('personal.noSessions')}</h3>
-				</div>
+				</Card.Root>
 			) : (
 				<div className="flex flex-col gap-2">
 					{filtered.map((session) => (

@@ -3,6 +3,7 @@
 import { Icon } from '@iconify/react'
 import { forwardRef } from 'react'
 import { mtsExtended, mtsWide, unbounded } from '@/app/fonts'
+import { Card } from '@/components/ui'
 import { normalizeUnoFaction } from '@/features/uno'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type {
@@ -30,7 +31,7 @@ interface Props {
 
 function Stat({ label, value }: { label: string; value: string }) {
 	return (
-		<div className="min-w-40 rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
+		<Card.Root className="min-w-40 p-5">
 			<p className="text-[11px] tracking-[0.2em] text-white/40 uppercase">
 				{label}
 			</p>
@@ -39,7 +40,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 			>
 				{value}
 			</p>
-		</div>
+		</Card.Root>
 	)
 }
 

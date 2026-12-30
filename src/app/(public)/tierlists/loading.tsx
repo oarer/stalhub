@@ -7,7 +7,7 @@ import { Skeleton } from '@/components/ui'
 
 export default function LoadingTierLists() {
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
 				<PageTitleSkeleton subtitleClass={null} titleClass="h-9 w-48" />
 				<Skeleton className="h-10 w-32" />
@@ -19,6 +19,6 @@ export default function LoadingTierLists() {
 			</div>
 			<GridCardsSkeleton cardClass="h-48 w-full" count={6} />
 			<PaginationSkeleton />
-		</section>
+		</div>
 	)
 }

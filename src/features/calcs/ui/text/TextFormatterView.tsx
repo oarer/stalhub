@@ -4,10 +4,10 @@ import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo, useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Alert } from '@/components/app-ui/alert'
-import { Badge } from '@/components/app-ui/badge'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
+import { Alert } from '@/components/ui'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { CopyButton } from '@/components/ui'
 import { Divider } from '@/components/ui'
 import { Tabs } from '@/components/ui'
@@ -240,7 +240,7 @@ export default function TextFormatterView() {
 	const previewBar = colorMode === 'gradient' ? gradientBar(colors) : solid
 
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<h1
 				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
@@ -690,6 +690,6 @@ export default function TextFormatterView() {
 				</div>
 			</div>
 			{/* <AsciiConverter /> */}
-		</section>
+		</div>
 	)
 }

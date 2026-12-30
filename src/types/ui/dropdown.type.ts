@@ -1,5 +1,5 @@
 import type React from 'react'
-import type { ButtonVariant } from '@/components/app-ui/button'
+import type { ButtonVariant } from '@/components/ui'
 
 export interface DropdownItem {
 	key: string

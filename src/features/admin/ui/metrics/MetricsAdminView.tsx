@@ -4,9 +4,9 @@ import { Icon } from '@iconify/react'
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { Component, type ReactNode, useEffect, useMemo, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { adminMetricsQueries } from '@/entities/admin'
 import { cn } from '@/shared/lib/cn'
 import { formatDate } from '@/lib/date'
@@ -301,7 +301,7 @@ function FamilyCard({ family }: { family: PromMetricFamily }) {
 			: null
 
 	return (
-		<div className="border-border bg-card/50 rounded-lg border">
+		<Card.Root className="overflow-hidden p-0">
 			<button
 				className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left"
 				onClick={() => setOpen((v) => !v)}
@@ -386,7 +386,7 @@ function FamilyCard({ family }: { family: PromMetricFamily }) {
 					</div>
 				</div>
 			)}
-		</div>
+		</Card.Root>
 	)
 }
 

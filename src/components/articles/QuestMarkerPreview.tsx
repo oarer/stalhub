@@ -16,7 +16,7 @@ export function QuestMarkerPreview({
 	if (!data) return null
 	return (
 		<div
-			className={`border-primary/20 h-80 overflow-hidden rounded-lg border-2 ${className}`}
+			className={`border-border/70 h-80 overflow-hidden rounded-2xl border ${className}`}
 		>
 			<PreviewMap config={WORLD_MAP} markers={data.markers} />
 		</div>

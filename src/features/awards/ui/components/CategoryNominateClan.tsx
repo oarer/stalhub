@@ -5,9 +5,9 @@ import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { toast } from '@/components/ui'
 import { AwardApiError, useNominateClanMutation } from '@/entities/awards'
 import { unoService } from '@/entities/uno'
@@ -157,7 +157,7 @@ export function CategoryNominateClan({ categoryId }: { categoryId: string }) {
 				{selected && (
 					<motion.div
 						animate={{ opacity: 1, y: 0 }}
-						className="border-primary/30 bg-primary/5 rounded-xl border p-3"
+						className="border-primary/30 bg-primary/5 rounded-3xl border p-3"
 						exit={{ opacity: 0, y: -4 }}
 						initial={{ opacity: 0, y: -4 }}
 						key={selected.id}
@@ -224,7 +224,7 @@ export function CategoryNominateClan({ categoryId }: { categoryId: string }) {
 								return (
 									<motion.button
 										animate={{ opacity: 1, y: 0 }}
-										className="bg-card border-primary/20 hover:border-primary/40 flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 p-3 text-left transition-colors"
+										className="bg-card border-border/70 hover:border-primary/40 flex w-full cursor-pointer items-center gap-3 rounded-3xl border p-3 text-left transition-colors"
 										exit={{ opacity: 0, y: -4 }}
 										initial={{ opacity: 0, y: 6 }}
 										key={option.id}

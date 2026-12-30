@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import type { AwardCampaignStatus, AwardCategory } from '@/types/awards.type'
 
 export function CategoryVotingHeader({

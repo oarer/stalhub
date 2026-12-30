@@ -9,8 +9,9 @@ import { useTranslations } from 'next-intl'
 import { MDXRemote } from 'next-mdx-remote'
 import { useEffect, useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/app-ui/button'
-import Avatar from '@/components/app-ui/user-avatar'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { UserAvatar as Avatar } from '@/components/ui'
 import BlogCover from '@/components/blog/BlogCover'
 import HoverUserCard from '@/components/domain/user/HoverUserCard'
 import Username from '@/components/domain/user/Username'
@@ -89,7 +90,7 @@ export default function ArticleView({
 	}, [article?.content])
 
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<header className="flex flex-col gap-4 pb-6">
 				<Link
 					className="text-foreground hover:text-primary text-sm transition-colors"
@@ -214,7 +215,7 @@ export default function ArticleView({
 			</header>
 
 			{article.type === ArticleType.QUEST && (
-				<section className="smooth border-border/70 bg-card grid gap-4 rounded-3xl border px-5 py-4 md:grid-cols-2">
+				<Card.Root className="grid gap-4 md:grid-cols-2">
 					<div className="flex flex-col gap-2">
 						<h2 className="text-xl">
 							{article.quest_name ?? t('articles.quest.details')}
@@ -232,7 +233,7 @@ export default function ArticleView({
 							</p>
 						)}
 					</div>
-				</section>
+				</Card.Root>
 			)}
 
 			<div className="relative flex min-w-0 items-start gap-8">
@@ -289,6 +290,6 @@ export default function ArticleView({
 			<div className="border-border/70 border-t pt-6">
 				<ArticleComments articleId={articleId} />
 			</div>
-		</section>
+		</div>
 	)
 }

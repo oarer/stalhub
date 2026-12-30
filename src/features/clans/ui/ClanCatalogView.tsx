@@ -5,9 +5,9 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { CheckBox } from '@/components/app-ui/checkbox'
+import { CheckBox } from '@/components/ui'
 import ClanCard from '@/components/domain/clan/ClanCard'
-import Input from '@/components/app-ui/input'
+import { Input } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 import { clanQueries } from '@/entities/clan'
 
@@ -32,7 +32,7 @@ export default function ClanCatalogView() {
 	}, [clans, query, onlyRecruiting])
 
 	return (
-		<section className="mx-auto max-w-380 space-y-6 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<h1
 				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
@@ -77,6 +77,6 @@ export default function ClanCatalogView() {
 					))}
 				</div>
 			)}
-		</section>
+		</div>
 	)
 }

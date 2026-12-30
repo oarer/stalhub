@@ -5,7 +5,7 @@ import { useQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import { Divider, Modal, toast } from '@/components/ui'
 import type { SyncBuild } from '@/entities/build'
 import {

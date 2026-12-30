@@ -1,9 +1,9 @@
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 
 export default function LoadingTierListDetail() {
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="flex flex-col gap-3">
 				<Skeleton className="h-9 w-1/2" />
 				<div className="flex items-center gap-3">
@@ -28,6 +28,6 @@ export default function LoadingTierListDetail() {
 					</Card.Root>
 				))}
 			</div>
-		</section>
+		</div>
 	)
 }

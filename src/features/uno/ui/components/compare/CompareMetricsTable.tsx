@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/app-ui/card'
-import { Table } from '@/components/app-ui/table'
+import { Card } from '@/components/ui'
+import { Table } from '@/components/ui'
 import type { UnoComparisonResponse } from '@/types/uno/uno.type'
 import { useUnoLocale } from '../../hooks/useUnoLocale'
 import { formatUnoPercent, formatUnoValue } from '../../utils/uno.utils'

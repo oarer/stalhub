@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo } from 'react'
-import { Button } from '@/components/app-ui/button'
-import DropdownMenu from '@/components/app-ui/dropdown-menu'
+import { Button } from '@/components/ui'
+import { DropdownMenu } from '@/components/ui'
 import { useModulesStore } from '@/features/modules'
 import type { DropdownItem } from '@/types/ui/dropdown.type'
 

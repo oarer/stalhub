@@ -1,5 +1,5 @@
 import { Icon } from '@iconify/react'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import type { InfoColor } from '@/entities/items'
 import { infoColorMap } from '@/entities/items'
 import { cn } from '@/shared/lib/cn'

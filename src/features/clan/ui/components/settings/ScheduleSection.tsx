@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Switch } from '@/components/ui'
 import { OptionDropdown } from '@/features/me'
 import {

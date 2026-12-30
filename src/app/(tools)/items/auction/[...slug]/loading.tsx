@@ -1,11 +1,11 @@
 'use client'
 
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 
 export default function AuctionLoading() {
 	return (
-		<section className="mx-auto flex max-w-360 flex-col gap-4 px-4 pt-32 pb-12 md:px-8 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<Card.Root>
 				<Card.Content className="flex items-center gap-4">
 					<Skeleton className="size-20 shrink-0 rounded-2xl" />
@@ -30,6 +30,6 @@ export default function AuctionLoading() {
 					<Skeleton className="h-48 rounded-xl" key={index} />
 				))}
 			</div>
-		</section>
+		</div>
 	)
 }

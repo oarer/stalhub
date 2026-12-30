@@ -184,7 +184,7 @@ export function useMDXComponents(): MDXComponents {
 		hr: () => <hr className="border-primary/25 my-10" />,
 		table: ({ children, ...props }) => (
 			<div
-				className="border-primary/50 bg-card/50 relative w-full overflow-x-auto rounded-lg border-2 px-2 backdrop-blur-sm"
+				className="border-border/70 bg-card/50 relative w-full overflow-x-auto rounded-2xl border px-2 backdrop-blur-sm"
 				data-slot="table-container"
 				{...props}
 			>

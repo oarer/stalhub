@@ -6,8 +6,9 @@ import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { Modal } from '@/components/ui'
 import { Textarea } from '@/components/ui'
 import { toast } from '@/components/ui'
@@ -287,9 +288,9 @@ export function PostFormModal({
 				</div>
 			)}
 			{preview ? (
-				<div className="border-primary/20 bg-card min-h-36 rounded-lg border p-3">
+				<Card.Root className="min-h-36 p-3">
 					<MarkdownContent content={content} />
-				</div>
+				</Card.Root>
 			) : (
 				<Textarea
 					className={
@@ -444,7 +445,7 @@ export function PostFormModal({
 				</div>
 			)}
 			<Reveal gap={inline ? 12 : 16} open={!inline || pollEnabled}>
-				<div className="border-primary/20 flex flex-col gap-2 rounded-lg border p-3">
+				<Card.Root className="flex flex-col gap-2 p-3">
 					{!inline && (
 						<label className="flex items-center gap-2 text-sm">
 							<input
@@ -534,10 +535,10 @@ export function PostFormModal({
 							)}
 						</div>
 					</Reveal>
-				</div>
+				</Card.Root>
 			</Reveal>
 			<Reveal gap={inline ? 12 : 16} open={!inline || attachmentsOpen}>
-				<div className="border-primary/20 flex flex-col gap-2 rounded-lg border p-3">
+				<Card.Root className="flex flex-col gap-2 p-3">
 					<span className="text-sm">
 						{t('post.attach.attachments')}
 					</span>
@@ -680,19 +681,19 @@ export function PostFormModal({
 								</Button>
 							))}
 					</div>
-				</div>
+				</Card.Root>
 			</Reveal>
 		</>
 	)
 
 	if (inline) {
 		return (
-			<div className="border-primary/20 bg-card/40 flex gap-3 rounded-2xl border p-4">
+			<Card.Root className="flex gap-3 p-4">
 				{avatar && <div className="shrink-0 pt-1">{avatar}</div>}
 				<div className="flex min-w-0 flex-1 flex-col gap-3">
 					{formFields}
 				</div>
-			</div>
+			</Card.Root>
 		)
 	}
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Divider } from '@/components/ui'
 import { getLocale } from '@/lib/getLocale'
 import type { BarterResponse, CurrencyType } from '@/types/barter.type'

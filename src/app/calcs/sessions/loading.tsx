@@ -1,12 +1,12 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 
 export default function SessionsLoading() {
 	return (
-		<section className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-32 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="flex flex-col items-center gap-2">
 				<Skeleton className="h-9 w-80" />
 				<Skeleton className="h-4 w-72" />
@@ -55,6 +55,6 @@ export default function SessionsLoading() {
 					))}
 				</Card.Content>
 			</Card.Root>
-		</section>
+		</div>
 	)
 }

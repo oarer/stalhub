@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import Input from '@/components/app-ui/input'
+import { Input } from '@/components/ui'
 import { Modal } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 import { GITHUB_RAW_BASE } from '@/constants/github.const'
@@ -146,7 +146,7 @@ export default function ItemPickerModal({
 										transition={{ duration: 0.15 }}
 									>
 										<button
-											className="border-muted bg-card hover:border-primary/50 flex w-full cursor-pointer items-center gap-4 rounded-lg border-2 px-3 py-2 text-left transition-all duration-200 hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100"
+											className="border-border/70 bg-card hover:border-primary/50 flex w-full cursor-pointer items-center gap-4 rounded-2xl border px-3 py-2 text-left transition-all duration-200 hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100"
 											disabled={isAdded}
 											onClick={() => onAdd(item)}
 											type="button"

@@ -1,8 +1,8 @@
 'use client'
 
-import { Card } from '@/components/app-ui/card'
-import { Combobox, type ComboboxOption } from '@/components/app-ui/combobox'
-import Input from '@/components/app-ui/input'
+import { Card } from '@/components/ui'
+import { Combobox, type ComboboxOption } from '@/components/ui'
+import { Input } from '@/components/ui'
 import type { Item, Locale } from '@/entities/items'
 import type { FavoriteType } from '@/stores/useFavorites.store'
 import { ItemsList } from '@/widgets/items-list'

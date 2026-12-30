@@ -5,12 +5,12 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Badge } from '@/components/app-ui/badge'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { GradientText } from '@/components/ui'
 import { CLink } from '@/components/ui'
-import { buttonVariants } from '@/components/app-ui/button'
+import { buttonVariants } from '@/components/ui'
 import {
 	detectOs,
 	formatBytes,

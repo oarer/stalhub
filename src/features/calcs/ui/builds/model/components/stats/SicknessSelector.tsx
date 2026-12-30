@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import DropdownMenu from '@/components/app-ui/dropdown-menu'
+import { DropdownMenu } from '@/components/ui'
 import { SICKNESS, SICKNESS_LABEL_KEYS } from '@/constants/sickness'
 import { useBuildStore } from '@/entities/build'
 import { cn } from '@/shared/lib/cn'

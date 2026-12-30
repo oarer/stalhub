@@ -4,11 +4,11 @@ import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useLocale, useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import { Combobox } from '@/components/app-ui/combobox'
-import { PageHeader } from '@/components/app-ui/page-header'
-import { Table } from '@/components/app-ui/table'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { Table } from '@/components/ui'
 import { Tooltip } from '@/components/ui'
 import { clanQueries } from '@/entities/clan'
 import type { AttendanceStatus } from '@/types/clan/clan.type'
@@ -184,7 +184,7 @@ function AttendanceContent({
 						{t('empty')}
 					</Card.Root>
 				) : (
-					<Card.Root className="overflow-hidden">
+					<Card.Root className="overflow-hidden p-0">
 						<Table.Root className="border-collapse">
 							<Table.Header>
 								<Table.Row>

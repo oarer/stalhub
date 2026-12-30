@@ -7,9 +7,10 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/app-ui/button'
-import { Combobox } from '@/components/app-ui/combobox'
-import Input from '@/components/app-ui/input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { toast } from '@/components/ui'
 import type {
 	BannerMode,
@@ -222,7 +223,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 					</div>
 				</header>
 
-				<div className="smooth border-border/70 bg-card relative flex min-h-85 overflow-hidden rounded-3xl border p-6">
+				<Card.Root className="relative flex min-h-85 overflow-hidden p-6">
 					<AnimatePresence initial={false} mode="wait">
 						<motion.div
 							animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -333,7 +334,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 													'onboarding.step.banner.desc'
 												)}
 											</p>
-											<div className="flex items-center justify-between rounded-xl border border-white/6 bg-white/2 p-2">
+											<div className="border-border/70 bg-card flex items-center justify-between rounded-3xl border p-2">
 												<span className="text-sm">
 													{t(
 														'me.settings.bannerType'
@@ -352,7 +353,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 													value={bannerMode}
 												/>
 											</div>
-											<div className="flex items-center justify-between rounded-xl border border-white/6 bg-white/2 p-2">
+											<div className="border-border/70 bg-card flex items-center justify-between rounded-3xl border p-2">
 												<span className="text-sm">
 													{t(
 														'me.settings.bannerPlacement'
@@ -372,7 +373,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 												/>
 											</div>
 											{bannerMode === 'COLOR' && (
-												<div className="flex items-center justify-between rounded-xl border border-white/6 bg-white/2 p-2">
+												<div className="border-border/70 bg-card flex items-center justify-between rounded-3xl border p-2">
 													<span className="text-sm">
 														{t(
 															'me.settings.banner_color'
@@ -404,7 +405,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 												</div>
 											)}
 											{bannerMode === 'IMAGE' && (
-												<div className="flex items-center justify-between rounded-xl border border-white/6 bg-white/2 p-2">
+												<div className="border-border/70 bg-card flex items-center justify-between rounded-3xl border p-2">
 													<span className="text-sm">
 														{t(
 															'me.settings.bannerImage'
@@ -452,11 +453,11 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 												{CARD_BACKGROUNDS.map(
 													(option) => (
 														<button
-															className={`flex cursor-pointer items-center justify-between rounded-xl border p-3 transition-colors ${
+															className={`flex cursor-pointer items-center justify-between rounded-3xl border p-3 transition-colors ${
 																cardBackground ===
 																option.value
-																	? 'border-white/20 bg-white/4'
-																	: 'border-white/6 bg-white/2 hover:bg-white/4'
+																	? 'border-primary/60 bg-primary/10'
+																	: 'border-border/70 bg-card hover:border-primary/40'
 															}`}
 															key={option.value}
 															onClick={() =>
@@ -482,7 +483,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 													)
 												)}
 												{cardBackground === 'COLOR' && (
-													<div className="flex items-center justify-between rounded-xl border border-white/6 bg-white/2 p-2">
+													<div className="border-border/70 bg-card flex items-center justify-between rounded-3xl border p-2">
 														<span className="text-sm">
 															{t(
 																'me.settings.card_color'
@@ -526,7 +527,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 													'onboarding.step.finish.desc'
 												)}
 											</p>
-											<div className="flex flex-col gap-1.5 rounded-xl border border-white/6 bg-white/2 p-3">
+											<div className="border-border/70 bg-card flex flex-col gap-1.5 rounded-3xl border p-3">
 												<div className="flex items-center justify-between">
 													<span className="text-sm">
 														{t('me.settings.name')}
@@ -567,7 +568,7 @@ export default function OnboardingView({ user: userProp }: { user?: User }) {
 							)}
 						</motion.div>
 					</AnimatePresence>
-				</div>
+				</Card.Root>
 
 				<div className="flex items-center justify-between gap-2">
 					<Button

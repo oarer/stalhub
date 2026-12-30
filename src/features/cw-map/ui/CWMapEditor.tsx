@@ -9,7 +9,7 @@ import { Accordion } from '@/components/ui'
 import Sidebar from '@/components/domain/sidebar/SideBar'
 
 import '@/shared/styles/map.css'
-import { CheckBox } from '@/components/app-ui/checkbox'
+import { CheckBox } from '@/components/ui'
 import { SetImageBounds } from '@/features/maps'
 import { DrawingOverlay, MarkerLayer } from './components'
 import { useKeyboardShortcuts } from './components/hooks'

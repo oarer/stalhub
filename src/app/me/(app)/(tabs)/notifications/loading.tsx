@@ -1,4 +1,4 @@
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Skeleton } from '@/components/ui'
 
 export default function LoadingMeNotifications() {

@@ -40,7 +40,7 @@ export function CategoryResults({
 
 	if (ranked.length === 0) {
 		return (
-			<p className="text-muted-foreground rounded-2xl border p-6 text-center">
+			<p className="text-muted-foreground border-border/70 rounded-3xl border p-6 text-center">
 				{t('results.noWinner')}
 			</p>
 		)

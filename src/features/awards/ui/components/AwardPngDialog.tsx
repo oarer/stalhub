@@ -2,8 +2,8 @@
 
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Combobox } from '@/components/app-ui/combobox'
+import { Button } from '@/components/ui'
+import { Combobox } from '@/components/ui'
 import { Modal } from '@/components/ui'
 import { PngPreviewModal } from '@/components/ui'
 import type {

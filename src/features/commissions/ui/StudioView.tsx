@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { PageHeader } from '@/components/app-ui/page-header'
+import { PageHeader } from '@/components/ui'
 import { FormSkeleton } from '@/components/ui'
 import { commissionQueries as queries } from '@/entities/commission'
 import { StudioForm } from './components/StudioForm'

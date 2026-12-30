@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 
 interface SidebarActionsProps {
 	onExport?: () => void

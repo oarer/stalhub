@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { buttonVariants } from '@/components/app-ui/button'
+import { buttonVariants } from '@/components/ui'
 import type { Item } from '@/entities/items'
 import { cn } from '@/shared/lib/cn'
 import { clampSharpening, toComparisonParam } from './itemComparisonUtils'

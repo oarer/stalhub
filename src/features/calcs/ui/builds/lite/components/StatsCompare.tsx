@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { memo, useMemo } from 'react'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { Tabs } from '@/components/ui'
 import type { Build } from '@/types/build.type'
 import { roundNumber } from '../../model/components/hooks/buildStatsUtils'

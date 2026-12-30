@@ -55,7 +55,7 @@ export default function UnoLeaderboardView({ season }: { season?: string }) {
 	)
 
 	return (
-		<section className="mx-auto max-w-380 space-y-8 px-4 pt-42 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<UnoPageHeader
 				actions={
 					<>
@@ -133,6 +133,6 @@ export default function UnoLeaderboardView({ season }: { season?: string }) {
 					<LeaderboardTable clans={filtered} />
 				)}
 			</UnoFeedback>
-		</section>
+		</div>
 	)
 }

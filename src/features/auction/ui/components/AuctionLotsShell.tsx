@@ -2,9 +2,9 @@
 
 import { useTranslations } from 'next-intl'
 import { Fragment, type ReactNode } from 'react'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
-import { Table } from '@/components/app-ui/table'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Table } from '@/components/ui'
 import { useModulesData } from '@/features/modules'
 import { useAuctionControls } from '@/hooks/useAuctionControls'
 import { cn } from '@/shared/lib/cn'
@@ -52,11 +52,11 @@ export function AuctionLotsShell<
 
 	if (safeData.length === 0) {
 		return (
-			<div className="bg-card/40 ring-primary/15 rounded-xl px-4 py-8 text-center ring-1">
+			<Card.Root className="px-4 py-8 text-center">
 				<p className="text-muted-foreground text-sm">
 					{t('modals.builds.no_data')}
 				</p>
-			</div>
+			</Card.Root>
 		)
 	}
 

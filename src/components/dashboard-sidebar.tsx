@@ -21,7 +21,7 @@ import {
 } from 'react'
 import { flushSync } from 'react-dom'
 import { mtsExtended } from '@/app/fonts'
-import UserAvatar from '@/components/app-ui/user-avatar'
+import { UserAvatar } from '@/components/ui'
 import {
 	Checkbox,
 	Dropdown,
@@ -2001,7 +2001,7 @@ export function DashboardLayout({
 								user={user ?? null}
 							/>
 						) : (
-							<div className="divide-border/60 divide-y overflow-hidden rounded-2xl border border-white/5 bg-white/2">
+							<div className="divide-border/70 bg-card/50 divide-y overflow-hidden rounded-3xl border">
 								{user ? (
 									<div className="flex items-center gap-3 px-3 py-3">
 										<div className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl">

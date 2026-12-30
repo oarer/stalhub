@@ -7,10 +7,10 @@ import Image from 'next/image'
 import { useParams } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Alert } from '@/components/app-ui/alert'
-import { Badge } from '@/components/app-ui/badge'
-import { Button } from '@/components/app-ui/button'
-import { Card } from '@/components/app-ui/card'
+import { Alert } from '@/components/ui'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import {
 	CLink,
 	LightBox,
@@ -154,7 +154,7 @@ export default function TierListDetailView() {
 
 	if (isLoading) {
 		return (
-			<DetailShell wide>
+			<DetailShell>
 				<Skeleton className="mb-4 h-10 w-64" />
 				<Skeleton className="mb-2 h-20 w-full" />
 				<Skeleton className="mb-2 h-20 w-full" />
@@ -164,18 +164,16 @@ export default function TierListDetailView() {
 
 	if (!tierList) {
 		return (
-			<div className="mx-auto max-w-5xl px-4 py-16">
-				<Card.Root className="text-center">
-					<p className="text-muted-foreground font-mono text-[0.625rem]">
-						{t('tierlists.notFound')}
-					</p>
-				</Card.Root>
-			</div>
+			<Card.Root className="text-center">
+				<p className="text-muted-foreground font-mono text-[0.625rem]">
+					{t('tierlists.notFound')}
+				</p>
+			</Card.Root>
 		)
 	}
 
 	return (
-		<DetailShell wide>
+		<DetailShell>
 			<ContentDetailHeader
 				actions={
 					<>
@@ -383,11 +381,9 @@ function TierListEntryCard({
 	const changed = rankChange != null && rankChange.prev !== rankChange.curr
 
 	const content = (
-		<div
-			className={`smooth bg-card hover:border-primary/30 flex items-center gap-2 rounded-xl border px-3 py-1.5 text-sm transition-colors ${
-				changed
-					? 'border-primary/40 ring-primary/30 ring-1'
-					: 'border-border/70'
+		<Card.Root
+			className={`hover:border-primary/30 flex items-center gap-2 px-3 py-1.5 text-sm transition-colors ${
+				changed ? 'border-primary/40 ring-primary/30 ring-1' : ''
 			}`}
 		>
 			{item && (
@@ -405,7 +401,7 @@ function TierListEntryCard({
 			>
 				{name}
 			</span>
-		</div>
+		</Card.Root>
 	)
 
 	if (!item) {

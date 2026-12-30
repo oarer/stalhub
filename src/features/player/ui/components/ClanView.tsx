@@ -1,6 +1,6 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/app-ui/card'
+import { Card } from '@/components/ui'
 import { formatDate } from '@/lib/date'
 import type { Clan } from '@/types/player.type'
 import { rankColors } from '@/types/player.type'

@@ -15,7 +15,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { mtsExtended } from '@/app/fonts'
-import UserAvatar from '@/components/app-ui/user-avatar'
+import { UserAvatar } from '@/components/ui'
 import {
 	getActiveSpaceItemId,
 	type SpaceItemScope,
@@ -531,7 +531,7 @@ export default function MobileHeader() {
 											)}
 
 											{user ? (
-												<div className="mt-4 flex items-center gap-3 rounded-2xl border border-white/5 bg-white/2 p-3">
+												<div className="border-border/70 bg-card/50 mt-4 flex items-center gap-3 rounded-3xl border p-3">
 													<div className="relative size-9 shrink-0 overflow-hidden rounded-xl">
 														<UserAvatar
 															className="size-9 rounded-xl"

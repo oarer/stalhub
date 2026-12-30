@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '@/components/app-ui/button'
+import { Button } from '@/components/ui'
 import useClickOutside from '@/hooks/useClickOutside'
 
 /** Кнопка «···» с выпадающим меню в хедере контента. */
