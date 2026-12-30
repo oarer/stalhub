@@ -17,11 +17,11 @@ import { mtsExtended } from '@/app/fonts'
 import { MobileHeaderBar } from '@/components/mobile-header-bar'
 import {
 	getActiveSpaceItemId,
-	type SpaceItemScope,
 	SpaceModal,
 	SpaceSwitcher,
 	useDashboardSpaces,
 	useSpaceItems,
+	useSpaceManager,
 	useSpaceNavItems,
 } from '@/components/dashboard-sidebar'
 import { openItemSearch } from '@/components/modals/item-search'
@@ -38,10 +38,18 @@ export default function MobileHeader() {
 	const { spacesState, setSpacesState, activeSpace } = useDashboardSpaces()
 	const spaceItems = useSpaceItems()
 	const [menuOpen, setMenuOpen] = useState(false)
-	const [spaceModalOpen, setSpaceModalOpen] = useState(false)
-	const [spaceModalSection, setSpaceModalSection] =
-		useState<SpaceItemScope>('main')
-	const [editingSpaceId, setEditingSpaceId] = useState<string | null>(null)
+	const {
+		spaceModalOpen,
+		spaceModalSection,
+		editingSpace,
+		setActiveSpace,
+		openCreateSpace,
+		openEditSpace,
+		openProfileSpace,
+		handleSpaceModalOpenChange,
+		deleteSpace,
+		saveSpace,
+	} = useSpaceManager({ spacesState, setSpacesState, activeSpace })
 	const [mounted, setMounted] = useState(false)
 	const dragControls = useDragControls()
 	const panelRef = useRef<HTMLDivElement>(null)
@@ -131,86 +139,18 @@ export default function MobileHeader() {
 		return '/'
 	}, [activeSpace.items, spaceItems])
 
-	const setActiveSpace = (id: string) => {
-		setSpacesState((current) => ({ ...current, activeId: id }))
+	const closeMenu = () => setMenuOpen(false)
+	const createSpaceFromMenu = () => {
+		closeMenu()
+		openCreateSpace()
 	}
-
-	const editingSpace = editingSpaceId
-		? (spacesState.spaces.find((space) => space.id === editingSpaceId) ??
-			null)
-		: null
-
-	const openCreateSpace = () => {
-		setMenuOpen(false)
-		setEditingSpaceId(null)
-		setSpaceModalSection('main')
-		setSpaceModalOpen(true)
+	const editSpaceFromMenu = (id?: string) => {
+		closeMenu()
+		openEditSpace(id)
 	}
-
-	const openEditSpace = (id = activeSpace.id) => {
-		setMenuOpen(false)
-		setEditingSpaceId(id)
-		setSpaceModalSection('main')
-		setSpaceModalOpen(true)
-	}
-
-	const openProfileSpace = (id = activeSpace.id) => {
-		setMenuOpen(false)
-		setEditingSpaceId(id)
-		setSpaceModalSection('profile')
-		setSpaceModalOpen(true)
-	}
-
-	const deleteSpace = (id: string) => {
-		setSpacesState((current) => {
-			if (current.spaces.length <= 1) return current
-			const spaces = current.spaces.filter((space) => space.id !== id)
-			return {
-				spaces,
-				activeId:
-					current.activeId === id ? spaces[0].id : current.activeId,
-			}
-		})
-	}
-
-	const saveSpace = (
-		name: string,
-		items: string[],
-		profileItems: string[]
-	) => {
-		if (editingSpaceId) {
-			setSpacesState((current) => ({
-				...current,
-				spaces: current.spaces.map((space) =>
-					space.id === editingSpaceId
-						? {
-								...space,
-								name,
-								items,
-								profileItems,
-								profileConfigured: true,
-							}
-						: space
-				),
-			}))
-		} else {
-			const id = `space-${Date.now().toString(36)}`
-			setSpacesState((current) => ({
-				spaces: [
-					...current.spaces,
-					{
-						id,
-						name,
-						items,
-						profileItems,
-						profileConfigured: true,
-					},
-				],
-				activeId: id,
-			}))
-		}
-		setSpaceModalOpen(false)
-		setEditingSpaceId(null)
+	const profileSpaceFromMenu = (id?: string) => {
+		closeMenu()
+		openProfileSpace(id)
 	}
 
 	const itemClassName = (isActive: boolean) =>
@@ -329,9 +269,11 @@ export default function MobileHeader() {
 													onActiveChange={
 														setActiveSpace
 													}
-													onCreate={openCreateSpace}
+													onCreate={
+														createSpaceFromMenu
+													}
 													onDelete={deleteSpace}
-													onEdit={openEditSpace}
+													onEdit={editSpaceFromMenu}
 													side="bottom"
 													spacesState={spacesState}
 												/>
@@ -381,7 +323,7 @@ export default function MobileHeader() {
 															<button
 																className="text-primary w-fit cursor-pointer hover:underline"
 																onClick={() =>
-																	openProfileSpace(
+																	profileSpaceFromMenu(
 																		activeSpace.id
 																	)
 																}
@@ -554,10 +496,7 @@ export default function MobileHeader() {
 
 			<SpaceModal
 				initialSection={spaceModalSection}
-				onOpenChange={(open) => {
-					setSpaceModalOpen(open)
-					if (!open) setEditingSpaceId(null)
-				}}
+				onOpenChange={handleSpaceModalOpenChange}
 				onSave={saveSpace}
 				open={spaceModalOpen}
 				space={editingSpace}
