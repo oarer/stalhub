@@ -15,7 +15,6 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { mtsExtended } from '@/app/fonts'
-import { UserAvatar } from '@/components/ui'
 import {
 	getActiveSpaceItemId,
 	type SpaceItemScope,
@@ -26,6 +25,7 @@ import {
 	useSpaceNavItems,
 } from '@/components/dashboard-sidebar'
 import { openItemSearch } from '@/components/modals/item-search'
+import { UserAvatar } from '@/components/ui'
 import { userQueries, userService } from '@/entities/user'
 import { getQueryClient } from '@/providers/QueryProvider'
 import { cn } from '@/shared/lib/cn'
@@ -274,7 +274,7 @@ export default function MobileHeader() {
 								width={40}
 							/>
 						) : (
-							<Icon className="size-[18px]" icon="lucide:menu" />
+							<Icon className="size-4.5" icon="lucide:menu" />
 						)}
 					</button>
 				</div>
@@ -288,7 +288,7 @@ export default function MobileHeader() {
 										<motion.button
 											animate={{ opacity: 1 }}
 											aria-label="Закрыть меню"
-											className="bg-background/55 fixed inset-0 z-[9999] cursor-default backdrop-blur-[10px]"
+											className="bg-background/55 fixed inset-0 z-9999 cursor-default backdrop-blur-[10px]"
 											exit={{ opacity: 0 }}
 											initial={{ opacity: 0 }}
 											key="backdrop"
@@ -304,7 +304,7 @@ export default function MobileHeader() {
 											animate={{ y: 0 }}
 											aria-label="Меню"
 											aria-modal="true"
-											className="border-border/60 bg-card/95 fixed inset-x-0 bottom-0 z-[10000] max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border-t px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl shadow-black/50 will-change-transform"
+											className="border-border/60 bg-card/95 fixed inset-x-0 bottom-0 z-10000 max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border-t px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl shadow-black/50 will-change-transform"
 											drag="y"
 											dragConstraints={{
 												top: 0,

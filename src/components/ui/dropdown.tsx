@@ -160,13 +160,14 @@ export function DropdownContent({
 			const rect = root.getBoundingClientRect()
 			setPosition({
 				position: 'fixed',
+				'--dropdown-anchor-width': `${rect.width}px`,
 				...(side === 'top'
 					? { bottom: window.innerHeight - rect.top + 8 }
 					: { top: rect.bottom + 8 }),
 				...(align === 'end'
 					? { right: window.innerWidth - rect.right }
 					: { left: rect.left }),
-			})
+			} as CSSProperties & { '--dropdown-anchor-width': string })
 		}
 
 		update()

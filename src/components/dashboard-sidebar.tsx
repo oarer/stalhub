@@ -21,8 +21,8 @@ import {
 } from 'react'
 import { flushSync } from 'react-dom'
 import { mtsExtended } from '@/app/fonts'
-import { UserAvatar } from '@/components/ui'
 import {
+	Card,
 	Checkbox,
 	Dropdown,
 	DropdownContent,
@@ -33,6 +33,7 @@ import {
 	Input,
 	Modal,
 	Tooltip,
+	UserAvatar,
 	useDropdown,
 } from '@/components/ui'
 import {
@@ -659,7 +660,9 @@ export function SpaceSwitcher({
 			)}
 			<DropdownContent
 				align={align}
-				className={iconOnly ? 'w-56' : 'w-full'}
+				className={
+					iconOnly ? 'w-56' : 'w-(--dropdown-anchor-width)'
+				}
 				side={side}
 			>
 				<DropdownLabel>Пространства</DropdownLabel>
@@ -2001,7 +2004,7 @@ export function DashboardLayout({
 								user={user ?? null}
 							/>
 						) : (
-							<div className="divide-border/70 bg-card/50 divide-y overflow-hidden rounded-3xl border">
+							<Card.Root className="px-0! py-0!">
 								{user ? (
 									<div className="flex items-center gap-3 px-3 py-3">
 										<div className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl">
@@ -2043,7 +2046,7 @@ export function DashboardLayout({
 										Войти
 									</NextLink>
 								)}
-							</div>
+							</Card.Root>
 						)}
 					</div>
 				) : (

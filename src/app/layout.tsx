@@ -10,8 +10,8 @@ import {
 	organizationJsonLd,
 	websiteJsonLd,
 } from '@/components/seo/JsonLd'
-import UmamiAnalytics from '@/components/umami-analytics'
 import { UiSettingsProvider } from '@/components/ui-settings'
+import UmamiAnalytics from '@/components/umami-analytics'
 import { getMetadataByPath, SITE_META } from '@/constants/meta'
 import { loadNamespaces, namespaceNames } from '@/i18n/messages'
 import { globalNamespaces } from '@/i18n/routes.generated'
