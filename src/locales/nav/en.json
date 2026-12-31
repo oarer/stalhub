@@ -152,6 +152,10 @@
 				"download": {
 					"label": "Transfer data to the app",
 					"description": "Pack all local data (builds, buy lists, favorites and more) into a single link and open it in the Stalhub desktop app. The item catalog cache is not included."
+				},
+				"newyear": {
+					"label": "New Year Tree",
+					"description": "New Year event leaderboard"
 				}
 			}
 		},

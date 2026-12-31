@@ -152,6 +152,10 @@
 				"download": {
 					"label": "Скачать",
 					"description": "Stalhub в виде программы"
+				},
+				"newyear": {
+					"label": "새해 트리",
+					"description": "새해 이벤트 순위"
 				}
 			}
 		},

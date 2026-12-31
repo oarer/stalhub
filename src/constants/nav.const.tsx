@@ -255,6 +255,14 @@ export const NAV_STRUCTURE: NavGroup[] = [
 							'nav.groups.other.items.servers.description',
 					},
 					{
+						key: 'newyear',
+						icon: 'lucide:tree-pine',
+						href: '/servers/newyear',
+						labelKey: 'nav.groups.other.items.newyear.label',
+						descriptionKey:
+							'nav.groups.other.items.newyear.description',
+					},
+					{
 						key: 'balance',
 						icon: 'lucide:scale',
 						href: '/balance',
