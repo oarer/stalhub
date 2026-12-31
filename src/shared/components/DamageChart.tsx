@@ -15,7 +15,12 @@ import { useTheme } from 'next-themes'
 import React from 'react'
 import { Line } from 'react-chartjs-2'
 import { Card } from '@/components/ui'
-import { getChartColors } from '@/lib/chart-theme'
+import {
+	CHART_FONTS,
+	getBaseLineOptions,
+	getChartColors,
+	withChartAlpha,
+} from '@/lib/chart-theme'
 
 ChartJS.register(
 	CategoryScale,
@@ -108,6 +113,9 @@ export const DamageChart: React.FC<DamageChartProps> = ({ block }) => {
 		[block]
 	)
 
+	const colors = getChartColors()
+	const accent = colors.palette.chart1
+
 	const data: ChartData<'line', { x: number; y: number }[], number> = {
 		datasets: [
 			{
@@ -116,34 +124,42 @@ export const DamageChart: React.FC<DamageChartProps> = ({ block }) => {
 				parsing: false,
 				fill: true,
 				tension: 0,
-				borderWidth: 2,
-				pointRadius: 4,
-				pointHoverRadius: 6,
-				borderColor: '#0092D1',
-				backgroundColor: '#31c2ff20',
+				borderWidth: 2.5,
+				pointRadius: 0,
+				pointHitRadius: 8,
+				pointHoverRadius: 5,
+				pointHoverBorderWidth: 2,
+				pointHoverBorderColor: colors.tooltip.background,
+				borderColor: accent,
+				backgroundColor: (context: {
+					chart: {
+						ctx: CanvasRenderingContext2D
+						chartArea?: { top: number; bottom: number }
+					}
+				}) => {
+					const { ctx, chartArea } = context.chart
+					if (!chartArea) return withChartAlpha(accent, 0.16)
+					const gradient = ctx.createLinearGradient(
+						0,
+						chartArea.top,
+						0,
+						chartArea.bottom
+					)
+					gradient.addColorStop(0, withChartAlpha(accent, 0.3))
+					gradient.addColorStop(1, withChartAlpha(accent, 0.02))
+					return gradient
+				},
 			},
 		],
 	}
 
-	const colors = getChartColors()
-
-	const options: ChartOptions<'line'> = {
-		maintainAspectRatio: false,
-		responsive: true,
+	const base = getBaseLineOptions()
+	const options = {
+		...base,
 		plugins: {
-			legend: { display: false },
+			...base.plugins,
 			tooltip: {
-				mode: 'nearest',
-				intersect: false,
-				backgroundColor: colors.tooltip.background,
-				titleColor: colors.tooltip.titleColor,
-				bodyColor: colors.tooltip.bodyColor,
-				borderColor: colors.tooltip.borderColor,
-				borderWidth: 2,
-				padding: 12,
-				displayColors: false,
-				titleFont: { size: 13, weight: 'bold' },
-				bodyFont: { size: 12, weight: 'bold' },
+				...base.plugins?.tooltip,
 				callbacks: {
 					title: (tooltipItems: TooltipItem<'line'>[]) => {
 						if (tooltipItems.length === 0) return ''
@@ -165,14 +181,25 @@ export const DamageChart: React.FC<DamageChartProps> = ({ block }) => {
 			},
 		},
 		scales: {
+			...base.scales,
 			x: {
+				...base.scales?.x,
 				type: 'linear',
-				title: { display: true, text: t('ttk.page.charts.dist_meter') },
-				grid: { display: false },
+				title: {
+					display: true,
+					text: t('ttk.page.charts.dist_meter'),
+					color: colors.axis,
+					font: {
+						family: CHART_FONTS.body,
+						size: 11,
+						weight: 600,
+					},
+				},
 				min: 0,
 				max: Math.max(0, block.maxDistance),
 				grace: 0,
 				ticks: {
+					...base.scales?.x?.ticks,
 					callback: (value) => {
 						const v = Number(value)
 						return Number.isInteger(v) ? v.toString() : v.toFixed(1)
@@ -180,12 +207,21 @@ export const DamageChart: React.FC<DamageChartProps> = ({ block }) => {
 				},
 			},
 			y: {
+				...base.scales?.y,
 				beginAtZero: true,
-				title: { display: true, text: t('ttk.page.charts.damage') },
-				grid: { display: false },
+				title: {
+					display: true,
+					text: t('ttk.page.charts.damage'),
+					color: colors.axis,
+					font: {
+						family: CHART_FONTS.body,
+						size: 11,
+						weight: 600,
+					},
+				},
 			},
 		},
-	}
+	} as ChartOptions<'line'>
 
 	return (
 		<Card.Root className="h-80 w-full py-8">

@@ -115,11 +115,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
 				<UISettingsBootstrap />
 				{showSiteChrome && <SiteBackground />}
 				<UmamiAnalytics />
-				<ThemeProvider
-					attribute="class"
-					disableTransitionOnChange
-					enableSystem
-				>
+				<ThemeProvider attribute="class" enableSystem>
 					<ThemeApplier />
 					<UiSettingsProvider>
 						<LocaleProvider locale={locale} messages={messages}>

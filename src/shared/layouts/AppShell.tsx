@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
-import { DashboardLayout } from '@/components/dashboard-sidebar'
+import { DashboardLayout } from '@/components/dashboard/dashboard-layout'
 import MobileHeader from '@/components/mobile-header'
 import { useMiniApp } from '@/providers/MiniAppProvider'
 import { cn } from '@/shared/lib/cn'
@@ -26,7 +26,7 @@ export default function AppShell({ footer, children }: AppShellProps) {
 
 	if (!isTelegram) {
 		return (
-			<div className="bg-background relative flex min-h-screen flex-col text-white">
+			<div className="relative flex min-h-screen flex-col text-white">
 				<MobileHeader />
 				<DashboardLayout footer={footer}>{children}</DashboardLayout>
 			</div>

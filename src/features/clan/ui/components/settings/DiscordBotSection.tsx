@@ -2,10 +2,9 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui'
-import { CLink, CopyButton } from '@/components/ui'
+import { Button, CLink, CopyButton } from '@/components/ui'
+import { SettingRow, SettingsSection } from '@/features/me'
 import type { BotGuild, BotLinkToken } from '@/types/clan/clan.type'
-import { SettingsPanel, SettingsPanelRow } from './SettingsPanel'
 
 interface DiscordBotSectionProps {
 	guilds: BotGuild[]
@@ -28,7 +27,10 @@ export function DiscordBotSection({
 }: DiscordBotSectionProps) {
 	const t = useTranslations()
 	return (
-		<SettingsPanel icon="lucide:bot" title={t('clan.settings.botTitle')}>
+		<SettingsSection
+			description={t('clan.settings.botLinkHint')}
+			title={t('clan.settings.botTitle')}
+		>
 			{linkToken ? (
 				<div className="flex flex-col gap-3 border-b border-white/6 py-4 first:pt-0">
 					<div className="flex flex-wrap items-center justify-between gap-3">
@@ -69,22 +71,24 @@ export function DiscordBotSection({
 					</span>
 				</div>
 			) : (
-				<SettingsPanelRow
-					description={t('clan.settings.botLinkHint')}
-					title={t('clan.settings.botLinkLabel')}
-				>
-					<Button
-						disabled={isLinkPending}
-						loading={isLinkPending}
-						onClick={onGenerate}
-						variant="secondary"
+				<div className="flex flex-col">
+					<SettingRow
+						icon="lucide:link"
+						title={t('clan.settings.botLinkLabel')}
 					>
-						<Icon icon="lucide:link" />
-					</Button>
-				</SettingsPanelRow>
+						<Button
+							disabled={isLinkPending}
+							loading={isLinkPending}
+							onClick={onGenerate}
+							variant="secondary"
+						>
+							<Icon icon="lucide:link" />
+						</Button>
+					</SettingRow>
+				</div>
 			)}
 
-			<div className="flex flex-col gap-2">
+			<div className="flex flex-col gap-2 pt-4">
 				<span className="text-muted-foreground text-[0.6875rem] font-semibold tracking-[0.18em] uppercase">
 					{t('clan.settings.botGuildsTitle')}
 				</span>
@@ -95,19 +99,11 @@ export function DiscordBotSection({
 				) : (
 					<div className="flex flex-col">
 						{guilds.map((guild) => (
-							<div
-								className="flex items-center justify-between gap-3 border-b border-white/6 py-4 first:pt-0 last:border-b-0 last:pb-0"
+							<SettingRow
+								icon="lucide:server"
 								key={guild.guild_id}
+								title={guild.guild_id}
 							>
-								<div className="flex min-w-0 items-center gap-2">
-									<Icon
-										className="text-muted-foreground shrink-0 text-base"
-										icon="lucide:server"
-									/>
-									<span className="truncate font-mono text-xs">
-										{guild.guild_id}
-									</span>
-								</div>
 								<Button
 									disabled={
 										unlinkPendingId === guild.guild_id
@@ -119,11 +115,11 @@ export function DiscordBotSection({
 								>
 									{t('clan.settings.botUnlink')}
 								</Button>
-							</div>
+							</SettingRow>
 						))}
 					</div>
 				)}
 			</div>
-		</SettingsPanel>
+		</SettingsSection>
 	)
 }

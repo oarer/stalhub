@@ -12,9 +12,14 @@ import {
 	Tooltip,
 } from 'chart.js'
 import { useTranslations } from 'next-intl'
-import { useMemo } from 'react'
+import { useTheme } from 'next-themes'
 import { Bar, Line } from 'react-chartjs-2'
-import { getChartColors } from '@/lib/chart-theme'
+import {
+	createAreaGradient,
+	getBaseBarOptions,
+	getBaseLineOptions,
+	getChartColors,
+} from '@/lib/chart-theme'
 import { ChartShell } from './Shared'
 
 ChartJS.register(
@@ -39,114 +44,102 @@ interface ContentTrendPoint {
 	arts: number
 }
 
-interface OnlinePoint {
-	region: string
-	createdAt: string
-	online: number
-}
-
-const PALETTE = {
-	sky: '#0ea5e9',
-	emerald: '#10b981',
-	amber: '#f59e0b',
-	rose: '#f43f5e',
-	violet: '#8b5cf6',
-	cyan: '#06b6d4',
-	pink: '#ec4899',
-	lime: '#84cc16',
-}
-
 function shortDate(date: string): string {
 	return date.slice(5)
 }
 
+function getPalette() {
+	const { chart } = getChartColors().palette
+	return {
+		sky: chart[0],
+		emerald: chart[1],
+		violet: chart[2],
+		amber: chart[3],
+		rose: chart[4],
+		cyan: chart[0],
+		pink: chart[4],
+		lime: chart[2],
+		all: chart,
+	}
+}
+
 function useLineOptions() {
+	useTheme()
+	const base = getBaseLineOptions()
 	const colors = getChartColors()
-	return useMemo(() => {
-		const tickFont = { size: 11, weight: 'bold' } as const
-		return {
-			responsive: true,
-			maintainAspectRatio: false,
-			interaction: { intersect: false, mode: 'index' as const },
-			plugins: {
-				legend: {
-					display: true,
-					position: 'top' as const,
-					labels: {
-						color: colors.axis,
-						usePointStyle: true,
-						pointStyle: 'rectRounded' as const,
-						boxWidth: 10,
-						boxHeight: 10,
-						padding: 12,
-					},
-				},
-				tooltip: {
-					backgroundColor: colors.tooltip.background,
-					titleColor: colors.tooltip.titleColor,
-					bodyColor: colors.tooltip.bodyColor,
-					borderColor: colors.tooltip.borderColor,
-					borderWidth: 1,
-					padding: 10,
-					titleFont: { size: 13, weight: 'bold' as const },
-					bodyFont: { size: 12, weight: 'bold' as const },
+	return {
+		...base,
+		plugins: {
+			...base.plugins,
+			legend: {
+				display: true,
+				position: 'top' as const,
+				labels: {
+					color: colors.axis,
+					usePointStyle: true,
+					pointStyle: 'circle' as const,
+					boxWidth: 10,
+					boxHeight: 10,
+					padding: 12,
 				},
 			},
-			scales: {
-				x: {
-					ticks: {
-						color: colors.axis,
-						maxTicksLimit: 8,
-						maxRotation: 0,
-						font: tickFont,
-					},
-					grid: { display: false },
-				},
-				y: {
-					beginAtZero: true,
-					ticks: {
-						color: colors.axis,
-						maxTicksLimit: 6,
-						font: tickFont,
-					},
-					grid: { color: colors.grid },
-				},
-			},
-		}
-	}, [colors])
+		},
+	}
+}
+
+function useBarOptions() {
+	useTheme()
+	const base = getBaseBarOptions('')
+	return {
+		...base,
+		plugins: {
+			...base.plugins,
+			legend: { display: false },
+		},
+	}
 }
 
 function lineDataset(
 	label: string,
 	data: number[],
 	color: string,
-	fill = false
+	fill = true
 ): ChartDataset<'line', number[]> {
 	return {
 		label,
 		data,
 		borderColor: color,
-		backgroundColor: fill ? `${color}22` : color,
+		backgroundColor: fill
+			? (context: {
+					chart: {
+						ctx: CanvasRenderingContext2D
+						chartArea?: { top: number; bottom: number }
+					}
+				}) => createAreaGradient(context, color, 0.2, 0.01)
+			: color,
 		fill,
-		tension: 0.3,
-		borderWidth: 2,
+		tension: 0.35,
+		borderWidth: 2.5,
 		pointRadius: 0,
-		pointHoverRadius: 4,
+		pointHoverRadius: 5,
+		pointHoverBorderWidth: 2,
+		pointHoverBorderColor: getChartColors().tooltip.background,
 	}
 }
 
-function barDataset(colors: string[], borderColors: string[]) {
+function barDataset(colors: string[]) {
 	return {
-		backgroundColor: colors.map((c) => `${c}66`),
-		borderColor: borderColors,
-		borderWidth: 1.5,
+		backgroundColor: colors,
 		borderRadius: 6,
+		borderSkipped: false,
+		maxBarThickness: 28,
 	}
 }
 
 export function RegistrationsChart({ trend }: { trend: TrendPoint[] }) {
 	const options = useLineOptions()
 	const t = useTranslations()
+	const palette = getPalette()
 	return (
 		<ChartShell height="h-64">
 			{trend.length === 0 ? (
@@ -159,11 +152,12 @@ export function RegistrationsChart({ trend }: { trend: TrendPoint[] }) {
 							lineDataset(
 								t('admin.dashboard.labels.registrations'),
 								trend.map((p) => p.count),
-								PALETTE.sky,
+								palette.sky,
 								true
 							),
 						],
 					}}
+					key={palette.sky}
 					options={{
 						...options,
 						plugins: {
@@ -180,6 +174,7 @@ export function RegistrationsChart({ trend }: { trend: TrendPoint[] }) {
 export function ContentCreatedChart({ trend }: { trend: ContentTrendPoint[] }) {
 	const options = useLineOptions()
 	const t = useTranslations()
+	const palette = getPalette()
 	return (
 		<ChartShell height="h-64">
 			{trend.length === 0 ? (
@@ -192,20 +187,21 @@ export function ContentCreatedChart({ trend }: { trend: ContentTrendPoint[] }) {
 							lineDataset(
 								t('admin.dashboard.labels.builds'),
 								trend.map((p) => p.builds),
-								PALETTE.emerald
+								palette.emerald
 							),
 							lineDataset(
 								t('admin.dashboard.labels.articles'),
 								trend.map((p) => p.articles),
-								PALETTE.amber
+								palette.amber
 							),
 							lineDataset(
 								t('admin.dashboard.labels.arts'),
 								trend.map((p) => p.arts),
-								PALETTE.violet
+								palette.violet
 							),
 						],
 					}}
+					key={palette.emerald}
 					options={options}
 				/>
 			)}
@@ -220,7 +216,8 @@ export function ViewsChart({
 	views: number[]
 	labels: string[]
 }) {
-	const options = useLineOptions()
+	const options = useBarOptions()
+	const palette = getPalette()
 	return (
 		<ChartShell height="h-64">
 			{views.every((v) => v === 0) ? (
@@ -231,31 +228,18 @@ export function ViewsChart({
 						labels,
 						datasets: [
 							{
-								...barDataset(
-									[
-										PALETTE.emerald,
-										PALETTE.amber,
-										PALETTE.violet,
-										PALETTE.cyan,
-									],
-									[
-										PALETTE.emerald,
-										PALETTE.amber,
-										PALETTE.violet,
-										PALETTE.cyan,
-									]
-								),
+								...barDataset([
+									palette.emerald,
+									palette.amber,
+									palette.violet,
+									palette.cyan,
+								]),
 								data: views,
 							},
 						],
 					}}
-					options={{
-						...options,
-						plugins: {
-							...options.plugins,
-							legend: { display: false },
-						},
-					}}
+					key={palette.emerald}
+					options={options}
 				/>
 			)}
 		</ChartShell>
@@ -269,7 +253,8 @@ export function ArticleStatusesChart({
 	statuses: number[]
 	labels: string[]
 }) {
-	const options = useLineOptions()
+	const options = useBarOptions()
+	const palette = getPalette()
 	return (
 		<ChartShell height="h-64">
 			{statuses.every((v) => v === 0) ? (
@@ -280,33 +265,19 @@ export function ArticleStatusesChart({
 						labels,
 						datasets: [
 							{
-								...barDataset(
-									[
-										PALETTE.amber,
-										PALETTE.emerald,
-										PALETTE.sky,
-										PALETTE.rose,
-										PALETTE.pink,
-									],
-									[
-										PALETTE.amber,
-										PALETTE.emerald,
-										PALETTE.sky,
-										PALETTE.rose,
-										PALETTE.pink,
-									]
-								),
+								...barDataset([
+									palette.amber,
+									palette.emerald,
+									palette.sky,
+									palette.rose,
+									palette.violet,
+								]),
 								data: statuses,
 							},
 						],
 					}}
-					options={{
-						...options,
-						plugins: {
-							...options.plugins,
-							legend: { display: false },
-						},
-					}}
+					key={palette.amber}
+					options={options}
 				/>
 			)}
 		</ChartShell>
@@ -315,7 +286,7 @@ export function ArticleStatusesChart({
 
 function EmptyChart() {
 	return (
-		<div className="flex h-full items-center justify-center text-sm text-neutral-500">
+		<div className="text-muted-foreground flex h-full items-center justify-center text-sm">
 			—
 		</div>
 	)

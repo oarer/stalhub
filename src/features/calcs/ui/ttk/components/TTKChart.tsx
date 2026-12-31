@@ -16,7 +16,12 @@ import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { useMemo } from 'react'
 import { Line } from 'react-chartjs-2'
-import { montserrat } from '@/app/fonts'
+import {
+	CHART_FONTS,
+	createAreaGradient,
+	getBaseLineOptions,
+	getChartColors,
+} from '@/lib/chart-theme'
 
 ChartJS.register(
 	LinearScale,
@@ -99,8 +104,8 @@ export function TTKChart({
 	maxDist: number
 }) {
 	const { resolvedTheme } = useTheme()
-	const isDark = resolvedTheme === 'dark'
 	const t = useTranslations()
+	const colors = getChartColors()
 
 	const chartData = useMemo((): ChartData<'line'> => {
 		if (!series.length) return { datasets: [] }
@@ -136,112 +141,100 @@ export function TTKChart({
 				labelColor: s.labelColor,
 				data,
 				borderColor: s.color,
-				backgroundColor: s.color,
+				backgroundColor: (context: {
+					chart: {
+						ctx: CanvasRenderingContext2D
+						chartArea?: { top: number; bottom: number }
+					}
+				}) => createAreaGradient(context, s.color, 0.16, 0.01),
 				borderWidth: 2.5,
-				pointStyle: 'rectRounded',
+				pointStyle: 'circle',
 				pointRadius: 0,
-				pointHitRadius: 5,
+				pointHitRadius: 8,
 				pointHoverRadius: 5,
+				pointHoverBorderWidth: 2,
+				pointHoverBorderColor: colors.tooltip.background,
 				parsing: false,
 				tension: 0.15,
-				fill: false,
+				fill: true,
 			}
 		})
 
 		return { datasets } as ChartData<'line'>
-	}, [series])
+	}, [series, colors.tooltip.background])
 
-	const options: ChartOptions<'line'> = useMemo(
-		() => ({
-			maintainAspectRatio: false,
-			responsive: true,
-			interaction: {
-				mode: 'index',
-				intersect: false,
-			},
-			plugins: {
-				legend: {
-					display: true,
-					position: 'bottom',
-					labels: {
-						usePointStyle: true,
-						pointStyle: 'rectRounded',
-						boxWidth: 10,
-						boxHeight: 10,
-						padding: 12,
-						color: isDark ? '#c2c2c2' : '#404040',
-						font: {
-							size: 12,
-							weight: 'bold',
-							family: montserrat.style.fontFamily,
-						},
-					},
-				},
-				tooltip: {
-					backgroundColor: isDark ? '#171717' : '#fff',
-					titleColor: isDark ? '#fbfbfe' : '#171717',
-					borderColor: isDark ? '#3d4a52' : '#e5e7eb',
+	const base = getBaseLineOptions()
+	const options = {
+		...base,
+		plugins: {
+			...base.plugins,
+			legend: {
+				display: true,
+				position: 'bottom',
+				labels: {
 					usePointStyle: true,
-					borderWidth: 2,
+					pointStyle: 'circle',
+					boxWidth: 10,
+					boxHeight: 10,
 					padding: 12,
-					titleFont: { size: 15, weight: 'bold' },
-					bodyFont: { size: 13, weight: 'bold' },
-					callbacks: {
-						title: (items: TooltipItem<'line'>[]) => {
-							if (!items.length) return ''
-							const x = items[0].parsed.x ?? 0
-							return `${Math.round(x)} ${t('unit.meter')}`
-						},
-						label: (ctx: TooltipItem<'line'>) => {
-							const value = ctx.parsed.y ?? 0
-							const shots =
-								(ctx.raw as { shots?: number }).shots ?? 0
-							return [
-								` ${ctx.dataset.label} : ${shots} • ${value.toFixed(2)}${t('unit.second')}`,
-							]
-						},
+					color: colors.axis,
+					font: {
+						size: 11,
+						weight: 600,
+						family: CHART_FONTS.body,
 					},
 				},
 			},
-			scales: {
-				x: {
-					type: 'linear',
-					min: 0,
-					max: maxDist,
-					grid: { display: false },
-					border: {
-						color: isDark ? '#3d4a52' : '#e5e7eb',
-						width: 2,
+			tooltip: {
+				...base.plugins?.tooltip,
+				callbacks: {
+					title: (items: TooltipItem<'line'>[]) => {
+						if (!items.length) return ''
+						const x = items[0].parsed.x ?? 0
+						return `${Math.round(x)} ${t('unit.meter')}`
 					},
-					ticks: {
-						stepSize: 10,
-						color: isDark ? '#c2c2c2' : '#404040',
-						font: { size: 11, weight: 'bold' },
-					},
-				},
-				y: {
-					grid: { display: false },
-					border: {
-						color: isDark ? '#3d4a52' : '#e5e7eb',
-						width: 2,
-					},
-					ticks: {
-						color: isDark ? '#c2c2c2' : '#404040',
-						font: { size: 11, weight: 'bold' },
-						callback: (value) => {
-							if (typeof value !== 'number') return value
-							return (value as number).toFixed(2)
-						},
+					label: (ctx: TooltipItem<'line'>) => {
+						const value = ctx.parsed.y ?? 0
+						const shots =
+							(ctx.raw as { shots?: number }).shots ?? 0
+						return [
+							` ${ctx.dataset.label} : ${shots} • ${value.toFixed(2)}${t('unit.second')}`,
+						]
 					},
 				},
 			},
-		}),
-		[isDark, maxDist, t]
-	)
+		},
+		scales: {
+			x: {
+				...base.scales?.x,
+				type: 'linear',
+				min: 0,
+				max: maxDist,
+				ticks: {
+					...base.scales?.x?.ticks,
+					stepSize: 10,
+				},
+			},
+			y: {
+				...base.scales?.y,
+				ticks: {
+					...base.scales?.y?.ticks,
+					callback: (value) => {
+						if (typeof value !== 'number') return value
+						return (value as number).toFixed(2)
+					},
+				},
+			},
+		},
+	} as ChartOptions<'line'>
 
 	return (
 		<div className="h-full w-full">
-			<Line data={chartData} options={options} />
+			<Line
+				data={chartData}
+				key={resolvedTheme ?? 'light'}
+				options={options}
+			/>
 		</div>
 	)
 }

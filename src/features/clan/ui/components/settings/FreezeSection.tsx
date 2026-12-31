@@ -3,9 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui'
-import { Modal } from '@/components/ui'
-import { SettingsPanel, SettingsPanelRow } from './SettingsPanel'
+import { Button, Modal } from '@/components/ui'
+import { SettingRow, SettingsSection } from '@/features/me'
 
 interface FreezeSectionProps {
 	isPending: boolean
@@ -17,23 +16,22 @@ export function FreezeSection({ isPending, onFreeze }: FreezeSectionProps) {
 
 	const t = useTranslations()
 	return (
-		<SettingsPanel
-			danger
-			icon="lucide:snowflake"
-			title={t('clan.settings.freezeTitle')}
-		>
-			<SettingsPanelRow
-				danger
-				description={t('clan.settings.freezeDesc')}
-				title={t('clan.settings.freezeLabel')}
-			>
-				<Button
-					onClick={() => setIsFreezeClanOpen(true)}
-					variant="danger"
+		<SettingsSection danger title={t('clan.settings.freezeTitle')}>
+			<div className="flex flex-col">
+				<SettingRow
+					description={t('clan.settings.freezeDesc')}
+					icon="lucide:snowflake"
+					title={t('clan.settings.freezeLabel')}
 				>
-					{t('clan.settings.freezeButton')}
-				</Button>
-			</SettingsPanelRow>
+					<Button
+						onClick={() => setIsFreezeClanOpen(true)}
+						size="sm"
+						variant="danger"
+					>
+						{t('clan.settings.freezeButton')}
+					</Button>
+				</SettingRow>
+			</div>
 			<Modal.Root
 				onOpenChange={(open) => {
 					setIsFreezeClanOpen(open)
@@ -77,6 +75,6 @@ export function FreezeSection({ isPending, onFreeze }: FreezeSectionProps) {
 					</Modal.Footer>
 				</Modal.Content>
 			</Modal.Root>
-		</SettingsPanel>
+		</SettingsSection>
 	)
 }

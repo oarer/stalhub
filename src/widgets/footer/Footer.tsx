@@ -102,7 +102,7 @@ export default function FooterLayout() {
 
 	return (
 		<footer
-			className="relative mx-auto flex size-full flex-col gap-3 overflow-hidden px-4 pt-16 pb-24 sm:px-6 lg:px-10 lg:pt-28 lg:pb-0"
+			className="relative mx-auto flex flex-col gap-3 overflow-hidden px-4 pt-16 pb-24 sm:px-6 lg:px-10 lg:pt-28 lg:pb-0"
 			data-readability-ignore
 		>
 			<div className="flex flex-col items-start justify-between gap-4 xl:flex-row">
@@ -122,7 +122,7 @@ export default function FooterLayout() {
 							className="text-foreground/70 hidden text-lg md:block"
 							icon="lucide:dot"
 						/>
-						<div className='flex items-center gap-3'>
+						<div className="flex items-center gap-3">
 							<p
 								className={`${mtsExtended.className} text-foreground/70 flex items-center gap-2 text-[12px] font-medium! tracking-widest`}
 							>

@@ -5,6 +5,7 @@ import { useTheme } from 'next-themes'
 import { useMemo } from 'react'
 import { Bar } from 'react-chartjs-2'
 import { Button } from '@/components/ui'
+import { getChartColors } from '@/lib/chart-theme'
 import { cn } from '@/shared/lib/cn'
 import { ChartCard } from './ChartCard'
 import { METRICS, type Metric } from './chart.utils'
@@ -26,6 +27,7 @@ export function TopPlayersChart({
 	const t = useTranslations()
 	const { resolvedTheme } = useTheme()
 	const activeMetric = METRICS.find((m) => m.value === metric) ?? METRICS[0]
+	const palette = getChartColors().palette
 
 	const data = useMemo(
 		() => ({
@@ -34,12 +36,12 @@ export function TopPlayersChart({
 				{
 					label: t(activeMetric.label),
 					data: topPlayers.map((p) => p.value),
-					backgroundColor: activeMetric.color,
-					borderRadius: 4,
+					backgroundColor: palette[activeMetric.color],
+					borderRadius: 6,
 				},
 			],
 		}),
-		[topPlayers, activeMetric, t]
+		[topPlayers, activeMetric, palette, t]
 	)
 	const options = baseBarOptions(t(activeMetric.label))
 

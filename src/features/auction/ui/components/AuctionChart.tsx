@@ -7,7 +7,11 @@ import {
 	LinearScale,
 	PointElement,
 } from 'chart.js'
-import { getChartColors } from '@/lib/chart-theme'
+import {
+	CHART_FONTS,
+	getBaseTooltipOptions,
+	getChartColors,
+} from '@/lib/chart-theme'
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, ChartTooltip, Legend)
 
@@ -32,6 +36,15 @@ export function useAuctionChartOptions(
 ): ChartOptions<'scatter'> {
 	const colors = getChartColors()
 
+	const tick = {
+		color: colors.axis,
+		font: {
+			family: CHART_FONTS.body,
+			weight: 600,
+			size: 11,
+		},
+	}
+
 	return {
 		responsive: true,
 		maintainAspectRatio: false,
@@ -39,35 +52,21 @@ export function useAuctionChartOptions(
 			x: {
 				reverse: true,
 				type: 'category',
-				ticks: {
-					color: colors.axis,
-					font: { weight: 'bold', size: 12 },
-				},
-				grid: { color: colors.grid },
+				ticks: tick,
+				grid: { display: false },
+				border: { display: false },
 			},
 			y: {
 				type: 'linear',
-				ticks: {
-					color: colors.axis,
-					font: { weight: 'bold', size: 12 },
-				},
-				grid: { color: colors.grid },
+				ticks: tick,
+				grid: { color: colors.grid, drawTicks: false },
+				border: { display: false, dash: [3, 4] },
 			},
 		},
 		plugins: {
 			legend: { display: false },
 			tooltip: {
-				mode: 'nearest',
-				intersect: false,
-				backgroundColor: colors.tooltip.background,
-				titleColor: colors.tooltip.titleColor,
-				bodyColor: colors.tooltip.bodyColor,
-				borderColor: colors.tooltip.borderColor,
-				borderWidth: 2,
-				padding: 12,
-				displayColors: false,
-				titleFont: { size: 13, weight: 'bold' },
-				bodyFont: { size: 12, weight: 'bold' },
+				...getBaseTooltipOptions(),
 				callbacks: tooltipCallbacks,
 			},
 		},
@@ -77,18 +76,18 @@ export function useAuctionChartOptions(
 	}
 }
 
-export function createAuctionDataset(
-	configs: DatasetConfig[],
-	isDark: boolean
-) {
+export function createAuctionDataset(configs: DatasetConfig[]) {
+	const colors = getChartColors()
 	return {
 		labels: configs[0]?.data.map((p) => p.x) ?? [],
 		datasets: configs.map((cfg) => ({
 			label: cfg.label,
 			data: cfg.data,
 			pointBackgroundColor: cfg.data.map((p) => cfg.pointColorFn(p)),
-			pointBorderColor: isDark ? '#fff' : '#000',
+			pointBorderColor: colors.tooltip.background,
+			pointBorderWidth: 2,
 			pointRadius: 5,
+			pointHoverRadius: 7,
 			showLine: false,
 		})),
 	}

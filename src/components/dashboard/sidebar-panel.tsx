@@ -4,17 +4,19 @@ import { Icon } from '@iconify/react'
 import { motion } from 'motion/react'
 import Image from 'next/image'
 import NextLink from 'next/link'
+import { useTranslations } from 'next-intl'
 import {
 	type Dispatch,
 	type PointerEvent as ReactPointerEvent,
 	type RefObject,
 	type SetStateAction,
+	useEffect,
 	useRef,
 	useState,
 } from 'react'
 import { DashboardProfileCard } from '@/components/dashboard-profile-card'
 import { openItemSearch } from '@/components/modals/item-search'
-import { Tooltip } from '@/components/ui'
+import { Button, Tooltip } from '@/components/ui'
 import type { User } from '@/entities/user'
 import { cn } from '@/shared/lib/cn'
 import {
@@ -30,6 +32,19 @@ import { ProfileMenu } from './profile-menu'
 import { SpaceNav } from './space-nav'
 import { SpaceSwitcher } from './space-switcher'
 import type { SidebarLayout, Space, SpaceItem, SpacesState } from './types'
+
+const SZREPORT_VARIANTS = [
+	{
+		image: '/public/images/szreport/report.jpg',
+		titleKey: 'nav.sz_report.news',
+		href: 'https://t.me/+RNCSnbFYQt1lZDAy',
+	},
+	{
+		image: '/public/images/szreport/promo.jpg',
+		titleKey: 'nav.sz_report.promo',
+		href: 'https://t.me/+uWz2wu5Biak1ZGEy',
+	},
+] as const
 
 export function SidebarPanel({
 	layout,
@@ -90,8 +105,42 @@ export function SidebarPanel({
 	sidebarRef: RefObject<HTMLDivElement | null>
 	sidebarContentRef: RefObject<HTMLDivElement | null>
 }) {
+	const t = useTranslations()
 	const [resizing, setResizing] = useState(false)
 	const dragRef = useRef<{ start: number; size: number } | null>(null)
+	const [szReportIndex, setSzReportIndex] = useState(0)
+
+	useEffect(() => {
+		setSzReportIndex(Math.floor(Math.random() * SZREPORT_VARIANTS.length))
+	}, [])
+
+	const szReport = SZREPORT_VARIANTS[szReportIndex]
+	const szReportTitle = t(szReport.titleKey)
+	const renderSzReportLink = (showLabel: boolean) => (
+		<NextLink
+			aria-label={showLabel ? undefined : szReportTitle}
+			className={cn(
+				'hover:bg-primary/40 -mx-3 cursor-pointer items-center gap-2 rounded-2xl p-1 px-2 transition-colors',
+				showLabel ? 'hidden lg:flex' : 'flex justify-center'
+			)}
+			href={szReport.href}
+			rel="noopener noreferrer"
+			target="_blank"
+		>
+			<Image
+				alt="szreport"
+				className="rounded-xl"
+				height={32}
+				src={szReport.image}
+				width={32}
+			/>
+			{showLabel ? (
+				<span className="text-primary hidden text-sm lg:block">
+					{szReportTitle}
+				</span>
+			) : null}
+		</NextLink>
+	)
 
 	const startResize = (event: ReactPointerEvent<HTMLDivElement>) => {
 		event.preventDefault()
@@ -200,17 +249,18 @@ export function SidebarPanel({
 								position={tooltipPosition}
 							>
 								<Tooltip.Trigger asChild>
-									<button
+									<Button
 										aria-label="Поиск"
-										className="smooth text-muted-foreground hover:bg-card hover:text-foreground flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg"
 										onClick={openItemSearch}
-										type="button"
+										size={'icon'}
+										title="Поиск · Ctrl+К"
+										variant={'ghost'}
 									>
 										<Icon
 											className="size-4"
 											icon="lucide:search"
 										/>
-									</button>
+									</Button>
 								</Tooltip.Trigger>
 								<Tooltip.Content>
 									Поиск · Ctrl+К
@@ -221,21 +271,21 @@ export function SidebarPanel({
 								position={tooltipPosition}
 							>
 								<Tooltip.Trigger asChild>
-									<button
+									<Button
 										aria-label={
 											collapsed
 												? 'Развернуть панель'
 												: 'Свернуть панель'
 										}
-										className="smooth text-muted-foreground hover:bg-card hover:text-foreground flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg"
 										onClick={onToggleCollapsed}
-										type="button"
+										size={'icon'}
+										variant={'ghost'}
 									>
 										<Icon
 											className="size-4"
 											icon={collapseIcon}
 										/>
-									</button>
+									</Button>
 								</Tooltip.Trigger>
 								<Tooltip.Content>
 									{collapsed
@@ -327,6 +377,21 @@ export function SidebarPanel({
 								position={tooltipPosition}
 							>
 								<Tooltip.Trigger asChild>
+									{renderSzReportLink(false)}
+								</Tooltip.Trigger>
+								<Tooltip.Content>
+									{szReportTitle}
+								</Tooltip.Content>
+							</Tooltip.Root>
+						) : (
+							renderSzReportLink(true)
+						)}
+						{collapsed ? (
+							<Tooltip.Root
+								delay={150}
+								position={tooltipPosition}
+							>
+								<Tooltip.Trigger asChild>
 									<NextLink
 										aria-current={
 											isSettingsActive
@@ -410,19 +475,20 @@ export function SidebarPanel({
 					</div>
 				) : (
 					<>
+						{renderSzReportLink(false)}
 						<span
 							aria-hidden="true"
 							className="bg-border h-6 w-px shrink-0"
 						/>
-						<button
+						<Button
 							aria-label="Поиск"
-							className="smooth text-muted-foreground hover:bg-card hover:text-foreground flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl"
 							onClick={openItemSearch}
+							size={'icon'}
 							title="Поиск · Ctrl+К"
-							type="button"
+							variant={'ghost'}
 						>
 							<Icon className="size-4" icon="lucide:search" />
-						</button>
+						</Button>
 						<ProfileMenu
 							loggingOut={loggingOut}
 							onLogout={onLogout}

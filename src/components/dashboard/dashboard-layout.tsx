@@ -3,10 +3,10 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { usePathname, useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import ItemSearchModal from '@/components/modals/item-search'
 import { userQueries, userService } from '@/entities/user'
 import { getQueryClient } from '@/providers/QueryProvider'
 import { cn } from '@/shared/lib/cn'
-import ItemSearchModal from '@/components/modals/item-search'
 import {
 	COLLAPSED_WIDTH,
 	DEFAULT_HORIZONTAL_SIZE,
@@ -222,8 +222,8 @@ export function DashboardLayout({
 			activeItem={activeItem}
 			activeSpace={activeSpace}
 			backItem={backItem}
-			collapseIcon={collapseIcon}
 			collapsed={collapsed}
+			collapseIcon={collapseIcon}
 			isBottom={isBottom}
 			isMeRoute={isMeRoute}
 			isSettingsActive={isSettingsActive}

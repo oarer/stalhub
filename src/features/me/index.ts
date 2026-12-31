@@ -16,6 +16,8 @@ export { PersonalizationSection } from './ui/components/settings/Personalization
 export { ProfileMusicSection } from './ui/components/settings/ProfileMusicSection'
 export { RegionSection } from './ui/components/settings/RegionSection'
 export { SessionsSection } from './ui/components/settings/SessionsSection'
+export { SettingRow } from './ui/components/settings/SettingRow'
+export { SettingsSection } from './ui/components/settings/SettingsSection'
 export {
 	SOCIAL_ICONS,
 	SOCIAL_NETWORKS,

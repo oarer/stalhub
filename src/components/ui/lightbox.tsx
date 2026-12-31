@@ -208,7 +208,7 @@ export function LightBoxContent({
 		<div
 			aria-modal="true"
 			className={cn(
-				'bg-background/85 fixed inset-0 z-[9999999] flex cursor-zoom-in items-center justify-center backdrop-blur-sm',
+				'bg-background/85 fixed inset-0 z-9999999 flex cursor-zoom-in items-center justify-center backdrop-blur-sm',
 				closing
 					? 'pointer-events-none animate-[fade-out_180ms_ease-in_forwards]'
 					: 'animate-[fade-in_180ms_ease-out]'

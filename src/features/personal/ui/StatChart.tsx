@@ -15,7 +15,11 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { useMemo } from 'react'
 import { Line } from 'react-chartjs-2'
-import { getBaseLineOptions } from '@/lib/chart-theme'
+import {
+	getBaseLineOptions,
+	getChartColors,
+	withChartAlpha,
+} from '@/lib/chart-theme'
 import { formatStatValue, type SeriesPoint, toDeltaPoints } from './statMeta'
 
 ChartJS.register(
@@ -44,6 +48,8 @@ export function StatChart({
 	const { resolvedTheme } = useTheme()
 	const t = useTranslations('personal')
 	const locale = useLocale()
+	const colors = getChartColors()
+	const palette = colors.palette
 
 	const shown = useMemo(
 		() => (mode === 'delta' ? toDeltaPoints(points) : points),
@@ -62,7 +68,7 @@ export function StatChart({
 						minute: '2-digit',
 					})
 		})
-		const accent = mode === 'delta' ? '#22c55e' : '#0092D1'
+		const accent = mode === 'delta' ? palette.success : palette.chart1
 		return {
 			labels,
 			datasets: [
@@ -75,8 +81,10 @@ export function StatChart({
 					fill: true,
 					tension: 0,
 					borderWidth: 2.5,
-					pointRadius: 4,
-					pointHoverRadius: 6,
+					pointRadius: 0,
+					pointHoverRadius: 5,
+					pointHoverBorderWidth: 2,
+					pointHoverBorderColor: colors.tooltip.background,
 					borderColor: accent,
 					// Градиентная заливка как в демо на лендинге:
 					// насыщенно под линией -> почти прозрачно к низу.
@@ -94,14 +102,14 @@ export function StatChart({
 							0,
 							chartArea.bottom
 						)
-						gradient.addColorStop(0, `${accent}59`)
-						gradient.addColorStop(1, `${accent}05`)
+						gradient.addColorStop(0, withChartAlpha(accent, 0.35))
+						gradient.addColorStop(1, withChartAlpha(accent, 0.02))
 						return gradient
 					},
 				},
 			],
 		}
-	}, [shown, label, mode, locale, t])
+	}, [shown, label, mode, locale, t, colors.tooltip.background, palette])
 
 	const allEqual = shown.length > 1 && shown.every((p) => p.v === shown[0]?.v)
 

@@ -14,16 +14,16 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { mtsExtended } from '@/app/fonts'
-import { MobileHeaderBar } from '@/components/mobile-header-bar'
 import {
 	getActiveSpaceItemId,
-	SpaceModal,
-	SpaceSwitcher,
-	useDashboardSpaces,
 	useSpaceItems,
-	useSpaceManager,
 	useSpaceNavItems,
-} from '@/components/dashboard-sidebar'
+} from '@/components/dashboard/navigation'
+import { SpaceModal } from '@/components/dashboard/space-modal'
+import { SpaceSwitcher } from '@/components/dashboard/space-switcher'
+import { useDashboardSpaces } from '@/components/dashboard/storage'
+import { useSpaceManager } from '@/components/dashboard/use-space-manager'
+import { MobileHeaderBar } from '@/components/mobile-header-bar'
 import { openItemSearch } from '@/components/modals/item-search'
 import { UserAvatar } from '@/components/ui'
 import { userQueries, userService } from '@/entities/user'

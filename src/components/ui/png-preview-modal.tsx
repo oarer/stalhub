@@ -47,12 +47,12 @@ export function PngPreviewModal({
 				<Modal.Body>
 					{previewUrl ? (
 						<LightBox.Root>
-							<LightBox.Trigger className="p-0" variant="ghost">
+							<LightBox.Trigger asChild>
 								<Image
 									alt={alt}
 									className={cn(
-										'border-border/70 rounded-2xl border',
-										imageClassName
+									'border-border/70 h-auto max-h-[60dvh] w-full max-w-full rounded-2xl border object-contain',
+									imageClassName
 									)}
 									height={600}
 									priority

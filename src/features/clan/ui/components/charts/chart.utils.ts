@@ -17,10 +17,10 @@ export const ABSENCE_LOOKBACK_DAYS = 30
 const WEEKS_PER_MONTH = 4
 
 export const METRICS = [
-	{ value: 'kd', label: 'clan.metrics.kd', color: '#0092D1' },
-	{ value: 'kda', label: 'clan.metrics.kda', color: '#a855f7' },
-	{ value: 'kills', label: 'clan.metrics.kills', color: '#f59e0b' },
-	{ value: 'grenades', label: 'clan.metrics.grenades', color: '#84cc16' },
+	{ value: 'kd', label: 'clan.metrics.kd', color: 'chart1' },
+	{ value: 'kda', label: 'clan.metrics.kda', color: 'chart2' },
+	{ value: 'kills', label: 'clan.metrics.kills', color: 'chart4' },
+	{ value: 'grenades', label: 'clan.metrics.grenades', color: 'chart3' },
 ] as const
 
 export type Metric = (typeof METRICS)[number]['value']

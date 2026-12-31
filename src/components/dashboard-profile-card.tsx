@@ -15,7 +15,7 @@ export function DashboardProfileCard({
 	onLogout: () => void
 }) {
 	return (
-		<Card.Root className="px-0! py-0!">
+		<Card.Root className="-mx-3 px-0! py-0!">
 			{user ? (
 				<div className="flex items-center gap-3 px-3 py-3">
 					<div className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl">

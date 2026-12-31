@@ -2,8 +2,8 @@
 
 import { useTranslations } from 'next-intl'
 import { Switch } from '@/components/ui'
+import { SettingRow, SettingsSection } from '@/features/me'
 import type { BoostMode } from '@/types/clan/clan.type'
-import { SettingsPanel, SettingsPanelRow } from './SettingsPanel'
 
 interface BoostModeSectionProps {
 	boostMode: BoostMode
@@ -20,13 +20,11 @@ export function ConsumablesSection({
 }: BoostModeSectionProps) {
 	const t = useTranslations()
 	return (
-		<SettingsPanel
-			icon="lucide:flask-conical"
-			title={t('clan.consumables.title')}
-		>
+		<SettingsSection title={t('clan.consumables.title')}>
 			<div className="flex flex-col">
-				<SettingsPanelRow
+				<SettingRow
 					description={t('clan.consumables.boosts.modeHint')}
+					icon="lucide:flask-conical"
 					title={t('clan.consumables.boosts.modeLabel')}
 				>
 					<Switch
@@ -35,9 +33,10 @@ export function ConsumablesSection({
 							onSetBoostMode(checked ? 'ISSUED' : 'SELF')
 						}}
 					/>
-				</SettingsPanelRow>
-				<SettingsPanelRow
+				</SettingRow>
+				<SettingRow
 					description={t('clan.consumables.grenade.modeHint')}
+					icon="lucide:bomb"
 					title={t('clan.consumables.grenade.modeLabel')}
 				>
 					<Switch
@@ -46,8 +45,8 @@ export function ConsumablesSection({
 							onSetGrenadeMode(checked ? 'ISSUED' : 'SELF')
 						}}
 					/>
-				</SettingsPanelRow>
+				</SettingRow>
 			</div>
-		</SettingsPanel>
+		</SettingsSection>
 	)
 }

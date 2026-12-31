@@ -2,9 +2,24 @@
 
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
-import NextLink from 'next/link'
-import { UserAvatar } from '@/components/ui'
+import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import { useEffect, useState } from 'react'
+import { Button, UserAvatar } from '@/components/ui'
 import type { User } from '@/entities/user'
+
+const SZREPORT_VARIANTS = [
+	{
+		image: '/public/images/szreport/report.jpg',
+		titleKey: 'nav.sz_report.news',
+		href: 'https://t.me/+RNCSnbFYQt1lZDAy',
+	},
+	{
+		image: '/public/images/szreport/promo.jpg',
+		titleKey: 'nav.sz_report.promo',
+		href: 'https://t.me/+uWz2wu5Biak1ZGEy',
+	},
+] as const
 
 export function MobileHeaderBar({
 	user,
@@ -17,9 +32,19 @@ export function MobileHeaderBar({
 	onOpenMenu: () => void
 	onSearch: () => void
 }) {
+	const t = useTranslations()
+	const [szReportIndex, setSzReportIndex] = useState(0)
+
+	useEffect(() => {
+		setSzReportIndex(Math.floor(Math.random() * SZREPORT_VARIANTS.length))
+	}, [])
+
+	const szReport = SZREPORT_VARIANTS[szReportIndex]
+	const szReportTitle = t(szReport.titleKey)
+
 	return (
 		<header className="border-border/60 bg-card/85 sticky top-3 z-40 mx-3 flex h-14 items-center justify-between gap-2 rounded-2xl border px-3 shadow-2xl shadow-black/30 backdrop-blur-xl lg:hidden">
-			<NextLink
+			<Link
 				className="group flex min-w-0 shrink items-center gap-2.5"
 				href="/"
 			>
@@ -33,22 +58,39 @@ export function MobileHeaderBar({
 				<span className="smooth truncate text-xs font-semibold text-white group-hover:text-white/80">
 					stalhub
 				</span>
-			</NextLink>
+			</Link>
 			<div className="flex shrink-0 items-center gap-1.5">
-				<button
+				<Link
+					aria-label={szReportTitle}
+					className="smooth hover:bg-accent flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors"
+					href={szReport.href}
+					rel="noopener noreferrer"
+					target="_blank"
+					title={szReportTitle}
+				>
+					<Image
+						alt="szreport"
+						className="rounded-lg"
+						height={32}
+						src={szReport.image}
+						width={32}
+					/>
+				</Link>
+				<Button
 					aria-label="Поиск"
-					className="smooth text-muted-foreground hover:bg-card hover:text-foreground focus-visible:ring-ring flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl focus-visible:ring-2 focus-visible:outline-none"
 					onClick={onSearch}
-					type="button"
+					size={'icon'}
+					variant={'ghost'}
 				>
 					<Icon className="size-4" icon="lucide:search" />
-				</button>
-				<button
+				</Button>
+				<Button
 					aria-expanded={menuOpen}
 					aria-label="Открыть меню"
-					className="smooth border-border/60 hover:border-primary/40 focus-visible:ring-ring relative flex size-10 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-xl border bg-white/2 text-white/60 focus-visible:ring-2 focus-visible:outline-none"
+					className="p-0!"
 					onClick={onOpenMenu}
 					type="button"
+					variant={'outline'}
 				>
 					{user ? (
 						<UserAvatar
@@ -61,7 +103,7 @@ export function MobileHeaderBar({
 					) : (
 						<Icon className="size-4.5" icon="lucide:menu" />
 					)}
-				</button>
+				</Button>
 			</div>
 		</header>
 	)

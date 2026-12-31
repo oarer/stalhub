@@ -1,7 +1,7 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import type { ChartOptions, TooltipItem } from 'chart.js'
+import type { TooltipItem } from 'chart.js'
 import {
 	BarElement,
 	CategoryScale,
@@ -15,7 +15,6 @@ import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { useMemo } from 'react'
 import { Bar } from 'react-chartjs-2'
-import { montserrat } from '@/app/fonts'
 import { Badge } from '@/components/ui'
 import { Button } from '@/components/ui'
 import { Card } from '@/components/ui'
@@ -38,6 +37,7 @@ import {
 } from '@/entities/clan'
 import type { LoadoutData } from '@/entities/loadout'
 import { STAGE_TYPE_COLORS } from '@/features/clan/ui/clan.const'
+import { getBaseBarOptions, getChartColors } from '@/lib/chart-theme'
 import { formatDate, mskDate } from '@/lib/date'
 import type { ClanMember, GrenadeStagesResponse } from '@/types/clan/clan.type'
 import {
@@ -120,9 +120,7 @@ export function PlayerList({
 	const t = useTranslations()
 
 	const { resolvedTheme } = useTheme()
-	const isDark = resolvedTheme === 'dark'
-	const axisColor = isDark ? '#a3a3a3' : '#525252'
-	const gridColor = isDark ? '#3f3f46' : '#e5e5e5'
+	const palette = getChartColors().palette
 
 	const chartRows = useMemo(() => {
 		if (!selectedPlayer) return []
@@ -147,73 +145,24 @@ export function PlayerList({
 			{
 				label: t('clan.charts.kdShort'),
 				data: chartRows.map((r) => r.kd),
-				backgroundColor: '#0092D1',
-				borderRadius: 4,
+				backgroundColor: palette.chart1,
+				borderRadius: 6,
 			},
 			{
 				label: t('clan.metrics.grenades'),
 				data: chartRows.map((r) => r.grenades),
-				backgroundColor: '#84cc16',
-				borderRadius: 4,
+				backgroundColor: palette.chart4,
+				borderRadius: 6,
 			},
 		],
 	}
 
-	const barOptions: ChartOptions<'bar'> = {
-		maintainAspectRatio: false,
-		responsive: true,
-		plugins: {
-			legend: {
-				display: true,
-				position: 'top',
-				labels: {
-					usePointStyle: true,
-					pointStyle: 'rectRounded',
-					boxWidth: 10,
-					boxHeight: 10,
-					padding: 12,
-					color: isDark ? '#c2c2c2' : '#404040',
-					font: {
-						size: 12,
-						weight: 'bold',
-						family: montserrat.style.fontFamily,
-					},
-				},
-			},
-			title: { display: false },
-			tooltip: {
-				backgroundColor: isDark ? '#080808' : '#fff',
-				titleColor: isDark ? '#fbfbfe' : '#171717',
-				bodyColor: isDark ? '#d4d4d4' : '#525252',
-				borderColor: isDark ? '#3d4a52' : '#e5e5e5',
-				borderWidth: 1,
-				titleFont: { size: 13, weight: 'bold' },
-				bodyFont: { size: 12, weight: 'bold' },
-				padding: 10,
-				callbacks: {
-					label: (item: TooltipItem<'bar'>) =>
-						`${item.dataset.label}: ${Number(item.raw ?? 0).toFixed(2)}`,
-				},
-			},
-		},
-		scales: {
-			x: {
-				ticks: {
-					color: axisColor,
-					maxRotation: 45,
-					font: { size: 11, weight: 'bold' },
-				},
-				grid: { display: false },
-			},
-			y: {
-				beginAtZero: true,
-				ticks: {
-					color: axisColor,
-					font: { size: 11, weight: 'bold' },
-				},
-				grid: { color: gridColor },
-			},
-		},
+	const barOptions = getBaseBarOptions('')
+	if (barOptions.plugins?.tooltip) {
+		barOptions.plugins.tooltip.callbacks = {
+			label: (item: TooltipItem<'bar'>) =>
+				`${item.dataset.label}: ${Number(item.raw ?? 0).toFixed(2)}`,
+		}
 	}
 
 	const columns = useMemo<ColumnDef<PlayerAgg>[]>(
@@ -487,6 +436,7 @@ export function PlayerList({
 									<div className="h-48">
 										<Bar
 											data={chartData}
+											key={resolvedTheme ?? 'light'}
 											options={barOptions}
 										/>
 									</div>

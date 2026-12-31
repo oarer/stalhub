@@ -13,10 +13,14 @@ import {
 	Tooltip,
 	type TooltipItem,
 } from 'chart.js'
+import { useTheme } from 'next-themes'
 import { useMemo } from 'react'
 import { Line } from 'react-chartjs-2'
-import { unbounded } from '@/app/fonts'
-import { getChartColors } from '@/lib/chart-theme'
+import {
+	getBaseLineOptions,
+	getChartColors,
+	withChartAlpha,
+} from '@/lib/chart-theme'
 import type { BPSimResult } from '../utils/bp'
 
 ChartJS.register(
@@ -29,9 +33,6 @@ ChartJS.register(
 	Filler
 )
 
-const CHART_FONT = unbounded.style.fontFamily
-ChartJS.defaults.font.family = CHART_FONT
-
 const shortDate = (iso: string) =>
 	new Date(`${iso}T12:00:00`).toLocaleDateString('ru-RU', {
 		day: 'numeric',
@@ -39,7 +40,10 @@ const shortDate = (iso: string) =>
 	})
 
 export function BPProgressChart({ sim }: { sim: BPSimResult }) {
+	const { resolvedTheme } = useTheme()
 	const labels = useMemo(() => sim.days.map((d) => d.date), [sim])
+	const colors = getChartColors()
+	const palette = colors.palette
 
 	const data = useMemo((): ChartData<'line'> => {
 		return {
@@ -48,12 +52,39 @@ export function BPProgressChart({ sim }: { sim: BPSimResult }) {
 				{
 					label: 'level',
 					data: sim.days.map((d) => d.level),
-					borderColor: '#fafafa',
-					backgroundColor: 'rgba(250,250,250,0.06)',
-					borderWidth: 2,
+					borderColor: palette.chart1,
+					backgroundColor: (context: {
+						chart: {
+							ctx: CanvasRenderingContext2D
+							chartArea?: { top: number; bottom: number }
+						}
+					}) => {
+						const { ctx, chartArea } = context.chart
+						if (!chartArea) {
+							return withChartAlpha(palette.chart1, 0.2)
+						}
+						const gradient = ctx.createLinearGradient(
+							0,
+							chartArea.top,
+							0,
+							chartArea.bottom
+						)
+						gradient.addColorStop(
+							0,
+							withChartAlpha(palette.chart1, 0.3)
+						)
+						gradient.addColorStop(
+							1,
+							withChartAlpha(palette.chart1, 0.02)
+						)
+						return gradient
+					},
+					borderWidth: 2.5,
 					pointRadius: 0,
 					pointHitRadius: 8,
-					pointHoverRadius: 4,
+					pointHoverRadius: 5,
+					pointHoverBorderWidth: 2,
+					pointHoverBorderColor: colors.tooltip.background,
 					stepped: true,
 					fill: true,
 					tension: 0,
@@ -61,34 +92,24 @@ export function BPProgressChart({ sim }: { sim: BPSimResult }) {
 				{
 					label: 'target',
 					data: sim.days.map(() => sim.targetLevel),
-					borderColor: 'rgba(161,161,170,0.7)',
+					borderColor: colors.axis,
 					borderWidth: 1.5,
-					borderDash: [6, 5],
+					borderDash: [5, 5],
 					pointRadius: 0,
 					pointHitRadius: 0,
 					tension: 0,
 				},
 			],
 		}
-	}, [sim, labels])
+	}, [sim, labels, palette, colors.axis, colors.tooltip.background])
 
-	const colors = getChartColors()
-
+	const base = getBaseLineOptions()
 	const options: ChartOptions<'line'> = {
-		maintainAspectRatio: false,
-		responsive: true,
-		interaction: { mode: 'index', intersect: false },
+		...base,
 		plugins: {
-			legend: { display: false },
+			...base.plugins,
 			tooltip: {
-				backgroundColor: colors.tooltip.background,
-				titleColor: colors.tooltip.titleColor,
-				bodyColor: colors.tooltip.bodyColor,
-				borderColor: colors.tooltip.borderColor,
-				borderWidth: 1,
-				padding: 10,
-				titleFont: { size: 12, weight: 'bold', family: CHART_FONT },
-				bodyFont: { size: 12, family: CHART_FONT },
+				...base.plugins?.tooltip,
 				callbacks: {
 					title: (items: TooltipItem<'line'>[]) => {
 						const i = items[0]?.dataIndex ?? 0
@@ -102,24 +123,21 @@ export function BPProgressChart({ sim }: { sim: BPSimResult }) {
 			},
 		},
 		scales: {
+			...base.scales,
 			x: {
-				grid: { display: false },
-				border: { color: colors.axis },
+				...base.scales?.x,
 				ticks: {
-					color: colors.axis,
+					...base.scales?.x?.ticks,
 					maxTicksLimit: 8,
-					font: { size: 11, family: CHART_FONT },
 					callback: (_, index) => shortDate(labels[index] ?? ''),
 				},
 			},
 			y: {
+				...base.scales?.y,
 				beginAtZero: true,
 				suggestedMax: sim.targetLevel,
-				border: { color: colors.axis },
-				grid: { color: colors.grid },
 				ticks: {
-					color: colors.axis,
-					font: { size: 11, family: CHART_FONT },
+					...base.scales?.y?.ticks,
 					maxTicksLimit: 5,
 					callback: (v) =>
 						typeof v === 'number' ? v.toLocaleString('ru-RU') : v,
@@ -130,7 +148,11 @@ export function BPProgressChart({ sim }: { sim: BPSimResult }) {
 
 	return (
 		<div className="relative h-64 w-full md:h-72">
-			<Line data={data} options={options} />
+			<Line
+				data={data}
+				key={resolvedTheme ?? 'light'}
+				options={options}
+			/>
 		</div>
 	)
 }

@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { Switch } from '@/components/ui'
-import { SettingsPanel, SettingsPanelRow } from './SettingsPanel'
+import { SettingRow, SettingsSection } from '@/features/me'
 
 interface PublicProfileSectionProps {
 	isPublic: boolean
@@ -17,21 +17,23 @@ export function PublicProfileSection({
 }: PublicProfileSectionProps) {
 	const t = useTranslations()
 	return (
-		<SettingsPanel
+		<SettingsSection
 			description={t('clan.settings.publicDesc')}
-			icon="lucide:eye"
 			title={t('clan.settings.publicTitle')}
 		>
-			<SettingsPanelRow
-				description={t('clan.settings.publicToggleHint')}
-				title={t('clan.settings.publicToggle')}
-			>
-				<Switch
-					checked={isPublic}
-					disabled={isPending}
-					onCheckedChange={onToggle}
-				/>
-			</SettingsPanelRow>
-		</SettingsPanel>
+			<div className="flex flex-col">
+				<SettingRow
+					description={t('clan.settings.publicToggleHint')}
+					icon="lucide:eye"
+					title={t('clan.settings.publicToggle')}
+				>
+					<Switch
+						checked={isPublic}
+						disabled={isPending}
+						onCheckedChange={onToggle}
+					/>
+				</SettingRow>
+			</div>
+		</SettingsSection>
 	)
 }

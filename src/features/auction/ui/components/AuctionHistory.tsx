@@ -103,14 +103,17 @@ export default function AuctionHistory({ data }: Props) {
 				data: points,
 				pointColorFn: (p) => getArtifactColor((p as HistoryPoint).qlt),
 			},
-		],
-		resolvedTheme === 'dark'
+		]
 	)
 
 	return (
 		<Card.Root>
 			<Card.Content className="h-80 w-full">
-				<Scatter data={dataForChart} options={options} />
+				<Scatter
+					data={dataForChart}
+					key={resolvedTheme ?? 'light'}
+					options={options}
+				/>
 			</Card.Content>
 		</Card.Root>
 	)

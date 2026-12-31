@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { useMemo } from 'react'
 import { Bar } from 'react-chartjs-2'
+import { getChartColors } from '@/lib/chart-theme'
 import { ChartCard } from './ChartCard'
 import type { SessionResult } from './chart.utils'
 import { resultBarOptions } from './chartOptions'
@@ -17,6 +18,7 @@ export function SessionResultsChart({
 }: SessionResultsChartProps) {
 	const t = useTranslations()
 	const { resolvedTheme } = useTheme()
+	const palette = getChartColors().palette
 	const data = useMemo(
 		() => ({
 			labels: sessionResults.map((s) => s.label),
@@ -26,20 +28,20 @@ export function SessionResultsChart({
 					data: sessionResults.map((s) =>
 						s.victory === 'win' ? 1 : 0
 					),
-					backgroundColor: '#22c55e',
-					borderRadius: 4,
+					backgroundColor: palette.success,
+					borderRadius: 6,
 				},
 				{
 					label: t('clan.charts.defeats'),
 					data: sessionResults.map((s) =>
 						s.victory === 'loss' ? 1 : 0
 					),
-					backgroundColor: '#ef4444',
-					borderRadius: 4,
+					backgroundColor: palette.destructive,
+					borderRadius: 6,
 				},
 			],
 		}),
-		[sessionResults, t]
+		[sessionResults, palette, t]
 	)
 	const options = resultBarOptions()
 
