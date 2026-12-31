@@ -12,11 +12,16 @@ import {
 	Tooltip,
 } from 'chart.js'
 import { useLocale, useTranslations } from 'next-intl'
+import { useTheme } from 'next-themes'
 import { useMemo } from 'react'
 import { Line } from 'react-chartjs-2'
-import { Card } from '@/components/ui/Card'
+import { Card } from '@/components/ui'
 import { adminAwardsQueries } from '@/entities/admin'
-import { getChartColors } from '@/lib/chart-theme'
+import {
+	getBaseLineOptions,
+	getChartColors,
+	withChartAlpha,
+} from '@/lib/chart-theme'
 import type { AdminAwardCampaign, AdminAwardMetrics } from '@/types/admin.type'
 import { ChartShell, MetricCard } from '../dashboard/components/Shared'
 
@@ -118,7 +123,7 @@ export default function MetricsTab({
 						>
 							<div className="flex items-start justify-between gap-2">
 								<div className="flex flex-col">
-									<p className="text-sm font-semibold">
+									<p className="text-sm">
 										{title(
 											category.title_i18n as Record<
 												string,
@@ -132,7 +137,7 @@ export default function MetricsTab({
 									</span>
 								</div>
 								<div className="text-right">
-									<p className="text-sm font-semibold">
+									<p className="text-sm">
 										{category.votes_count}
 									</p>
 									<span className="text-muted-foreground text-xs">
@@ -148,7 +153,7 @@ export default function MetricsTab({
 									>
 										<DonutChart percent={nominee.share} />
 										<div className="flex min-w-0 flex-col">
-											<span className="truncate text-xs font-medium">
+											<span className="truncate text-xs">
 												{nominee.name}
 											</span>
 											<span className="text-muted-foreground text-[11px] tabular-nums">
@@ -223,7 +228,7 @@ function DonutChart({
 				/>
 			</g>
 			<text
-				className="text-foreground fill-current text-[10px] font-semibold tabular-nums"
+				className="text-foreground fill-current text-[10px] tabular-nums"
 				dominantBaseline="central"
 				textAnchor="middle"
 				x={size / 2}
@@ -238,8 +243,11 @@ function DonutChart({
 function Timeline({ data }: { data: AdminAwardMetrics | undefined }) {
 	const t = useTranslations()
 	const locale = useLocale()
+	const { resolvedTheme } = useTheme()
 	const buckets = data?.timeline.buckets ?? []
 	const granularity = data?.timeline.granularity ?? 'day'
+	const colors = getChartColors()
+	const accent = colors.palette.chart1
 
 	const chartData = useMemo(() => {
 		const labels = buckets.map((bucket) => {
@@ -260,68 +268,67 @@ function Timeline({ data }: { data: AdminAwardMetrics | undefined }) {
 				{
 					label: t('admin.awards.metrics.votes'),
 					data: buckets.map((bucket) => bucket.votes),
-					borderColor: '#8b5cf6',
-					backgroundColor: 'rgba(139, 92, 246, 0.18)',
+					borderColor: accent,
+					backgroundColor: (context: {
+						chart: {
+							ctx: CanvasRenderingContext2D
+							chartArea?: { top: number; bottom: number }
+						}
+					}) => {
+						const { ctx, chartArea } = context.chart
+						if (!chartArea) return withChartAlpha(accent, 0.2)
+						const gradient = ctx.createLinearGradient(
+							0,
+							chartArea.top,
+							0,
+							chartArea.bottom
+						)
+						gradient.addColorStop(0, withChartAlpha(accent, 0.32))
+						gradient.addColorStop(1, withChartAlpha(accent, 0.02))
+						return gradient
+					},
 					borderWidth: 2.5,
-					pointRadius: 2,
+					pointRadius: 0,
 					pointHoverRadius: 5,
+					pointHoverBorderWidth: 2,
+					pointHoverBorderColor: colors.tooltip.background,
 					pointHitRadius: 8,
 					tension: 0.35,
 					fill: true,
 				},
 			],
 		}
-	}, [buckets, granularity, locale, t])
+	}, [buckets, granularity, locale, t, accent, colors.tooltip.background])
 
-	const colors = getChartColors()
-	const options = useMemo(
-		() => ({
-			responsive: true,
-			maintainAspectRatio: false,
-			interaction: { intersect: false, mode: 'index' as const },
-			plugins: {
-				legend: { display: false },
-				tooltip: {
-					backgroundColor: colors.tooltip.background,
-					titleColor: colors.tooltip.titleColor,
-					bodyColor: colors.tooltip.bodyColor,
-					borderColor: colors.tooltip.borderColor,
-					borderWidth: 1,
-					padding: 10,
-					callbacks: {
-						title: (items: { dataIndex: number }[]) =>
-							items.length
-								? new Date(
-										buckets[items[0].dataIndex]?.at ?? ''
-									).toLocaleString(locale)
-								: '',
-					},
+	const base = getBaseLineOptions()
+	const options = {
+		...base,
+		plugins: {
+			...base.plugins,
+			tooltip: {
+				...base.plugins?.tooltip,
+				callbacks: {
+					title: (items: { dataIndex: number }[]) =>
+						items.length
+							? new Date(
+									buckets[items[0].dataIndex]?.at ?? ''
+								).toLocaleString(locale)
+							: '',
 				},
 			},
-			scales: {
-				x: {
-					grid: { display: false },
-					ticks: {
-						color: colors.axis,
-						maxTicksLimit: 8,
-						maxRotation: 0,
-						font: { size: 11, weight: 'bold' as const },
-					},
-				},
-				y: {
-					beginAtZero: true,
-					ticks: {
-						color: colors.axis,
-						maxTicksLimit: 6,
-						precision: 0,
-						font: { size: 11, weight: 'bold' as const },
-					},
-					grid: { color: colors.grid },
+		},
+		scales: {
+			...base.scales,
+			y: {
+				...base.scales?.y,
+				ticks: {
+					...base.scales?.y?.ticks,
+					maxTicksLimit: 6,
+					precision: 0,
 				},
 			},
-		}),
-		[buckets, colors, locale]
-	)
+		},
+	}
 
 	if (buckets.length === 0)
 		return (
@@ -332,7 +339,11 @@ function Timeline({ data }: { data: AdminAwardMetrics | undefined }) {
 
 	return (
 		<div className="h-56 w-full">
-			<Line data={chartData} options={options} />
+			<Line
+				data={chartData}
+				key={resolvedTheme ?? 'light'}
+				options={options}
+			/>
 		</div>
 	)
 }

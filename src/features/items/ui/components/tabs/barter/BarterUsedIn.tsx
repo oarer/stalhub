@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { Divider } from '@/components/ui/Divider'
+import { Divider } from '@/components/ui'
 import { InfoColor, infoColorMap, type Locale } from '@/entities/items'
 import type { UsedInItem } from '@/types/barter.type'
 import { messageToString } from '@/utils/itemUtils'
@@ -18,7 +18,7 @@ export function BarterUsedIn({ items, locale }: Props) {
 		<>
 			<Divider />
 			<section className="flex flex-col gap-3">
-				<h2 className="text-sm font-semibold">
+				<h2 className="text-sm">
 					{t('barter.used_in')}:
 				</h2>
 
@@ -38,7 +38,7 @@ export function BarterUsedIn({ items, locale }: Props) {
 							/>
 
 							<p
-								className="max-w-24 truncate text-sm font-semibold"
+								className="max-w-24 truncate text-sm"
 								style={{
 									color:
 										infoColorMap[

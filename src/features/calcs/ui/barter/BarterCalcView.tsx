@@ -6,9 +6,9 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
 import {
 	type BarterTreeNode,
 	barterCalcQueries,
@@ -132,16 +132,16 @@ function TreeNode({
 						width={28}
 					/>
 				)}
-				<span className="text-sm font-medium">
+				<span className="text-sm">
 					{name} ×{node.amount}
 				</span>
 				{node.money > 0 && (
-					<span className="text-primary font-mono text-xs font-semibold">
+					<span className="text-primary font-mono text-xs">
 						{node.money.toLocaleString()} ₽
 					</span>
 				)}
 				{node.level && (
-					<span className="text-foreground font-mono text-xs font-semibold">
+					<span className="text-foreground font-mono text-xs">
 						ур. {node.level}
 					</span>
 				)}
@@ -252,9 +252,9 @@ export default function BarterCalcView() {
 	const selectedIcon = selected ? iconUrl(selected.category) : null
 
 	return (
-		<section className="mx-auto flex max-w-300 flex-col gap-4 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<h1
-				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
 				{t('barterCalc.title')}
 			</h1>
@@ -278,7 +278,7 @@ export default function BarterCalcView() {
 					)}
 					<div className="min-w-0 flex-1">
 						{selected ? (
-							<div className="truncate text-lg font-semibold">
+							<div className="truncate text-lg">
 								{rootFallback}
 							</div>
 						) : (
@@ -331,18 +331,16 @@ export default function BarterCalcView() {
 			)}
 
 			{!selected ? (
-				<div className="border-primary/20 bg-card text-foreground flex items-center gap-2 rounded-xl border-2 p-8 text-sm">
+				<Card.Root className="flex items-center gap-2 p-8 text-sm">
 					<Icon icon="lucide:info" />
 					{t('barterCalc.pick')}
-				</div>
+				</Card.Root>
 			) : isPending ? (
-				<div className="border-primary/20 bg-card rounded-xl border-2 p-8 text-sm">
-					…
-				</div>
+				<Card.Root className="p-8 text-sm">…</Card.Root>
 			) : tree ? (
 				<>
-					<div className="border-primary/20 bg-card rounded-xl border-2 p-4">
-						<div className="mb-2 text-sm font-semibold">
+					<Card.Root className="p-4">
+						<div className="mb-2 text-sm">
 							{t('barterCalc.tree')}
 						</div>
 						<TreeNode
@@ -354,9 +352,9 @@ export default function BarterCalcView() {
 							path=""
 							rootFallback={rootFallback}
 						/>
-					</div>
-					<div className="border-primary/20 bg-card rounded-xl border-2 p-4">
-						<div className="mb-2 text-sm font-semibold">
+					</Card.Root>
+					<Card.Root className="p-4">
+						<div className="mb-2 text-sm">
 							{t('barterCalc.totals')}
 						</div>
 						{totals.length === 0 ? (
@@ -381,7 +379,7 @@ export default function BarterCalcView() {
 										<span className="flex-1 truncate">
 											{r.name}
 										</span>
-										<span className="text-primary font-mono font-semibold">
+										<span className="text-primary font-mono">
 											×{r.amount}
 										</span>
 									</div>
@@ -389,18 +387,18 @@ export default function BarterCalcView() {
 							</div>
 						)}
 						<div className="bg-accent/60 mt-3 flex items-center justify-between rounded-lg px-3 py-2.5">
-							<span className="flex items-center gap-2 text-sm font-semibold">
+							<span className="flex items-center gap-2 text-sm">
 								<Icon
 									className="text-primary"
 									icon="lucide:coins"
 								/>
 								{t('barterCalc.totalPrice')}
 							</span>
-							<span className="text-primary font-mono font-bold">
+							<span className="text-primary font-mono">
 								{totalMoney.toLocaleString()} ₽
 							</span>
 						</div>
-					</div>
+					</Card.Root>
 				</>
 			) : null}
 
@@ -415,6 +413,6 @@ export default function BarterCalcView() {
 				open={showPicker}
 				selectedId={selectedId}
 			/>
-		</section>
+		</div>
 	)
 }

@@ -5,18 +5,18 @@ import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Badge } from '@/components/ui/Badge'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
 import {
 	type ColumnDef,
 	flexRender,
 	Table,
 	useTableSort,
-} from '@/components/ui/Table'
-import { Tabs } from '@/components/ui/Tabs'
+} from '@/components/ui'
+import { Skeleton, Tabs } from '@/components/ui'
 import { serverOnlineQueries } from '@/entities/server-online'
-import { cn } from '@/lib/cn'
 import { formatDate } from '@/lib/date'
+import { cn } from '@/shared/lib/cn'
 import type { EmissionInfo, ServerOnlinePeak } from '@/types/server-online.type'
 import { OnlineChart } from './components/OnlineChart'
 import { StormCard } from './components/StormCard'
@@ -105,9 +105,7 @@ export default function ServerStatusView() {
 				accessorKey: 'date',
 				header: t('servers.peakDate'),
 				cell: ({ row }) => (
-					<span className="font-mono font-semibold">
-						{row.original.date}
-					</span>
+					<span className="font-mono">{row.original.date}</span>
 				),
 			},
 			{
@@ -119,7 +117,7 @@ export default function ServerStatusView() {
 				accessorKey: 'peak',
 				header: t('servers.peakOnline'),
 				cell: ({ row }) => (
-					<span className="text-primary font-mono font-semibold">
+					<span className="text-primary font-mono">
 						{row.original.peak.toLocaleString()}
 					</span>
 				),
@@ -132,23 +130,19 @@ export default function ServerStatusView() {
 	const { table: peaksTable } = useTableSort(peakRows, peakColumns)
 
 	return (
-		<section className="mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
-			<h1
-				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
-			>
+		<div className="flex min-w-0 flex-col gap-7">
+			<h1 className={`${mtsExtended.className} text-[28px] leading-none`}>
 				{t('servers.title')}
 			</h1>
 
-			<div className="bg-card ring-primary/50 md:bg-card/50 space-y-4 rounded-xl px-5 py-4 shadow-lg ring-2 md:backdrop-blur-md">
+			<Card.Root className="space-y-4">
 				<div className="flex items-center justify-between gap-3">
 					<div className="flex items-center gap-2">
 						<Icon
 							className="text-primary text-xl"
 							icon="lucide:chart-line"
 						/>
-						<h2 className="text-lg font-medium">
-							{t('servers.charts')}
-						</h2>
+						<h2 className="text-lg">{t('servers.charts')}</h2>
 					</div>
 					<Tabs.Root onValueChange={setRange} value={range}>
 						<Tabs.List className="ring-primary/30 ring-2">
@@ -166,17 +160,15 @@ export default function ServerStatusView() {
 				) : (
 					<OnlineChart history={history ?? []} />
 				)}
-			</div>
+			</Card.Root>
 
-			<div className="bg-card ring-primary/50 md:bg-card/50 space-y-4 rounded-xl px-5 py-4 shadow-lg ring-2 md:backdrop-blur-md">
+			<Card.Root className="space-y-4">
 				<div className="flex items-center gap-2">
 					<Icon
 						className="text-primary text-xl"
 						icon="lucide:radiation"
 					/>
-					<h2 className="text-lg font-medium">
-						{t('servers.emissions')}
-					</h2>
+					<h2 className="text-lg">{t('servers.emissions')}</h2>
 				</div>
 				<div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 					{emissionList.map((data) => {
@@ -187,7 +179,7 @@ export default function ServerStatusView() {
 								key={data.region}
 							>
 								<div className="flex items-center justify-between gap-2">
-									<div className="font-mono font-semibold">
+									<div className="font-mono">
 										{data.region}
 									</div>
 									<Badge
@@ -212,7 +204,7 @@ export default function ServerStatusView() {
 												{formatDate(data.currentStart)}
 											</span>
 										) : null}
-										<span className="text-text font-medium">
+										<span className="text-text">
 											{t('servers.emissionPrev')}:
 										</span>
 										<span>
@@ -231,17 +223,15 @@ export default function ServerStatusView() {
 						)
 					})}
 				</div>
-			</div>
+			</Card.Root>
 
-			<div className="bg-card ring-primary/50 md:bg-card/50 space-y-4 rounded-xl px-5 py-4 shadow-lg ring-2 md:backdrop-blur-md">
+			<Card.Root className="space-y-4">
 				<div className="flex items-center gap-2">
 					<Icon
 						className="text-primary text-xl"
 						icon="lucide:cloud-snow"
 					/>
-					<h2 className="text-lg font-medium">
-						{t('servers.storms')}
-					</h2>
+					<h2 className="text-lg">{t('servers.storms')}</h2>
 				</div>
 				<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 					{STORM_REGION_ORDER.map((region) => (
@@ -256,18 +246,16 @@ export default function ServerStatusView() {
 						/>
 					))}
 				</div>
-			</div>
+			</Card.Root>
 
-			<div className="bg-card ring-primary/50 md:bg-card/50 space-y-4 rounded-xl px-5 py-4 shadow-lg ring-2 md:backdrop-blur-md">
+			<Card.Root className="space-y-4">
 				<div className="flex items-center justify-between gap-3">
 					<div className="flex items-center gap-2">
 						<Icon
 							className="text-primary text-xl"
 							icon="lucide:trophy"
 						/>
-						<h2 className="text-lg font-medium">
-							{t('servers.peaks')}
-						</h2>
+						<h2 className="text-lg">{t('servers.peaks')}</h2>
 					</div>
 					<Tabs.Root
 						onValueChange={(v) => setPeakDays(Number(v))}
@@ -314,12 +302,12 @@ export default function ServerStatusView() {
 						))}
 					</Table.Body>
 				</Table.Root>
-			</div>
+			</Card.Root>
 
 			<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 				{displayRegions.map((region) => (
-					<div
-						className="bg-card ring-primary/50 md:bg-card/50 flex flex-col gap-2 rounded-xl px-5 py-4 shadow-lg ring-2 md:backdrop-blur-md"
+					<Card.Root
+						className="flex flex-col gap-2"
 						key={region}
 					>
 						<div className="flex items-center gap-2">
@@ -327,12 +315,10 @@ export default function ServerStatusView() {
 								className={`text-xl ${REGION_COLORS[region] ?? 'text-primary'}`}
 								icon="lucide:map-pin"
 							/>
-							<h2 className="text-lg font-medium">
-								{REGION_LABELS[region]}
-							</h2>
+							<h2 className="text-lg">{REGION_LABELS[region]}</h2>
 						</div>
 
-						<div className="flex items-center gap-1.5 font-medium">
+						<div className="flex items-center gap-1.5">
 							<Icon
 								className="text-primary text-lg"
 								icon="lucide:users"
@@ -353,9 +339,9 @@ export default function ServerStatusView() {
 									'—'}
 							</span>
 						</div>
-					</div>
+					</Card.Root>
 				))}
 			</div>
-		</section>
+		</div>
 	)
 }

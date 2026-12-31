@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
-import { CopyButton } from '@/components/ui/CopyButton'
+import { Card } from '@/components/ui'
+import { CopyButton } from '@/components/ui'
 import {
 	getModuleByKey,
 	getModuleCosts,
@@ -11,7 +11,7 @@ import {
 	getRarityByQuality,
 	RARITY_COLORS,
 } from '@/features/modules'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type {
 	ModuleGroupKey,
 	ModuleRarity,
@@ -85,13 +85,11 @@ export function ModuleSummary({ slots }: ModuleSummaryProps) {
 			<Card.Header>
 				<Card.Title className="justify-start">
 					<Icon className="text-lg" icon="lucide:layers" />
-					<p className="text-lg font-semibold">
-						{t('modules.summary')}
-					</p>
+					<span className="text-lg">{t('modules.summary')}</span>
 				</Card.Title>
 			</Card.Header>
 			{!hasModules ? (
-				<p className="py-2 text-center text-sm font-semibold">
+				<p className="py-2 text-center text-sm">
 					{t('modules.summaryEmpty')}
 				</p>
 			) : (
@@ -100,7 +98,6 @@ export function ModuleSummary({ slots }: ModuleSummaryProps) {
 						<div className="flex gap-2">
 							{selectedModules.map(({ key, name, rarity }) => (
 								<span
-									className="font-semibold"
 									key={key}
 									style={{ color: RARITY_COLORS[rarity] }}
 								>
@@ -123,12 +120,11 @@ export function ModuleSummary({ slots }: ModuleSummaryProps) {
 								className="flex items-center justify-between gap-2 text-sm"
 								key={key}
 							>
-								<span className="font-semibold">
+								<span>
 									{stat.name}
 								</span>
 								<span
 									className={cn(
-										'font-semibold',
 										'font-mono',
 										stat.type === 'negative'
 											? 'text-red-400'
@@ -146,34 +142,34 @@ export function ModuleSummary({ slots }: ModuleSummaryProps) {
 
 					<div className="border-primary/40 flex flex-col gap-1 border-t pt-2 text-sm">
 						<div className="flex justify-between">
-							<span className="font-semibold">
+							<span>
 								{t('modules.rerollCost')}
 							</span>
-							<span className={`font-mono font-semibold`}>
+							<span className={`font-mono`}>
 								{reroll}
 							</span>
 						</div>
 						<div className="flex justify-between">
-							<span className="font-semibold">
+							<span>
 								{t('modules.disassembleCost')}
 							</span>
-							<span className={`font-mono font-semibold`}>
+							<span className={`font-mono`}>
 								{disassemble}
 							</span>
 						</div>
 						<div className="flex justify-between">
-							<span className="font-semibold">
+							<span>
 								{t('modules.restoreCost')}
 							</span>
-							<span className={`font-mono font-semibold`}>
+							<span className={`font-mono`}>
 								{restore}
 							</span>
 						</div>
 						<div className="flex justify-between">
-							<span className="font-semibold">
+							<span>
 								{t('modules.categoryCost')}
 							</span>
-							<span className={`font-mono font-semibold`}>
+							<span className={`font-mono`}>
 								{category}
 							</span>
 						</div>

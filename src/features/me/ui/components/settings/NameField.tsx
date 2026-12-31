@@ -2,9 +2,10 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { numbersTxt } from '@/lib/time'
+import { SettingRow } from './SettingRow'
 
 export function NameField({
 	value,
@@ -25,14 +26,24 @@ export function NameField({
 }) {
 	const t = useTranslations()
 
+	const description =
+		cooldownLeft > 0
+			? `${t('me.settings.nameCooldown')} ${numbersTxt(cooldownLeft, [
+					t('time.day.one'),
+					t('time.day.few'),
+					t('time.day.many'),
+				])}`
+			: undefined
+
 	return (
-		<div className="bg-accent/50 flex flex-col gap-2 rounded-lg p-4">
-			<span className="text-sm font-semibold">
-				{t('me.settings.name')}
-			</span>
-			<div className="flex items-center gap-2">
+		<SettingRow
+			description={description}
+			icon="lucide:user-round"
+			title={t('me.settings.name')}
+		>
+			<div className="flex w-full items-center gap-2 sm:w-80">
 				<Input
-					className="max-w-55.5 flex-1 text-[15px]"
+					className="flex-1"
 					disabled={disabled}
 					onChange={(e) => onChange(e.target.value)}
 					value={value}
@@ -41,22 +52,12 @@ export function NameField({
 					disabled={canSave}
 					loading={isPending}
 					onClick={onSave}
-					size="md"
+					size="sm"
 					variant="secondary"
 				>
-					<Icon className="text-lg" icon="lucide:check" />
+					<Icon className="text-base" icon="lucide:check" />
 				</Button>
 			</div>
-			{cooldownLeft > 0 && (
-				<p className="text-foreground text-xs font-semibold">
-					{t('me.settings.nameCooldown')}{' '}
-					{numbersTxt(cooldownLeft, [
-						t('time.day.one'),
-						t('time.day.few'),
-						t('time.day.many'),
-					])}
-				</p>
-			)}
-		</div>
+		</SettingRow>
 	)
 }

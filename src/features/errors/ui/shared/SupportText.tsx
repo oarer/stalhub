@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui'
 
 type SupportTextProps = {
 	identifierLabel: string
@@ -21,7 +21,7 @@ export default function SupportText({
 	const t = useTranslations()
 
 	return (
-		<div className="dark:text-muted-foreground text-center text-xs font-semibold tracking-widest uppercase">
+		<div className="dark:text-muted-foreground text-center text-xs tracking-widest uppercase">
 			{identifierLabel} <br />
 			{t('errors.support.thenContact')}{' '}
 			<Link

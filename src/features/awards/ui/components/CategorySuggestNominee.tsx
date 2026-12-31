@@ -4,11 +4,11 @@ import { Icon } from '@iconify/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Textarea } from '@/components/ui/Textarea'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Textarea } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { AwardApiError, useSuggestNomineeMutation } from '@/entities/awards'
 
 type SocialLink = { label: string; url: string }
@@ -118,7 +118,7 @@ export function CategorySuggestNominee({ categoryId }: { categoryId: string }) {
 				type="button"
 			>
 				<div className="flex flex-col gap-1">
-					<p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
+					<p className="text-primary text-xs tracking-[0.18em] uppercase">
 						{t('awards.suggestNominee.title')}
 					</p>
 					<p className="text-muted-foreground text-xs">
@@ -155,7 +155,7 @@ export function CategorySuggestNominee({ categoryId }: { categoryId: string }) {
 								onChange={(e) => setName(e.target.value)}
 								value={name}
 							/>
-							<div className="flex flex-col gap-1 text-sm font-semibold">
+							<div className="flex flex-col gap-1 text-sm">
 								<span>
 									{t('awards.suggestNominee.description')}
 								</span>
@@ -175,7 +175,7 @@ export function CategorySuggestNominee({ categoryId }: { categoryId: string }) {
 								/>
 							</div>
 							<div className="flex flex-col gap-2">
-								<p className="text-sm font-semibold">
+								<p className="text-sm">
 									{t('awards.suggestNominee.links')}
 								</p>
 

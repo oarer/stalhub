@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo } from 'react'
-import { Button } from '@/components/ui/Button'
-import DropdownMenu from '@/components/ui/DropDown'
+import { Button } from '@/components/ui'
+import { DropdownMenu } from '@/components/ui'
 import { useModulesStore } from '@/features/modules'
 import type { DropdownItem } from '@/types/ui/dropdown.type'
 
@@ -85,7 +85,7 @@ export default function ModuleSelector() {
 						className="flex w-full cursor-pointer items-center justify-between rounded-lg bg-transparent px-2 py-1 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800"
 						onClick={() => handleSelect(saved.id)}
 					>
-						<p className="truncate font-semibold">{saved.name}</p>
+						<p className="truncate">{saved.name}</p>
 
 						<Button
 							className="rounded p-1 ring-transparent"
@@ -118,7 +118,7 @@ export default function ModuleSelector() {
 						className="flex w-full cursor-pointer items-center justify-between rounded-lg bg-transparent px-2 py-1 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800"
 						onClick={() => handleSelect('new')}
 					>
-						<p className="font-semibold">
+						<p>
 							{t('modules.newModule')}
 						</p>
 						<Icon className="size-4" icon="lucide:plus" />
@@ -132,7 +132,7 @@ export default function ModuleSelector() {
 	return (
 		<DropdownMenu
 			blur={false}
-			className="text-[15px] font-semibold"
+			className="text-[15px]"
 			icon="lucide:layers"
 			items={items}
 			placement="bottom-start"

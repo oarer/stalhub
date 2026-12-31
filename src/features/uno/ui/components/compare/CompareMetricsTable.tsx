@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
-import { Table } from '@/components/ui/Table'
+import { Card } from '@/components/ui'
+import { Table } from '@/components/ui'
 import type { UnoComparisonResponse } from '@/types/uno/uno.type'
 import { useUnoLocale } from '../../hooks/useUnoLocale'
 import { formatUnoPercent, formatUnoValue } from '../../utils/uno.utils'
@@ -36,15 +36,15 @@ export function CompareMetricsTable({
 				<Table.Body>
 					{comparison.metrics.map((metric) => (
 						<Table.Row key={metric.key}>
-							<Table.Cell className="px-5 font-medium">
+							<Table.Cell className="px-5">
 								{t(`compare.metrics.${metric.key}`)}
 							</Table.Cell>
-							<Table.Cell className="px-5 text-right font-mono font-semibold">
+							<Table.Cell className="px-5 text-right font-mono">
 								{metric.key === 'win_rate'
 									? formatUnoPercent(metric.left, locale)
 									: `${formatUnoValue(metric.left, locale)}${metric.unit ?? ''}`}
 							</Table.Cell>
-							<Table.Cell className="px-5 text-right font-mono font-semibold">
+							<Table.Cell className="px-5 text-right font-mono">
 								{metric.key === 'win_rate'
 									? formatUnoPercent(metric.right, locale)
 									: `${formatUnoValue(metric.right, locale)}${metric.unit ?? ''}`}

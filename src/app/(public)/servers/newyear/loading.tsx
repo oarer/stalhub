@@ -1,5 +1,4 @@
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card, Skeleton } from '@/components/ui'
 
 export default function LoadingNewYear() {
 	return (

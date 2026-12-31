@@ -27,10 +27,6 @@
 			"placeholder": "Select a region",
 			"desc": "The region is used to synchronize the clan and characters"
 		},
-		"layout": {
-			"title": "Profile layout",
-			"desc": "Choose how your profile will look"
-		},
 		"banner": {
 			"title": "Banner",
 			"desc": "Configure your profile banner"

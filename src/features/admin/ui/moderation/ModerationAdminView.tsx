@@ -5,19 +5,19 @@ import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Pagination } from '@/components/ui/Pagination'
-import { Tabs } from '@/components/ui/Tabs'
-import { toast } from '@/components/ui/Toast'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Pagination } from '@/components/ui'
+import { Tabs } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	adminModerationQueries,
 	adminModerationService,
 } from '@/entities/admin'
 import { useDebounce } from '@/hooks/useDebounce'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { formatDate } from '@/lib/date'
 import { getQueryClient } from '@/providers/QueryProvider'
 
@@ -44,7 +44,7 @@ export default function ModerationAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div>
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.moderation.title')}
 				</h1>
 			</div>
@@ -96,7 +96,7 @@ function ArticlesQueue() {
 			<div className="flex flex-wrap gap-2">
 				{ARTICLE_STATUSES.map((status_) => (
 					<Button
-						className={cn('text-xs font-semibold')}
+						className={cn('text-xs')}
 						key={status_}
 						onClick={() => {
 							setStatus(status === status_ ? undefined : status_)
@@ -117,7 +117,7 @@ function ArticlesQueue() {
 						key={article.id}
 					>
 						<div className="flex min-w-0 flex-col">
-							<span className="truncate text-sm font-semibold">
+							<span className="truncate text-sm">
 								{article.title}
 							</span>
 							<span className="text-muted-foreground truncate text-xs">
@@ -194,7 +194,7 @@ function AutoBans() {
 						key={entry.id}
 					>
 						<div className="flex min-w-0 flex-col">
-							<span className="truncate text-sm font-semibold">
+							<span className="truncate text-sm">
 								{entry.username}
 								{entry.name && (
 									<span className="text-muted-foreground ml-2 text-xs">
@@ -284,7 +284,7 @@ function Multiaccounts() {
 								)}
 								icon="lucide:network"
 							/>
-							<span className="font-mono text-sm font-semibold">
+							<span className="font-mono text-sm">
 								{group.ip}
 							</span>
 							<span className="text-muted-foreground text-xs">
@@ -295,7 +295,7 @@ function Multiaccounts() {
 							{group.accounts.map((account) => (
 								<Link
 									className={cn(
-										'rounded-full px-2 py-0.5 text-xs font-semibold',
+										'rounded-full px-2 py-0.5 text-xs',
 										account.banned
 											? 'bg-rose-500/10 text-rose-400'
 											: 'bg-muted text-card-foreground hover:text-primary'

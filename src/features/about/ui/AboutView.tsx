@@ -3,7 +3,7 @@
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
-import GradientText from '@/components/ui/GradientText'
+import { GradientText } from '@/components/ui'
 import {
 	contactLinks,
 	contacts,
@@ -19,7 +19,7 @@ export default function AboutView() {
 	const t = useTranslations()
 
 	return (
-		<section className="mx-auto space-y-8 px-4 pt-24 pb-12 sm:px-6 lg:pt-42">
+		<div className="flex min-w-0 flex-col gap-7">
 			<motion.div className="mx-auto max-w-4xl" {...view}>
 				<GradientText
 					animationSpeed={2}
@@ -59,10 +59,10 @@ export default function AboutView() {
 					contactLinks={contactLinks}
 					supportLinks={supportLinks}
 				/>
-				<p className="text-background mt-2 text-xs font-medium">
+				<p className="text-background mt-2 text-xs">
 					{t('about.insideJoke')}
 				</p>
 			</motion.div>
-		</section>
+		</div>
 	)
 }

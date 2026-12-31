@@ -28,7 +28,11 @@
 			"title": "Selección de mejoras",
 			"header": "Selecciona la mejora",
 			"pick_boost": "Selección",
-			"boost_list": "Lista de mejoras",
+			"knife": "Cuchillo",
+			"grenades": "Granadas",
+			"pick_knife": "Selecciona el cuchillo",
+			"pick_grenades": "Selecciona la granada",
+			"boost_list": "Lista de consumibles",
 			"boost_info": "Información",
 			"sets": {
 				"title": "Conjuntos",
@@ -58,6 +62,7 @@
 		"not_found": "No se encontró nada",
 		"loading": "Cargando...",
 		"pages": "Páginas",
+		"items": "Objetos",
 		"articles": "Artículos"
 	}
 }

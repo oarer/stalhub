@@ -16,6 +16,8 @@ export { PersonalizationSection } from './ui/components/settings/Personalization
 export { ProfileMusicSection } from './ui/components/settings/ProfileMusicSection'
 export { RegionSection } from './ui/components/settings/RegionSection'
 export { SessionsSection } from './ui/components/settings/SessionsSection'
+export { SettingRow } from './ui/components/settings/SettingRow'
+export { SettingsSection } from './ui/components/settings/SettingsSection'
 export {
 	SOCIAL_ICONS,
 	SOCIAL_NETWORKS,
@@ -29,5 +31,4 @@ export { default as MeLayout } from './ui/MeLayout'
 export { default as MeNotificationsView } from './ui/MeNotificationsView'
 export { default as MeSettingsView } from './ui/MeSettingsView'
 export { default as MeStarsView } from './ui/MeStarsView'
-export { default as MobileMeNav } from './ui/MobileMeNav'
 export { default as OnboardingView } from './ui/onboarding/OnboardingView'

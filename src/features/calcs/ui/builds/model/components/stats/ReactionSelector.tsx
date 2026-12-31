@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
+import { Combobox, type ComboboxOption } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 
 type ReactionSelectorProps = {
@@ -31,10 +31,11 @@ export function ReactionSelector({
 
 	return (
 		<div className="flex flex-col gap-1">
-			<p className="text-sm font-semibold">
+			<p className="text-sm">
 				{t('build.reactions.title')}
 			</p>
 			<Combobox
+				clearable
 				onValueChange={(value) => {
 					if (!value) {
 						removeReaction()
@@ -45,7 +46,7 @@ export function ReactionSelector({
 				options={options}
 				placeholder="build.reactions.placeholder"
 				translateOptions={false}
-				value={selectedReaction ?? undefined}
+				value={selectedReaction ?? ''}
 			/>
 		</div>
 	)

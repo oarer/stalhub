@@ -3,10 +3,10 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CopyButton } from '@/components/ui/CopyButton'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CopyButton } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 
 const MODES = {
 	classic: '@%#*+=-:. ',
@@ -134,7 +134,7 @@ export default function AsciiConverter() {
 		<Card.Root className="gap-4">
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				<div>
-					<Card.Title className="text-lg font-semibold">
+					<Card.Title className="text-lg">
 						<Icon
 							className="text-primary size-5"
 							icon="lucide:scan-line"
@@ -145,7 +145,7 @@ export default function AsciiConverter() {
 						{t('textFormatter.ascii.description')}
 					</Card.Description>
 				</div>
-				<label className="border-primary/40 hover:bg-primary/10 flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors">
+				<label className="border-primary/40 hover:bg-primary/10 flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-xs transition-colors">
 					<Icon className="size-4" icon="lucide:upload" />
 					{t('textFormatter.ascii.upload')}
 					<input
@@ -162,7 +162,7 @@ export default function AsciiConverter() {
 			<div className="grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
 				<div className="bg-muted/35 flex flex-col gap-3 rounded-xl p-3">
 					<div>
-						<p className="mb-1.5 text-xs font-semibold">
+						<p className="mb-1.5 text-xs">
 							{t('textFormatter.ascii.mode')}
 						</p>
 						<div className="grid grid-cols-2 gap-1 sm:grid-cols-4">
@@ -182,7 +182,7 @@ export default function AsciiConverter() {
 						</div>
 					</div>
 					<label className="flex flex-col gap-1 text-xs">
-						<span className="flex justify-between font-semibold">
+						<span className="flex justify-between">
 							{t('textFormatter.ascii.width')}{' '}
 							<span className="text-primary font-mono">
 								{width}

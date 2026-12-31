@@ -4,11 +4,11 @@ import { useQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
 import {
 	barterCalcQueries,
 	SERUM_ITEM_ID,
@@ -122,7 +122,7 @@ export default function BarterCalcPanel({
 
 	return (
 		<Card.Root className="gap-4">
-			<Card.Title className="text-base font-semibold">
+			<Card.Title className="text-base">
 				{t('barterCalc.calc')}
 			</Card.Title>
 
@@ -186,17 +186,17 @@ export default function BarterCalcPanel({
 										n: row.index + 1,
 									})}
 								</span>
-								<span className="text-primary flex-1 font-mono font-semibold">
+								<span className="text-primary flex-1 font-mono">
 									{row.total.toLocaleString()} {currencyUnit}
 								</span>
 								{row.money > 0 && (
-									<span className="text-foreground font-mono text-xs font-semibold">
+									<span className="text-foreground font-mono text-xs">
 										+ {row.money.toLocaleString()} ₽
 									</span>
 								)}
 								{row.index === bestUnlimited &&
 									unlimitedRows.length > 1 && (
-										<span className="bg-primary/20 text-primary rounded px-1.5 py-0.5 text-xs font-semibold">
+										<span className="bg-primary/20 text-primary rounded px-1.5 py-0.5 text-xs">
 											{t('barterCalc.best')}
 										</span>
 									)}
@@ -212,27 +212,27 @@ export default function BarterCalcPanel({
 										n: row.index + 1,
 									})}
 								</span>
-								<span className="text-primary flex-1 font-mono font-semibold">
+								<span className="text-primary flex-1 font-mono">
 									{row.total.toLocaleString()} {currencyUnit}
 								</span>
 								{row.money > 0 && (
-									<span className="text-foreground font-mono text-xs font-semibold">
+									<span className="text-foreground font-mono text-xs">
 										+ {row.money.toLocaleString()} ₽
 									</span>
 								)}
 								{row.affordable ? (
-									<span className="rounded bg-green-500/20 px-1.5 py-0.5 text-xs font-semibold text-green-400">
+									<span className="rounded bg-green-500/20 px-1.5 py-0.5 text-xs text-green-400">
 										{t('barterCalc.affordable')}
 									</span>
 								) : (
-									<span className="rounded bg-red-500/20 px-1.5 py-0.5 text-xs font-semibold text-red-400">
+									<span className="rounded bg-red-500/20 px-1.5 py-0.5 text-xs text-red-400">
 										{t('barterCalc.shortage', {
 											n: row.shortage.toLocaleString(),
 										})}
 									</span>
 								)}
 								{row.index === stockEval.bestIndex && (
-									<span className="bg-primary/20 text-primary rounded px-1.5 py-0.5 text-xs font-semibold">
+									<span className="bg-primary/20 text-primary rounded px-1.5 py-0.5 text-xs">
 										{t('barterCalc.best')}
 									</span>
 								)}
@@ -246,7 +246,7 @@ export default function BarterCalcPanel({
 			{mode === 'stock' && bestStockPick && bestStockOffer && (
 				<div className="bg-accent/60 flex flex-col gap-1.5 rounded-lg px-3 py-2.5">
 					<div className="flex items-center justify-between gap-2 text-sm">
-						<span className="font-semibold">
+						<span>
 							{t('barterCalc.bestPick')}:{' '}
 							{t('barterCalc.offer', {
 								n: bestStockPick.index + 1,
@@ -292,7 +292,7 @@ export default function BarterCalcPanel({
 							<span className="text-foreground">
 								{t('barterCalc.totalPrice')}
 							</span>
-							<span className="text-primary font-mono font-semibold">
+							<span className="text-primary font-mono">
 								{bestStockPick.money.toLocaleString()} ₽
 							</span>
 						</div>
@@ -312,7 +312,7 @@ export default function BarterCalcPanel({
 							<span className="text-foreground">
 								{t('barterCalc.tokensNeed')}
 							</span>
-							<span className="text-primary font-mono font-semibold">
+							<span className="text-primary font-mono">
 								{tokenTotal.toLocaleString()}{' '}
 								{t('barterCalc.tokensUnit')}
 							</span>
@@ -335,11 +335,11 @@ export default function BarterCalcPanel({
 									</span>
 									{tokenAffordable >= serumNeeded &&
 									serumNeeded > 0 ? (
-										<span className="rounded bg-green-500/20 px-1.5 py-0.5 text-xs font-semibold text-green-400">
+										<span className="rounded bg-green-500/20 px-1.5 py-0.5 text-xs text-green-400">
 											{t('barterCalc.affordable')}
 										</span>
 									) : (
-										<span className="rounded bg-red-500/20 px-1.5 py-0.5 text-xs font-semibold text-red-400">
+										<span className="rounded bg-red-500/20 px-1.5 py-0.5 text-xs text-red-400">
 											{t('barterCalc.shortageSerum', {
 												n: Math.max(
 													0,

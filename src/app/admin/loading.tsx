@@ -1,5 +1,5 @@
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 
 const HEAD_SKELETONS = ['a', 'b', 'c', 'd', 'e']
 const ROW_SKELETONS = [
@@ -15,7 +15,7 @@ const ROW_SKELETONS = [
 
 export default function LoadingAdmin() {
 	return (
-		<div className="flex flex-col gap-6 p-4 pt-24 lg:p-6 lg:pt-28">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
 				<div className="flex flex-col gap-1.5">
 					<Skeleton className="h-8 w-56" />

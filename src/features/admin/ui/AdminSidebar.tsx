@@ -7,8 +7,8 @@ import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Button } from '@/components/ui/Button'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 
 const groups: {
 	title: string
@@ -169,7 +169,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 		<div className="flex flex-col gap-4">
 			{groups.map((group) => (
 				<div className="flex flex-col gap-1" key={group.title}>
-					<p className="mb-1 px-2 text-[11px] font-semibold tracking-wider text-neutral-500 uppercase">
+					<p className="mb-1 px-2 text-[11px] tracking-wider text-neutral-500 uppercase">
 						{t(group.title)}
 					</p>
 					{group.tabs.map((tab) => {
@@ -196,7 +196,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 								/>
 								<p
 									className={cn(
-										'text-sm font-semibold',
+										'text-sm',
 										isActive && 'text-primary'
 									)}
 								>
@@ -250,7 +250,7 @@ export default function AdminSidebar() {
 				whileTap={{ scale: 0.9 }}
 			>
 				<Icon className="text-lg" icon="lucide:menu" />
-				<p className="font-semibold">{t('me.menu')}</p>
+				<p>{t('me.menu')}</p>
 			</motion.button>
 
 			{mounted &&
@@ -279,7 +279,7 @@ export default function AdminSidebar() {
 							}}
 						>
 							<div className="flex items-center justify-between">
-								<p className="text-lg font-semibold">
+								<p className="text-lg">
 									{t('admin.sidebar.title')}
 								</p>
 								<Button

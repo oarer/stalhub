@@ -4,9 +4,9 @@ import { Icon } from '@iconify/react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import Avatar from '@/components/ui/user/Avatar'
-import HoverUserCard from '@/components/ui/user/HoverUserCard'
-import Username from '@/components/ui/user/Username'
+import { UserAvatar as Avatar } from '@/components/ui'
+import HoverUserCard from '@/components/domain/user/HoverUserCard'
+import Username from '@/components/domain/user/Username'
 import type { UserBadge } from '@/entities/user'
 import { formatDate } from '@/lib/date'
 import { relativeDate } from '@/lib/relativeDate'
@@ -55,7 +55,7 @@ export function ContentDetailHeader({
 				<div className="flex min-w-0 flex-col gap-2.5">
 					<div className="flex flex-wrap items-center gap-2.5">
 						<h1
-							className={`${mtsExtended.className} text-primary text-3xl font-semibold`}
+							className={`${mtsExtended.className} text-primary text-3xl`}
 						>
 							{title}
 						</h1>
@@ -95,13 +95,13 @@ export function ContentDetailHeader({
 							{author?.id != null ? (
 								<HoverUserCard id={author.id}>
 									<Username
-										className="truncate font-semibold"
+										className="truncate"
 										user={author}
 									/>
 								</HoverUserCard>
 							) : sourceUrl ? (
 								<a
-									className="hover:text-primary truncate font-semibold transition-colors hover:underline"
+									className="hover:text-primary truncate transition-colors hover:underline"
 									href={sourceUrl}
 									rel="noopener noreferrer"
 									target="_blank"
@@ -109,7 +109,7 @@ export function ContentDetailHeader({
 									{displayName}
 								</a>
 							) : (
-								<span className="truncate font-semibold">
+								<span className="truncate">
 									{displayName}
 								</span>
 							)}
@@ -144,17 +144,11 @@ export function ContentDetailHeader({
 
 export function DetailShell({
 	children,
-	wide = false,
 }: {
 	children: ReactNode
-	wide?: boolean
 }) {
 	return (
-		<section
-			className={`mx-auto flex ${wide ? 'max-w-380' : 'max-w-250'} flex-col gap-6 px-4 pt-32 pb-12 md:px-8 xl:pt-36`}
-		>
-			{children}
-		</section>
+		<div className="flex w-full min-w-0 flex-col gap-6">{children}</div>
 	)
 }
 

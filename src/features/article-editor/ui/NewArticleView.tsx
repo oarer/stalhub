@@ -5,9 +5,11 @@ import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { ArticleType, articleService } from '@/entities/article'
 import { useAuthStore } from '@/entities/session'
 import { getQueryClient } from '@/providers/QueryProvider'
@@ -72,24 +74,32 @@ export default function NewArticleView() {
 	}
 
 	return (
-		<div className="flex flex-col gap-4">
-			<div className="flex items-center gap-3">
-				<Button
-					className="p-2.5"
-					onClick={() => router.back()}
-					variant={'ghost'}
-				>
-					<Icon className="size-5" icon="lucide:arrow-left" />
-				</Button>
-				<h1 className="text-lg font-semibold">
-					{t('me.newArticle.title')}
-				</h1>
-			</div>
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				actions={
+					<Button
+						className="p-2.5"
+						onClick={() => router.back()}
+						variant={'ghost'}
+					>
+						<Icon className="size-5" icon="lucide:arrow-left" />
+					</Button>
+				}
+				crumbs={[
+					{ label: t('me.nav.home'), href: '/me' },
+					{
+						label: t('me.nav.articles'),
+						href: '/me/articles',
+					},
+					{ label: t('me.newArticle.title') },
+				]}
+				title={t('me.newArticle.title')}
+			/>
 
-			<div className="flex flex-col gap-4">
+			<Card.Root className="flex flex-col gap-5 p-5 sm:p-7">
 				<div className="flex flex-col gap-2">
 					<label
-						className="text-foreground text-md font-semibold"
+						className="text-foreground text-md"
 						htmlFor="article-title"
 					>
 						{t('me.newArticle.name')}
@@ -108,7 +118,7 @@ export default function NewArticleView() {
 				</div>
 
 				<div className="flex flex-col gap-2">
-					<span className="text-foreground text-md font-semibold">
+					<span className="text-foreground text-md">
 						{t('me.newArticle.type')}
 					</span>
 					<div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -140,7 +150,7 @@ export default function NewArticleView() {
 				>
 					{t('me.newArticle.create')}
 				</Button>
-			</div>
+			</Card.Root>
 		</div>
 	)
 }

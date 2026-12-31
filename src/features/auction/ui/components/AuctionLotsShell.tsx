@@ -2,12 +2,12 @@
 
 import { useTranslations } from 'next-intl'
 import { Fragment, type ReactNode } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Table } from '@/components/ui/Table'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Table } from '@/components/ui'
 import { useModulesData } from '@/features/modules'
 import { useAuctionControls } from '@/hooks/useAuctionControls'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { ArtifactAdditional } from '@/utils/artUtils'
 import type { SortableLot } from '../../lib/auction-sort'
 import { AuctionControls } from './AuctionControls'
@@ -52,11 +52,11 @@ export function AuctionLotsShell<
 
 	if (safeData.length === 0) {
 		return (
-			<div className="bg-card/40 ring-primary/15 rounded-xl px-4 py-8 text-center ring-1">
-				<p className="text-muted-foreground text-sm font-semibold">
+			<Card.Root className="px-4 py-8 text-center">
+				<p className="text-muted-foreground text-sm">
 					{t('modals.builds.no_data')}
 				</p>
-			</div>
+			</Card.Root>
 		)
 	}
 
@@ -118,7 +118,7 @@ export function AuctionLotsShell<
 													column.align ?? 'left'
 												],
 												column.className,
-												'font-mono font-semibold'
+												'font-mono'
 											)}
 											key={column.key}
 											style={

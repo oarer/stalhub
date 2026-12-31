@@ -3,7 +3,7 @@
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { CommentThread } from '@/components/comments/CommentThread'
-import { toast } from '@/components/ui/Toast'
+import { toast } from '@/components/ui'
 import { artCommentQueries, artCommentService } from '@/entities/art'
 import { getQueryClient } from '@/providers/QueryProvider'
 

@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Modal } from '@/components/ui/Modal'
+import { Modal } from '@/components/ui'
 import type { Item, Locale } from '@/entities/items'
 import { findContSizeInBlocks } from '@/utils/itemUtils'
 import { ItemPickerModal, type StatFilterGroup } from '@/widgets/item-picker'

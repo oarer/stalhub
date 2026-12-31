@@ -4,12 +4,12 @@ import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 import { InfoColor, infoColorMap, itemsQueries } from '@/entities/items'
 import {
@@ -184,13 +184,13 @@ export default function ContModal({ onClose }: ModalProps) {
 						<Modal.Title className="text-destructive text-2xl">
 							{t('modals.builds.container.warn_modal.warn')}
 						</Modal.Title>
-						<Modal.Description className="font-semibold">
+						<Modal.Description>
 							{t('modals.builds.container.warn_modal.new_small')}
 						</Modal.Description>
 					</Modal.Header>
 
 					<Modal.Body>
-						<p className="font-semibold">
+						<p>
 							{t('modals.builds.container.warn_modal.del_count')}{' '}
 							{pending ? pending.lostItems.length : 0}{' '}
 							{pending && pending.lostItems.length === 1

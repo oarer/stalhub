@@ -5,7 +5,7 @@ import { motion } from 'motion/react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { mtsExtended, mtsWide } from '@/app/fonts'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import { tools } from '@/constants/landing.const'
 
 export default function Tools() {
@@ -19,7 +19,7 @@ export default function Tools() {
 			<div className="grid w-full grid-cols-1 gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
 				<div className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
 					<motion.h2
-						className={`${mtsWide.className} text-[40px] leading-none font-semibold sm:text-5xl`}
+						className={`${mtsWide.className} text-[40px] leading-none sm:text-5xl`}
 						initial={{ y: 30, opacity: 0 }}
 						transition={{ duration: 0.6, delay: 0.1 }}
 						viewport={{ once: true }}
@@ -29,7 +29,7 @@ export default function Tools() {
 					</motion.h2>
 
 					<motion.p
-						className={`${mtsExtended.className} text-foreground text-md font-medium`}
+						className={`${mtsExtended.className} text-foreground text-md`}
 						initial={{ y: 30, opacity: 0 }}
 						transition={{ duration: 0.6, delay: 0.2 }}
 						viewport={{ once: true }}
@@ -45,7 +45,7 @@ export default function Tools() {
 						whileInView={{ y: 0, opacity: 1 }}
 					>
 						<CLink
-							className={`${mtsExtended.className} w-full justify-center gap-2 rounded-xl font-medium sm:w-auto`}
+							className={`${mtsExtended.className} w-full justify-center gap-2 rounded-xl sm:w-auto`}
 							href="/calcs"
 							size="lg"
 							variant="primary"
@@ -74,7 +74,7 @@ export default function Tools() {
 								href={tool.link}
 							>
 								<span
-									className={`${mtsExtended.className} text-primary/50 hidden w-8 shrink-0 text-xs font-bold tabular-nums sm:block`}
+									className={`${mtsExtended.className} text-primary/50 hidden w-8 shrink-0 text-xs tabular-nums sm:block`}
 								>
 									{String(index + 1).padStart(2, '0')}
 								</span>
@@ -88,12 +88,12 @@ export default function Tools() {
 
 								<span className="flex min-w-0 flex-1 flex-col gap-1">
 									<span
-										className={`${mtsExtended.className} text-[15px] leading-snug font-bold sm:text-base`}
+										className={`${mtsExtended.className} text-[15px] leading-snug sm:text-base`}
 									>
 										{t(tool.title)}
 									</span>
 									<span
-										className={`${mtsWide.className} text-foreground/70 line-clamp-2 text-sm font-medium`}
+										className={`${mtsWide.className} text-foreground/70 line-clamp-2 text-sm`}
 									>
 										{t(tool.desc)}
 									</span>

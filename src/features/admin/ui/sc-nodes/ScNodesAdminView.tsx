@@ -5,15 +5,15 @@ import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Switch } from '@/components/ui/Switch'
-import { Table } from '@/components/ui/Table'
-import { Textarea } from '@/components/ui/Textarea'
-import { toast } from '@/components/ui/Toast'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Switch } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { Textarea } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { adminScNodeQueries, adminScNodeService } from '@/entities/admin'
 import { getQueryClient } from '@/providers/QueryProvider'
 import type {
@@ -190,7 +190,7 @@ export default function ScNodesAdminView() {
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
 				<h1
-					className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+					className={`${mtsExtended.className} text-[28px] leading-none`}
 				>
 					{t('admin.scNodes.title')}
 				</h1>
@@ -213,7 +213,7 @@ export default function ScNodesAdminView() {
 							/>
 						</div>
 						<div>
-							<p className="font-mono text-2xl font-medium">
+							<p className="font-mono text-2xl">
 								{overview.nodes_up}
 							</p>
 							<p className="text-foreground text-xs">
@@ -231,7 +231,7 @@ export default function ScNodesAdminView() {
 							/>
 						</div>
 						<div>
-							<p className="font-mono text-2xl font-medium">
+							<p className="font-mono text-2xl">
 								{overview.tokens_up}
 							</p>
 							<p className="text-foreground text-xs">
@@ -249,7 +249,7 @@ export default function ScNodesAdminView() {
 							/>
 						</div>
 						<div>
-							<p className="font-mono text-2xl font-medium">
+							<p className="font-mono text-2xl">
 								{overview.quota_per_minute}
 							</p>
 							<p className="text-foreground text-xs">
@@ -267,7 +267,7 @@ export default function ScNodesAdminView() {
 							/>
 						</div>
 						<div>
-							<p className="font-mono text-2xl font-medium">
+							<p className="font-mono text-2xl">
 								{overview.costs.default}/
 								{overview.costs.auction}
 							</p>
@@ -363,7 +363,7 @@ export default function ScNodesAdminView() {
 										return (
 											<Table.Row key={node.id}>
 												<Table.Cell>
-													<span className="text-sm font-semibold">
+													<span className="text-sm">
 														{node.name}
 													</span>
 													<span className="ml-2 font-mono text-xs text-neutral-400">
@@ -543,11 +543,11 @@ export default function ScNodesAdminView() {
 						</div>
 
 						<div className="flex flex-col gap-2">
-							<p className="text-foreground text-xs font-semibold">
+							<p className="text-foreground text-xs">
 								{t('admin.scNodes.tokens.bulk')}
 							</p>
 							<Textarea
-								className="bg-background min-h-20 w-full font-mono text-xs font-normal placeholder:text-neutral-500 focus:border-sky-500/50"
+								className="bg-background min-h-20 w-full font-mono text-xs placeholder:text-neutral-500 focus:border-sky-500/50"
 								onChange={(e) => setBulkText(e.target.value)}
 								placeholder={t(
 									'admin.scNodes.tokens.bulkPlaceholder'
@@ -595,7 +595,7 @@ export default function ScNodesAdminView() {
 											key={token.id}
 										>
 											<Table.Cell>
-												<span className="text-sm font-semibold">
+												<span className="text-sm">
 													{token.label ||
 														`token #${token.id}`}
 												</span>

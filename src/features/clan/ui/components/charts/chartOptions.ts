@@ -8,7 +8,7 @@ import {
 	Title,
 	Tooltip,
 } from 'chart.js'
-import { getBaseBarOptions, getChartColors } from '@/lib/chart-theme'
+import { getBaseBarOptions } from '@/lib/chart-theme'
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend)
 
@@ -31,32 +31,20 @@ export function baseBarOptions(title: string): ChartOptions<'bar'> {
 }
 
 export function resultBarOptions(): ChartOptions<'bar'> {
-	const colors = getChartColors()
 	const base = baseBarOptions('')
 
 	return {
 		...base,
-		plugins: {
-			...base.plugins,
-			title: { display: false, text: '' },
-		},
 		scales: {
-			x: {
-				ticks: {
-					color: colors.axis,
-					maxRotation: 45,
-					font: { size: 11 },
-				},
-				grid: { display: false },
-			},
+			...base.scales,
 			y: {
+				...base.scales?.y,
 				beginAtZero: true,
 				max: 1,
-				ticks: { color: colors.axis, font: { size: 11 } },
-				grid: { color: colors.grid },
+				ticks: { ...base.scales?.y?.ticks, precision: 0 },
 			},
 		},
-	}
+	} as ChartOptions<'bar'>
 }
 
 export function squadBarOptions(): ChartOptions<'bar'> {

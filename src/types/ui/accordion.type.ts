@@ -1,23 +1,18 @@
-import type { VariantProps } from 'class-variance-authority'
-import type { accordionVariants } from '@/constants/ui/accordion.const'
+import type { ReactNode } from 'react'
 
-export interface AccordionItem {
-	key: string
-	title: string
-	content: React.ReactNode
-	disabled?: boolean
-	icon?: string
-}
+export type { AccordionItem } from '@/components/ui'
 
 export interface AccordionProps {
-	items: AccordionItem[]
-	variant?: VariantProps<typeof accordionVariants>['variant']
+	items: import('@/components/ui').AccordionItem[]
+	variant?: import('@/components/ui').AccordionVariant
 	selectionMode?: 'single' | 'multiple'
 	defaultExpandedKeys?: string[]
 	className?: string
 	titleClass?: string
 	accordionClass?: string
-	size?: 'sm' | 'md' | 'lg'
+	size?: import('@/components/ui').AccordionSize
 	disableEntranceAnimation?: boolean
 	onSelectionChange?: (keys: string[]) => void
 }
+
+export type { ReactNode }

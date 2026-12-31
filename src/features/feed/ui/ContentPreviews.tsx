@@ -124,7 +124,7 @@ export function BuildPreview({
 		<div className="flex flex-wrap items-center gap-4">
 			<div className="flex flex-col items-center gap-1">
 				<div
-					className={`${size} border-primary/20 bg-muted/40 flex items-center justify-center rounded-xl border p-1.5`}
+					className={`${size} border-border/70 bg-muted/40 flex items-center justify-center rounded-xl border p-1.5`}
 				>
 					{armor ? (
 						<Image
@@ -155,7 +155,7 @@ export function BuildPreview({
 
 			<div className="flex flex-col items-center gap-1">
 				<div
-					className={`${size} border-primary/20 bg-muted/40 flex items-center justify-center rounded-xl border p-1.5`}
+					className={`${size} border-border/70 bg-muted/40 flex items-center justify-center rounded-xl border p-1.5`}
 				>
 					{container ? (
 						<Image
@@ -260,7 +260,7 @@ export function TierListPreview({
 	const shownRanks = compact ? ranks.slice(0, 4) : ranks
 	if (shownRanks.length === 0) {
 		return (
-			<div className="border-primary/15 bg-muted/30 text-foreground/70 flex items-center gap-2 rounded-xl border px-3 py-2 text-xs">
+			<div className="border-border/70 bg-muted/30 text-foreground/70 flex items-center gap-2 rounded-xl border px-3 py-2 text-xs">
 				<Icon icon="lucide:layout-list" />—
 			</div>
 		)
@@ -274,14 +274,14 @@ export function TierListPreview({
 				return (
 					<div className="flex items-center gap-1.5" key={rank}>
 						<div
-							className={`flex size-7 shrink-0 items-center justify-center rounded-md text-xs font-bold ${colors.bg} ${colors.text}`}
+							className={`flex size-7 shrink-0 items-center justify-center rounded-md text-xs ${colors.bg} ${colors.text}`}
 						>
 							{rank}
 						</div>
 						<div className="flex min-w-0 flex-wrap items-center gap-1">
 							{items.slice(0, compact ? 8 : 12).map((entry) => (
 								<div
-									className="border-primary/15 bg-muted/40 flex items-center rounded-md border p-0.5"
+									className="border-border/70 bg-muted/40 flex items-center rounded-md border p-0.5"
 									key={entry.item_id}
 									title={
 										entry.item

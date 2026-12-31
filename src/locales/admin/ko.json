@@ -108,10 +108,6 @@
 		},
 		"customization": {
 			"title": "프로필 사용자 지정",
-			"layout": "레이아웃",
-			"layoutClassic": "클래식",
-			"layoutModern": "모던",
-			"layoutCompact": "컴팩트",
 			"cardBackground": "카드 배경",
 			"cardBackgroundColor": "색상",
 			"cardBackgroundAvatar": "아바타",

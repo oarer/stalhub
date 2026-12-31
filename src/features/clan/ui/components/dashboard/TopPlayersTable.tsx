@@ -1,9 +1,11 @@
 'use client'
 
+import { Icon } from '@iconify/react'
+
 import { useTranslations } from 'next-intl'
-import { Table } from '@/components/ui/Table'
+import { Card } from '@/components/ui'
+import { Table } from '@/components/ui'
 import { formatKd, kdClass } from '@/entities/clan'
-import { Section } from '@/shared/components/Section'
 
 interface TopPlayer {
 	name: string
@@ -20,24 +22,34 @@ export function TopPlayersTable({ topPlayers }: TopPlayersTableProps) {
 
 	if (topPlayers.length === 0) {
 		return (
-			<Section
-				icon="lucide:bar-chart-3"
-				title={t('clan.dashboard.topPlayers.title')}
-			>
-				<p className="text-foreground text-sm font-semibold">
+			<Card.Root className="flex flex-col gap-4 p-5 sm:p-7">
+				<div className="flex items-center gap-3">
+					<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+						<Icon className="text-base" icon="lucide:bar-chart-3" />
+					</span>
+					<h2 className="text-[0.8125rem] text-white">
+						{t('clan.dashboard.topPlayers.title')}
+					</h2>
+				</div>
+				<p className="text-muted-foreground py-4 text-center font-mono text-[0.625rem]">
 					{t('clan.dashboard.topPlayers.empty')}
 				</p>
-			</Section>
+			</Card.Root>
 		)
 	}
 
 	return (
-		<Section
-			icon="lucide:bar-chart-3"
-			title={t('clan.dashboard.topPlayers.title')}
-		>
-			<div className="flex flex-col rounded-lg p-3">
-				<Table.Root className={`font-mono font-semibold`}>
+		<Card.Root className="flex flex-col gap-4 p-5 sm:p-7">
+			<div className="flex items-center gap-3">
+				<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+					<Icon className="text-base" icon="lucide:bar-chart-3" />
+				</span>
+				<h2 className="text-[0.8125rem] text-white">
+					{t('clan.dashboard.topPlayers.title')}
+				</h2>
+			</div>
+			<div className="flex flex-col">
+				<Table.Root className={`font-mono`}>
 					<Table.Header>
 						<Table.Row className="text-foreground text-left">
 							<Table.Head>{t('clan.common.player')}</Table.Head>
@@ -57,10 +69,10 @@ export function TopPlayersTable({ topPlayers }: TopPlayersTableProps) {
 						{topPlayers.map((p) => (
 							<Table.Row key={p.name}>
 								<Table.Cell>{p.name}</Table.Cell>
-								<Table.Cell className="text-foreground text-center font-medium">
+								<Table.Cell className="text-foreground text-center">
 									{p.kills}
 								</Table.Cell>
-								<Table.Cell className="text-foreground text-center font-medium">
+								<Table.Cell className="text-foreground text-center">
 									{p.deaths}
 								</Table.Cell>
 								<Table.Cell
@@ -73,6 +85,6 @@ export function TopPlayersTable({ topPlayers }: TopPlayersTableProps) {
 					</Table.Body>
 				</Table.Root>
 			</div>
-		</Section>
+		</Card.Root>
 	)
 }

@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
+import { Button } from '@/components/ui'
+import { Combobox, type ComboboxOption } from '@/components/ui'
+import { Input } from '@/components/ui'
 import {
 	getModuleGroupByAttributeType,
 	useModulesData,
@@ -157,7 +157,7 @@ export function AuctionControls({
 					className="text-muted-foreground size-4 shrink-0"
 					icon="lucide:coins"
 				/>
-				<span className="text-muted-foreground hidden shrink-0 text-[11px] font-semibold sm:inline">
+				<span className="text-muted-foreground hidden shrink-0 text-[11px] sm:inline">
 					{t('items.auction.sort_price')}
 				</span>
 				<Input

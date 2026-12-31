@@ -4,13 +4,12 @@ import { Icon } from '@iconify/react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
+import { Alert } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { Modal, toast } from '@/components/ui'
 import { clanQueries, clanService } from '@/entities/clan'
 import type { ClanSettings } from '@/types/clan/clan.type'
 import { useClanRoles } from '../../hooks/useClanRoles'
@@ -141,14 +140,14 @@ export function BoostOrder({ settings }: Props) {
 										<Table.Body>
 											{orders.map((order, i) => (
 												<Table.Row key={order.id}>
-													<Table.Cell className="font-semibold">
+													<Table.Cell>
 														{order.player.name}
 													</Table.Cell>
-													<Table.Cell className="font-semibold">
+													<Table.Cell>
 														{order.item_name}
 													</Table.Cell>
 													<Table.Cell
-														className={`text-center font-mono font-semibold`}
+														className={`text-center font-mono`}
 													>
 														{order.count}/шт
 													</Table.Cell>
@@ -175,7 +174,7 @@ export function BoostOrder({ settings }: Props) {
 								)}
 
 								<div className="flex flex-col gap-2">
-									<h4 className="text-sm font-semibold">
+									<h4 className="text-sm">
 										{t('clan.boosts.addOrder')}
 									</h4>
 									<Input
@@ -214,7 +213,7 @@ export function BoostOrder({ settings }: Props) {
 													<Table.Row
 														key={item.itemId}
 													>
-														<Table.Cell className="font-semibold">
+														<Table.Cell>
 															{item.itemName}
 														</Table.Cell>
 														<Table.Cell>

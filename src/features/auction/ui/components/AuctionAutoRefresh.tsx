@@ -3,11 +3,11 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
-import { Switch } from '@/components/ui/Switch'
-import { Tooltip } from '@/components/ui/Tooltip'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Switch } from '@/components/ui'
+import { Tooltip } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import { formatDate } from '@/lib/date'
 
 export const AUCTION_AUTO_REFRESH_MIN_SEC = 10
@@ -102,7 +102,7 @@ export default function AuctionAutoRefresh({
 					<button
 						aria-pressed={isWs}
 						className={cn(
-							'flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[11px] font-semibold transition-colors max-sm:flex-1 sm:px-2.5 sm:text-xs',
+							'flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[11px] transition-colors max-sm:flex-1 sm:px-2.5 sm:text-xs',
 							isWs
 								? 'bg-primary/20 text-foreground shadow-sm'
 								: 'text-muted-foreground hover:text-foreground'
@@ -116,7 +116,7 @@ export default function AuctionAutoRefresh({
 					<button
 						aria-pressed={!isWs}
 						className={cn(
-							'flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[11px] font-semibold transition-colors max-sm:flex-1 sm:px-2.5 sm:text-xs',
+							'flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[11px] transition-colors max-sm:flex-1 sm:px-2.5 sm:text-xs',
 							!isWs
 								? 'bg-primary/20 text-foreground shadow-sm'
 								: 'text-muted-foreground hover:text-foreground'
@@ -130,7 +130,7 @@ export default function AuctionAutoRefresh({
 				</div>
 
 				<span
-					className="text-muted-foreground bg-background/40 ring-primary/10 hidden items-center gap-1.5 rounded-lg px-2.5 py-2 font-mono text-xs font-semibold tabular-nums ring-1 md:inline-flex"
+					className="text-muted-foreground bg-background/40 ring-primary/10 hidden items-center gap-1.5 rounded-lg px-2.5 py-2 font-mono text-xs tabular-nums ring-1 md:inline-flex"
 					title={
 						lastUpdatedAt
 							? t('items.auction.lastUpdate', {

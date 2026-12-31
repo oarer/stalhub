@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import type { AwardResults } from '@/types/awards.type'
 import { useResultsPresentation } from '../hooks/useResultsPresentation'
 import { ResultsCategorySelect } from './results/ResultsCategorySelect'
@@ -71,7 +71,7 @@ export default function ResultsPresentation({
 							{t('results.back')}
 						</Button>
 					)}
-					<span className="text-muted-foreground truncate text-xs font-semibold tracking-[0.2em] uppercase">
+					<span className="text-muted-foreground truncate text-xs tracking-[0.2em] uppercase">
 						{pageTitle ?? t('results.ceremony')}
 					</span>
 				</div>

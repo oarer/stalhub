@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { PngPreviewModal } from '@/components/ui/PngPreviewModal'
+import { Button } from '@/components/ui'
+import { PngPreviewModal } from '@/components/ui'
 import { unoQueries } from '@/entities/uno'
 import { formatDate } from '@/lib/date'
 import { SeasonTiersPngTemplate } from './components/season-tiers/SeasonTiersPngTemplate'
@@ -48,7 +48,7 @@ export default function UnoSeasonTiersView({ season }: { season?: string }) {
 	)
 
 	return (
-		<section className="relative mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
+		<div className="relative flex min-w-0 flex-col gap-7">
 			<UnoPageHeader
 				backHref="/uno/seasons"
 				backLabel={t('nav.seasons')}
@@ -56,7 +56,7 @@ export default function UnoSeasonTiersView({ season }: { season?: string }) {
 					<div className="space-y-1">
 						<p>{t('seasons.tiersDescription')}</p>
 						{periodLabel && (
-							<p className="text-foreground font-medium">
+							<p className="text-foreground">
 								{periodLabel}
 							</p>
 						)}
@@ -129,6 +129,6 @@ export default function UnoSeasonTiersView({ season }: { season?: string }) {
 				previewUrl={png.pngPreviewUrl}
 				title={t('seasons.pngTitle')}
 			/>
-		</section>
+		</div>
 	)
 }

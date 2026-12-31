@@ -4,9 +4,9 @@ import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import { unoQueries } from '@/entities/uno'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { allianceColors } from '@/types/player.type'
 import { BreakdownList } from './components/clan/BreakdownList'
 import { ClanHistory } from './components/clan/ClanHistory'
@@ -74,7 +74,7 @@ export default function UnoClanView({ clanId }: { clanId: string }) {
 	)
 
 	return (
-		<section className="mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<UnoFeedback
 				error={clanQuery.error ?? analyticsQuery.error}
 				isError={isError}
@@ -109,7 +109,7 @@ export default function UnoClanView({ clanId }: { clanId: string }) {
 										)}
 									>
 										{clan.tag && (
-											<span className="shrink-0 font-semibold">
+											<span className="shrink-0">
 												[{clan.tag}]{' '}
 											</span>
 										)}
@@ -160,6 +160,6 @@ export default function UnoClanView({ clanId }: { clanId: string }) {
 					</>
 				)}
 			</UnoFeedback>
-		</section>
+		</div>
 	)
 }

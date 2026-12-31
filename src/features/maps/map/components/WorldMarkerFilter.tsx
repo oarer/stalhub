@@ -2,10 +2,10 @@
 
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Accordion } from '@/components/ui/Accordion'
-import { Button } from '@/components/ui/Button'
-import { CheckBox } from '@/components/ui/CheckBox'
-import Input from '@/components/ui/Input'
+import { Accordion } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { useMarkerText } from '@/hooks/useMarkerText'
 import type { AtlasWaypoint } from '@/types/map.type'
 import type { AccordionItem } from '@/types/ui/accordion.type'
@@ -164,7 +164,7 @@ export default function WorldMarkerFilter({
 								size="xs"
 							/>
 							<span
-								className={`text-muted-foreground shrink-0 font-mono text-[10px] font-semibold`}
+								className={`text-muted-foreground shrink-0 font-mono text-[10px]`}
 							>
 								{count}
 							</span>
@@ -202,7 +202,7 @@ export default function WorldMarkerFilter({
 									size="xs"
 								/>
 								<span
-									className={`text-muted-foreground shrink-0 font-mono text-[10px] font-semibold`}
+									className={`text-muted-foreground shrink-0 font-mono text-[10px]`}
 								>
 									{count}
 								</span>
@@ -228,7 +228,7 @@ export default function WorldMarkerFilter({
 			/>
 			<div className="flex gap-1">
 				<Button
-					className="flex-1 font-semibold"
+					className="flex-1"
 					onClick={() => setAll(false)}
 					size="sm"
 					type="button"
@@ -237,7 +237,7 @@ export default function WorldMarkerFilter({
 					{t('all')}
 				</Button>
 				<Button
-					className="flex-1 font-semibold"
+					className="flex-1"
 					onClick={() => setAll(true)}
 					size="sm"
 					type="button"

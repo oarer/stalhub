@@ -3,13 +3,13 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
-import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
-import { Tabs } from '@/components/ui/Tabs'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Combobox, type ComboboxOption } from '@/components/ui'
+import { Tabs } from '@/components/ui'
 import { MAX_UPGRADE_LEVEL } from '@/constants/upgrade.const'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { CostInputs, UpgradeMode, UpgradeTarget } from '../utils/upgrade'
 
 interface UpgradeFormProps {
@@ -56,7 +56,7 @@ function LevelPicker({
 					type="button"
 					variant={value === level ? 'primary' : 'outline'}
 				>
-					<span className={`text-md font-mono font-medium`}>
+					<span className={`text-md font-mono`}>
 						{level}
 					</span>
 				</Button>
@@ -78,7 +78,7 @@ function Field({
 		<div className="flex flex-col gap-2">
 			<div className="flex items-center gap-2">
 				<Icon className="text-lg text-neutral-400" icon={icon} />
-				<p className="text-sm font-medium">{label}</p>
+				<p className="text-sm">{label}</p>
 			</div>
 			{children}
 		</div>
@@ -175,12 +175,10 @@ export function UpgradeForm({
 							icon="lucide:flask-conical"
 							label={t('upgrade.cost.amplifier')}
 						>
-							<div
+							<Card.Root
 								className={cn(
-									'bg-card/70 flex h-full flex-col gap-3 rounded-lg px-3 py-2.5 ring-2',
-									costs.useAmplifier
-										? 'ring-primary/60'
-										: 'ring-primary/15'
+									'flex h-full flex-col gap-3 p-3',
+									costs.useAmplifier && 'border-primary/60'
 								)}
 							>
 								<CheckBox
@@ -193,7 +191,7 @@ export function UpgradeForm({
 										})
 									}
 								/>
-							</div>
+							</Card.Root>
 						</Field>
 					</div>
 				)}

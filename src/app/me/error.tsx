@@ -5,7 +5,7 @@ import axios from 'axios'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect } from 'react'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import { ErrorContent } from '@/features/errors'
 
 function getResponseStatus(error: unknown): number | undefined {
@@ -56,9 +56,7 @@ export default function MeError({
 					className="text-accent animate-spin text-4xl"
 					icon="lucide:loader-circle"
 				/>
-				<p className="text-foreground text-sm font-medium">
-					{t('auth.error')}
-				</p>
+				<p className="text-foreground text-sm">{t('auth.error')}</p>
 				<CLink href="/auth" variant="outline">
 					{t('auth.login')}
 				</CLink>

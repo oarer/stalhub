@@ -2,6 +2,7 @@
 
 import { forwardRef } from 'react'
 import { unbounded } from '@/app/fonts'
+import { Card } from '@/components/ui'
 import {
 	type InfoColor,
 	type Item,
@@ -64,7 +65,7 @@ export const TierListPngTemplate = forwardRef<
 			ref={ref}
 		>
 			<h1
-				className={`${unbounded.className} text-primary text-2xl font-bold uppercase`}
+				className={`${unbounded.className} text-primary text-2xl uppercase`}
 			>
 				stalhub.dev
 			</h1>
@@ -78,14 +79,14 @@ export const TierListPngTemplate = forwardRef<
 					return (
 						<div className="flex gap-2" key={rank}>
 							<div
-								className={`flex size-14 shrink-0 items-center justify-center rounded-lg text-xl font-bold ring-2 ${colors.bg} ${colors.text} ${colors.ring}`}
+								className={`flex size-14 shrink-0 items-center justify-center rounded-lg text-xl ring-2 ${colors.bg} ${colors.text} ${colors.ring}`}
 							>
 								{rank}
 							</div>
-							<div className="border-muted bg-card/50 flex min-h-14 flex-1 flex-wrap items-center gap-2 rounded-lg border p-2">
+							<Card.Root className="flex min-h-14 flex-1 flex-wrap items-center gap-2 p-2">
 								{items.map((entry) => (
 									<div
-										className="border-muted bg-card flex items-center gap-2 rounded-md border px-3 py-1 text-sm"
+										className="border-border/70 bg-card flex items-center gap-2 rounded-xl border px-3 py-1 text-sm"
 										key={entry.id}
 									>
 										{getItemIconUrl(entry) && (
@@ -101,7 +102,7 @@ export const TierListPngTemplate = forwardRef<
 											/>
 										)}
 										<span
-											className={`truncate font-mono font-semibold`}
+											className={`truncate font-mono`}
 											style={{
 												color: getItemColor(entry),
 											}}
@@ -110,7 +111,7 @@ export const TierListPngTemplate = forwardRef<
 										</span>
 									</div>
 								))}
-							</div>
+							</Card.Root>
 						</div>
 					)
 				})}

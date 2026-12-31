@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
-import { Modal } from '@/components/ui/Modal'
+import { Modal } from '@/components/ui'
 import { createGallerySnippet } from '@/components/wiki/gallery'
 import {
 	createQuestMapSnippet,
@@ -12,7 +12,7 @@ import {
 	MDX_COMPONENT_SNIPPET,
 	MDX_COMPONENTS,
 } from '@/features/article-editor/model/article-editor.const'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { applyEdit } from './editor-utils'
 import { QuestMapModal } from './QuestMapModal'
 
@@ -108,7 +108,7 @@ export function ComponentsModal({
 					<Modal.Body>
 						<div className="grid grid-cols-2 gap-2">
 							<button
-								className="border-primary/30 hover:bg-primary/10 flex cursor-pointer items-center gap-3 rounded-lg border-2 p-3 text-left transition-colors"
+								className="border-border/70 bg-card hover:border-primary/40 flex cursor-pointer items-center gap-3 rounded-3xl border p-3 text-left transition-colors"
 								onClick={() => setQuestMapOpen(true)}
 								type="button"
 							>
@@ -116,12 +116,10 @@ export function ComponentsModal({
 									className="size-5 shrink-0"
 									icon="lucide:map-pinned"
 								/>
-								<p className="text-sm font-semibold">
-									Quest map
-								</p>
+								<p className="text-sm">Quest map</p>
 							</button>
 							<button
-								className="border-primary/30 hover:bg-primary/10 flex cursor-pointer items-center gap-3 rounded-lg border-2 p-3 text-left transition-colors"
+								className="border-border/70 bg-card hover:border-primary/40 flex cursor-pointer items-center gap-3 rounded-3xl border p-3 text-left transition-colors"
 								disabled={isUploadingGallery}
 								onClick={() => galleryInputRef.current?.click()}
 								type="button"
@@ -130,7 +128,7 @@ export function ComponentsModal({
 									className="size-5 shrink-0"
 									icon="lucide:images"
 								/>
-								<p className="text-sm font-semibold">Gallery</p>
+								<p className="text-sm">Gallery</p>
 							</button>
 							<input
 								accept="image/jpeg,image/png,image/webp,image/gif"
@@ -147,7 +145,7 @@ export function ComponentsModal({
 							{MDX_COMPONENTS.map((item) => (
 								<button
 									className={cn(
-										'flex cursor-pointer items-center gap-3 rounded-lg border-2 p-3 text-left transition-colors',
+										'flex cursor-pointer items-center gap-3 rounded-2xl border p-3 text-left transition-colors',
 										item.color
 									)}
 									key={item.type}
@@ -158,7 +156,7 @@ export function ComponentsModal({
 										className="size-5 shrink-0"
 										icon={item.icon}
 									/>
-									<p className="text-sm font-semibold capitalize">
+									<p className="text-sm capitalize">
 										{item.type}
 									</p>
 								</button>

@@ -28,7 +28,11 @@
 			"title": "버프 선택",
 			"header": "버프 선택",
 			"pick_boost": "선택",
-			"boost_list": "버프 목록",
+			"knife": "나이프",
+			"grenades": "수류탄",
+			"pick_knife": "나이프 선택",
+			"pick_grenades": "수류탄 선택",
+			"boost_list": "소모품 목록",
 			"boost_info": "정보",
 			"sets": {
 				"title": "세트",
@@ -58,6 +62,7 @@
 		"not_found": "결과 없음",
 		"loading": "로딩 중...",
 		"pages": "페이지",
+		"items": "아이템",
 		"articles": "게시글"
 	}
 }

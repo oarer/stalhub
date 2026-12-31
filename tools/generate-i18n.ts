@@ -1,4 +1,10 @@
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import {
+	existsSync,
+	readdirSync,
+	readFileSync,
+	statSync,
+	writeFileSync,
+} from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 
 const root = resolve(import.meta.dir, '..')
@@ -7,7 +13,17 @@ const localesDir = join(srcDir, 'locales')
 const locales = ['ru', 'en', 'es', 'fr', 'ko'] as const
 
 const SOURCE_EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs']
-const RESOLVE_SUFFIXES = ['', '.ts', '.tsx', '.js', '.jsx', '/index.ts', '/index.tsx', '/index.js', '/index.jsx']
+const RESOLVE_SUFFIXES = [
+	'',
+	'.ts',
+	'.tsx',
+	'.js',
+	'.jsx',
+	'/index.ts',
+	'/index.tsx',
+	'/index.js',
+	'/index.jsx',
+]
 
 type FileAnalysis = {
 	namespaces: Set<string>
@@ -33,12 +49,14 @@ function walk(dir: string, result: string[] = []): string[] {
 function resolveSpecifier(fromFile: string, specifier: string): string | null {
 	let base: string | null = null
 	if (specifier.startsWith('@/')) base = join(srcDir, specifier.slice(2))
-	else if (specifier.startsWith('.')) base = resolve(dirname(fromFile), specifier)
+	else if (specifier.startsWith('.'))
+		base = resolve(dirname(fromFile), specifier)
 	if (!base) return null
 
 	for (const suffix of RESOLVE_SUFFIXES) {
 		const candidate = base + suffix
-		if (existsSync(candidate) && statSync(candidate).isFile()) return candidate
+		if (existsSync(candidate) && statSync(candidate).isFile())
+			return candidate
 	}
 	return null
 }
@@ -58,7 +76,8 @@ function analyze(file: string): FileAnalysis {
 	}
 	analysisCache.set(file, analysis)
 
-	if (!/\.(tsx?|jsx?|mjs|cjs)$/.test(file) || file.includes('/locales/')) return analysis
+	if (!/\.(tsx?|jsx?|mjs|cjs)$/.test(file) || file.includes('/locales/'))
+		return analysis
 
 	const source = readFileSync(file, 'utf8')
 
@@ -72,12 +91,18 @@ function analyze(file: string): FileAnalysis {
 	}
 
 	const rootTranslatorVars = new Set<string>()
-	const translatorPattern = /\b(useTranslations|getTranslations)\s*\(([^)]*)\)/g
+	const translatorPattern =
+		/\b(useTranslations|getTranslations)\s*\(([^)]*)\)/g
 	for (const match of source.matchAll(translatorPattern)) {
 		const args = match[2].trim()
 		if (args === '') {
-			const before = source.slice(Math.max(0, match.index - 120), match.index)
-			const assignment = before.match(/(?:const|let|var)\s+(\w+)\s*=\s*(?:await\s+)?$/)
+			const before = source.slice(
+				Math.max(0, match.index - 120),
+				match.index
+			)
+			const assignment = before.match(
+				/(?:const|let|var)\s+(\w+)\s*=\s*(?:await\s+)?$/
+			)
 			if (assignment) rootTranslatorVars.add(assignment[1])
 			continue
 		}
@@ -92,7 +117,10 @@ function analyze(file: string): FileAnalysis {
 	}
 
 	for (const variable of rootTranslatorVars) {
-		const callPattern = new RegExp(`\\b${variable}\\s*\\(\\s*([^)]*)\\)`, 'g')
+		const callPattern = new RegExp(
+			`\\b${variable}\\s*\\(\\s*([^)]*)\\)`,
+			'g'
+		)
 		for (const match of source.matchAll(callPattern)) {
 			const arg = match[1].trim()
 			const literal = arg.match(/^['"]([^'"]+)['"]/)
@@ -161,7 +189,9 @@ function appRoutePath(file: string): string {
 	const segments = dir
 		.split(/[\\/]/)
 		.filter(Boolean)
-		.filter((segment) => !(segment.startsWith('(') && segment.endsWith(')')))
+		.filter(
+			(segment) => !(segment.startsWith('(') && segment.endsWith(')'))
+		)
 		.filter((segment) => !segment.startsWith('@'))
 	return segments.length > 0 ? `/${segments.join('/')}` : '/'
 }
@@ -192,8 +222,11 @@ function addEntry(pattern: string, exact: boolean, file: string) {
 	const resolved = resolveNamespaces(file)
 	const key = `${exact ? 'exact' : 'prefix'}:${pattern}`
 	const existing = entries.get(key)
-	const merged = new Set<string>(existing && existing.namespaces !== 'all' ? existing.namespaces : [])
-	if (resolved !== 'all') for (const namespace of resolved) merged.add(namespace)
+	const merged = new Set<string>(
+		existing && existing.namespaces !== 'all' ? existing.namespaces : []
+	)
+	if (resolved !== 'all')
+		for (const namespace of resolved) merged.add(namespace)
 	const isAll = resolved === 'all' || existing?.namespaces === 'all'
 	entries.set(key, {
 		pattern,
@@ -203,10 +236,21 @@ function addEntry(pattern: string, exact: boolean, file: string) {
 }
 
 const appFiles = walk(join(srcDir, 'app'))
-const APP_KINDS = ['layout', 'template', 'page', 'error', 'not-found', 'loading', 'global-error']
+const APP_KINDS = [
+	'layout',
+	'template',
+	'page',
+	'error',
+	'not-found',
+	'loading',
+	'global-error',
+]
 
 for (const file of appFiles) {
-	const name = file.split(/[\\/]/).pop()!.replace(/\.\w+$/, '')
+	const name = file
+		.split(/[\\/]/)
+		.pop()!
+		.replace(/\.\w+$/, '')
 	if (!APP_KINDS.includes(name)) continue
 
 	const pattern = appRoutePath(file)
@@ -236,7 +280,9 @@ const sortedEntries = [...entries.values()].sort((a, b) => {
 const messagesFile = join(srcDir, 'i18n', 'messages.generated.ts')
 const routesFile = join(srcDir, 'i18n', 'routes.generated.ts')
 
-const namespaceList = namespaces.map((namespace) => `\t'${namespace}'`).join(',\n')
+const namespaceList = namespaces
+	.map((namespace) => `\t'${namespace}'`)
+	.join(',\n')
 
 const loaderLines: string[] = []
 for (const locale of locales) {
@@ -284,7 +330,10 @@ const entryLines = sortedEntries
 
 const globalValue = globalWildcard
 	? `'all'`
-	: `[${[...globalNamespaces].sort().map((namespace) => `'${namespace}'`).join(', ')}]`
+	: `[${[...globalNamespaces]
+			.sort()
+			.map((namespace) => `'${namespace}'`)
+			.join(', ')}]`
 
 writeFileSync(
 	routesFile,
@@ -308,7 +357,9 @@ ${entryLines}
 `
 )
 
-const allRoutes = sortedEntries.filter((entry) => entry.namespaces === 'all').length
+const allRoutes = sortedEntries.filter(
+	(entry) => entry.namespaces === 'all'
+).length
 console.log(
 	`Generated ${namespaces.length} namespaces, ${sortedEntries.length} route entries (${allRoutes} fallback to all).`
 )

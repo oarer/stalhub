@@ -13,7 +13,7 @@ import '@xyflow/react/dist/style.css'
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo, useRef } from 'react'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
 import { useDashboardStore } from '../../model/dashboard.store'
 import { type DashboardNodeType, dashboardNodeTypes } from './DashboardNode'
 
@@ -34,7 +34,7 @@ function CanvasResetButton() {
 				variant={'secondary'}
 			>
 				<Icon className="size-4" icon="lucide:locate-fixed" />
-				<p className="font-semibold">{t('dashboard.resetView')}</p>
+				<p>{t('dashboard.resetView')}</p>
 			</Button>
 		</Panel>
 	)

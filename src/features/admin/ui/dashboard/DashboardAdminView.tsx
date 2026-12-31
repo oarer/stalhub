@@ -4,9 +4,9 @@ import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
 import { adminDashboardQueries } from '@/entities/admin'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { formatDate } from '@/lib/date'
 import type { AdminDashboardRange } from '@/types/admin.type'
 import {
@@ -341,7 +341,7 @@ function DashboardHeader({
 	return (
 		<div className="flex flex-wrap items-end justify-between gap-4">
 			<div>
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.dashboard.title')}
 				</h1>
 				<p className="mt-1 text-sm text-neutral-400">
@@ -355,7 +355,7 @@ function DashboardHeader({
 					<Button
 						className={cn(
 							'text-sm',
-							range === r && 'bg-primary/40 font-semibold'
+							range === r && 'bg-primary/40'
 						)}
 						key={r}
 						onClick={() => onRangeChange(r)}
@@ -402,7 +402,7 @@ function BanRulesCard({
 							}
 						/>
 						<span className="text-sm">{row.rule}</span>
-						<span className="font-mono text-sm font-semibold">
+						<span className="font-mono text-sm">
 							{numberFmt.format(row.count)}
 						</span>
 					</div>

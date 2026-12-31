@@ -30,8 +30,15 @@ export function useBuildStats(buildOverride?: Build) {
 	const storeBuild = useBuildStore((s) => s.build)
 	const build = buildOverride ?? storeBuild
 	const locale = getLocale()
-	const { armors, containers, artefacts, consumables, allItems } =
-		useBuildItems()
+	const {
+		armors,
+		containers,
+		artefacts,
+		consumables,
+		knifeItems,
+		grenadeItems,
+		allItems,
+	} = useBuildItems(build)
 
 	const armorsById = useMemo(
 		() =>
@@ -61,6 +68,20 @@ export function useBuildStats(buildOverride?: Build) {
 			),
 		[consumables]
 	)
+	const knifeById = useMemo(
+		() =>
+			new Map<string, Item>(
+				knifeItems.map((item) => [item.id, item] as const)
+			),
+		[knifeItems]
+	)
+	const grenadeById = useMemo(
+		() =>
+			new Map<string, Item>(
+				grenadeItems.map((item) => [item.id, item] as const)
+			),
+		[grenadeItems]
+	)
 
 	const { armor, boost, reaction, sickness } = build
 
@@ -85,13 +106,19 @@ export function useBuildStats(buildOverride?: Build) {
 			armorsById,
 			containersById,
 			artefactsById,
-			consumablesById
+			consumablesById,
+			knifeById,
+			grenadeById
 		)
-	}, [build, armorsById, containersById, artefactsById, consumablesById])
-
-	const displayNamesMap = useMemo(() => {
-		return buildDisplayNamesMap(allStatKeys, allItems, locale)
-	}, [allItems, allStatKeys, locale])
+	}, [
+		build,
+		armorsById,
+		containersById,
+		artefactsById,
+		consumablesById,
+		knifeById,
+		grenadeById,
+	])
 
 	// сырые суммы статов артефактов (до модификаторов контейнера).
 	// Нужны для расчёта итоговых статов: к ним применяются модификаторы
@@ -177,6 +204,19 @@ export function useBuildStats(buildOverride?: Build) {
 			}
 		}
 
+		for (const extraItem of [
+			build.knife ? knifeById.get(build.knife) : undefined,
+			build.grenade ? grenadeById.get(build.grenade) : undefined,
+		]) {
+			if (!extraItem) continue
+			const extraStats = getStatsFromItem(extraItem, allStatKeys)
+			for (const [key, val] of Object.entries(extraStats)) {
+				if (val !== 0) {
+					result[key] = (result[key] ?? 0) + val
+				}
+			}
+		}
+
 		// реакция: если выбрана, её процент прибавляется к живучести и выносливости
 		if (reaction) {
 			const reactionVal = result[reaction] ?? 0
@@ -200,12 +240,16 @@ export function useBuildStats(buildOverride?: Build) {
 	}, [
 		armor,
 		boost,
+		build.knife,
+		build.grenade,
 		reaction,
 		sickness,
 		armorsById,
 		containerItem,
 		rawArtifactStats,
 		consumablesById,
+		knifeById,
+		grenadeById,
 		allStatKeys,
 		containerModifiers,
 	])
@@ -253,6 +297,22 @@ export function useBuildStats(buildOverride?: Build) {
 		allStatKeys,
 		containerModifiers,
 	])
+
+	const displayKeys = useMemo(
+		() =>
+			Array.from(
+				new Set([
+					...allStatKeys,
+					...Object.keys(stats),
+					...Object.keys(containerStats),
+				])
+			),
+		[allStatKeys, stats, containerStats]
+	)
+
+	const displayNamesMap = useMemo(() => {
+		return buildDisplayNamesMap(displayKeys, allItems, locale)
+	}, [allItems, displayKeys, locale])
 
 	const { prime, hps, stopping, speed } = useDerivedStats(stats)
 	const sortedStats = useMemo(() => {

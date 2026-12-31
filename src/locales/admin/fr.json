@@ -108,10 +108,6 @@
 		},
 		"customization": {
 			"title": "Personnalisation du profil",
-			"layout": "Disposition",
-			"layoutClassic": "Classique",
-			"layoutModern": "Moderne",
-			"layoutCompact": "Compact",
 			"cardBackground": "Fond de carte",
 			"cardBackgroundColor": "Couleur",
 			"cardBackgroundAvatar": "Avatar",

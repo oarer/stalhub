@@ -8,7 +8,7 @@ const CWMapEditor = dynamic(() => import('./CWMapEditor'), {
 	loading: () => {
 		const t = useTranslations()
 		return (
-			<div className="text-foreground flex h-[70vh] items-center justify-center font-semibold">
+			<div className="text-foreground flex h-[70vh] items-center justify-center">
 				{t('cwMap.loading')}
 			</div>
 		)
@@ -17,8 +17,8 @@ const CWMapEditor = dynamic(() => import('./CWMapEditor'), {
 
 export default function CWMapView() {
 	return (
-		<main className="flex min-h-screen flex-col pt-28">
+		<div className="flex h-[calc(100dvh-4rem)] min-w-0 flex-col lg:h-[calc(100dvh-5rem)]">
 			<CWMapEditor />
-		</main>
+		</div>
 	)
 }

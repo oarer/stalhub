@@ -6,7 +6,7 @@ import { Bloom, EffectComposer } from '@react-three/postprocessing'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui'
 import { BaseModel } from './Base'
 import { BindModel } from './BindModel'
 

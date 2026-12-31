@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import DropdownMenu from '@/components/ui/DropDown'
+import { DropdownMenu } from '@/components/ui'
 import type { DropdownItem } from '@/types/ui/dropdown.type'
 
 export function OptionDropdown<T extends string>({
@@ -25,7 +25,7 @@ export function OptionDropdown<T extends string>({
 				className="flex w-full cursor-pointer items-center justify-between gap-2 px-2 py-1"
 				onClick={() => onSelect(option.value)}
 			>
-				<span className="font-semibold">{t(option.label)}</span>
+				<span>{t(option.label)}</span>
 				{value === option.value && (
 					<Icon className="text-lg" icon="lucide:check" />
 				)}

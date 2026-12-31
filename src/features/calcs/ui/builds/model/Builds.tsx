@@ -6,10 +6,10 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import Scene from '@/app/calcs/builds/model/Scene'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 import { buildApiService } from '@/entities/build-api'
 import { itemsQueries } from '@/entities/items'
@@ -166,14 +166,14 @@ export default function BuildsView() {
 	}
 
 	return (
-		<main className="mx-auto max-w-360 space-y-6 px-4 pt-42 pb-12 sm:px-6 md:px-8">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="grid grid-cols-1 gap-8 lg:grid-cols-[28%_60%]">
 				<div className="flex flex-col gap-4">
 					<div className="flex flex-col gap-2">
 						<div className="flex items-center gap-2">
 							<div className="bg-primary w-1 shrink-0 self-stretch" />
 							<h1
-								className={`${mtsExtended.className} text-primary text-[28px] leading-none font-semibold`}
+								className={`${mtsExtended.className} text-primary text-[28px] leading-none`}
 							>
 								{currentBuild
 									? currentBuild.name
@@ -331,6 +331,6 @@ export default function BuildsView() {
 					<Scene armor={sceneArmor} cont={sceneCont} />
 				</div>
 			</div>
-		</main>
+		</div>
 	)
 }

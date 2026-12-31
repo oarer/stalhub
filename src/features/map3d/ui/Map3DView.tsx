@@ -473,8 +473,8 @@ export default function Map3DView() {
 	}
 	return (
 		<Map3DContext.Provider value={controller}>
-			<section className="pt-34">
-				<div className="mx-auto flex max-w-355 items-center justify-center pb-6">
+			<div className="flex min-w-0 flex-col gap-7">
+				<div className="flex items-center justify-center">
 					<Map3DHeader
 						exporting={exporting}
 						onReset={reset}
@@ -495,7 +495,7 @@ export default function Map3DView() {
 					title="3D-карта STALCRAFT"
 				/>
 				{setup && <Map3DSetupPanel />}
-			</section>
+			</div>
 		</Map3DContext.Provider>
 	)
 }

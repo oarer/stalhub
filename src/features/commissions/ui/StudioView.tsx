@@ -2,13 +2,15 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { FormSkeleton } from '@/components/ui/PageSkeletons'
+import { PageHeader } from '@/components/ui'
+import { FormSkeleton } from '@/components/ui'
 import { commissionQueries as queries } from '@/entities/commission'
 import { StudioForm } from './components/StudioForm'
 import { Feedback, usePrivateScope } from './components/shared'
 
 export default function StudioView() {
 	const t = useTranslations('commissions')
+	const tNav = useTranslations()
 	const user = usePrivateScope()
 	const capabilities = useQuery(queries.capabilities(user))
 	const query = useQuery({
@@ -16,11 +18,19 @@ export default function StudioView() {
 		enabled: !!user && !!capabilities.data?.author,
 	})
 	return (
-		<div className="flex flex-col gap-5">
-			<h1 className="text-2xl font-semibold">{t('studio')}</h1>
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				crumbs={[
+					{ label: tNav('me.nav.home'), href: '/me' },
+					{ label: t('studio') },
+				]}
+				title={t('studio')}
+			/>
 			<Feedback error={query.error || capabilities.error} />
 			{capabilities.data && !capabilities.data.author ? (
-				<p>{t('accessDenied')}</p>
+				<p className="text-muted-foreground font-mono text-[0.6875rem]">
+					{t('accessDenied')}
+				</p>
 			) : query.isPending ? (
 				<FormSkeleton />
 			) : (

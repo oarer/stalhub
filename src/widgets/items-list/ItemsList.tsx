@@ -8,7 +8,7 @@ import { useMemo, useRef } from 'react'
 import type { Item, Locale } from '@/entities/items'
 import { colorPriority, InfoColor, infoColorMap } from '@/entities/items'
 import { useFuseSearch } from '@/hooks/useFuseSearch'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { getItemIcon } from '@/lib/itemIcon'
 import {
 	type FavoriteType,
@@ -88,7 +88,7 @@ const Row = ({
 					/>
 
 					<p
-						className="max-w-50 truncate text-sm font-medium"
+						className="max-w-50 truncate text-sm"
 						style={{
 							color: !isDark
 								? `color-mix(in srgb, ${itemColor} 70%, var(--foreground))`
@@ -200,7 +200,7 @@ export function ItemsList({
 	return (
 		<div className="h-full min-h-0 w-full">
 			{emptyText && sortedItems.length === 0 ? (
-				<p className="text-foreground flex h-full items-center justify-center text-sm font-medium">
+				<p className="text-foreground flex h-full items-center justify-center text-sm">
 					{emptyText}
 				</p>
 			) : (

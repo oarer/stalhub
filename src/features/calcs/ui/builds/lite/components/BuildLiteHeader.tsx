@@ -6,12 +6,10 @@ import axios from 'axios'
 import type { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { CheckBox } from '@/components/ui/CheckBox'
-import { Divider } from '@/components/ui/Divider'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Divider, Modal, toast } from '@/components/ui'
 import { BUILD_TAGS } from '@/constants/builds.const'
 import type { SavedBuild } from '@/entities/build'
 import { buildApiService } from '@/entities/build-api'
@@ -169,7 +167,7 @@ export function BuildLiteHeader({
 			<div className="flex items-center gap-2">
 				<div className="bg-primary w-1 shrink-0 self-stretch" />
 				<h1
-					className={`${mtsExtended.className} text-primary text-[28px] leading-none font-semibold`}
+					className={`${mtsExtended.className} text-primary text-[28px] leading-none`}
 				>
 					{currentBuild ? currentBuild.name : t('build.new_build')}
 				</h1>
@@ -189,10 +187,7 @@ export function BuildLiteHeader({
 							open={showRenameModal}
 						>
 							<Modal.Trigger asChild className="flex gap-2">
-								<Button
-									className="flex gap-2 rounded-lg p-2.5"
-									variant="secondary"
-								>
+								<Button size={'icon'} variant="secondary">
 									<Icon
 										className="text-xl"
 										icon="lucide:pencil"
@@ -232,10 +227,7 @@ export function BuildLiteHeader({
 					{currentBuild && (
 						<Modal.Root>
 							<Modal.Trigger asChild>
-								<Button
-									className="flex gap-2 rounded-lg p-2.5"
-									variant="secondary"
-								>
+								<Button size={'icon'} variant="secondary">
 									<Icon
 										className="text-xl"
 										icon="lucide:share"
@@ -262,7 +254,7 @@ export function BuildLiteHeader({
 											</Button>
 										)}
 										<Button
-											className="flex w-full items-center gap-2 font-normal"
+											className="flex w-full items-center gap-2"
 											onClick={handleCopyShare}
 											variant="secondary"
 										>
@@ -271,7 +263,7 @@ export function BuildLiteHeader({
 										</Button>
 										{isPublished ? (
 											<Button
-												className="flex w-full items-center gap-2 font-normal"
+												className="flex w-full items-center gap-2"
 												loading={
 													updateMutation.isPending
 												}
@@ -301,7 +293,7 @@ export function BuildLiteHeader({
 									</div>
 									<Divider className="my-1" />
 									<div className="flex flex-col gap-2">
-										<p className="text-foreground text-sm font-medium">
+										<p className="text-foreground text-sm">
 											{t('buildsLite.tagsLabel')}
 										</p>
 										<div className="flex flex-wrap gap-2">
@@ -327,16 +319,21 @@ export function BuildLiteHeader({
 					)}
 					<BuildPriceModal />
 					<Button
-						className="flex gap-2 rounded-lg p-2.5"
 						loading={savingPng}
 						onClick={onSavePng}
+						size={'icon'}
 						variant="secondary"
 					>
 						<Icon className="text-xl" icon="lucide:image-down" />
 					</Button>
 					<Modal.Root>
-						<Modal.Trigger className="p-2.5" variant="secondary">
-							<Icon className="text-xl" icon="lucide:settings" />
+						<Modal.Trigger asChild>
+							<Button size={'icon'} variant="secondary">
+								<Icon
+									className="text-xl"
+									icon="lucide:settings"
+								/>
+							</Button>
 						</Modal.Trigger>
 						<Modal.Content className="max-w-md" fullScreen={false}>
 							<Modal.Header className="py-2 pt-6">
@@ -351,11 +348,7 @@ export function BuildLiteHeader({
 							</Modal.Body>
 						</Modal.Content>
 					</Modal.Root>
-					<Button
-						className="flex gap-2 rounded-lg p-2.5 ring-transparent"
-						onClick={onReset}
-						variant="danger"
-					>
+					<Button onClick={onReset} size={'icon'} variant="danger">
 						<Icon className="text-xl" icon="lucide:rotate-ccw" />
 					</Button>
 					<div className="hidden sm:block">

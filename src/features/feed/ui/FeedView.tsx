@@ -7,10 +7,11 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { ShareButton } from '@/components/ui/ShareButton'
-import { Skeleton } from '@/components/ui/Skeleton'
-import Avatar from '@/components/ui/user/Avatar'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { ShareButton } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
+import { UserAvatar as Avatar } from '@/components/ui'
 import { Gallery } from '@/components/wiki/gallery'
 import { artService } from '@/entities/art'
 import { buildApiService } from '@/entities/build-api'
@@ -101,7 +102,7 @@ export default function FeedView() {
 	const items = data?.pages.flatMap((page) => page.data) ?? []
 
 	return (
-		<section className="mx-auto max-w-380 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[320px_minmax(0,1fr)]">
 				<FeedFilters
 					categories={categories}
@@ -115,7 +116,7 @@ export default function FeedView() {
 				<div className="flex min-w-0 flex-col gap-5">
 					<header className="flex flex-col gap-4">
 						<h1
-							className={`${mtsExtended.className} text-primary text-4xl font-semibold`}
+							className={`${mtsExtended.className} text-primary text-4xl`}
 						>
 							{t('feed.title')}
 						</h1>
@@ -133,8 +134,8 @@ export default function FeedView() {
 								inline
 							/>
 						) : (
-							<Link
-								className="border-primary/20 bg-card/40 hover:border-primary/50 hover:bg-card flex items-center gap-3 rounded-2xl border p-4 transition-colors"
+							<Card.Link
+								className="hover:border-primary/50 hover:bg-card flex items-center gap-3 p-4 transition-colors"
 								href="/auth"
 							>
 								<span className="bg-muted flex size-11 shrink-0 items-center justify-center rounded-full">
@@ -146,10 +147,10 @@ export default function FeedView() {
 								<span className="text-muted-foreground min-w-0 flex-1 truncate text-sm">
 									{t('feed.composer.login')}
 								</span>
-								<span className="text-primary shrink-0 text-sm font-medium">
+								<span className="text-primary shrink-0 text-sm">
 									{t('auth.login')}
 								</span>
-							</Link>
+							</Card.Link>
 						)}
 					</header>
 
@@ -159,7 +160,7 @@ export default function FeedView() {
 								className="text-foreground size-10"
 								icon="lucide:list-filter"
 							/>
-							<p className="text-foreground text-sm font-medium">
+							<p className="text-foreground text-sm">
 								{t('feed.noTypes')}
 							</p>
 						</div>
@@ -167,7 +168,7 @@ export default function FeedView() {
 						<div className="flex flex-col">
 							{Array.from({ length: 8 }).map((_, index) => (
 								<div
-									className="border-primary/15 flex gap-3 border-b px-2 py-4"
+									className="border-border/70 flex gap-3 border-b px-2 py-4"
 									key={index}
 								>
 									<Skeleton className="size-10 rounded-full" />
@@ -185,7 +186,7 @@ export default function FeedView() {
 								className="text-foreground size-10"
 								icon="lucide:cloud-off"
 							/>
-							<p className="text-foreground text-sm font-medium">
+							<p className="text-foreground text-sm">
 								{t('feed.error')}
 							</p>
 						</div>
@@ -195,7 +196,7 @@ export default function FeedView() {
 								className="text-foreground size-10"
 								icon="lucide:radio-tower"
 							/>
-							<p className="text-foreground text-sm font-medium">
+							<p className="text-foreground text-sm">
 								{t('feed.empty')}
 							</p>
 						</div>
@@ -231,7 +232,7 @@ export default function FeedView() {
 					)}
 				</div>
 			</div>
-		</section>
+		</div>
 	)
 }
 
@@ -266,7 +267,7 @@ function FeedRow({
 	menu?: React.ReactNode
 }) {
 	return (
-		<article className="group/post border-primary/10 hover:bg-card flex gap-4 border-b px-4 py-5 transition-all">
+		<article className="group/post border-border/70 hover:bg-card flex gap-4 border-b px-4 py-5 transition-all">
 			<div className="flex w-10 shrink-0 flex-col items-center gap-1">
 				{avatar}
 			</div>
@@ -370,7 +371,7 @@ function PostCard({
 		>
 			{post.title && (
 				<Link href={href}>
-					<h2 className="text-sm font-semibold sm:text-base">
+					<h2 className="text-sm sm:text-base">
 						{post.title}
 					</h2>
 				</Link>
@@ -419,7 +420,7 @@ function PostCard({
 				user={user}
 			/>
 			{expanded && (
-				<div className="border-primary/20 mt-2 border-t pt-4">
+				<div className="border-border/70 mt-2 border-t pt-4">
 					<FeedComments id={post.external_id} target="post" />
 				</div>
 			)}
@@ -497,7 +498,7 @@ function ArtCard({
 		>
 			<Link className="group block" href={href}>
 				{image ? (
-					<div className="border-primary/10 bg-muted relative mt-2 aspect-video overflow-hidden rounded-xl border shadow-sm transition-shadow group-hover:shadow-md">
+					<div className="border-border/70 bg-muted/40 relative mt-2 aspect-video overflow-hidden rounded-2xl border">
 						<Image
 							alt={art.title || t('feed.artUntitled')}
 							className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
@@ -508,7 +509,7 @@ function ArtCard({
 						/>
 					</div>
 				) : (
-					<div className="border-primary/10 bg-muted mt-2 flex aspect-video items-center justify-center rounded-xl border">
+					<div className="border-border/70 bg-muted/40 mt-2 flex aspect-video items-center justify-center rounded-2xl border">
 						<Icon
 							className="text-primary/50 size-10"
 							icon="lucide:image-off"
@@ -516,7 +517,7 @@ function ArtCard({
 					</div>
 				)}
 				{art.title && (
-					<h2 className="mt-2.5 text-base leading-snug font-semibold">
+					<h2 className="mt-2.5 text-base leading-snug">
 						{art.title}
 					</h2>
 				)}
@@ -539,7 +540,7 @@ function ArtCard({
 				user={user}
 			/>
 			{expanded && (
-				<div className="border-primary/20 mt-2 border-t pt-4">
+				<div className="border-border/70 mt-2 border-t pt-4">
 					<FeedComments id={art.id} target="art" />
 				</div>
 			)}
@@ -642,7 +643,7 @@ function BuildOrTierListCard({
 		>
 			<Link className="group block" href={href}>
 				{preview ? (
-					<div className="border-primary/10 bg-muted relative mt-2 aspect-video overflow-hidden rounded-xl border shadow-sm transition-shadow group-hover:shadow-md">
+					<div className="border-border/70 bg-muted/40 relative mt-2 aspect-video overflow-hidden rounded-2xl border">
 						<Image
 							alt={title}
 							className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
@@ -653,11 +654,11 @@ function BuildOrTierListCard({
 						/>
 					</div>
 				) : isBuild && item.build ? (
-					<div className="border-primary/10 bg-muted/30 group-hover:border-primary/20 group-hover:bg-muted/40 mt-2 rounded-xl border p-4 shadow-sm transition-all">
+					<div className="border-border/70 bg-muted/30 group-hover:border-primary/40 group-hover:bg-muted/40 mt-2 rounded-2xl border p-4 transition-all">
 						<BuildPreview build={item.build} compact />
 					</div>
 				) : item.tier_list ? (
-					<div className="border-primary/10 bg-muted/30 group-hover:border-primary/20 group-hover:bg-muted/40 mt-2 rounded-xl border p-4 shadow-sm transition-all">
+					<div className="border-border/70 bg-muted/30 group-hover:border-primary/40 group-hover:bg-muted/40 mt-2 rounded-2xl border p-4 transition-all">
 						<TierListPreview
 							compact
 							entries={item.tier_list.entries}
@@ -665,7 +666,7 @@ function BuildOrTierListCard({
 						/>
 					</div>
 				) : (
-					<div className="border-primary/10 from-primary/5 via-card to-muted mt-2 flex aspect-video items-center justify-center rounded-xl border bg-linear-to-br">
+					<div className="border-border/70 from-primary/5 via-card to-muted mt-2 flex aspect-video items-center justify-center rounded-2xl border bg-linear-to-br">
 						<Icon
 							className="text-primary/50 size-10"
 							icon={
@@ -674,7 +675,7 @@ function BuildOrTierListCard({
 						/>
 					</div>
 				)}
-				<h2 className="mt-2.5 text-base leading-snug font-semibold">
+				<h2 className="mt-2.5 text-base leading-snug">
 					{title}
 				</h2>
 				{!isBuild && content.description && (
@@ -696,7 +697,7 @@ function BuildOrTierListCard({
 				user={user}
 			/>
 			{expanded && (
-				<div className="border-primary/20 mt-2 border-t pt-4">
+				<div className="border-border/70 mt-2 border-t pt-4">
 					<FeedComments id={String(content.id)} target={item.type} />
 				</div>
 			)}

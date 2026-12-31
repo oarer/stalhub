@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { HoverCard, type HoverCardSide } from '@/components/ui/HoverCard'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { HoverCard, type HoverCardSide } from '@/components/ui'
 import type { BuildApi } from '@/entities/build-api'
 import { type InfoColor, type Item, infoColorMap } from '@/entities/items'
 import type { LoadoutData } from '@/entities/loadout'
@@ -55,7 +55,7 @@ export function ClanMemberGear({
 
 	if (!gear) {
 		return (
-			<p className="text-muted-foreground py-2 text-center text-xs font-semibold">
+			<p className="text-muted-foreground py-2 text-center text-xs">
 				{t('clan.memberCard.noGear')}
 			</p>
 		)
@@ -109,14 +109,14 @@ export function ClanMemberGear({
 	return (
 		<div className="flex flex-col">
 			{hasOverride && (
-				<p className="text-primary mb-1 flex items-center gap-1 text-xs font-semibold">
+				<p className="text-primary mb-1 flex items-center gap-1 text-xs">
 					<Icon className="text-sm" icon="lucide:shield-check" />
-					{t('clan.squads.editGearOverride')}
+					{t('clan.memberCard.editGear')}
 				</p>
 			)}
 			{rows.map((row) => (
 				<div
-					className="border-primary/40 flex items-center justify-between gap-3 border-b py-1 text-xs font-semibold last:border-b-0"
+					className="flex items-center justify-between gap-3 border-b border-white/6 py-2 text-xs last:border-b-0"
 					key={row.label}
 				>
 					<span className="text-muted-foreground shrink-0">
@@ -166,11 +166,11 @@ export function ClanMemberHoverCard({
 			<HoverCard.Content className="w-72" side={side}>
 				<div className="flex flex-col gap-2">
 					<div className="flex items-center gap-2">
-						<div className="bg-accent flex size-9 flex-none items-center justify-center rounded-full text-sm font-semibold">
+						<div className="bg-accent flex size-9 flex-none items-center justify-center rounded-full text-sm">
 							{member.name.charAt(0).toUpperCase()}
 						</div>
 						<div className="flex min-w-0 gap-2">
-							<p className="truncate text-sm font-semibold">
+							<p className="truncate text-sm">
 								{member.name}
 								{hasOverride && (
 									<Icon

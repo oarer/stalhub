@@ -11,7 +11,7 @@ import {
 	getRarityByQuality,
 	RARITY_COLORS,
 } from '@/features/modules'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { ModuleAttribute } from '@/types/module.type'
 import {
 	type ArtifactAdditional,
@@ -78,7 +78,7 @@ export function LotRankBadge({
 
 	return (
 		<span
-			className="inline-block self-start rounded-md px-2 py-0.5 text-sm font-semibold whitespace-nowrap"
+			className="inline-block self-start rounded-md px-2 py-0.5 text-sm whitespace-nowrap"
 			style={{
 				background: `color-mix(in srgb, ${color} 18%, transparent)`,
 				color,
@@ -132,7 +132,7 @@ export function ModuleAttributes({
 					>
 						<div className="flex items-center justify-between gap-2">
 							<p
-								className="text-sm font-semibold"
+								className="text-sm"
 								style={{ color: RARITY_COLORS[rarity] }}
 							>
 								{name}
@@ -140,14 +140,14 @@ export function ModuleAttributes({
 							<div className="flex items-center gap-2">
 								<span
 									className={cn(
-										'text-sm font-semibold',
+										'text-sm',
 										'font-mono'
 									)}
 									style={{ color: RARITY_COLORS[rarity] }}
 								>
 									{pct.toFixed(2)}%
 								</span>
-								<p className="text-foreground text-xs font-semibold">
+								<p className="text-foreground text-xs">
 									{groupLabel}
 								</p>
 							</div>
@@ -157,12 +157,12 @@ export function ModuleAttributes({
 								className="flex items-center justify-between gap-2 text-sm"
 								key={j}
 							>
-								<span className="font-semibold">
+								<span>
 									{stat.label}
 								</span>
 								<span
 									className={cn(
-										'text-sm font-semibold',
+										'text-sm',
 										'font-mono',
 										stat.sign === '+'
 											? 'text-success'
@@ -204,10 +204,10 @@ export function AdditionalDetails({
 		const percent = calcArtifactPercent(additional)
 		return (
 			<div className="bg-accent/50 flex items-center justify-between rounded-lg px-2.5 py-1.5 text-sm">
-				<span className="font-semibold">
+				<span>
 					{t('modals.builds.settings.percent')}
 				</span>
-				<span className={cn('font-semibold', 'font-mono')}>
+				<span className={cn('font-mono')}>
 					{percent.toFixed(2)}%
 				</span>
 			</div>

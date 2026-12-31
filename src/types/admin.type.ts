@@ -197,7 +197,6 @@ export interface AdminUpdateUser {
 }
 
 export interface AdminUpdateUserCustomization {
-	layout?: 'CLASSIC' | 'MODERN' | 'COMPACT'
 	banner_mode?: 'COLOR' | 'IMAGE' | 'NONE'
 	banner_type?: 'BACKGROUND' | 'HEADER'
 	banner_color?: string

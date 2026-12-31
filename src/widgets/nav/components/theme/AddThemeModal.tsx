@@ -4,13 +4,13 @@ import { Icon } from '@iconify/react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Textarea } from '@/components/ui/Textarea'
+import { Alert } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Tabs } from '@/components/ui'
+import { Textarea } from '@/components/ui'
 import { useCustomTheme } from '@/hooks/useCustomTheme'
-import { cn } from '@/lib/cn'
 
 interface AddThemeModalProps {
 	onAdded?: () => void
@@ -57,10 +57,10 @@ export default function AddThemeModal({ onAdded }: AddThemeModalProps) {
 	return (
 		<Modal.Root>
 			<Modal.Trigger
-				className="flex items-center gap-1 text-sm"
+				className="text-muted-foreground hover:border-primary/60 hover:bg-primary/5 hover:text-foreground border-border/80 bg-foreground/2 flex h-full min-h-36 w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed px-3 py-6 text-[0.6875rem]"
 				variant="ghost"
 			>
-				<Icon className="text-lg" icon="lucide:plus" />
+				<Icon className="text-xl" icon="lucide:plus" />
 				<span>{t('themes.add')}</span>
 			</Modal.Trigger>
 
@@ -70,33 +70,22 @@ export default function AddThemeModal({ onAdded }: AddThemeModalProps) {
 				</Modal.Header>
 
 				<Modal.Body className="flex flex-col gap-2">
-					<div className="bg-muted/50 flex gap-1 rounded-lg p-1">
-						<Button
-							className={cn(
-								'w-full',
-								mode === 'url' &&
-									'bg-primary/40 text-foreground hover:bg-primary/40'
-							)}
-							onClick={() => setMode('url')}
-							variant={'ghost'}
-						>
-							URL
-						</Button>
-						<Button
-							className={cn(
-								'w-full',
-								mode === 'json' &&
-									'bg-primary/40 text-foreground hover:bg-primary/40'
-							)}
-							onClick={() => setMode('json')}
-							variant={'ghost'}
-						>
-							JSON
-						</Button>
-					</div>
+					<Tabs.Root
+						className="flex flex-col gap-3"
+						onValueChange={(value) =>
+							setMode(value as 'url' | 'json')
+						}
+						value={mode}
+					>
+						<Tabs.List>
+							<Tabs.Trigger value="url">URL</Tabs.Trigger>
+							<Tabs.Trigger value="json">JSON</Tabs.Trigger>
+						</Tabs.List>
 
-					{mode === 'url' ? (
-						<div className="flex flex-col gap-3">
+						<Tabs.Content
+							className="mt-0 flex flex-col gap-3"
+							value="url"
+						>
 							<Input
 								onChange={(e) => setUrlInput(e.target.value)}
 								placeholder="https://tweakcn.com/r/themes/catppuccin.json"
@@ -110,9 +99,12 @@ export default function AddThemeModal({ onAdded }: AddThemeModalProps) {
 							>
 								{loading ? '...' : t('themes.load')}
 							</Button>
-						</div>
-					) : (
-						<div className="flex flex-col gap-3">
+						</Tabs.Content>
+
+						<Tabs.Content
+							className="mt-0 flex flex-col gap-3"
+							value="json"
+						>
 							<Textarea
 								className="border-primary text-foreground min-h-40 w-full resize-none"
 								onChange={(e) => setJsonInput(e.target.value)}
@@ -126,8 +118,8 @@ export default function AddThemeModal({ onAdded }: AddThemeModalProps) {
 							>
 								{t('themes.import')}
 							</Button>
-						</div>
-					)}
+						</Tabs.Content>
+					</Tabs.Root>
 
 					{error && (
 						<p className="text-destructive mt-2 text-sm">{error}</p>

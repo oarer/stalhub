@@ -2,14 +2,14 @@ import {
 	ArticleCardsSkeleton,
 	PageTitleSkeleton,
 	PaginationSkeleton,
-} from '@/components/ui/PageSkeletons'
+} from '@/components/ui'
 
 export default function LoadingArticles() {
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<PageTitleSkeleton />
 			<ArticleCardsSkeleton count={4} />
 			<PaginationSkeleton />
-		</section>
+		</div>
 	)
 }

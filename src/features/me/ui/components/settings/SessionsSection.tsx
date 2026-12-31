@@ -2,13 +2,14 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Tooltip } from '@/components/ui/Tooltip'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Tooltip } from '@/components/ui'
 import type { Session } from '@/entities/user'
-import { cn } from '@/lib/cn'
 import { formatDate } from '@/lib/date'
 import { dateSince } from '@/lib/time'
-import { Section } from '@/shared/components/Section'
+import { cn } from '@/shared/lib/cn'
+import { SettingsSection } from './SettingsSection'
 
 export function SessionsSection({
 	sessions,
@@ -22,68 +23,72 @@ export function SessionsSection({
 	const t = useTranslations()
 
 	return (
-		<Section
-			className="relative"
-			icon="lucide:laptop"
+		<SettingsSection
+			description={t('me.settings.sessionsDesc')}
 			title={t('me.settings.sessions')}
 		>
-			{sessions && sessions.length > 1 && (
-				<Button
-					className="absolute top-4 right-4 ring-0"
-					onClick={onDeleteAll}
-					size="sm"
-					variant="danger"
-				>
-					{t('me.settings.endAll')}
-				</Button>
-			)}
-
-			<div className="grid grid-cols-1 gap-2 md:grid-cols-3 lg:grid-cols-4">
-				{sessions?.map((session) => (
-					<div
-						className={cn(
-							'bg-accent/50 flex flex-col gap-2 rounded-lg p-4',
-							session.is_self && 'border-primary/50 border-2'
-						)}
-						key={session.id}
-					>
-						<div className="flex flex-col gap-1">
-							<span className={`font-mono text-sm font-semibold`}>
-								{session.browser} · {session.browser_version}
-							</span>
-						</div>
-						{session.ip && (
-							<p className="text-foreground font-mono text-xs font-semibold">
-								IP:{' '}
-								<span className="blur-xs transition-all hover:blur-none">
-									{session.ip}
-								</span>
-							</p>
-						)}
-						<div className="text-foreground font-mono text-xs font-semibold">
-							<Tooltip.Root>
-								<Tooltip.Trigger>
-									{dateSince(session.last_accessed, t)}{' '}
-									{t('me.settings.ago')}
-								</Tooltip.Trigger>
-								<Tooltip.Content>
-									{formatDate(session.last_accessed)}
-								</Tooltip.Content>
-							</Tooltip.Root>
-						</div>
+			<div className="flex flex-col gap-4">
+				{sessions && sessions.length > 1 && (
+					<div className="flex justify-end">
 						<Button
-							className="w-full py-1"
-							onClick={() => onDelete(session.id)}
+							onClick={onDeleteAll}
+							size="sm"
 							variant="danger"
 						>
-							<Icon
-								className="text-destructive text-lg"
-								icon="lucide:x"
-							/>
+							{t('me.settings.endAll')}
 						</Button>
 					</div>
-				))}
+				)}
+
+				<div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+					{sessions?.map((session) => (
+						<Card.Root
+							className={cn(
+								'flex flex-col gap-3 p-4',
+								session.is_self && 'border-primary/50'
+							)}
+							key={session.id}
+						>
+							<div className="flex flex-col gap-1">
+								<span className="font-mono text-[0.75rem] text-white/90">
+									{session.browser} ·{' '}
+									{session.browser_version}
+								</span>
+							</div>
+							{session.ip && (
+								<p className="text-muted-foreground font-mono text-[0.625rem]">
+									IP:{' '}
+									<span className="blur-xs transition-all hover:blur-none">
+										{session.ip}
+									</span>
+								</p>
+							)}
+							<div className="text-muted-foreground font-mono text-[0.625rem]">
+								<Tooltip.Root>
+									<Tooltip.Trigger>
+										{dateSince(session.last_accessed, t)}{' '}
+										{t('me.settings.ago')}
+									</Tooltip.Trigger>
+									<Tooltip.Content>
+										{formatDate(session.last_accessed)}
+									</Tooltip.Content>
+								</Tooltip.Root>
+							</div>
+							<Button
+								className="w-full py-1"
+								onClick={() => onDelete(session.id)}
+								size="sm"
+								variant="danger"
+							>
+								<Icon
+									className="text-destructive text-base"
+									icon="lucide:x"
+								/>
+							</Button>
+						</Card.Root>
+					))}
+				</div>
 			</div>
-		</Section>
+		</SettingsSection>
 	)
 }

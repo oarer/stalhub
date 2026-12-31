@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
-import { Divider } from '@/components/ui/Divider'
+import { Card } from '@/components/ui'
+import { Divider } from '@/components/ui'
 import type { Locale, Message } from '@/entities/items'
 import { messageToString } from '@/utils/itemUtils'
 
@@ -19,17 +19,20 @@ export function BarterHeader({ level, titles, locale }: Props) {
 				{t('barter.lvl_req')}: {level}
 			</Card.Title>
 			<Divider className="my-2" />
-			<Card.Description className="flex flex-col justify-start gap-2">
-				<h1 className={`text-md font-semibold`}>{t('barter.base')}:</h1>
+			<Card.Description
+				as="div"
+				className="flex flex-col justify-start gap-2"
+			>
+				<h4 className={`text-md`}>{t('barter.base')}:</h4>
 				<div className="flex flex-wrap">
 					{titles.map((title, index) => (
 						<span
 							className="flex items-center"
 							key={`${title}-${index}`}
 						>
-							<p className="text-foreground/90 font-semibold">
+							<span className="text-foreground/90">
 								{messageToString(title, locale)}
-							</p>
+							</span>
 							{index !== titles.length - 1 && (
 								<span className="mx-1">,</span>
 							)}

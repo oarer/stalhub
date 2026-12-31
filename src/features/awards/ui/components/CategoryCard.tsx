@@ -5,8 +5,8 @@ import { motion } from 'motion/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { AwardCategory } from '@/types/awards.type'
 
@@ -86,7 +86,7 @@ export function CategoryCard({
 			<h3
 				className={cn(
 					mtsExtended.className,
-					'line-clamp-2 text-center font-semibold tracking-tight',
+					'line-clamp-2 text-center tracking-tight',
 					compact ? 'text-xs sm:text-base' : 'text-sm sm:text-lg'
 				)}
 			>
@@ -97,7 +97,7 @@ export function CategoryCard({
 				aria-pressed={active}
 				className={cn(
 					mtsExtended.className,
-					'w-full gap-2 self-center px-6 py-1 text-xs font-medium tracking-widest sm:text-base'
+					'w-full gap-2 self-center px-6 py-1 text-xs tracking-widest sm:text-base'
 				)}
 				onClick={(event) => {
 					event.stopPropagation()

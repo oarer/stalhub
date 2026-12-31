@@ -3,8 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Button } from '@/components/ui/Button'
-import DropdownMenu from '@/components/ui/DropDown'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { DropdownMenu } from '@/components/ui'
 import type { SavedBuild } from '@/entities/build'
 import type { DropdownItem } from '@/types/ui/dropdown.type'
 
@@ -42,7 +43,7 @@ export function CompareBuildSelector({
 						className="flex w-full cursor-pointer items-center justify-between rounded-lg bg-transparent px-2 py-1 transition-colors hover:bg-neutral-100 dark:hover:bg-neutral-800"
 						onClick={() => onSelect(b.id)}
 					>
-						<p className="truncate font-semibold">{b.name}</p>
+						<p className="truncate">{b.name}</p>
 						{compareBuildId === b.id && (
 							<Icon
 								className="size-4 text-green-500"
@@ -67,29 +68,29 @@ export function CompareBuildSelector({
 						className="text-xl"
 						icon="lucide:git-compare-arrows"
 					/>
-					<p className="text-md font-medium">
+					<p className="text-md">
 						{t('buildsLite.compare')}
 					</p>
 				</Button>
 			) : (
 				<DropdownMenu
 					blur={false}
-					className="rounded-lg"
 					icon="lucide:git-compare-arrows"
 					items={items}
 					onlyIcon
 					placement="bottom-start"
 					title="buildsLite.compare"
+					titleClass="py-[11px]"
 					variant="secondary"
 				/>
 			)}
 			{compareBuild && (
-				<div className="bg-card/50 ring-primary/50 flex min-w-0 items-center gap-1 rounded-lg px-2 py-2 ring-2">
+				<Card.Root className="flex min-w-0 items-center gap-1 p-2">
 					<Icon
 						className="text-primary shrink-0 text-lg"
 						icon="lucide:git-compare-arrows"
 					/>
-					<p className="max-w-44 truncate text-sm font-medium">
+					<p className="max-w-44 truncate text-sm">
 						{compareBuild.name}
 					</p>
 					<Button
@@ -101,7 +102,7 @@ export function CompareBuildSelector({
 					>
 						<Icon className="size-4" icon="lucide:x" />
 					</Button>
-				</div>
+				</Card.Root>
 			)}
 		</div>
 	)

@@ -5,10 +5,10 @@ import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	AwardApiError,
 	awardsService,
@@ -81,7 +81,7 @@ export function CategorySuggestWeapon({ categoryId }: { categoryId: string }) {
 	return (
 		<Card.Root>
 			<div className="flex flex-col gap-1">
-				<p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
+				<p className="text-primary text-xs tracking-[0.18em] uppercase">
 					{t('awards.suggestWeapon.title')}
 				</p>
 				<p className="text-muted-foreground text-xs">
@@ -113,7 +113,7 @@ export function CategorySuggestWeapon({ categoryId }: { categoryId: string }) {
 				{selected && (
 					<motion.div
 						animate={{ opacity: 1, y: 0 }}
-						className="border-primary/30 bg-primary/5 flex items-center gap-3 rounded-xl border p-3"
+						className="border-primary/30 bg-primary/5 flex items-center gap-3 rounded-3xl border p-3"
 						exit={{ opacity: 0, y: -4 }}
 						initial={{ opacity: 0, y: -4 }}
 						key={selected.id}
@@ -125,7 +125,7 @@ export function CategorySuggestWeapon({ categoryId }: { categoryId: string }) {
 							src={selected.icon_url}
 						/>
 						<p
-							className="truncate font-semibold"
+							className="truncate"
 							style={{ color: weaponColor(selected.color) }}
 						>
 							{selected.name}
@@ -151,7 +151,7 @@ export function CategorySuggestWeapon({ categoryId }: { categoryId: string }) {
 					{options.map((option, index) => (
 						<motion.button
 							animate={{ opacity: 1, y: 0 }}
-							className="bg-card border-primary/20 hover:border-primary/40 flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 p-3 text-left transition-colors"
+							className="bg-card border-border/70 hover:border-primary/40 flex w-full cursor-pointer items-center gap-3 rounded-3xl border p-3 text-left transition-colors"
 							initial={{ opacity: 0, y: 6 }}
 							key={option.id}
 							onClick={() => {
@@ -167,7 +167,7 @@ export function CategorySuggestWeapon({ categoryId }: { categoryId: string }) {
 								src={option.icon_url}
 							/>
 							<span
-								className="truncate font-semibold"
+								className="truncate"
 								style={{
 									color: weaponColor(option.color),
 								}}

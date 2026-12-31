@@ -4,10 +4,9 @@ import { Icon } from '@iconify/react'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Divider } from '@/components/ui/Divider'
-import { Modal } from '@/components/ui/Modal'
-import { toast } from '@/components/ui/Toast'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Divider, Modal, toast } from '@/components/ui'
 import { clanService } from '@/entities/clan'
 import { formatDate } from '@/lib/date'
 import type { StageSession, StageSessionDetail } from '@/types/clan/clan.type'
@@ -87,7 +86,7 @@ export function SessionRow({
 	)
 
 	return (
-		<div className="bg-card rounded-lg px-5 py-4">
+		<Card.Root className="flex flex-col gap-4">
 			<div className="flex items-start justify-between">
 				<button
 					className="flex-1 cursor-pointer text-left"
@@ -96,13 +95,13 @@ export function SessionRow({
 				>
 					<div className="flex flex-col gap-1">
 						<div className="flex items-center gap-2">
-							<h3 className="font-semibold">
+							<h3>
 								{t(`clan.stage.${session.type}`)} |{' '}
 								{session.map_name} | {t('clan.sessions.stage')}{' '}
 								{session.stage_number}
 							</h3>
 							<span
-								className={`rounded px-1.5 py-0.5 text-xs font-semibold ${
+								className={`rounded px-1.5 py-0.5 text-xs ${
 									session.victory
 										? 'text-success bg-green-500/20'
 										: 'text-destructive bg-red-500/20'
@@ -135,9 +134,7 @@ export function SessionRow({
 								</Badge>
 							)}
 						</div>
-						<p
-							className={`text-foreground font-mono text-[11px] font-semibold`}
-						>
+						<p className={`text-foreground font-mono text-[11px]`}>
 							{formatDate(session.started_at)}
 						</p>
 					</div>
@@ -221,7 +218,7 @@ export function SessionRow({
 					<Divider />
 					<div className="flex items-center justify-between">
 						<div className="flex items-center gap-2">
-							<p className="text-sm font-semibold">
+							<p className="text-sm">
 								{t('clan.sessions.screenshots')}
 							</p>
 							{session.map_name && (
@@ -240,7 +237,7 @@ export function SessionRow({
 						<div className="flex flex-col gap-2">
 							{[...Array(2)].map((_, i) => (
 								<div
-									className="bg-accent/50 h-10 w-full animate-pulse rounded-lg"
+									className="h-10 w-full animate-pulse rounded-xl bg-white/10"
 									key={i}
 								/>
 							))}
@@ -275,10 +272,10 @@ export function SessionRow({
 							{detail.attendance.length > 0 && (
 								<>
 									<div className="flex items-center justify-between">
-										<p className="text-sm font-semibold">
+										<p className="text-sm">
 											{t('clan.sessions.attendance')}
 										</p>
-										<span className="text-foreground font-mono text-xs font-semibold">
+										<span className="text-foreground font-mono text-xs">
 											{t('clan.sessions.presentOf', {
 												present:
 													detail.attendance.filter(
@@ -325,6 +322,6 @@ export function SessionRow({
 					)}
 				</div>
 			)}
-		</div>
+		</Card.Root>
 	)
 }

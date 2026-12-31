@@ -4,7 +4,7 @@ import type { TooltipItem } from 'chart.js'
 import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { Scatter } from 'react-chartjs-2'
-import { Card } from '@/components/ui/Card'
+import { Card } from '@/components/ui'
 import type { LotHistory } from '@/entities/items'
 import { useModulesData } from '@/features/modules'
 import { formatDate } from '@/lib/date'
@@ -103,14 +103,17 @@ export default function AuctionHistory({ data }: Props) {
 				data: points,
 				pointColorFn: (p) => getArtifactColor((p as HistoryPoint).qlt),
 			},
-		],
-		resolvedTheme === 'dark'
+		]
 	)
 
 	return (
 		<Card.Root>
 			<Card.Content className="h-80 w-full">
-				<Scatter data={dataForChart} options={options} />
+				<Scatter
+					data={dataForChart}
+					key={resolvedTheme ?? 'light'}
+					options={options}
+				/>
 			</Card.Content>
 		</Card.Root>
 	)

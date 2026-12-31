@@ -4,12 +4,11 @@ import { Icon } from '@iconify/react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { Modal, toast } from '@/components/ui'
 import { clanQueries, clanService } from '@/entities/clan'
 import { useClanRoles } from '../../hooks/useClanRoles'
 import { OrderTableHeader } from './OrderTableHeader'
@@ -127,14 +126,10 @@ export function GrenadeBoxOrder({ clanId }: { clanId: string }) {
 								<Table.Body>
 									{boxes.map((box, i) => (
 										<Table.Row key={i}>
-											<Table.Cell className="font-semibold">
-												{box.name}
-											</Table.Cell>
-											<Table.Cell className="font-semibold">
-												{box.type}
-											</Table.Cell>
+											<Table.Cell>{box.name}</Table.Cell>
+											<Table.Cell>{box.type}</Table.Cell>
 											<Table.Cell
-												className={`text-center font-mono font-semibold`}
+												className={`text-center font-mono`}
 											>
 												{box.count}/шт
 											</Table.Cell>
@@ -159,7 +154,7 @@ export function GrenadeBoxOrder({ clanId }: { clanId: string }) {
 						)}
 
 						<div className="flex flex-col gap-2">
-							<h4 className="text-sm font-semibold">
+							<h4 className="text-sm">
 								{t('clan.grenades.addBox')}
 							</h4>
 							<Input
@@ -190,7 +185,7 @@ export function GrenadeBoxOrder({ clanId }: { clanId: string }) {
 									<Table.Body>
 										{pending.map((item) => (
 											<Table.Row key={item.typeId}>
-												<Table.Cell className="font-semibold">
+												<Table.Cell>
 													{item.typeName}
 												</Table.Cell>
 												<Table.Cell>

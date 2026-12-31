@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { TABLE_MAX } from '@/features/article-editor/model/article-editor.const'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 interface TableGridProps {
 	onInsert: (rows: number, cols: number) => void
@@ -13,7 +13,7 @@ export function TableGrid({ onInsert }: TableGridProps) {
 
 	return (
 		<div className="flex flex-col gap-3">
-			<p className={`text-foreground font-mono text-sm font-semibold`}>
+			<p className={`text-foreground font-mono text-sm`}>
 				{hover[0] > 0 && hover[1] > 0
 					? `${hover[0]} × ${hover[1]}`
 					: t('me.articleEditor.chooseSize')}
@@ -27,7 +27,7 @@ export function TableGrid({ onInsert }: TableGridProps) {
 									'size-6 rounded-sm border transition-colors',
 									r < hover[0] && c < hover[1]
 										? 'border-accent bg-accent/30'
-										: 'border-primary hover:border-accent/50'
+										: 'border-border/70 hover:border-accent/50 bg-white/2'
 								)}
 								key={c}
 								onClick={() => onInsert(r + 1, c + 1)}

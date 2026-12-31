@@ -390,6 +390,11 @@
 		"kdaShort": "KDA"
 	},
 	"settings": {
+		"categories": {
+			"general": "Général",
+			"integrations": "Intégrations",
+			"danger": "Zone dangereuse"
+		},
 		"publicTitle": "Profil public du clan",
 		"publicDesc": "Le clan public apparaît dans le catalogue et sur les pages de profil de ses membres.",
 		"publicToggle": "Afficher le clan publiquement",

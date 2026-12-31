@@ -390,6 +390,11 @@
 		"kdaShort": "KDA"
 	},
 	"settings": {
+		"categories": {
+			"general": "일반",
+			"integrations": "연동",
+			"danger": "위험 구역"
+		},
 		"publicTitle": "클랜 공개 프로필",
 		"publicDesc": "공개 클랜은 카탈로그와 참가자 프로필 페이지에 표시됩니다.",
 		"publicToggle": "클랜 공개 표시",

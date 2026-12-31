@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { CLink } from '@/components/ui/Link'
-import { cn } from '@/lib/cn'
+import { CLink } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import type { UnoGridSummary } from '@/types/uno/uno.type'
 
 export function GridNavLink({

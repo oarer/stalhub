@@ -1,10 +1,10 @@
-import { Card } from '@/components/ui/Card'
-import { PageTitleSkeleton } from '@/components/ui/PageSkeletons'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/ui'
+import { PageTitleSkeleton } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 
 export default function LoadingModules() {
 	return (
-		<section className="mx-auto flex max-w-6xl flex-col gap-10 px-4 pt-32 pb-12 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<PageTitleSkeleton center />
 			<Card.Root>
 				<Card.Content className="flex flex-col gap-4">
@@ -16,6 +16,6 @@ export default function LoadingModules() {
 					</div>
 				</Card.Content>
 			</Card.Root>
-		</section>
+		</div>
 	)
 }

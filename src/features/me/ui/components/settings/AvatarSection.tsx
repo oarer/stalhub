@@ -3,11 +3,11 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Avatar from '@/components/ui/user/Avatar'
-import { Section } from '@/shared/components/Section'
+import { Button } from '@/components/ui'
+import { UserAvatar as Avatar } from '@/components/ui'
 import { ImageEditorModal } from './ImageEditorModal'
 import { SettingRow } from './SettingRow'
+import { SettingsSection } from './SettingsSection'
 
 export function AvatarSection({
 	userId,
@@ -48,10 +48,14 @@ export function AvatarSection({
 
 	return (
 		<>
-			<Section icon="lucide:image" title={t('me.settings.avatar')}>
-				<div className="flex flex-col gap-2">
+			<SettingsSection
+				description={t('me.settings.avatarDesc')}
+				title={t('me.settings.avatar')}
+			>
+				<div className="flex flex-col">
 					<SettingRow
 						description={t('me.settings.avatarPreviewDesc')}
+						icon="lucide:user-round"
 						title={t('me.settings.avatarPreview')}
 					>
 						<Avatar
@@ -64,6 +68,7 @@ export function AvatarSection({
 					</SettingRow>
 					<SettingRow
 						description={t('me.settings.avatarUploadDesc')}
+						icon="lucide:upload"
 						title={t('me.settings.avatarUpload')}
 					>
 						<div className="flex items-center gap-1">
@@ -103,6 +108,7 @@ export function AvatarSection({
 					{available?.includes('discord') && (
 						<SettingRow
 							description={t('me.settings.avatarSourceDesc')}
+							icon="lucide:at-sign"
 							title={t('me.settings.avatarSource')}
 						>
 							<div className="flex gap-1">
@@ -136,7 +142,7 @@ export function AvatarSection({
 						</SettingRow>
 					)}
 				</div>
-			</Section>
+			</SettingsSection>
 			<ImageEditorModal
 				aspectRatio={1}
 				file={editorFile}

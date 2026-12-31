@@ -4,12 +4,12 @@ import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
-import { Modal } from '@/components/ui/Modal'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	adminPermissionQueries,
 	adminRoleQueries,
@@ -112,7 +112,7 @@ export default function RolesAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.roles.title')}
 				</h1>
 				<span className="text-sm text-neutral-400">
@@ -160,7 +160,7 @@ export default function RolesAdminView() {
 										</span>
 									</Table.Cell>
 									<Table.Cell>
-										<span className="font-semibold">
+										<span>
 											{role.name}
 										</span>
 									</Table.Cell>

@@ -3,10 +3,10 @@
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Card } from '@/components/ui/Card'
-import { Pagination } from '@/components/ui/Pagination'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
+import { Card } from '@/components/ui'
+import { Pagination } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { buildApiService } from '@/entities/build-api'
 import { getQueryClient } from '@/providers/QueryProvider'
 import {
@@ -42,7 +42,7 @@ export default function BuildsAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.builds.title')}
 				</h1>
 				<span className="text-sm text-neutral-400">
@@ -82,7 +82,7 @@ export default function BuildsAdminView() {
 										</span>
 									</Table.Cell>
 									<Table.Cell>
-										<span className="font-semibold">
+										<span>
 											{build.title}
 										</span>
 									</Table.Cell>

@@ -3,10 +3,10 @@
 import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Modal } from '@/components/ui/Modal'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	adminRoleQueries,
 	adminUserQueries,
@@ -113,7 +113,7 @@ export function UserRolesTab({ userId }: { userId: number }) {
 								key={role.id}
 							>
 								<div>
-									<p className="text-sm font-semibold">
+									<p className="text-sm">
 										{role.name}
 									</p>
 									{role.description && (

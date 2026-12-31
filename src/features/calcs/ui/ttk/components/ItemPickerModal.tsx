@@ -2,8 +2,8 @@
 
 import { useTranslations } from 'next-intl'
 import { useCallback, useState } from 'react'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
 import type { Item } from '@/entities/items'
 import { getLocale } from '@/lib/getLocale'
 import { ItemsList } from '@/widgets/items-list'

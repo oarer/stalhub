@@ -22,7 +22,9 @@ describe('i18n namespaces', () => {
 			for (const locale of locales) {
 				const path = join(localesDir, namespace, `${locale}.json`)
 				expect(existsSync(path)).toBe(true)
-				expect(() => JSON.parse(readFileSync(path, 'utf8'))).not.toThrow()
+				expect(() =>
+					JSON.parse(readFileSync(path, 'utf8'))
+				).not.toThrow()
 			}
 		}
 	})

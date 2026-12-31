@@ -6,7 +6,7 @@ import type {
 	Locale,
 	NumericVariantsElement,
 } from '@/entities/items'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import {
 	getValueColorByRankKey,
 	hasFormatted,
@@ -31,10 +31,7 @@ export const ItemElement: React.FC<{
 	const nameColor = normalizeColor(el.formatted?.nameColor)
 	return (
 		<div className="flex justify-between">
-			<p
-				className="font-body"
-				style={nameColor ? { color: nameColor } : undefined}
-			>
+			<p style={nameColor ? { color: nameColor } : undefined}>
 				{name}
 			</p>
 		</div>
@@ -49,7 +46,7 @@ export const TextElement: React.FC<{
 	const valueColor = normalizeColor(el.formatted?.valueColor)
 	return (
 		<p
-			className="font-body text-[13px]"
+			className="text-[13px]"
 			style={valueColor ? { color: valueColor } : undefined}
 		>
 			{text}
@@ -72,13 +69,12 @@ export const KeyValueElement: React.FC<{
 	return (
 		<div className="flex justify-between">
 			<p
-				className="font-medium"
 				style={nameColor ? { color: nameColor } : undefined}
 			>
 				{key}
 			</p>
 			<p
-				className="max-w-40 truncate font-mono font-semibold text-nowrap"
+				className="max-w-40 truncate font-mono text-nowrap"
 				style={valueColor ? { color: valueColor } : undefined}
 			>
 				{value}
@@ -103,23 +99,22 @@ export const NumericElement: React.FC<{
 	return (
 		<div className="flex justify-between gap-2">
 			<p
-				className="font-medium"
 				style={nameColor ? { color: nameColor } : undefined}
 			>
 				{name}
 			</p>
 			{override ? (
 				<div className="flex items-center gap-1 text-nowrap">
-					<span className="text-foreground font-mono text-sm font-semibold line-through">
+					<span className="text-foreground font-mono text-sm line-through">
 						{roundNumber(override.base)}
 					</span>
 					<span aria-hidden="true">→</span>
-					<span className="font-mono text-sm font-semibold">
+					<span className="font-mono text-sm">
 						{roundNumber(override.modified)}
 					</span>
 					<span
 						className={cn(
-							'font-mono text-sm font-semibold',
+							'font-mono text-sm',
 							override.improved
 								? 'text-emerald-500'
 								: 'text-destructive'
@@ -131,7 +126,7 @@ export const NumericElement: React.FC<{
 				</div>
 			) : (
 				<p
-					className="font-mono font-semibold"
+					className="font-mono"
 					style={nameColor ? { color: nameColor } : undefined}
 				>
 					{display}
@@ -157,13 +152,12 @@ export const RangeElement: React.FC<{
 	return (
 		<div className="flex justify-between">
 			<p
-				className="font-medium"
 				style={nameColor ? { color: nameColor } : undefined}
 			>
 				{name}
 			</p>
 			<p
-				className="font-mono font-semibold"
+				className="font-mono"
 				style={valueColor ? { color: valueColor } : undefined}
 			>
 				{display}
@@ -181,7 +175,6 @@ export const UsageElement: React.FC<{
 
 	return (
 		<p
-			className="font-body"
 			style={valueColor ? { color: valueColor } : undefined}
 		>
 			{name}
@@ -212,13 +205,12 @@ export const ThresholdElement: React.FC<{
 	return (
 		<div className="flex justify-between gap-2">
 			<p
-				className="font-semibold"
 				style={nameColor ? { color: nameColor } : undefined}
 			>
 				{name}
 			</p>
 			<p
-				className={`font-mono font-medium text-nowrap`}
+				className={`font-mono text-nowrap`}
 				style={{ color: valueColor }}
 			>
 				{display}
@@ -230,10 +222,10 @@ export const ThresholdElement: React.FC<{
 export const FallbackElement: React.FC<{ el: InfoElement }> = ({ el }) => {
 	return (
 		<div className="text-destructive text-sm">
-			<span className="font-mono font-semibold">
+			<span className="font-mono">
 				Парсер не смог обработать строки ниже:
 			</span>
-			<pre className="font-mono text-xs font-medium whitespace-pre-wrap">
+			<pre className="font-mono text-xs whitespace-pre-wrap">
 				{JSON.stringify(el, null, 2)}
 			</pre>
 		</div>
@@ -270,13 +262,13 @@ export const NumericVariantsElementRenderer: React.FC<{
 	return (
 		<div className="flex items-center justify-between py-1">
 			<p
-				className="truncate font-medium"
+				className="truncate"
 				style={nameColor ? { color: nameColor } : undefined}
 			>
 				{name}
 			</p>
 			<p
-				className="text-md font-mono font-semibold"
+				className="text-md font-mono"
 				style={valueColor ? { color: valueColor } : undefined}
 			>
 				{display}

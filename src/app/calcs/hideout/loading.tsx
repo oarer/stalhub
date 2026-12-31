@@ -1,9 +1,9 @@
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 
 export default function LoadingHideout() {
 	return (
-		<div className="h-screen w-full pt-24">
+		<div className="h-[calc(100dvh-4rem)] w-full lg:h-[calc(100dvh-5rem)]">
 			<div className="flex h-full gap-4 p-4">
 				<div className="flex w-80 shrink-0 flex-col gap-3">
 					<Skeleton className="h-10 w-full" />

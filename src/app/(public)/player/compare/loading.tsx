@@ -1,11 +1,11 @@
 'use client'
 
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 
 export default function PlayerComparisonLoading() {
 	return (
-		<section className="mx-auto max-w-360 space-y-6 px-4 pt-32 pb-12 md:px-8 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="space-y-3">
 				<Skeleton className="h-6 w-24" />
 				<Skeleton className="h-9 w-72 max-w-full" />
@@ -31,6 +31,6 @@ export default function PlayerComparisonLoading() {
 					<Skeleton className="h-56 w-full" />
 				</div>
 			</div>
-		</section>
+		</div>
 	)
 }

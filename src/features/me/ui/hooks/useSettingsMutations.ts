@@ -2,7 +2,7 @@
 
 import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { toast } from '@/components/ui/Toast'
+import { toast } from '@/components/ui'
 import {
 	EMPTY_LOADOUT,
 	type LoadoutData,
@@ -55,17 +55,6 @@ export function useSettingsMutations(
 		},
 		onError: () => {
 			toast.error(t('me.settings.toastBannerSaveError'))
-		},
-	})
-
-	const layoutMutation = useMutation({
-		mutationFn: (data: UpdateUserSettingsDto) => userService.patchMe(data),
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['user'] })
-			toast.success(t('me.settings.toastLayoutSaved'))
-		},
-		onError: () => {
-			toast.error(t('me.settings.toastLayoutSaveError'))
 		},
 	})
 
@@ -260,7 +249,6 @@ export function useSettingsMutations(
 		updateMutation,
 		profileMutation,
 		bannerMutation,
-		layoutMutation,
 		regionMutation,
 		uploadBannerMutation,
 		avatarMutation,

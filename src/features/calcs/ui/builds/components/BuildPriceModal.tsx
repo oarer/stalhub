@@ -5,11 +5,11 @@ import { useQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { CheckBox } from '@/components/ui/CheckBox'
-import { Divider } from '@/components/ui/Divider'
-import { Modal } from '@/components/ui/Modal'
-import { Tooltip } from '@/components/ui/Tooltip'
+import { Button } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Divider } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Tooltip } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 import type { Item } from '@/entities/items'
 import { InfoColor, infoColorMap, itemsQueries } from '@/entities/items'
@@ -98,7 +98,7 @@ export default function BuildPriceModal() {
 	return (
 		<Modal.Root>
 			<Modal.Trigger asChild className="flex gap-2 rounded-lg p-2.5">
-				<Button variant="secondary">
+				<Button size={'icon'} className="p-2.5" variant="secondary">
 					<Icon className="text-xl" icon="lucide:coins" />
 				</Button>
 			</Modal.Trigger>
@@ -167,7 +167,7 @@ export default function BuildPriceModal() {
 											/>
 											<div className="flex min-w-0 flex-col">
 												<p
-													className="truncate text-sm font-medium"
+													className="truncate text-sm"
 													style={{ color: colorHex }}
 												>
 													{messageToString(
@@ -176,7 +176,7 @@ export default function BuildPriceModal() {
 													)}
 												</p>
 												<p
-													className={`text-muted-foreground font-mono text-xs font-medium`}
+													className={`text-muted-foreground font-mono text-xs`}
 												>
 													{art.percent}%
 													{art.potential > 0
@@ -188,7 +188,7 @@ export default function BuildPriceModal() {
 										<div className="flex shrink-0 items-center gap-1">
 											{isExcluded &&
 											price?.price != null ? (
-												<span className="text-muted-foreground font-mono text-sm font-semibold line-through">
+												<span className="text-muted-foreground font-mono text-sm line-through">
 													{formatArtPrice(
 														price.price
 													)}
@@ -211,7 +211,7 @@ export default function BuildPriceModal() {
 															</Tooltip.Root>
 														)}
 														<span
-															className={`text-primary font-mono text-sm font-semibold`}
+															className={`text-primary font-mono text-sm`}
 														>
 															{formatArtPrice(
 																price.price
@@ -243,7 +243,7 @@ export default function BuildPriceModal() {
 										<p className="text-muted-foreground">
 											{t('build.price_full')}
 										</p>
-										<p className="text-muted-foreground font-mono font-medium">
+										<p className="text-muted-foreground font-mono">
 											{formatArtPrice(fullTotal)}₽
 										</p>
 									</div>
@@ -251,25 +251,25 @@ export default function BuildPriceModal() {
 										<p className="text-muted-foreground">
 											{t('build.price_subtracted')}
 										</p>
-										<p className="font-mono font-medium text-red-400">
+										<p className="font-mono text-red-400">
 											−{formatArtPrice(excludedTotal)}₽
 										</p>
 									</div>
 								</>
 							)}
 							<div className="flex items-center justify-between">
-								<p className="font-medium">
+								<p>
 									{t('build.price_total')}
 								</p>
 								<p
-									className={`text-primary font-mono text-xl font-semibold`}
+									className={`text-primary font-mono text-xl`}
 								>
 									{formatArtPrice(total)}₽
 								</p>
 							</div>
 							{updatedAt && (
 								<p
-									className={`text-foreground font-mono text-xs font-medium`}
+									className={`text-foreground font-mono text-xs`}
 								>
 									{t('build.price_updated')}{' '}
 									{formatDate(updatedAt, 'datetime')}

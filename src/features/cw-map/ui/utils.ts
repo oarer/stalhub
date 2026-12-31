@@ -43,7 +43,7 @@ export function makeMarkerIcon(preset: MarkerPreset): L.DivIcon {
 			className: '',
 			iconSize: [36, 36],
 			iconAnchor: [18, 18],
-			html: `<div style="width:36px;height:36px;background:rgba(22, 22, 22, 0.85);border:2px solid rgba(183, 183, 183, 1);display:flex;align-items:center;justify-content:center;font-weight:bold;color:white;font-size:16px;font-family:sans-serif">
+			html: `<div style="width:36px;height:36px;background:rgba(22, 22, 22, 0.85);border:2px solid rgba(183, 183, 183, 1);display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-family:sans-serif">
 				<span style="text-shadow:0 0 4px rgba(0,0,0,0.8)">${preset.letter}</span>
 			</div>`,
 		})

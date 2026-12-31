@@ -4,12 +4,12 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
 import type { Item, Locale, NumericElement } from '@/entities/items'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { getLocale } from '@/lib/getLocale'
 import { getItemIcon } from '@/lib/itemIcon'
 import {
@@ -205,7 +205,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 
 					return (
 						<button
-							className="border-primary/40 bg-card/40 hover:border-text-accent/50 flex w-full cursor-pointer items-center gap-3 rounded-lg border-2 p-2 text-left transition-colors"
+							className="border-border/70 bg-card hover:border-primary/40 flex w-full cursor-pointer items-center gap-3 rounded-2xl border p-2 text-left transition-colors"
 							key={slotKey}
 							onClick={() => openSlot(slotKey)}
 							type="button"
@@ -224,19 +224,19 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 									width={36}
 								/>
 							) : (
-								<div className="border-primary/60 text-foreground flex size-9 shrink-0 items-center justify-center rounded-md border-2 border-dashed">
+								<div className="border-border/70 text-foreground flex size-9 shrink-0 items-center justify-center rounded-md border border-dashed">
 									<Icon icon="lucide:plus" />
 								</div>
 							)}
 
 							<div className="min-h-10 min-w-0 flex-1">
-								<h3 className="text-foreground dark:text-muted-foreground text-sm font-semibold tracking-wide uppercase">
+								<h3 className="text-foreground dark:text-muted-foreground text-sm tracking-wide uppercase">
 									{t(`attachments.slot.${slotKey}`)}
 								</h3>
 
 								{selectedAttachment ? (
 									<>
-										<p className="truncate text-sm font-semibold">
+										<p className="truncate text-sm">
 											{messageToString(
 												selectedAttachment.name,
 												locale
@@ -265,7 +265,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 
 			{selectedIds.length > 0 && (
 				<Card.Content className="border-primary/50 border-t pt-3 text-sm">
-					<p className="mb-1 font-semibold">
+					<p className="mb-1">
 						{t('attachments.summary')}
 					</p>
 					<ul className="space-y-0.5">
@@ -386,7 +386,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 												width={48}
 											/>
 
-											<h2 className="text-lg font-semibold">
+											<h2 className="text-lg">
 												{messageToString(
 													previewItem.name,
 													locale
@@ -394,7 +394,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 											</h2>
 										</>
 									) : (
-										<h2 className="text-foreground font-semibold">
+										<h2 className="text-foreground">
 											{t('attachments.select_prompt')}
 										</h2>
 									)}

@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { type ReactNode, useEffect } from 'react'
-import { Toaster } from 'sonner'
+import { Toaster } from '@/components/ui'
 import { useAuthStore } from '@/entities/session'
 import { userService } from '@/entities/user'
 import { BannedView, useBanStore } from '@/features/errors'
@@ -50,7 +50,7 @@ export default function Providers({ children }: Props) {
 		console.log(
 			`%cЧувак, ты думал тут что-то будет?\n` +
 				`%cДавай, закрывай девтулс и продолжай пользоваться сайтом`,
-			'font-size: 1.5rem; color: #EA9D9E; font-weight: bold;',
+			'font-size: 1.5rem; color: #EA9D9E;',
 			'font-size: 1.2rem; color: #4caf50; font-style: italic;'
 		)
 		return () => {
@@ -64,7 +64,7 @@ export default function Providers({ children }: Props) {
 			<QueryProvider>
 				<CommissionCacheGuard />
 				<UwuProvider>
-					<Toaster position="bottom-right" />
+					<Toaster />
 					<BannedView />
 				</UwuProvider>
 			</QueryProvider>
@@ -75,7 +75,7 @@ export default function Providers({ children }: Props) {
 		<QueryProvider>
 			<CommissionCacheGuard />
 			<UwuProvider>
-				<Toaster position="bottom-right" />
+				<Toaster />
 				{children}
 			</UwuProvider>
 		</QueryProvider>

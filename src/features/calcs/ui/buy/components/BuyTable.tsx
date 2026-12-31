@@ -5,8 +5,9 @@ import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useCallback } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { GITHUB_RAW_BASE } from '@/constants/github.const'
 import { useBuyStore } from '@/entities/buy'
 import { infoColorMap } from '@/entities/items'
@@ -31,20 +32,20 @@ export function BuyTable() {
 
 	return (
 		<div className="flex flex-col gap-4">
-			<div className="ring-primary/50 overflow-hidden rounded-xl ring-2">
-				<div className="border-primary/50 bg-card/80 grid grid-cols-[2.5rem_1fr] items-center gap-x-3 border-b-2 px-3 py-2 sm:grid-cols-[3rem_1fr_12rem_3rem] sm:gap-x-4 sm:px-4">
+			<Card.Root className="overflow-hidden p-0">
+				<div className="border-border/70 bg-card grid grid-cols-[2.5rem_1fr] items-center gap-x-3 border-b px-3 py-2 sm:grid-cols-[3rem_1fr_12rem_3rem] sm:gap-x-4 sm:px-4">
 					<p
-						className={`text-foreground font-mono text-xs font-medium uppercase`}
+						className={`text-foreground font-mono text-xs uppercase`}
 					>
 						№
 					</p>
 					<p
-						className={`text-foreground font-mono text-xs font-medium uppercase`}
+						className={`text-foreground font-mono text-xs uppercase`}
 					>
 						{t('buy.item')}
 					</p>
 					<p
-						className={`text-foreground hidden font-mono text-xs font-medium uppercase sm:block`}
+						className={`text-foreground hidden font-mono text-xs uppercase sm:block`}
 					>
 						{t('buy.price')}
 					</p>
@@ -60,7 +61,7 @@ export function BuyTable() {
 							initial={{ opacity: 0 }}
 							key="empty"
 						>
-							<p className="text-foreground font-medium">
+							<p className="text-foreground">
 								{t('buy.emptyTable')}
 							</p>
 							<p className="text-foreground/60 text-sm">
@@ -79,7 +80,7 @@ export function BuyTable() {
 							return (
 								<motion.div
 									animate={{ opacity: 1, x: 0 }}
-									className="border-primary/20 bg-card/30 hover:bg-card/60 grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-3 gap-y-2 border-b px-3 py-2 transition-colors last:border-b-0 sm:grid-cols-[3rem_1fr_12rem_3rem] sm:gap-x-4 sm:gap-y-0 sm:px-4"
+									className="border-border/70 bg-card/30 hover:bg-card/60 grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-3 gap-y-2 border-b px-3 py-2 transition-colors last:border-b-0 sm:grid-cols-[3rem_1fr_12rem_3rem] sm:gap-x-4 sm:gap-y-0 sm:px-4"
 									exit={{ opacity: 0, x: -10 }}
 									initial={{ opacity: 0, x: -10 }}
 									key={entry.key}
@@ -87,7 +88,7 @@ export function BuyTable() {
 									transition={{ duration: 0.15 }}
 								>
 									<p
-										className={`text-foreground col-start-1 row-start-1 font-mono text-sm font-medium`}
+										className={`text-foreground col-start-1 row-start-1 font-mono text-sm`}
 									>
 										{index + 1}
 									</p>
@@ -101,7 +102,7 @@ export function BuyTable() {
 											width={36}
 										/>
 										<p
-											className="truncate text-sm font-medium"
+											className="truncate text-sm"
 											style={{ color }}
 										>
 											{name}
@@ -139,7 +140,7 @@ export function BuyTable() {
 						})
 					)}
 				</AnimatePresence>
-			</div>
+			</Card.Root>
 		</div>
 	)
 }

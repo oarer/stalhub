@@ -1,8 +1,8 @@
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui'
 
 export default function UnoGridDetailLoading() {
 	return (
-		<section className="mx-auto max-w-380 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="border-border-secondary overflow-hidden rounded-xl border">
 				<div className="border-border-secondary flex flex-wrap items-center gap-2 border-b p-2">
 					<Skeleton className="h-9 w-56" />
@@ -38,6 +38,6 @@ export default function UnoGridDetailLoading() {
 					))}
 				</div>
 			</div>
-		</section>
+		</div>
 	)
 }

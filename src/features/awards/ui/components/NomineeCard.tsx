@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { AwardNominee } from '@/types/awards.type'
 import { weaponColor } from '../utils/weapon-color'
@@ -47,7 +47,7 @@ export function NomineeCard({
 			</div>
 
 			<h3
-				className="line-clamp-2 text-center text-sm font-semibold tracking-tight sm:text-base"
+				className="line-clamp-2 text-center text-sm tracking-tight sm:text-base"
 				style={{ color: weaponColor(candidate.color) }}
 			>
 				{candidate.name}

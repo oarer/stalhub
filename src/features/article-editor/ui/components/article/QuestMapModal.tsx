@@ -1,10 +1,10 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
 import type { QuestMapMarker } from '@/components/wiki/quest-map'
 import { WORLD_MAP } from '@/constants/map.const'
 
@@ -58,9 +58,7 @@ export function QuestMapModal({
 				<Modal.Body>
 					<div className="flex flex-col gap-4">
 						<div className="flex flex-col gap-1">
-							<span className="text-sm font-semibold">
-								{t('map')}
-							</span>
+							<span className="text-sm">{t('map')}</span>
 							<Combobox
 								onValueChange={setMapId}
 								options={mapOptions}

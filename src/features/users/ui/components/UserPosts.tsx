@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { CLink } from '@/components/ui/Link'
+import { Card } from '@/components/ui'
 import { MarkdownContent } from '@/features/feed'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { Post } from '@/types/post.type'
@@ -14,18 +14,18 @@ export default function UserPosts({ posts }: { posts: Post[] }) {
 
 	return (
 		<section className="flex flex-col gap-3">
-			<h2 className="text-xl font-semibold">{t('feed.filters.post')}</h2>
+			<h2 className="text-xl">{t('feed.filters.post')}</h2>
 			<div className="grid grid-cols-1 gap-2">
 				{posts.map((post) => {
 					const image = resolveImageUrl(post.image_urls?.[0]) ?? null
 					return (
-						<CLink
-							className="border-muted bg-card hover:border-primary/30 flex gap-3 rounded-lg border p-3 transition-colors"
+						<Card.Link
+							className="hover:border-primary/30 flex gap-3 p-3 transition-colors"
 							href={`/posts/${post.external_id}`}
 							key={post.external_id}
 						>
 							<div className="min-w-0 flex-1">
-								<p className="truncate text-sm font-semibold">
+								<p className="truncate text-sm">
 									{post.title?.trim() || t('post.untitled')}
 								</p>
 								<div className="text-foreground line-clamp-2 text-xs [&_*]:!text-xs">
@@ -63,7 +63,7 @@ export default function UserPosts({ posts }: { posts: Post[] }) {
 									src={image}
 								/>
 							)}
-						</CLink>
+						</Card.Link>
 					)
 				})}
 			</div>

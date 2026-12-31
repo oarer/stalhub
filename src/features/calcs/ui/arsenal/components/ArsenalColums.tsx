@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import type { ColumnDef } from '@/components/ui/Table'
+import type { ColumnDef } from '@/components/ui'
 import type { Locale, Message } from '@/entities/items'
 import { messageToString } from '@/utils/itemUtils'
 import type { ArsenalRow } from './ArsenalCalc'
@@ -52,7 +52,7 @@ export function getArsenalColumns(
 				const value = getValue<Message>()
 
 				return (
-					<span className="font-semibold">
+					<span>
 						{messageToString(value, locale)}
 					</span>
 				)

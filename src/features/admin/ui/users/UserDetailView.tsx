@@ -4,9 +4,9 @@ import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Tabs } from '@/components/ui/Tabs'
-import Username from '@/components/ui/user/Username'
+import { buttonVariants } from '@/components/ui'
+import { Tabs } from '@/components/ui'
+import Username from '@/components/domain/user/Username'
 import { adminBadgeQueries, adminUserQueries } from '@/entities/admin'
 import { UserBadgesTab } from './detail/UserBadgesTab'
 import { UserCustomizationTab } from './detail/UserCustomizationTab'
@@ -36,16 +36,17 @@ export default function UserDetailView({ userId }: Props) {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center gap-3">
-				<Link href="/admin/users">
-					<Button size="sm" variant="ghost">
-						<Icon icon="lucide:arrow-left" />
-					</Button>
+				<Link
+					className={buttonVariants({ size: 'sm', variant: 'ghost' })}
+					href="/admin/users"
+				>
+					<Icon icon="lucide:arrow-left" />
 				</Link>
-				<h1 className="text-2xl font-semibold break-all">
+				<h1 className="text-2xl break-all">
 					<Username roles={userRoles} username={user.username} />
 				</h1>
 				{user.banned && (
-					<span className="rounded-full bg-red-500/10 px-2 py-0.5 text-xs font-semibold text-red-400">
+					<span className="rounded-full bg-red-500/10 px-2 py-0.5 text-xs text-red-400">
 						{t('admin.users.status.banned')}
 					</span>
 				)}

@@ -1,10 +1,10 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/ui'
+import { Modal } from '@/components/ui'
 import { normalizeUnoFaction } from '@/features/uno'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { AwardNominee } from '@/types/awards.type'
 import { allianceColors } from '@/types/player.type'
 
@@ -35,7 +35,7 @@ export function VoteConfirmDialog({
 					<Modal.Title>{t('awards.voteConfirm')}</Modal.Title>
 				</Modal.Header>
 				<Modal.Body className="flex flex-col gap-1.5">
-					<p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+					<p className="text-muted-foreground text-xs tracking-wide uppercase">
 						{t('awards.voteFor')}
 					</p>
 					<p
@@ -45,7 +45,7 @@ export function VoteConfirmDialog({
 						)}
 					>
 						{nominee.clan_tag && <span>[{nominee.clan_tag}]</span>}
-						<span className="font-medium">
+						<span>
 							{nominee.clan_name ?? nominee.name}
 						</span>
 					</p>

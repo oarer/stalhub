@@ -2,9 +2,10 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Textarea } from '@/components/ui/Textarea'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Textarea } from '@/components/ui'
 import { Faction, QuestType } from '@/entities/article'
 
 export type QuestFieldsValue = {
@@ -36,11 +37,13 @@ export function QuestArticleFields({
 	]
 
 	return (
-		<section className="border-primary/20 bg-card mx-2 flex flex-col gap-3 rounded-xl border-2 p-4">
-			<h2 className="flex items-center gap-2 font-semibold">
-				<Icon icon="lucide:map-pinned" />
-				{t('details')}
-			</h2>
+		<Card.Root className="mx-2 flex flex-col gap-4 p-5">
+			<div className="flex items-center gap-3">
+				<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+					<Icon className="text-base" icon="lucide:map-pinned" />
+				</span>
+				<h2 className="text-[0.8125rem] text-white">{t('details')}</h2>
+			</div>
 			<div className="grid gap-3 md:grid-cols-2">
 				<Input
 					label="articles.quest.name"
@@ -84,6 +87,6 @@ export function QuestArticleFields({
 				placeholder={t('rewardText')}
 				value={value.reward_text}
 			/>
-		</section>
+		</Card.Root>
 	)
 }

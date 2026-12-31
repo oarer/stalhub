@@ -29,7 +29,7 @@ export default function AuctionCurrentCards({
 		{
 			key: 'price',
 			label: t('items.auction.sort_price'),
-			className: 'font-mono font-semibold text-primary',
+			className: 'font-mono text-primary',
 			width: '20%',
 			render: (lot) => (
 				<span className="flex items-center gap-2">

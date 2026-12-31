@@ -4,9 +4,9 @@ import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 import { InfoColor, infoColorMap, itemsQueries } from '@/entities/items'
 import {
@@ -88,8 +88,8 @@ export default function ArmorModal({ onClose }: ModalProps) {
 								] || InfoColor.DEFAULT,
 						}}
 					>
-						<p
-							className="max-w-67 truncate"
+						<span
+							className="block max-w-67 truncate"
 							style={{
 								color:
 									infoColorMap[
@@ -100,7 +100,7 @@ export default function ArmorModal({ onClose }: ModalProps) {
 							{selectedItem
 								? `| ${messageToString(selectedItem.name, locale)}`
 								: `| ${t('modals.builds.armor.header')}`}
-						</p>
+						</span>
 					</Card.Title>
 					<Button
 						aria-label="Close modal"

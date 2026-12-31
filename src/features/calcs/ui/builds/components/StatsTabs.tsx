@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { memo, useMemo } from 'react'
-import { Tabs } from '@/components/ui/Tabs'
+import { Tabs } from '@/components/ui'
 import { useBuildStats } from '@/features/calcs/ui/builds/model/components/hooks/useBuildStats'
 import {
 	AllStatsTabContent,

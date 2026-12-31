@@ -3,15 +3,15 @@
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Accordion } from '@/components/ui/Accordion'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Switch } from '@/components/ui/Switch'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
+import { Accordion } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Switch } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	adminAwardsQueries,
 	useCreateAwardCategory,
@@ -98,7 +98,7 @@ export default function CategoriesTab({
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="flex justify-between">
-				<h2 className="text-xl font-semibold">
+				<h2 className="text-xl">
 					{t('admin.awards.categories')}
 				</h2>
 				<Button onClick={() => reset()}>{t('ui.create')}</Button>
@@ -133,7 +133,7 @@ export default function CategoriesTab({
 												}
 											/>
 										)}
-										<span className="font-medium">
+										<span>
 											{c.title_i18n.ru ?? c.slug}
 										</span>
 									</div>
@@ -225,7 +225,7 @@ export default function CategoriesTab({
 								/>
 							)}
 						<div className="flex flex-col gap-2">
-							<p className="text-sm font-semibold">
+							<p className="text-sm">
 								{t('admin.awards.image')} *
 							</p>
 							<AwardImageUpload

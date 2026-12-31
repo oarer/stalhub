@@ -4,9 +4,9 @@ import { toPng } from 'html-to-image'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Card } from '@/components/ui/Card'
-import { PngPreviewModal } from '@/components/ui/PngPreviewModal'
-import { toast } from '@/components/ui/Toast'
+import { Card } from '@/components/ui'
+import { PngPreviewModal } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { useBuyStore } from '@/entities/buy'
 import { getFontEmbedCss } from '@/lib/font-embed'
 import { getLocale } from '@/lib/getLocale'
@@ -213,9 +213,9 @@ export default function BuyView() {
 	}, [pngPreviewUrl, t])
 
 	return (
-		<section className="mx-auto flex max-w-300 flex-col gap-4 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<h1
-				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
 				{t('buy.title')}
 			</h1>
@@ -270,6 +270,6 @@ export default function BuyView() {
 				previewUrl={pngPreviewUrl}
 				title={t('buy.pngPreview')}
 			/>
-		</section>
+		</div>
 	)
 }

@@ -3,9 +3,9 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Combobox } from '@/components/ui/Combobox'
-import { Tabs } from '@/components/ui/Tabs'
+import { Badge } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Tabs } from '@/components/ui'
 import { adminAwardsQueries } from '@/entities/admin'
 import { effectiveAwardStatus } from '@/lib/awardStatus'
 import CampaignsTab from './CampaignsTab'
@@ -39,7 +39,7 @@ export default function AwardsAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.awards.title')}
 				</h1>
 				{data.items.length > 0 && (

@@ -1,7 +1,7 @@
 'use client'
 
-import HoverUserCard from '@/components/ui/user/HoverUserCard'
-import Username from '@/components/ui/user/Username'
+import HoverUserCard from '@/components/domain/user/HoverUserCard'
+import Username from '@/components/domain/user/Username'
 import { formatDate } from '@/lib/date'
 import { relativeDate } from '@/lib/relativeDate'
 import type { Author } from '@/types/common.type'
@@ -32,7 +32,7 @@ export function FeedRowHeader({
 				</HoverUserCard>
 			) : sourceUrl ? (
 				<a
-					className="hover:text-primary truncate font-semibold transition-colors hover:underline"
+					className="hover:text-primary truncate transition-colors hover:underline"
 					href={sourceUrl}
 					rel="noopener noreferrer"
 					target="_blank"
@@ -40,7 +40,7 @@ export function FeedRowHeader({
 					{displayName}
 				</a>
 			) : (
-				<span className="truncate font-semibold">{displayName}</span>
+				<span className="truncate">{displayName}</span>
 			)}
 			<span className="text-foreground">·</span>
 			<time

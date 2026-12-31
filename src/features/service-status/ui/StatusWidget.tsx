@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef } from 'react'
 import { mtsWide } from '@/app/fonts'
-import { Tooltip } from '@/components/ui/Tooltip'
+import { Tooltip } from '@/components/ui'
 import { statusQueries } from '@/features/service-status/api/status.queries'
 import type { Service } from '@/features/service-status/model/status.type'
 
@@ -50,7 +50,7 @@ export const StatusWidget = () => {
 				/>
 			</div>
 
-			<div className={`${mtsWide.className} text-[13px] font-semibold`}>
+			<div className={`${mtsWide.className} text-[13px]`}>
 				{isError || !data?.data ? (
 					<p className="text-destructive">
 						{t('status_widget.services_error')}

@@ -4,7 +4,7 @@ import { motion } from 'motion/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { RankedNominee } from '../../utils/award-results'
 import type { AwardVoteDisplay } from '../../utils/award-vote-display'
@@ -49,10 +49,10 @@ export function ResultCard({
 		<motion.div
 			animate={{ opacity: 1, y: 0 }}
 			className={cn(
-				'flex min-h-24 items-stretch gap-3 rounded-2xl border p-2.5 sm:min-h-28 sm:p-3',
+				'flex min-h-24 items-stretch gap-3 rounded-3xl border p-2.5 sm:min-h-28 sm:p-3',
 				highlight
 					? 'border-primary/60 bg-primary/10'
-					: 'border-primary/20 bg-card/50'
+					: 'border-border/70 bg-card'
 			)}
 			initial={{ opacity: 0, y: 16 }}
 			transition={{ delay, duration: 0.35, ease: 'easeOut' }}
@@ -62,7 +62,7 @@ export function ResultCard({
 					<>
 						<div className="from-muted via-card to-muted absolute inset-0 bg-gradient-to-br" />
 						<div className="bg-background/40 absolute inset-0 backdrop-blur-sm" />
-						<span className="text-primary/60 relative text-2xl font-semibold">
+						<span className="text-primary/60 relative text-2xl">
 							?
 						</span>
 					</>
@@ -75,7 +75,7 @@ export function ResultCard({
 						src={avatar}
 					/>
 				) : (
-					<span className="text-primary text-2xl font-semibold">
+					<span className="text-primary text-2xl">
 						{name.slice(0, 1).toUpperCase()}
 					</span>
 				)}
@@ -88,7 +88,7 @@ export function ResultCard({
 					<>
 						<div className="flex flex-wrap items-center gap-2">
 							<p
-								className="truncate text-sm font-semibold sm:text-base"
+								className="truncate text-sm sm:text-base"
 								style={{
 									color: weaponColor(nominee?.color),
 								}}
@@ -130,7 +130,7 @@ export function ResultCard({
 				{showPlace ? (
 					<span
 						className={cn(
-							'text-sm font-semibold',
+							'text-sm',
 							highlight ? 'text-primary' : 'text-foreground'
 						)}
 					>

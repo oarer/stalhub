@@ -4,9 +4,9 @@ import { Icon } from '@iconify/react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
 import { useConsentStore } from '@/stores/useConsent.store'
-import { Card } from '../ui/Card'
+import { Card } from '@/components/ui'
 
 export function CookieConsent() {
 	const t = useTranslations('cookies')
@@ -40,7 +40,6 @@ export function CookieConsent() {
 				</p>
 				<div className="flex justify-end gap-3">
 					<Button
-						className="font-semibold"
 						onClick={() => decide('declined')}
 						variant="secondary"
 					>

@@ -13,10 +13,15 @@ import {
 	Tooltip,
 	type TooltipItem,
 } from 'chart.js'
+import { useTheme } from 'next-themes'
 import { useMemo } from 'react'
 import { Line } from 'react-chartjs-2'
-import { montserrat } from '@/app/fonts'
-import { getChartColors } from '@/lib/chart-theme'
+import {
+	CHART_FONTS,
+	createAreaGradient,
+	getBaseLineOptions,
+	getChartColors,
+} from '@/lib/chart-theme'
 import { formatDate } from '@/lib/date'
 import type { ServerOnlineHistoryPoint } from '@/types/server-online.type'
 
@@ -40,25 +45,28 @@ const REGION_LABELS: Record<string, string> = {
 	GLOBAL: 'GLOBAL',
 }
 
-const REGION_COLORS: Record<string, string> = {
-	RU: '#8b5cf6',
-	OFT: '#f59e0b',
-	EU: '#38bdf8',
-	NA: '#34d399',
-	NEA: '#fbbf24',
-	SEA: '#fb7185',
-	GLOBAL: '#a78bfa',
-}
+const REGION_TOKENS = {
+	RU: 'chart1',
+	OFT: 'chart4',
+	EU: 'chart2',
+	NA: 'chart3',
+	NEA: 'warning',
+	SEA: 'chart5',
+	GLOBAL: 'primary',
+} as const
 
 export function OnlineChart({
 	history,
 }: {
 	history: ServerOnlineHistoryPoint[]
 }) {
+	const { resolvedTheme } = useTheme()
 	const labels = useMemo(
 		() => Array.from(new Set(history.map((p) => p.createdAt))).sort(),
 		[history]
 	)
+	const colors = getChartColors()
+	const palette = colors.palette
 
 	const chartData = useMemo((): ChartData<'line'> => {
 		const series = new Map<
@@ -66,9 +74,11 @@ export function OnlineChart({
 			{ label: string; color: string; data: (number | null)[] }
 		>()
 		for (const region of Object.keys(REGION_LABELS)) {
+			const tokenKey =
+				REGION_TOKENS[region as keyof typeof REGION_TOKENS] ?? 'chart1'
 			series.set(region, {
 				label: REGION_LABELS[region],
-				color: REGION_COLORS[region],
+				color: palette[tokenKey],
 				data: labels.map(() => null),
 			})
 		}
@@ -89,55 +99,47 @@ export function OnlineChart({
 					label: s.label,
 					data: s.data,
 					borderColor: s.color,
-					backgroundColor: s.color,
-					borderWidth: 2.5,
-					pointStyle: 'rectRounded',
-					pointRadius: 2,
-					pointHitRadius: 6,
+					backgroundColor: (context: {
+						chart: {
+							ctx: CanvasRenderingContext2D
+							chartArea?: { top: number; bottom: number }
+						}
+					}) => createAreaGradient(context, s.color, 0.18, 0.01),
+					borderWidth: 2,
+					pointStyle: 'circle',
+					pointRadius: 0,
+					pointHitRadius: 8,
 					pointHoverRadius: 5,
-					tension: 0.25,
-					fill: false,
+					tension: 0.35,
+					fill: true,
 				})),
 		}
-	}, [history, labels])
+	}, [history, labels, palette])
 
-	const colors = getChartColors()
-
+	const base = getBaseLineOptions()
 	const options: ChartOptions<'line'> = {
-		maintainAspectRatio: false,
-		responsive: true,
-		interaction: {
-			mode: 'index',
-			intersect: false,
-		},
+		...base,
 		plugins: {
+			...base.plugins,
 			legend: {
 				display: true,
 				position: 'top',
 				labels: {
 					usePointStyle: true,
-					pointStyle: 'rectRounded',
+					pointStyle: 'circle',
 					boxWidth: 10,
 					boxHeight: 10,
 					padding: 12,
 					color: colors.axis,
 					font: {
-						size: 12,
-						weight: 'bold',
-						family: montserrat.style.fontFamily,
+						size: 11,
+						weight: 600,
+						family: CHART_FONTS.body,
 					},
 				},
 			},
 			tooltip: {
-				backgroundColor: colors.tooltip.background,
-				titleColor: colors.tooltip.titleColor,
-				bodyColor: colors.tooltip.bodyColor,
-				borderColor: colors.tooltip.borderColor,
-				borderWidth: 1,
-				usePointStyle: true,
-				padding: 12,
-				titleFont: { size: 13, weight: 'bold' },
-				bodyFont: { size: 12, weight: 'bold' },
+				...base.plugins?.tooltip,
 				callbacks: {
 					title: (items: TooltipItem<'line'>[]) => {
 						if (!items.length) return ''
@@ -155,15 +157,12 @@ export function OnlineChart({
 			},
 		},
 		scales: {
+			...base.scales,
 			x: {
-				grid: { display: false },
-				border: {
-					color: colors.axis,
-				},
+				...base.scales?.x,
 				ticks: {
-					color: colors.axis,
+					...base.scales?.x?.ticks,
 					maxTicksLimit: 10,
-					font: { size: 11, weight: 'bold' },
 					callback: (value) => {
 						const label = labels[Number(value)] ?? ''
 						return formatDate(label, 'time')
@@ -171,16 +170,9 @@ export function OnlineChart({
 				},
 			},
 			y: {
-				beginAtZero: true,
-				border: {
-					color: colors.axis,
-				},
-				grid: {
-					color: colors.grid,
-				},
+				...base.scales?.y,
 				ticks: {
-					color: colors.axis,
-					font: { size: 11, weight: 'bold' },
+					...base.scales?.y?.ticks,
 					callback: (value) => {
 						if (typeof value !== 'number') return value
 						return Math.round(value).toLocaleString()
@@ -192,7 +184,11 @@ export function OnlineChart({
 
 	return (
 		<div className="relative h-72 w-full">
-			<Line data={chartData} options={options} />
+			<Line
+				data={chartData}
+				key={resolvedTheme ?? 'light'}
+				options={options}
+			/>
 		</div>
 	)
 }

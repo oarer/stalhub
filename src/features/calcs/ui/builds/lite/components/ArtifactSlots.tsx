@@ -3,8 +3,8 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Divider } from '@/components/ui/Divider'
+import { Button } from '@/components/ui'
+import { Divider } from '@/components/ui'
 import {
 	InfoColor,
 	type Item,
@@ -213,7 +213,7 @@ export function ArtifactSlotsLite({
 		<>
 			<div className="flex flex-col gap-2">
 				{title && (
-					<p className="border-primary/50 truncate border-b pb-2 text-center font-semibold">
+					<p className="border-primary/50 truncate border-b pb-2 text-center">
 						{title}
 					</p>
 				)}
@@ -272,7 +272,7 @@ export function ArtifactSlotsLite({
 							width={34}
 						/>
 					)}
-					<p className="text-md font-normal">
+					<p className="text-md">
 						{currentContainer
 							? messageToString(currentContainer.name, locale)
 							: t('build.needed_cont')}

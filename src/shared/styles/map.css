@@ -412,7 +412,7 @@ path.leaflet-interactive:focus:not(:focus-visible) {
 .leaflet-control-zoom-in,
 .leaflet-control-zoom-out {
 	font:
-		bold 18px "Lucida Console",
+		18px "Lucida Console",
 		Monaco,
 		monospace;
 	text-indent: 1px;
@@ -776,7 +776,6 @@ path.leaflet-interactive:focus:not(:focus-visible) {
 	background: var(--color-primary);
 	color: var(--color-primary-foreground);
 	font-size: 11px;
-	font-weight: 700;
 	padding: 0 4px;
 	box-sizing: border-box;
 	border: 1px solid rgba(0, 0, 0, 0.35);
@@ -819,7 +818,6 @@ path.leaflet-interactive:focus:not(:focus-visible) {
 }
 
 .world-popup-row {
-	font-weight: 600;
 	overflow-wrap: anywhere;
 }
 

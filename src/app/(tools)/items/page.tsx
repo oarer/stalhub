@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { mtsExtended } from '@/app/fonts'
-import { Card } from '@/components/ui/Card'
+import { Card } from '@/components/ui'
 import { GITHUB_RAW_BASE } from '@/constants/github.const'
 import { infoColorMap } from '@/entities/items'
 import { getLocaleServer } from '@/lib/getLocaleServer'
@@ -116,7 +116,7 @@ function ItemCard({
 
 	return (
 		<Card.Link
-			className="group h-full gap-0 overflow-hidden p-1 ring-1"
+			className="group h-full gap-0 overflow-hidden p-1"
 			href={itemHref(item)}
 		>
 			<div className="flex items-center gap-3 p-3">
@@ -132,7 +132,7 @@ function ItemCard({
 				</div>
 				<div className="min-w-0 flex-1">
 					<p
-						className="truncate text-sm font-semibold"
+						className="truncate text-sm"
 						style={{ color: infoColorMap[item.color] }}
 					>
 						{name}
@@ -230,10 +230,10 @@ export default async function ItemsCatalogPage({
 	)
 
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-6 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<h1
-					className={`${mtsExtended.className} text-3xl font-semibold`}
+					className={`${mtsExtended.className} text-3xl`}
 				>
 					{isListing
 						? normalizedQuery
@@ -243,7 +243,7 @@ export default async function ItemsCatalogPage({
 				</h1>
 				{isListing && (
 					<Link
-						className="text-primary flex items-center gap-2 text-sm font-medium hover:underline"
+						className="text-primary flex items-center gap-2 text-sm hover:underline"
 						href="/items"
 					>
 						<Icon icon="lucide:arrow-left" />
@@ -285,7 +285,7 @@ export default async function ItemsCatalogPage({
 								className="text-muted-foreground text-4xl"
 								icon="lucide:search-x"
 							/>
-							<p className="font-semibold">
+							<p>
 								{t('items.catalog.empty')}
 							</p>
 						</Card.Root>
@@ -347,7 +347,7 @@ export default async function ItemsCatalogPage({
 											<Link
 												className={`rounded-lg border px-3 py-2 text-sm ${
 													p === currentPage
-														? 'border-primary bg-primary/10 font-semibold'
+														? 'border-primary bg-primary/10'
 														: 'border-border hover:bg-accent'
 												}`}
 												href={buildHref({
@@ -382,8 +382,8 @@ export default async function ItemsCatalogPage({
 			) : (
 				<div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 					{categories.map(({ key, count, icon }) => (
-						<Link
-							className="group border-border/70 bg-card/70 hover:border-primary/60 hover:bg-primary/5 flex items-center gap-4 rounded-xl border p-4 text-left transition-colors"
+						<Card.Link
+							className="group hover:border-primary/60 hover:bg-primary/5 flex items-center gap-4 p-4 text-left transition-colors"
 							href={buildHref({ category: key })}
 							key={key}
 						>
@@ -408,17 +408,17 @@ export default async function ItemsCatalogPage({
 								)}
 							</div>
 							<div className="min-w-0">
-								<p className="truncate text-base font-semibold">
+								<p className="truncate text-base">
 									{categoryLabel(key)}
 								</p>
 								<p className="text-muted-foreground mt-1 truncate text-sm">
 									{count} {t('items.catalog.itemsCount')}
 								</p>
 							</div>
-						</Link>
+						</Card.Link>
 					))}
 				</div>
 			)}
-		</section>
+		</div>
 	)
 }

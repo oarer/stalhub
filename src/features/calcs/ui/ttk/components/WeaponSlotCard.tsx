@@ -4,11 +4,11 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { type CSSProperties, useEffect, useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import Slider from '@/components/ui/Slider'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Slider } from '@/components/ui'
 import { type InfoColor, type Item, infoColorMap } from '@/entities/items'
 import type { WeaponSlot } from '@/entities/ttk'
 import {
@@ -20,7 +20,7 @@ import {
 	RARITY_COLORS,
 	useModulesData,
 } from '@/features/modules'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { getLocale } from '@/lib/getLocale'
 import { getItemIcon } from '@/lib/itemIcon'
 import { messageToString, roundNumber } from '@/utils/itemUtils'
@@ -198,7 +198,7 @@ export function WeaponSlotCard({
 							<div className="ring-muted flex items-center gap-1 rounded-lg p-1 ring-2">
 								<Button
 									className={cn(
-										'w-full text-sm font-semibold',
+										'w-full text-sm',
 										!slot.useBurstRof
 											? 'bg-border/40 dark:text-neutral-200'
 											: 'hover:text-neutral-200'
@@ -213,7 +213,7 @@ export function WeaponSlotCard({
 
 								<Button
 									className={cn(
-										'w-full text-sm font-semibold',
+										'w-full text-sm',
 										slot.useBurstRof
 											? 'bg-border/40 dark:text-neutral-200'
 											: 'hover:text-neutral-200'
@@ -236,7 +236,7 @@ export function WeaponSlotCard({
 										className="text-foreground shrink-0"
 										icon="lucide:zap"
 									/>
-									<span className="min-w-0 truncate font-semibold">
+									<span className="min-w-0 truncate">
 										{messageToString(
 											compatibleAmmo[0].name,
 											locale
@@ -273,7 +273,7 @@ export function WeaponSlotCard({
 										</div>
 
 										<span
-											className={`min-w-0 truncate text-sm font-semibold ${
+											className={`min-w-0 truncate text-sm ${
 												!ammo ? 'text-foreground' : ''
 											}`}
 										>
@@ -310,7 +310,7 @@ export function WeaponSlotCard({
 						{weapon && (
 							<div className="ring-muted flex flex-col gap-1 rounded-lg p-2 ring-2">
 								<div className="flex items-center justify-between gap-2">
-									<span className="text-xs font-semibold text-neutral-400">
+									<span className="text-xs text-neutral-400">
 										{t('ttk.page.module_concept')}
 									</span>
 									{slot.moduleKey && (
@@ -368,7 +368,7 @@ export function WeaponSlotCard({
 												value={slot.moduleQuality}
 											/>
 											<span
-												className="bg-accent/50 rounded px-2 py-1.5 text-xs font-semibold"
+												className="bg-accent/50 rounded px-2 py-1.5 text-xs"
 												style={{
 													color: RARITY_COLORS[
 														moduleRarity
@@ -400,12 +400,11 @@ export function WeaponSlotCard({
 															className="flex items-center justify-between gap-2"
 															key={stat.key}
 														>
-															<span className="font-semibold">
+															<span>
 																{stat.lines.ru}
 															</span>
 															<span
 																className={cn(
-																	'font-semibold',
 																	'font-mono',
 																	stat.type ===
 																		'negative'
@@ -433,11 +432,11 @@ export function WeaponSlotCard({
 						{weapon && isHoldWeapon(weapon.id) && (
 							<div className="ring-muted flex flex-col gap-1 rounded-lg p-2 ring-2">
 								<div className="flex items-center justify-between">
-									<span className="text-xs font-semibold text-neutral-400">
+									<span className="text-xs text-neutral-400">
 										{t('ttk.page.hold_time')}
 									</span>
 									<span
-										className={`font-mono text-xs font-semibold`}
+										className={`font-mono text-xs`}
 									>
 										{roundNumber(slot.holdTime)} с
 									</span>

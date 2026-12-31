@@ -1,10 +1,10 @@
-import { Card } from '@/components/ui/Card'
-import { PageTitleSkeleton } from '@/components/ui/PageSkeletons'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/ui'
+import { PageTitleSkeleton } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 
 function CalcFormSkeleton() {
 	return (
-		<section className="mx-auto flex max-w-6xl flex-col gap-10 px-4 pt-32 pb-12 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<PageTitleSkeleton center />
 			<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
 				<Card.Root>
@@ -30,7 +30,7 @@ function CalcFormSkeleton() {
 					</Card.Content>
 				</Card.Root>
 			</div>
-		</section>
+		</div>
 	)
 }
 

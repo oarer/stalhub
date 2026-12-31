@@ -4,11 +4,11 @@ import { Icon } from '@iconify/react'
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { Component, type ReactNode, useEffect, useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { adminMetricsQueries } from '@/entities/admin'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { formatDate } from '@/lib/date'
 import {
 	type PromMetricFamily,
@@ -124,7 +124,7 @@ function MetricsContent() {
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				<div>
-					<h1 className="text-2xl font-semibold">
+					<h1 className="text-2xl">
 						{t('admin.metrics.title')}
 					</h1>
 					<p className="mt-1 text-sm text-neutral-400">
@@ -219,7 +219,7 @@ function MetricsContent() {
 					{TYPE_FILTERS.map((filter) => (
 						<button
 							className={cn(
-								'cursor-pointer rounded-lg px-3 py-1.5 text-sm font-medium ring-2 transition-all duration-400',
+								'cursor-pointer rounded-lg px-3 py-1.5 text-sm ring-2 transition-all duration-400',
 								typeFilter === filter
 									? 'bg-primary text-primary-foreground ring-primary'
 									: 'text-muted-foreground ring-primary/40 hover:bg-muted bg-transparent'
@@ -255,10 +255,10 @@ function MetricsContent() {
 			)}
 
 			<section className="flex flex-col gap-2">
-				<h2 className="flex items-center gap-2 text-lg font-semibold">
+				<h2 className="flex items-center gap-2 text-lg">
 					<Icon icon="lucide:list" />
 					{t('admin.metrics.familiesTitle')}
-					<span className="text-sm font-normal text-neutral-400">
+					<span className="text-sm text-neutral-400">
 						{numberFmt.format(filtered.length)}
 					</span>
 				</h2>
@@ -301,7 +301,7 @@ function FamilyCard({ family }: { family: PromMetricFamily }) {
 			: null
 
 	return (
-		<div className="border-border bg-card/50 rounded-lg border">
+		<Card.Root className="overflow-hidden p-0">
 			<button
 				className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left"
 				onClick={() => setOpen((v) => !v)}
@@ -319,7 +319,7 @@ function FamilyCard({ family }: { family: PromMetricFamily }) {
 				</span>
 				<span
 					className={cn(
-						'shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase',
+						'shrink-0 rounded px-1.5 py-0.5 text-[10px] uppercase',
 						TYPE_BADGES[family.type]
 					)}
 				>
@@ -386,7 +386,7 @@ function FamilyCard({ family }: { family: PromMetricFamily }) {
 					</div>
 				</div>
 			)}
-		</div>
+		</Card.Root>
 	)
 }
 
@@ -412,7 +412,7 @@ function MetricsError({
 
 	return (
 		<Card.Root className="items-start">
-			<div className="flex items-center gap-2 font-semibold text-rose-400">
+			<div className="flex items-center gap-2 text-rose-400">
 				<Icon icon="lucide:triangle-alert" />
 				{t('admin.metrics.loadError')}
 			</div>

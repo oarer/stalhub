@@ -4,7 +4,7 @@ import type { MDXComponents } from 'mdx/types'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { createContext, type ReactNode, useContext } from 'react'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import { slugify } from '@/lib/toc'
 import { Callout } from './callout'
@@ -81,7 +81,7 @@ export function useMDXComponents(): MDXComponents {
 		QuestMap,
 		h1: ({ children, ...props }) => (
 			<h1
-				className="mb-6 scroll-m-24 text-4xl font-bold tracking-tight text-balance lg:text-5xl"
+				className="mb-6 scroll-m-24 text-4xl tracking-tight text-balance lg:text-5xl"
 				{...props}
 			>
 				{children}
@@ -91,7 +91,7 @@ export function useMDXComponents(): MDXComponents {
 			const id = getHeadingId(children)
 			return (
 				<h2
-					className="border-primary/25 mt-12 mb-5 scroll-m-24 border-b pb-3 text-2xl font-bold tracking-tight text-balance first:mt-0 md:text-3xl"
+					className="border-primary/25 mt-12 mb-5 scroll-m-24 border-b pb-3 text-2xl tracking-tight text-balance first:mt-0 md:text-3xl"
 					id={id}
 					{...props}
 				>
@@ -103,7 +103,7 @@ export function useMDXComponents(): MDXComponents {
 			const id = getHeadingId(children)
 			return (
 				<h3
-					className="mt-10 mb-4 scroll-m-24 text-xl font-bold tracking-tight text-balance md:text-2xl"
+					className="mt-10 mb-4 scroll-m-24 text-xl tracking-tight text-balance md:text-2xl"
 					id={id}
 					{...props}
 				>
@@ -115,7 +115,7 @@ export function useMDXComponents(): MDXComponents {
 			const id = getHeadingId(children)
 			return (
 				<h4
-					className="text-text-accent mt-8 mb-3 scroll-m-24 text-lg font-semibold tracking-tight"
+					className="text-text-accent mt-8 mb-3 scroll-m-24 text-lg tracking-tight"
 					id={id}
 					{...props}
 				>
@@ -125,21 +125,21 @@ export function useMDXComponents(): MDXComponents {
 		},
 		p: ({ children, ...props }) => (
 			<p
-				className="text-foreground max-w-[78ch] text-base leading-8 font-normal text-pretty not-first:mt-5"
+				className="text-foreground max-w-[78ch] text-base leading-8 text-pretty not-first:mt-5"
 				{...props}
 			>
 				{children}
 			</p>
 		),
 		strong: ({ children, ...props }) => (
-			<strong className="text-foreground font-bold" {...props}>
+			<strong className="text-foreground" {...props}>
 				{children}
 			</strong>
 		),
 		a: ({ href, children, ...props }) => {
 			return (
 				<Link
-					className="text-primary decoration-primary/40 hover:decoration-primary font-medium underline underline-offset-4 transition-colors"
+					className="text-primary decoration-primary/40 hover:decoration-primary underline underline-offset-4 transition-colors"
 					href={href || ''}
 					{...props}
 				>
@@ -157,7 +157,7 @@ export function useMDXComponents(): MDXComponents {
 		),
 		ol: ({ children, ...props }) => (
 			<ol
-				className="marker:text-primary my-5 ml-6 max-w-[78ch] list-decimal space-y-2 marker:font-semibold"
+				className="marker:text-primary my-5 ml-6 max-w-[78ch] list-decimal space-y-2"
 				{...props}
 			>
 				{children}
@@ -165,7 +165,7 @@ export function useMDXComponents(): MDXComponents {
 		),
 		li: ({ children, ...props }) => (
 			<li
-				className="text-foreground/85 text-base leading-8 font-normal text-pretty"
+				className="text-foreground/85 text-base leading-8 text-pretty"
 				{...props}
 			>
 				{children}
@@ -184,7 +184,7 @@ export function useMDXComponents(): MDXComponents {
 		hr: () => <hr className="border-primary/25 my-10" />,
 		table: ({ children, ...props }) => (
 			<div
-				className="border-primary/50 bg-card/50 relative w-full overflow-x-auto rounded-lg border-2 px-2 backdrop-blur-sm"
+				className="border-border/70 bg-card/50 relative w-full overflow-x-auto rounded-2xl border px-2 backdrop-blur-sm"
 				data-slot="table-container"
 				{...props}
 			>
@@ -222,7 +222,7 @@ export function useMDXComponents(): MDXComponents {
 		),
 		th: ({ children, ...props }) => (
 			<th
-				className="border-primary h-10 border-r px-2 text-left align-middle font-semibold whitespace-nowrap last:border-r-0"
+				className="border-primary h-10 border-r px-2 text-left align-middle whitespace-nowrap last:border-r-0"
 				data-slot="table-head"
 				{...props}
 			>
@@ -231,7 +231,7 @@ export function useMDXComponents(): MDXComponents {
 		),
 		td: ({ children, ...props }) => (
 			<td
-				className="border-primary border-r p-2 align-middle font-normal last:border-r-0"
+				className="border-primary border-r p-2 align-middle last:border-r-0"
 				data-slot="table-cell"
 				{...props}
 			>

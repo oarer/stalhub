@@ -3,7 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 import { clanQueries } from '@/entities/clan'
 import { EventCard } from './components/grenades/EventCard'
 
@@ -21,37 +23,49 @@ function ClanGrenadesContent({ clanId }: { clanId: string }) {
 		clanQueries.getGrenadeStages(clanId)
 	)
 
-	if (isLoading) {
-		return (
-			<div className="flex flex-col gap-2">
-				{[...Array(5)].map((_, i) => (
-					<Skeleton className="h-12 w-full" key={i} />
-				))}
-			</div>
-		)
-	}
-
 	const events = stages?.events ?? []
 
 	return (
-		<div className="flex flex-col gap-4">
-			{events.length === 0 ? (
-				<div className="bg-card flex flex-col items-center gap-2 rounded-xl px-5 py-4">
-					<Icon className="text-4xl" icon="lucide:bomb" />
-					<h3 className="text-lg font-semibold">
-						{t('clan.grenades.emptyTitle')}
-					</h3>
-					<p className="text-foreground text-sm font-semibold">
-						{t('clan.grenades.emptyDesc')}
-					</p>
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				crumbs={[
+					{ label: t('me.nav.home'), href: '/me' },
+					{ label: t('me.nav.clan'), href: '/me/clan' },
+					{ label: t('me.nav.grenades') },
+				]}
+				title={t('clan.grenades.shortTitle')}
+			/>
+
+			{isLoading ? (
+				<div className="flex flex-col gap-2">
+					{[...Array(5)].map((_, i) => (
+						<Skeleton className="h-12 w-full" key={i} />
+					))}
 				</div>
 			) : (
-				events.map((event) => (
-					<EventCard
-						event={event}
-						key={`${event.event_type}-${event.raid_date}`}
-					/>
-				))
+				<div className="flex flex-col gap-4">
+					{events.length === 0 ? (
+						<Card.Root className="flex flex-col items-center gap-2 py-8 text-center">
+							<Icon
+								className="text-muted-foreground text-4xl"
+								icon="lucide:bomb"
+							/>
+							<h3 className="text-[0.8125rem] text-white">
+								{t('clan.grenades.emptyTitle')}
+							</h3>
+							<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
+								{t('clan.grenades.emptyDesc')}
+							</p>
+						</Card.Root>
+					) : (
+						events.map((event) => (
+							<EventCard
+								event={event}
+								key={`${event.event_type}-${event.raid_date}`}
+							/>
+						))
+					)}
+				</div>
 			)}
 		</div>
 	)

@@ -4,12 +4,12 @@ import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { adminPlayerService } from '@/entities/admin'
 import { getQueryClient } from '@/providers/QueryProvider'
 
@@ -91,7 +91,7 @@ export default function PlayersAdminView() {
 
 	return (
 		<div className="flex flex-col gap-6">
-			<h1 className="text-2xl font-semibold">
+			<h1 className="text-2xl">
 				{t('admin.players.title')}
 			</h1>
 
@@ -152,7 +152,7 @@ export default function PlayersAdminView() {
 
 			<div>
 				<div className="mb-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-					<h2 className="text-lg font-semibold">
+					<h2 className="text-lg">
 						{t('admin.players.rolesTitle')}
 					</h2>
 					<Combobox
@@ -195,7 +195,7 @@ export default function PlayersAdminView() {
 												</span>
 											</Table.Cell>
 											<Table.Cell>
-												<span className="rounded-full bg-sky-400/10 px-2 py-0.5 text-xs font-semibold text-sky-400">
+												<span className="rounded-full bg-sky-400/10 px-2 py-0.5 text-xs text-sky-400">
 													{player.role}
 												</span>
 											</Table.Cell>
@@ -222,7 +222,7 @@ export default function PlayersAdminView() {
 			</div>
 
 			<div>
-				<h2 className="mb-4 text-lg font-semibold">
+				<h2 className="mb-4 text-lg">
 					{t('admin.players.blacklist')}
 				</h2>
 

@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { unbounded } from '@/app/fonts'
 import { normalizeUnoFaction } from '@/features/uno'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { AwardResultsCategory } from '@/types/awards.type'
 import type { RankedNominee } from '../../utils/award-results'

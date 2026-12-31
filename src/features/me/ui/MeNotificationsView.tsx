@@ -4,9 +4,10 @@ import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Pagination } from '@/components/ui/Pagination'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { Pagination, toast } from '@/components/ui'
 import { userQueries, userService } from '@/entities/user'
 import { getQueryClient } from '@/providers/QueryProvider'
 import { NotificationItem } from './components/NotificationItem'
@@ -74,31 +75,42 @@ export default function MeNotificationsView() {
 	}
 
 	return (
-		<div className="flex flex-col gap-4">
-			<div className="flex items-center justify-between">
-				<h1 className="text-xl font-semibold">
-					{t('me.notifications.title')}
-				</h1>
-				{notifications.some((n) => !n.read) && (
-					<Button
-						className="gap-2"
-						loading={markAllReadMutation.isPending}
-						onClick={() => markAllReadMutation.mutate()}
-						size="sm"
-						variant="ghost"
-					>
-						<Icon className="size-4" icon="lucide:check-check" />
-						{t('me.notifications.markAllRead')}
-					</Button>
-				)}
-			</div>
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				actions={
+					notifications.some((n) => !n.read) ? (
+						<Button
+							className="gap-2"
+							loading={markAllReadMutation.isPending}
+							onClick={() => markAllReadMutation.mutate()}
+							size="sm"
+							variant="ghost"
+						>
+							<Icon
+								className="size-4"
+								icon="lucide:check-check"
+							/>
+							{t('me.notifications.markAllRead')}
+						</Button>
+					) : undefined
+				}
+				crumbs={[
+					{ label: t('me.nav.home'), href: '/me' },
+					{ label: t('me.nav.notifications') },
+				]}
+				title={t('me.notifications.title')}
+			/>
 
 			{notifications.length === 0 ? (
-				<p className="text-foreground py-8 text-center text-sm font-semibold">
-					{t('me.notifications.empty')}
-				</p>
+				<Card.Root>
+					<Card.Content className="flex items-center justify-center py-12">
+						<p className="text-muted-foreground font-mono text-[0.6875rem]">
+							{t('me.notifications.empty')}
+						</p>
+					</Card.Content>
+				</Card.Root>
 			) : (
-				<div className="flex flex-col gap-1">
+				<Card.Root className="overflow-hidden p-0">
 					{notifications.map((notification) => (
 						<NotificationItem
 							key={notification.id}
@@ -111,7 +123,7 @@ export default function MeNotificationsView() {
 							}
 						/>
 					))}
-				</div>
+				</Card.Root>
 			)}
 
 			<Pagination

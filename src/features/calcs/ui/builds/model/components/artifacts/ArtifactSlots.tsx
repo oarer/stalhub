@@ -4,10 +4,10 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
 import type { Item, Locale } from '@/entities/items'
 import { InfoColor, infoColorMap } from '@/entities/items'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { getItemIcon } from '@/lib/itemIcon'
 import type { Art } from '@/types/build.type'
 import { messageToString } from '@/utils/itemUtils'
@@ -91,14 +91,14 @@ export function ArtifactSlots({
 									/>
 									<div className="flex flex-col items-center">
 										<p
-											className="max-w-16 truncate text-center text-xs font-semibold transition-colors"
+											className="max-w-16 truncate text-center text-xs transition-colors"
 											style={{ color: colorHex }}
 										>
 											{messageToString(item.name, locale)}
 										</p>
 										{art?.potential !== 0 && (
 											<span
-												className={`font-mono text-xs font-semibold transition-colors`}
+												className={`font-mono text-xs transition-colors`}
 												style={{ color: colorHex }}
 											>
 												+{art?.potential}

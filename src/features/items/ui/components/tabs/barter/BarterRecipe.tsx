@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import { Combobox } from '@/components/ui/Combobox'
+import { Combobox } from '@/components/ui'
 import type { Locale } from '@/entities/items'
 import type { BarterRecipeResult, CurrencyType } from '@/types/barter.type'
 import {
@@ -75,7 +75,7 @@ export function BarterRecipe({
 						/>
 					</div>
 				)}
-				<p className="font-mono text-sm font-semibold">
+				<p className="font-mono text-sm">
 					{t('barter.money')}:{' '}
 					{formatBarterAmount(
 						applyDiscount(

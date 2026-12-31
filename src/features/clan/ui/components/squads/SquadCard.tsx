@@ -3,10 +3,10 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Tooltip } from '@/components/ui/Tooltip'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Tooltip } from '@/components/ui'
 import type { BuildApi } from '@/entities/build-api'
 import type { Item } from '@/entities/items'
 import type { LoadoutData, UserLoadout } from '@/entities/loadout'
@@ -96,13 +96,13 @@ export function SquadCard({
 		squad.members.some((m) => m.member_id === myMemberId)
 
 	return (
-		<Card.Root>
+		<Card.Root className="flex flex-col gap-4">
 			<div className="flex items-center gap-2">
 				<Icon className="shrink-0 text-xl" icon="lucide:swords" />
 				{renaming ? (
 					<>
 						<input
-							className="bg-accent/50 ring-primary/60 h-7 min-w-0 flex-1 rounded-lg px-2 text-sm font-semibold ring-2 outline-none"
+							className="border-border/70 ring-primary/60 h-7 min-w-0 flex-1 rounded-lg border bg-white/2 px-2 text-sm ring-2 outline-none"
 							disabled={isRenamePending}
 							maxLength={60}
 							onChange={(e) => setDraft(e.target.value)}
@@ -157,9 +157,7 @@ export function SquadCard({
 					</>
 				) : (
 					<>
-						<p className="truncate text-[15px] font-semibold">
-							{squad.name}
-						</p>
+						<p className="truncate text-[15px]">{squad.name}</p>
 						{isOfficer && (
 							<Button
 								className="h-6 w-6 shrink-0 p-0"
@@ -196,7 +194,7 @@ export function SquadCard({
 					variant="ghost"
 				>
 					<Icon className="text-sm" icon="lucide:map-pin" />
-					<span className="font-semibold">
+					<span>
 						{t(
 							SQUAD_MAPS.find((m) => m.value === squad.map)
 								?.label ?? squad.map
@@ -281,7 +279,7 @@ export function SquadCard({
 
 			{isOfficer && squad.requests.length > 0 && (
 				<div className="flex flex-col gap-1">
-					<p className="text-foreground flex items-center gap-1 text-xs font-semibold">
+					<p className="text-foreground flex items-center gap-1 text-xs">
 						<Icon className="text-sm" icon="lucide:inbox" />
 						{t('clan.squads.joinRequests')}
 					</p>
@@ -290,7 +288,7 @@ export function SquadCard({
 							className="bg-accent/40 flex items-center justify-between gap-2 rounded-lg px-2 py-1.5"
 							key={request.id}
 						>
-							<p className="truncate text-sm font-semibold">
+							<p className="truncate text-sm">
 								{request.member.name}
 							</p>
 							<div className="flex shrink-0 items-center gap-1">
@@ -449,15 +447,15 @@ function SquadRow({
 			? 'border-amber-500/50 bg-amber-500/5'
 			: isAbsent
 				? 'border-destructive/50 bg-destructive/5'
-				: 'border-primary/50'
+				: 'border-border/70'
 		: isSelected
 			? 'border-primary bg-primary/10'
-			: 'border-dashed border-primary/50'
+			: 'border-dashed border-border/70'
 
 	return (
 		<div
 			{...droppableProps}
-			className={`flex items-center gap-1.5 rounded-lg border px-2 py-1.5 transition-colors ${rowStyles} ${
+			className={`flex items-center gap-1.5 rounded-xl border px-2 py-1.5 transition-colors ${rowStyles} ${
 				isDragging ? 'opacity-40' : ''
 			} ${
 				isOver || isSelected
@@ -489,9 +487,7 @@ function SquadRow({
 						member={member.member}
 						onEditGear={onEditGear}
 					>
-						<p className="truncate text-sm font-semibold">
-							{member.member.name}
-						</p>
+						<p className="truncate text-sm">{member.member.name}</p>
 					</ClanMemberHoverCard>
 					{isLeader && (
 						<Icon
@@ -527,7 +523,7 @@ function SquadRow({
 					)}
 				</>
 			) : (
-				<p className="text-muted-foreground truncate px-1 font-mono text-xs font-semibold">
+				<p className="text-muted-foreground truncate px-1 font-mono text-xs">
 					{t('clan.squads.freeSlot')}
 				</p>
 			)}

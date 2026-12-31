@@ -2,10 +2,10 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import type { SquadMap } from '@/types/clan/clan.type'
 import { SQUAD_MAPS } from './squads.const'
 
@@ -50,7 +50,7 @@ export function CreateSquadModal({
 							value={name}
 						/>
 						<div className="flex flex-col gap-2">
-							<p className="text-muted-foreground text-sm font-semibold">
+							<p className="text-muted-foreground text-sm">
 								{t('clan.squads.map')}
 							</p>
 							<div className="flex flex-col gap-2">

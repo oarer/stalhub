@@ -1,6 +1,6 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { PRESET_COLORS } from '../../types'
 
 interface StyleControlsProps {
@@ -47,7 +47,7 @@ export function StyleControls({
 					/>
 				</label>
 			</div>
-			<p className="text-muted-foreground text-xs font-semibold">
+			<p className="text-muted-foreground text-xs">
 				{t('cwMap.style.thickness')} {lineWidth}px
 			</p>
 			<input

@@ -2,9 +2,9 @@
 
 import { Icon } from '@iconify/react'
 import type { PaintMaskMode } from '@/app/calcs/builds/model/paint'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Tooltip } from '@/components/ui/Tooltip'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Tooltip } from '@/components/ui'
 import type { ModelItem } from '../../model/models.type'
 import ModelViewer from '../ModelViewer'
 import { ModelErrorBoundary } from './ModelErrorBoundary'

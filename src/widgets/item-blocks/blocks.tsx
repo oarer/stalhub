@@ -2,9 +2,9 @@
 
 import { useTranslations } from 'next-intl'
 import React from 'react'
-import { Accordion } from '@/components/ui/Accordion'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
+import { Accordion } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import type {
 	GroupedBlock,
 	InfoBlock,
@@ -13,7 +13,7 @@ import type {
 	Message,
 	TextInfoBlock,
 } from '@/entities/items'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { AccordionItem } from '@/types/ui/accordion.type'
 import { type ListLikeBlock, messageToString } from '@/utils/itemUtils'
 import type { StatOverride } from './attachments/attachmentStats'
@@ -34,7 +34,7 @@ export const TextBlock: React.FC<{ block: TextInfoBlock; locale: Locale }> = ({
 	if (!text) return null
 
 	return (
-		<p className="space-y-2 text-center font-medium">
+		<p className="space-y-2 text-center">
 			{text.split('\\n\\n').map((line, i) => (
 				<React.Fragment key={i}>
 					{line}
@@ -54,7 +54,7 @@ export const NumericVariantsCard: React.FC<{
 
 	const content = (
 		<div className="flex items-center justify-between">
-			<p className="text-lg font-medium">{t('ui.input_sharpening')}</p>
+			<p className="text-lg">{t('ui.input_sharpening')}</p>
 			<Input
 				className="m-1 w-fit px-2 py-2"
 				max={15}
@@ -104,7 +104,7 @@ export const ListBlock: React.FC<{
 	const content = (
 		<>
 			{messageToString(block.title, locale) && (
-				<p className="text-[13px] font-medium">
+				<p className="text-[13px]">
 					{messageToString(block.title, locale)}
 				</p>
 			)}
@@ -198,7 +198,7 @@ const BlockAccordion: React.FC<BlockAccordionProps> = ({
 	]
 	return (
 		<Accordion
-			className="bg-card ring-primary/30 rounded-lg px-2 ring-2"
+			className="border-border/70 bg-card rounded-2xl border px-2"
 			items={items}
 			selectionMode="multiple"
 			size="sm"
@@ -208,12 +208,6 @@ const BlockAccordion: React.FC<BlockAccordionProps> = ({
 	)
 }
 
-/**
- * Game tooltips ship two layout modes per grouped block: compact and detailed,
- * and the compact content is always a subset of the detailed one. Rendering
- * both would show every stat twice, so compact lists that are fully covered
- * by the detailed lists are skipped.
- */
 const translationKey = (msg: unknown): string | null =>
 	typeof msg === 'object' &&
 	msg !== null &&

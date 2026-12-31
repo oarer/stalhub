@@ -3,7 +3,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { toast } from '@/components/ui/Toast'
+import { toast } from '@/components/ui'
 import { type ArtCreate, ArtType, artService } from '@/entities/art'
 import { getQueryClient } from '@/providers/QueryProvider'
 import { ArtForm } from './ArtForm'

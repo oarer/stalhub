@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { memo, useMemo } from 'react'
-import { Card } from '@/components/ui/Card'
-import { Tabs } from '@/components/ui/Tabs'
+import { Card } from '@/components/ui'
+import { Tabs } from '@/components/ui'
 import type { Build } from '@/types/build.type'
 import { roundNumber } from '../../model/components/hooks/buildStatsUtils'
 import { useBuildStats } from '../../model/components/hooks/useBuildStats'
@@ -60,7 +60,7 @@ const CompareValueRow = memo(function CompareValueRow({
 		<p className="grid grid-cols-[1fr_5rem_5rem] items-center gap-3">
 			<span className="truncate">{name}</span>
 			<span
-				className={`w-20 rounded-lg px-2 text-right font-mono font-medium`}
+				className={`w-20 rounded-lg px-2 text-right font-mono`}
 				style={{
 					color: colorFor(aBetter),
 					background: `${colorFor(aBetter)}66`,
@@ -70,7 +70,7 @@ const CompareValueRow = memo(function CompareValueRow({
 				{isPercent ? '%' : ''}
 			</span>
 			<span
-				className={`w-20 rounded-lg px-2 text-right font-mono font-medium`}
+				className={`w-20 rounded-lg px-2 text-right font-mono`}
 				style={{
 					color: colorFor(bBetter),
 					background: `${colorFor(bBetter)}66`,
@@ -88,11 +88,11 @@ function CompareHeaderRow({ nameA, nameB }: { nameA: string; nameB: string }) {
 
 	return (
 		<p className="border-primary/50 grid grid-cols-[1fr_5rem_5rem] items-center gap-3 border-b pb-2">
-			<span className="font-semibold">{t('build.stats.title')}</span>
-			<span className="w-20 truncate text-right font-medium">
+			<span>{t('build.stats.title')}</span>
+			<span className="w-20 truncate text-right">
 				{nameA}
 			</span>
-			<span className="w-20 truncate text-right font-medium">
+			<span className="w-20 truncate text-right">
 				{nameB}
 			</span>
 		</p>

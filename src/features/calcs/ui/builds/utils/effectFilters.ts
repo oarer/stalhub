@@ -1,4 +1,4 @@
-import type { ComboboxOption } from '@/components/ui/Combobox'
+import type { ComboboxOption } from '@/components/ui'
 import type { Item, Locale } from '@/entities/items'
 import { collectListElements, messageToString } from '@/utils/itemUtils'
 import { HIDDEN_STAT_KEYS } from '../model/components/hooks/itemStatsUtils'

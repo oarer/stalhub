@@ -4,10 +4,10 @@ import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Divider } from '@/components/ui/Divider'
-import Input from '@/components/ui/Input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Divider } from '@/components/ui'
 import type { CommissionFile, CommissionMessage } from '@/entities/commission'
 import { commissionService as api } from '@/entities/commission'
 import { formatDate } from '@/lib/date'
@@ -152,18 +152,17 @@ export default function CommissionChat({
 	}, [messages])
 	return (
 		<Card.Root className="min-w-0 gap-0 overflow-hidden">
-			<div className="flex items-center gap-2 px-4 pt-4">
-				<Icon
-					className="text-muted-foreground text-xl"
-					icon="lucide:messages-square"
-				/>
-				<h2 className="text-xl font-semibold">{t('chat')}</h2>
+			<div className="flex items-center gap-3.5 border-b border-white/6 pb-4">
+				<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+					<Icon className="text-base" icon="lucide:messages-square" />
+				</span>
+				<h2 className="text-[0.8125rem] text-white">{t('chat')}</h2>
 			</div>
-			<div className="px-4 pt-3">
+			<div className="pt-3">
 				<Feedback error={readError || initial.error || updates.error} />
 			</div>
 			<div
-				className="flex max-h-[62vh] min-h-80 flex-col gap-3 overflow-y-auto overscroll-contain px-4 py-4"
+				className="flex max-h-[62vh] min-h-80 flex-col gap-3 overflow-y-auto overscroll-contain py-4"
 				onScroll={() => {
 					const el = viewport.current
 					if (!el) return
@@ -258,7 +257,7 @@ export default function CommissionChat({
 					</Button>
 				) : null}
 			</div>
-			<div className="flex flex-col gap-2 px-4 pt-3 pb-4">
+			<div className="flex flex-col gap-2 border-t border-white/6 pt-4">
 				{uploads.progress !== null && (
 					<progress
 						aria-label={t('addFiles')}

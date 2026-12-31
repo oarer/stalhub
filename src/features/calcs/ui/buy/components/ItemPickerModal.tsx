@@ -5,9 +5,9 @@ import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 import { GITHUB_RAW_BASE } from '@/constants/github.const'
 import { buyItemKey } from '@/entities/buy'
 import { infoColorMap } from '@/entities/items'
@@ -107,7 +107,7 @@ export default function ItemPickerModal({
 					/>
 
 					{loading && !items ? (
-						<div className="text-foreground flex h-24 items-center justify-center gap-2 font-semibold">
+						<div className="text-foreground flex h-24 items-center justify-center gap-2">
 							<Skeleton className="size-5" />
 							<p>{t('buy.loading')}</p>
 						</div>
@@ -115,7 +115,7 @@ export default function ItemPickerModal({
 						<AnimatePresence>
 							<motion.p
 								animate={{ opacity: 1, y: 0 }}
-								className="text-foreground py-6 text-center font-semibold"
+								className="text-foreground py-6 text-center"
 								exit={{ opacity: 0 }}
 								initial={{ opacity: 0, y: 8 }}
 								transition={{ duration: 0.18 }}
@@ -124,7 +124,7 @@ export default function ItemPickerModal({
 							</motion.p>
 						</AnimatePresence>
 					) : displayed.length === 0 ? (
-						<p className="text-foreground py-6 text-center font-semibold">
+						<p className="text-foreground py-6 text-center">
 							{t('buy.searchHint')}
 						</p>
 					) : (
@@ -146,7 +146,7 @@ export default function ItemPickerModal({
 										transition={{ duration: 0.15 }}
 									>
 										<button
-											className="border-muted bg-card hover:border-primary/50 flex w-full cursor-pointer items-center gap-4 rounded-lg border-2 px-3 py-2 text-left transition-all duration-200 hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100"
+											className="border-border/70 bg-card hover:border-primary/50 flex w-full cursor-pointer items-center gap-4 rounded-2xl border px-3 py-2 text-left transition-all duration-200 hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100"
 											disabled={isAdded}
 											onClick={() => onAdd(item)}
 											type="button"
@@ -160,7 +160,7 @@ export default function ItemPickerModal({
 												width={32}
 											/>
 											<p
-												className="truncate text-sm font-semibold"
+												className="truncate text-sm"
 												style={{
 													color: infoColorMap[
 														item.color

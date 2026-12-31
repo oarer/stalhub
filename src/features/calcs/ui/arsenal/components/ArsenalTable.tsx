@@ -1,8 +1,8 @@
 'use client'
 
 import { flexRender, type ReactTable } from '@tanstack/react-table'
-import { Card } from '@/components/ui/Card'
-import { Table, type TableFeatures } from '@/components/ui/Table'
+import { Card } from '@/components/ui'
+import { Table, type TableFeatures } from '@/components/ui'
 import type { ArsenalRow } from './ArsenalCalc'
 
 type Props = {
@@ -12,7 +12,7 @@ type Props = {
 export function ArsenalTable({ table }: Props) {
 	return (
 		<Card.Root>
-			<Table.Root className="w-full font-semibold">
+			<Table.Root className="w-full">
 				<Table.Header>
 					{table.getHeaderGroups().map((headerGroup) => (
 						<Table.Row

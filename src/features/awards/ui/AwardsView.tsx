@@ -5,8 +5,8 @@ import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	AwardApiError,
 	awardsQueries,
@@ -152,7 +152,7 @@ export default function AwardsView({
 
 	if (isPending) {
 		return (
-			<section className="flex min-h-[60vh] items-center justify-center px-4 pt-32 pb-16">
+			<div className="flex min-h-[60vh] min-w-0 flex-col items-center justify-center">
 				<div className="text-muted-foreground flex items-center gap-3">
 					<Icon
 						className="text-primary animate-spin text-2xl"
@@ -160,16 +160,16 @@ export default function AwardsView({
 					/>
 					{t('awards.loading')}
 				</div>
-			</section>
+			</div>
 		)
 	}
 
 	if (isError || !campaign || !categoryFallback) {
 		return (
-			<section className="flex min-h-[60vh] flex-col items-center justify-center gap-3 px-4 pt-32 pb-16 text-center">
+			<div className="flex min-h-[60vh] min-w-0 flex-col items-center justify-center gap-3 text-center">
 				<Icon className="text-primary text-4xl" icon="lucide:trophy" />
 				<p className="text-muted-foreground">{t('awards.loadError')}</p>
-			</section>
+			</div>
 		)
 	}
 
@@ -197,7 +197,7 @@ export default function AwardsView({
 		: ''
 
 	return (
-		<section className="relative mx-auto flex max-w-420 flex-col gap-12 px-4 pt-32 pb-16 sm:px-24 xl:pt-40">
+		<div className="relative flex min-w-0 flex-col gap-7">
 			<div className="bg-primary/15 pointer-events-none absolute inset-x-0 top-16 mx-auto h-80 max-w-4xl rounded-full blur-[120px]" />
 			<div className="flex flex-col gap-8">
 				<AwardsHero
@@ -328,6 +328,6 @@ export default function AwardsView({
 					}}
 				/>
 			)}
-		</section>
+		</div>
 	)
 }

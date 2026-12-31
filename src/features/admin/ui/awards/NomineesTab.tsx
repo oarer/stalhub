@@ -3,14 +3,14 @@
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Accordion } from '@/components/ui/Accordion'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
+import { Accordion } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	adminAwardsQueries,
 	useCreateAwardNominee,
@@ -188,7 +188,7 @@ export default function NomineesTab({ campaign }: Props) {
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="flex flex-wrap items-end justify-between gap-2">
-				<h2 className="text-xl font-semibold">
+				<h2 className="text-xl">
 					{t('admin.awards.nominees')}
 				</h2>
 				<div className="flex items-center gap-4">
@@ -292,7 +292,7 @@ export default function NomineesTab({ campaign }: Props) {
 												}
 											/>
 										)}
-										<span className="font-medium">
+										<span>
 											{n.name}
 										</span>
 									</div>
@@ -401,7 +401,7 @@ export default function NomineesTab({ campaign }: Props) {
 							value={name}
 						/>
 						<div className="flex flex-col gap-2">
-							<p className="text-sm font-semibold">
+							<p className="text-sm">
 								{t('admin.awards.avatar')}
 							</p>
 							<AwardImageUpload

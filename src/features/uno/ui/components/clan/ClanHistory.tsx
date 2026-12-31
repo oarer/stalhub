@@ -3,11 +3,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { type ReactNode, useMemo, useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Pagination } from '@/components/ui/Pagination'
-import { Table } from '@/components/ui/Table'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Pagination } from '@/components/ui'
+import { Table } from '@/components/ui'
 import { unoQueries } from '@/entities/uno'
 import { useUnoLocale } from '../../hooks/useUnoLocale'
 import { UNO_MODE_KEYS } from '../../utils/uno.const'
@@ -48,7 +48,7 @@ function HistoryBreakdown({
 	return (
 		<Card.Root className="gap-0 overflow-hidden p-0">
 			<Card.Header className="border-primary/20 border-b px-5 py-4">
-				<Card.Title className="font-semibold">{title}</Card.Title>
+				<Card.Title>{title}</Card.Title>
 			</Card.Header>
 			<Table.Root>
 				<Table.Header>
@@ -68,16 +68,16 @@ function HistoryBreakdown({
 				<Table.Body>
 					{rows.map((row) => (
 						<Table.Row key={row.key}>
-							<Table.Cell className="px-3 font-medium">
+							<Table.Cell className="px-3">
 								{renderKey(row.key)}
 							</Table.Cell>
-							<Table.Cell className="px-3 text-right font-mono text-sm font-semibold">
+							<Table.Cell className="px-3 text-right font-mono text-sm">
 								{formatUnoValue(row.matches, locale)}
 							</Table.Cell>
-							<Table.Cell className="px-3 text-right font-mono text-sm font-semibold">
+							<Table.Cell className="px-3 text-right font-mono text-sm">
 								{formatUnoPercent(row.winRate, locale)}
 							</Table.Cell>
-							<Table.Cell className="px-3 text-right font-mono text-sm font-semibold">
+							<Table.Cell className="px-3 text-right font-mono text-sm">
 								{formatUnoValue(row.sleeves, locale)}
 							</Table.Cell>
 						</Table.Row>
@@ -149,7 +149,7 @@ export function ClanHistory({ clanId }: { clanId: string }) {
 	return (
 		<div className="space-y-4">
 			<div className="space-y-1">
-				<h2 className="text-xl font-semibold">
+				<h2 className="text-xl">
 					{t('clan.history.title')}
 				</h2>
 				<p className="text-muted-foreground text-sm">
@@ -326,7 +326,7 @@ export function ClanHistory({ clanId }: { clanId: string }) {
 
 								<Card.Root className="gap-0 overflow-hidden p-0">
 									<Card.Header className="border-primary/20 border-b px-5 py-4">
-										<Card.Title className="font-semibold">
+										<Card.Title>
 											{t('clan.history.title')}
 										</Card.Title>
 										<Card.Description>
@@ -403,7 +403,7 @@ export function ClanHistory({ clanId }: { clanId: string }) {
 															)}
 														</Table.Cell>
 														<Table.Cell className="px-3">
-															<div className="truncate font-medium">
+															<div className="truncate">
 																{item.mode
 																	? t(
 																			UNO_MODE_KEYS[
@@ -453,9 +453,9 @@ export function ClanHistory({ clanId }: { clanId: string }) {
 																		)}
 															</div>
 														</Table.Cell>
-														<Table.Cell className="px-3 text-right font-mono text-sm font-semibold">
+														<Table.Cell className="px-3 text-right font-mono text-sm">
 															<div className="flex items-center justify-end gap-1">
-																<span className="text-primary font-semibold">
+																<span className="text-primary">
 																	{formatUnoValue(
 																		item
 																			.actor
@@ -467,7 +467,7 @@ export function ClanHistory({ clanId }: { clanId: string }) {
 
 																{opponentScores.length >
 																	0 && (
-																	<span className="text-muted-foreground font-semibold">
+																	<span className="text-muted-foreground">
 																		/{' '}
 																		{opponentScores
 																			.map(
@@ -486,7 +486,7 @@ export function ClanHistory({ clanId }: { clanId: string }) {
 																)}
 															</div>
 														</Table.Cell>
-														<Table.Cell className="px-3 text-right font-mono text-sm font-semibold">
+														<Table.Cell className="px-3 text-right font-mono text-sm">
 															{formatUnoValue(
 																getHistorySleeves(
 																	item

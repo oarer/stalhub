@@ -4,12 +4,12 @@ import { Icon } from '@iconify/react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Textarea } from '@/components/ui/Textarea'
-import { toast } from '@/components/ui/Toast'
+import { Alert } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Textarea } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	globalNotificationQueries,
 	globalNotificationService,
@@ -281,7 +281,7 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 		<div className="flex flex-col gap-6">
 			<div className="flex items-center justify-between gap-3">
 				<div>
-					<h2 className="text-xl font-semibold">
+					<h2 className="text-xl">
 						{t('admin.notifications.global.title')}
 					</h2>
 					<p className="text-muted-foreground mt-1 text-sm">
@@ -312,7 +312,7 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 						/>
 
 						<div className="flex flex-col gap-2">
-							<span className="text-foreground text-sm font-semibold">
+							<span className="text-foreground text-sm">
 								{t('admin.notifications.global.typeLabel')}
 							</span>
 							<div className="flex flex-wrap gap-2">
@@ -375,7 +375,7 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 						<div className="flex flex-col gap-3">
 							<div className="flex items-center justify-between gap-3">
 								<div>
-									<h3 className="text-sm font-semibold">
+									<h3 className="text-sm">
 										{t(
 											'admin.notifications.global.contentTitle'
 										)}
@@ -427,12 +427,12 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 							</div>
 
 							{parts.map((part, index) => (
-								<div
-									className="border-primary/20 bg-background/30 flex flex-col gap-3 rounded-lg border p-3"
+								<Card.Root
+									className="flex flex-col gap-3 p-3"
 									key={`${part.type}-${index}`}
 								>
 									<div className="flex items-center justify-between gap-2">
-										<span className="text-muted-foreground text-xs font-semibold">
+										<span className="text-muted-foreground text-xs">
 											{index + 1}.{' '}
 											{t(
 												`admin.notifications.global.partType.${part.type}`
@@ -532,7 +532,7 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 											/>
 										</div>
 									)}
-								</div>
+								</Card.Root>
 							))}
 						</div>
 
@@ -583,8 +583,8 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 								isCurrentlyActive(announcement)
 
 							return (
-								<div
-									className="border-primary/20 bg-background/30 flex flex-col gap-3 rounded-lg border p-4"
+								<Card.Root
+									className="flex flex-col gap-3 p-4"
 									key={announcement.id}
 								>
 									<div className="flex flex-wrap items-start justify-between gap-3">
@@ -599,7 +599,7 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 											</span>
 											<div className="min-w-0">
 												<div className="flex flex-wrap items-center gap-2">
-													<h3 className="font-semibold">
+													<h3>
 														{announcement.title}
 													</h3>
 													<span
@@ -673,7 +673,7 @@ export default function GlobalAnnouncementsManager({ onBack }: Props) {
 									<AnnouncementPreview
 										content={announcement.content}
 									/>
-								</div>
+								</Card.Root>
 							)
 						})}
 					</div>

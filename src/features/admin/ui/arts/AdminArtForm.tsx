@@ -4,11 +4,11 @@ import { Icon } from '@iconify/react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Textarea } from '@/components/ui/Textarea'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Textarea } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { adminUserQueries } from '@/entities/admin'
 import {
 	type Art,
@@ -19,7 +19,7 @@ import {
 import { ArtImagesField } from '@/features/art-editor'
 import { parseTags } from '@/features/article-editor'
 import { SOCIAL_ICONS, SOCIAL_NETWORKS } from '@/features/me'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { getQueryClient } from '@/providers/QueryProvider'
 import type { AdminUser } from '@/types/admin.type'
 
@@ -189,7 +189,7 @@ export function AdminArtForm({
 					<div className="flex max-h-105 flex-col gap-4 overflow-y-auto pr-1">
 						<div className="flex flex-col gap-2">
 							<label
-								className="text-foreground text-md font-semibold"
+								className="text-foreground text-md"
 								htmlFor="admin-art-title"
 							>
 								{t('admin.arts.form.name')}
@@ -207,7 +207,7 @@ export function AdminArtForm({
 						</div>
 
 						<div className="flex flex-col gap-2">
-							<span className="text-foreground text-md font-semibold">
+							<span className="text-foreground text-md">
 								{t('admin.arts.form.type')}
 							</span>
 							<div className="grid grid-cols-1 gap-2 md:grid-cols-2">
@@ -230,7 +230,7 @@ export function AdminArtForm({
 						</div>
 
 						<div className="flex flex-col gap-2">
-							<span className="text-foreground text-md font-semibold">
+							<span className="text-foreground text-md">
 								{t('admin.arts.form.image')}
 							</span>
 							<ArtImagesField
@@ -240,7 +240,7 @@ export function AdminArtForm({
 						</div>
 
 						<div className="flex flex-col gap-2">
-							<span className="text-foreground text-md font-semibold">
+							<span className="text-foreground text-md">
 								{t('admin.arts.form.tags')}
 							</span>
 							<Input
@@ -251,11 +251,11 @@ export function AdminArtForm({
 						</div>
 
 						<div className="flex flex-col gap-2">
-							<span className="text-foreground text-md font-semibold">
+							<span className="text-foreground text-md">
 								{t('admin.arts.form.description')}
 							</span>
 							<Textarea
-								className="border-border min-h-20 w-full border p-2 font-normal"
+								className="border-border min-h-20 w-full border p-2"
 								onChange={(e) => setDescription(e.target.value)}
 								placeholder={t(
 									'admin.arts.form.descriptionPlaceholder'
@@ -265,7 +265,7 @@ export function AdminArtForm({
 						</div>
 
 						<div className="flex flex-col gap-2">
-							<span className="text-foreground text-md font-semibold">
+							<span className="text-foreground text-md">
 								{t('admin.arts.form.author')}
 							</span>
 							<div className="flex gap-1">
@@ -315,7 +315,7 @@ export function AdminArtForm({
 														'lucide:link'
 													}
 												/>
-												<span className="w-16 shrink-0 text-sm font-semibold capitalize">
+												<span className="w-16 shrink-0 text-sm capitalize">
 													{network}
 												</span>
 												<Input
@@ -342,7 +342,7 @@ export function AdminArtForm({
 								<div className="flex flex-col gap-2">
 									{selectedUser && (
 										<div className="bg-accent/50 flex items-center justify-between rounded-lg px-3 py-2">
-											<span className="text-sm font-semibold">
+											<span className="text-sm">
 												{selectedUser.name ||
 													selectedUser.username}
 											</span>
@@ -384,7 +384,7 @@ export function AdminArtForm({
 												{(userResults?.data ?? []).map(
 													(u) => (
 														<Button
-															className="bg-accent/50 hover:bg-border/30 justify-between px-3 py-2 text-left font-normal"
+															className="bg-accent/50 hover:bg-border/30 justify-between px-3 py-2 text-left"
 															key={u.id}
 															onClick={() => {
 																setSelectedUser(
@@ -396,7 +396,7 @@ export function AdminArtForm({
 															}}
 															variant="ghost"
 														>
-															<span className="text-sm font-semibold">
+															<span className="text-sm">
 																{u.name ||
 																	u.username}
 															</span>

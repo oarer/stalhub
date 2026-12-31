@@ -4,9 +4,10 @@ import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { mtsWide } from '@/app/fonts'
-import { Skeleton } from '@/components/ui/Skeleton'
-import { Table } from '@/components/ui/Table'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 import { clanQueries } from '@/entities/clan'
 import { BoostOrder } from './components/grenades/BoostOrder'
 import { GrenadeBoxOrder } from './components/grenades/GrenadeBoxOrder'
@@ -80,127 +81,153 @@ function ClanOrdersContent({ clanId }: { clanId: string }) {
 
 	const hasBoxes = grenadeColumns.length > 0
 	const hasBoosts = boostColumns.length > 0
-
-	if (boxesLoading || boostsLoading) {
-		return (
-			<div className="flex flex-col gap-2">
-				{[...Array(3)].map((_, i) => (
-					<Skeleton className="h-12 w-full" key={i} />
-				))}
-			</div>
-		)
-	}
+	const isLoading = boxesLoading || boostsLoading
 
 	return (
-		<div className="flex flex-col gap-4">
-			{myMember && (
-				<div className="flex justify-end gap-2">
-					<GrenadeBoxOrder clanId={clanId} />
-					<BoostOrder settings={settings} />
-				</div>
-			)}
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				actions={
+					!isLoading && myMember ? (
+						<>
+							<GrenadeBoxOrder clanId={clanId} />
+							<BoostOrder settings={settings} />
+						</>
+					) : undefined
+				}
+				crumbs={[
+					{ label: t('me.nav.home'), href: '/me' },
+					{ label: t('me.nav.clan'), href: '/me/clan' },
+					{ label: t('me.nav.orders') },
+				]}
+				title={t('me.nav.orders')}
+			/>
 
-			{!hasBoxes && !hasBoosts && (
-				<div className="bg-card flex flex-col items-center gap-2 rounded-xl px-5 py-4">
-					<Icon className="text-4xl" icon="lucide:clipboard-list" />
-					<h3 className="text-lg font-medium">
-						{t('clan.orders.emptyTitle')}
-					</h3>
-					<p className="text-foreground text-sm font-medium">
-						{t('clan.orders.emptyDesc')}
-					</p>
+			{isLoading ? (
+				<div className="flex flex-col gap-2">
+					{[...Array(3)].map((_, i) => (
+						<Skeleton className="h-12 w-full" key={i} />
+					))}
 				</div>
-			)}
+			) : (
+				<div className="flex flex-col gap-4">
+					{!hasBoxes && !hasBoosts && (
+						<Card.Root className="flex flex-col items-center gap-2 py-8 text-center">
+							<Icon
+								className="text-muted-foreground text-4xl"
+								icon="lucide:clipboard-list"
+							/>
+							<h3 className="text-[0.8125rem] text-white">
+								{t('clan.orders.emptyTitle')}
+							</h3>
+							<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
+								{t('clan.orders.emptyDesc')}
+							</p>
+						</Card.Root>
+					)}
 
-			{hasBoxes && (
-				<div className="bg-card flex flex-col gap-2 rounded-xl px-5 py-4">
-					<h3
-						className={`${mtsWide.className} text-[15px] font-medium`}
-					>
-						{t('clan.grenades.boxOrderTitle')}
-					</h3>
-					<Table.Root>
-						<Table.Header>
-							<Table.Row>
-								<Table.Head className="bg-card sticky left-0 z-1">
-									{t('clan.grenades.playerName')}
-								</Table.Head>
-								{grenadeColumns.map((col) => (
-									<Table.Head
-										className="text-center"
-										key={col}
-									>
-										{col}
-									</Table.Head>
-								))}
-							</Table.Row>
-						</Table.Header>
-						<Table.Body>
-							{grenadeRows.map((row) => (
-								<Table.Row key={row.name}>
-									<Table.Cell className="bg-card sticky left-0 z-1 text-sm font-medium">
-										{row.name}
-									</Table.Cell>
-									{grenadeColumns.map((col) => (
-										<Table.Cell
-											className="text-center font-mono text-sm font-medium"
-											key={col}
-										>
-											{row.cells[col] > 0
-												? row.cells[col]
-												: '—'}
-										</Table.Cell>
+					{hasBoxes && (
+						<Card.Root className="flex flex-col gap-4">
+							<div className="flex items-center gap-3">
+								<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+									<Icon
+										className="text-base"
+										icon="lucide:package"
+									/>
+								</span>
+								<h2 className="text-[0.8125rem] text-white">
+									{t('clan.grenades.boxOrderTitle')}
+								</h2>
+							</div>
+							<Table.Root>
+								<Table.Header>
+									<Table.Row>
+										<Table.Head className="bg-card sticky left-0 z-1">
+											{t('clan.grenades.playerName')}
+										</Table.Head>
+										{grenadeColumns.map((col) => (
+											<Table.Head
+												className="text-center"
+												key={col}
+											>
+												{col}
+											</Table.Head>
+										))}
+									</Table.Row>
+								</Table.Header>
+								<Table.Body>
+									{grenadeRows.map((row) => (
+										<Table.Row key={row.name}>
+											<Table.Cell className="bg-card sticky left-0 z-1 text-sm">
+												{row.name}
+											</Table.Cell>
+											{grenadeColumns.map((col) => (
+												<Table.Cell
+													className="text-center font-mono text-sm"
+													key={col}
+												>
+													{row.cells[col] > 0
+														? row.cells[col]
+														: '—'}
+												</Table.Cell>
+											))}
+										</Table.Row>
 									))}
-								</Table.Row>
-							))}
-						</Table.Body>
-					</Table.Root>
-				</div>
-			)}
+								</Table.Body>
+							</Table.Root>
+						</Card.Root>
+					)}
 
-			{hasBoosts && (
-				<div className="bg-card flex flex-col gap-2 rounded-xl px-5 py-4">
-					<h3
-						className={`${mtsWide.className} text-[15px] font-medium`}
-					>
-						{t('clan.boosts.title')}
-					</h3>
-					<Table.Root>
-						<Table.Header>
-							<Table.Row>
-								<Table.Head className="bg-card sticky left-0 z-1">
-									{t('clan.grenades.playerName')}
-								</Table.Head>
-								{boostColumns.map((col) => (
-									<Table.Head
-										className="text-center"
-										key={col}
-									>
-										{col}
-									</Table.Head>
-								))}
-							</Table.Row>
-						</Table.Header>
-						<Table.Body>
-							{boostRows.map((row) => (
-								<Table.Row key={row.name}>
-									<Table.Cell className="bg-card sticky left-0 z-1 text-sm font-medium">
-										{row.name}
-									</Table.Cell>
-									{boostColumns.map((col) => (
-										<Table.Cell
-											className="text-center font-mono text-sm font-medium"
-											key={col}
-										>
-											{row.cells[col] > 0
-												? row.cells[col]
-												: '—'}
-										</Table.Cell>
+					{hasBoosts && (
+						<Card.Root className="flex flex-col gap-4">
+							<div className="flex items-center gap-3">
+								<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+									<Icon
+										className="text-base"
+										icon="lucide:flask-conical"
+									/>
+								</span>
+								<h2 className="text-[0.8125rem] text-white">
+									{t('clan.boosts.title')}
+								</h2>
+							</div>
+							<Table.Root>
+								<Table.Header>
+									<Table.Row>
+										<Table.Head className="bg-card sticky left-0 z-1">
+											{t('clan.grenades.playerName')}
+										</Table.Head>
+										{boostColumns.map((col) => (
+											<Table.Head
+												className="text-center"
+												key={col}
+											>
+												{col}
+											</Table.Head>
+										))}
+									</Table.Row>
+								</Table.Header>
+								<Table.Body>
+									{boostRows.map((row) => (
+										<Table.Row key={row.name}>
+											<Table.Cell className="bg-card sticky left-0 z-1 text-sm">
+												{row.name}
+											</Table.Cell>
+											{boostColumns.map((col) => (
+												<Table.Cell
+													className="text-center font-mono text-sm"
+													key={col}
+												>
+													{row.cells[col] > 0
+														? row.cells[col]
+														: '—'}
+												</Table.Cell>
+											))}
+										</Table.Row>
 									))}
-								</Table.Row>
-							))}
-						</Table.Body>
-					</Table.Root>
+								</Table.Body>
+							</Table.Root>
+						</Card.Root>
+					)}
 				</div>
 			)}
 		</div>

@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import { Modal } from '@/components/ui/Modal'
+import { Modal } from '@/components/ui'
 import { TABLE_HEADER_PLACEHOLDER } from '@/features/article-editor/model/article-editor.const'
 import { applyEdit } from './editor-utils'
 import { TableGrid } from './TableGrid'

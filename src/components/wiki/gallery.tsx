@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useState } from 'react'
-import { LightBox } from '@/components/ui/LightBox'
+import { LightBox } from '@/components/ui'
 import { articleImageUrl } from '@/entities/article'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 export type GalleryImage = string | { src: string; alt?: string }
 
@@ -154,7 +154,7 @@ export function Gallery({
 	return (
 		<div
 			className={cn(
-				'not-prose border-primary/50 my-6 w-full overflow-hidden rounded-xl border',
+				'not-prose border-border/70 my-6 w-full overflow-hidden rounded-2xl border',
 				className
 			)}
 		>
@@ -239,7 +239,7 @@ export function Gallery({
 						</button>
 
 						<p
-							className={`bg-card/50 absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 font-mono text-xs font-semibold`}
+							className={`bg-card/50 absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 font-mono text-xs`}
 						>
 							{safeIndex + 1} / {normalized.length}
 						</p>

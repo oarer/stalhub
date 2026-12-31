@@ -1,10 +1,10 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
+import { Alert } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
 import type { CommissionOrder } from '@/entities/commission'
 import { commissionMoney, parseCommissionMoney } from '@/entities/commission'
 import { Area, Field } from './shared'
@@ -54,10 +54,7 @@ export function PaymentStagesEditor({
 						)
 					)
 				return (
-					<Card.Root
-						className="ring-border/40 gap-3 ring-1"
-						key={stage.id}
-					>
+					<Card.Root className="flex flex-col gap-3" key={stage.id}>
 						<Field
 							label={t('paymentTitle')}
 							onChange={(title) => update({ title })}

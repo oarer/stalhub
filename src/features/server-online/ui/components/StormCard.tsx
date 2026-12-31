@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
+import { Badge } from '@/components/ui'
 import { formatDate } from '@/lib/date'
 import type { StormInfo } from '@/types/server-online.type'
 

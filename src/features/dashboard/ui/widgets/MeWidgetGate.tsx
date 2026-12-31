@@ -4,8 +4,8 @@ import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { buttonVariants } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 import { userQueries } from '@/entities/user'
 
 export function MeWidgetGate({ children }: { children: React.ReactNode }) {
@@ -28,13 +28,17 @@ export function MeWidgetGate({ children }: { children: React.ReactNode }) {
 					className="text-foreground size-9"
 					icon="lucide:lock-keyhole"
 				/>
-				<p className="text-foreground max-w-60 text-sm font-semibold">
+				<p className="text-foreground max-w-60 text-sm">
 					{t('dashboard.loginRequired')}
 				</p>
-				<Link href="/auth">
-					<Button size="sm" variant="primary">
-						{t('dashboard.signIn')}
-					</Button>
+				<Link
+					className={buttonVariants({
+						size: 'sm',
+						variant: 'primary',
+					})}
+					href="/auth"
+				>
+					{t('dashboard.signIn')}
 				</Link>
 			</div>
 		)

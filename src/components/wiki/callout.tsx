@@ -1,7 +1,7 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 type CalloutType = 'info' | 'warning' | 'danger' | 'success' | 'tip'
 
@@ -47,7 +47,7 @@ export const Callout = ({ type = 'info', title, children }: CalloutProps) => {
 
 	return (
 		<div className={cn('my-6 rounded-lg border-l-4 p-4', config.className)}>
-			<div className="mb-2 flex items-center gap-2 font-semibold">
+			<div className="mb-2 flex items-center gap-2">
 				<Icon className="h-5 w-5" icon={config.icon} />
 				<span>{title ?? config.defaultTitle}</span>
 			</div>

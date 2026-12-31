@@ -1,9 +1,9 @@
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 
 export default function LoadingArtDetail() {
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<Skeleton className="h-5 w-24" />
 			<div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
 				<div className="flex flex-col gap-4">
@@ -47,6 +47,6 @@ export default function LoadingArtDetail() {
 					<Skeleton className="h-16 w-full" />
 				</Card.Content>
 			</Card.Root>
-		</section>
+		</div>
 	)
 }

@@ -4,10 +4,10 @@ import { Icon } from '@iconify/react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
-import { toast } from '@/components/ui/Toast'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Combobox, type ComboboxOption } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { clanService } from '@/entities/clan'
 import { getQueryClient } from '@/providers/QueryProvider'
 import type { MismatchesResponse } from '@/types/clan/clan.type'
@@ -65,10 +65,10 @@ export function MismatchesPanel({ clanId, screenshotId }: Props) {
 	if (mismatches.length === 0) return null
 
 	return (
-		<div className="flex flex-col gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3">
+		<div className="flex flex-col gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4">
 			<div className="flex items-center gap-2">
 				<Icon className="text-amber-400" icon="lucide:triangle-alert" />
-				<p className="text-sm font-semibold">
+				<p className="text-sm">
 					{t('clan.members.mismatchTitle', {
 						count: mismatches.length,
 					})}

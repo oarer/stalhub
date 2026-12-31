@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import { InfoColor, type Item, infoColorMap } from '@/entities/items'
 import { getLocale } from '@/lib/getLocale'
 import { getCategoryLabel, messageToString } from '@/utils/itemUtils'
@@ -36,7 +36,7 @@ export default function AuctionHeader({ item, path }: Props) {
 
 				<div className="flex flex-col gap-0">
 					<h1
-						className={`${mtsExtended.className} text-2xl font-semibold wrap-break-word sm:line-clamp-none sm:truncate sm:text-3xl`}
+						className={`${mtsExtended.className} text-2xl wrap-break-word sm:line-clamp-none sm:truncate sm:text-3xl`}
 						style={{ color }}
 						title={name}
 					>

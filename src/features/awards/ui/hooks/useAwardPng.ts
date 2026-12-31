@@ -3,7 +3,7 @@
 import { toBlob } from 'html-to-image'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { toast } from '@/components/ui/Toast'
+import { toast } from '@/components/ui'
 import { getFontEmbedCss } from '@/lib/font-embed'
 
 const PLACEHOLDER =

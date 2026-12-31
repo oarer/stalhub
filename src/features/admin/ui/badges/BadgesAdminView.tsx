@@ -5,14 +5,14 @@ import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Table } from '@/components/ui/Table'
-import { Tabs } from '@/components/ui/Tabs'
-import { toast } from '@/components/ui/Toast'
-import { Tooltip } from '@/components/ui/Tooltip'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { Tabs } from '@/components/ui'
+import { toast } from '@/components/ui'
+import { Tooltip } from '@/components/ui'
 import {
 	adminBadgeQueries,
 	adminBadgeService,
@@ -188,7 +188,7 @@ export default function BadgesAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.badges.title')}
 				</h1>
 				<span className="text-sm text-neutral-400">
@@ -217,7 +217,7 @@ export default function BadgesAdminView() {
 							</div>
 
 							<div className="flex flex-col gap-1.5">
-								<p className="text-foreground text-xs font-semibold">
+								<p className="text-foreground text-xs">
 									{t('admin.badges.type')}
 								</p>
 								<ModeTabs
@@ -464,7 +464,7 @@ export default function BadgesAdminView() {
 							/>
 
 							<div className="flex flex-col gap-1.5">
-								<span className="text-foreground text-xs font-semibold">
+								<span className="text-foreground text-xs">
 									{t('admin.badges.type')}
 								</span>
 								<ModeTabs

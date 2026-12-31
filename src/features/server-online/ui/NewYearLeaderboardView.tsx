@@ -4,21 +4,21 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState, type ReactNode } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Pagination } from '@/components/ui/Pagination'
-import { Skeleton } from '@/components/ui/Skeleton'
 import {
 	alignClass,
+	Card,
 	type ColumnDef,
 	flexRender,
 	getColumnAlign,
+	Input,
+	Pagination,
+	Skeleton,
 	Table,
+	Tabs,
 	useTableSort,
-} from '@/components/ui/Table'
-import { Tabs } from '@/components/ui/Tabs'
+} from '@/components/ui'
 import { serverOnlineQueries } from '@/entities/server-online'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { formatDate } from '@/lib/date'
 import type {
 	NewYearCohortMetric,

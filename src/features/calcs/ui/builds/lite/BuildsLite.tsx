@@ -1,13 +1,11 @@
 'use client'
 
-import { useSuspenseQuery } from '@tanstack/react-query'
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { toPng } from 'html-to-image'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Card } from '@/components/ui/Card'
-import { Divider } from '@/components/ui/Divider'
-import { PngPreviewModal } from '@/components/ui/PngPreviewModal'
-import { toast } from '@/components/ui/Toast'
+import { Card } from '@/components/ui'
+import { Divider, PngPreviewModal, toast } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 import { buildApiService } from '@/entities/build-api'
 import type { Item } from '@/entities/items'
@@ -87,13 +85,7 @@ async function imageToDataUrl(url: string, timeoutMs = 4000) {
 	}
 }
 
-type BuildsLiteViewProps = {
-	variant?: 'page' | 'widget'
-}
-
-export default function BuildsLiteView({
-	variant = 'page',
-}: BuildsLiteViewProps) {
+export default function BuildsLiteView() {
 	const savedBuilds = useBuildStore((s) => s.savedBuilds)
 	const currentBuildId = useBuildStore((s) => s.currentBuildId)
 	const resetBuild = useBuildStore((s) => s.resetBuild)
@@ -137,12 +129,30 @@ export default function BuildsLiteView({
 	const { data: consumables } = useSuspenseQuery(
 		itemsQueries.get({ type: 'consumables' })
 	)
+	const { data: weaponsData } = useQuery({
+		...itemsQueries.get({ type: 'weapons' }),
+		enabled: Boolean(build.knife),
+	})
+	const { data: grenadesData } = useQuery({
+		...itemsQueries.get({ type: 'grenades' }),
+		enabled: Boolean(build.grenade),
+	})
 	const visibleArtifacts = useVisibleItems(
 		artifactsData as Item[] | undefined
 	)
 	const visibleArmor = useVisibleItems(armor) ?? []
 	const visibleContainers = useVisibleItems(containers) ?? []
 	const visibleConsumables = useVisibleItems(consumables) ?? []
+	const visibleWeapons = useVisibleItems(weaponsData) ?? []
+	const knifeItems = useMemo(
+		() => visibleWeapons.filter((item) => item.category === 'weapon/melee'),
+		[visibleWeapons]
+	)
+	const grenadeItems = useMemo(
+		() =>
+			(grenadesData ?? []).filter((item) => item.category === 'grenade'),
+		[grenadesData]
+	)
 	const equippedIds = useMemo(
 		() => [
 			...build.arts.map((art) => art.item_id),
@@ -366,6 +376,20 @@ export default function BuildsLiteView({
 				if (boostItem) iconItems.set(boostItem.id, boostItem)
 			}
 
+			if (build.knife) {
+				const knifeItem = knifeItems.find(
+					(item) => item.id === build.knife
+				)
+				if (knifeItem) iconItems.set(knifeItem.id, knifeItem)
+			}
+
+			if (build.grenade) {
+				const grenadeItem = grenadeItems.find(
+					(item) => item.id === build.grenade
+				)
+				if (grenadeItem) iconItems.set(grenadeItem.id, grenadeItem)
+			}
+
 			const imageEntries = await Promise.all(
 				Array.from(iconItems.values()).map(async (item) => {
 					const dataUrl = await imageToDataUrl(getIconUrl(item))
@@ -406,6 +430,8 @@ export default function BuildsLiteView({
 		build,
 		visibleContainers,
 		visibleConsumables,
+		knifeItems,
+		grenadeItems,
 		isSavingPng,
 		items,
 		waitForPngTemplate,
@@ -443,14 +469,8 @@ export default function BuildsLiteView({
 	}, [pngPreviewUrl, t])
 
 	return (
-		<section
-			className={
-				variant === 'widget'
-					? 'flex max-w-280 flex-col gap-4'
-					: 'mx-auto max-w-380 space-y-6 px-4 pt-32 pb-12 sm:px-6'
-			}
-		>
-			<div className="grid grid-cols-1 gap-8 lg:grid-cols-[70%_30%]">
+		<>
+			<div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)]">
 				<div className="flex flex-col gap-4">
 					<BuildLiteHeader
 						compareBuildId={compareBuildId}
@@ -467,9 +487,9 @@ export default function BuildsLiteView({
 						t={t}
 					/>
 					{compareBuild ? (
-						<div className="flex w-full flex-col gap-4 lg:flex-row">
-							<Card.Root className="w-full">
-								<div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
+						<div className="flex w-full min-w-0 flex-col gap-4 lg:flex-row">
+							<Card.Root className="w-full min-w-0">
+								<div className="grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
 									<div
 										className={`rounded-xl p-1 transition-all ${
 											activeArtifactSide === 'current'
@@ -573,7 +593,7 @@ export default function BuildsLiteView({
 									</div>
 								</div>
 							</Card.Root>
-							<Card.Root className="w-full">
+							<Card.Root className="w-full min-w-0">
 								<ArtifactStatsPanel
 									addOptions={addOptions}
 									art={selectedStatsData?.art ?? null}
@@ -602,8 +622,8 @@ export default function BuildsLiteView({
 							</Card.Root>
 						</div>
 					) : (
-						<div className="flex w-full flex-col gap-4 lg:flex-row">
-							<Card.Root className="w-full">
+						<div className="flex w-full min-w-0 flex-col gap-4 lg:flex-row">
+							<Card.Root className="w-full min-w-0">
 								<ArtifactSlotsLite
 									arts={build.arts as Art[]}
 									containers={visibleContainers}
@@ -630,7 +650,7 @@ export default function BuildsLiteView({
 									slots={build.container?.slots ?? []}
 								/>
 							</Card.Root>
-							<Card.Root className="w-full">
+							<Card.Root className="w-full min-w-0">
 								<ArtifactStatsPanel
 									addOptions={addOptions}
 									art={selectedStatsData?.art ?? null}
@@ -659,7 +679,7 @@ export default function BuildsLiteView({
 							</Card.Root>
 						</div>
 					)}
-					<Card.Root className="w-full">
+					<Card.Root className="w-full min-w-0">
 						<Card.Content className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
 							<ArmorLiteSection
 								armor={build.armor}
@@ -680,7 +700,7 @@ export default function BuildsLiteView({
 						</Card.Content>
 					</Card.Root>
 				</div>
-				<div className="pt-0 lg:pt-7.75">
+				<div className="min-w-0 pt-0 lg:pt-7.75">
 					{compareBuild ? (
 						<StatsCompare
 							buildA={build}
@@ -727,8 +747,10 @@ export default function BuildsLiteView({
 						consumables={visibleConsumables}
 						containers={visibleContainers}
 						currentBuild={currentBuild}
+						grenadeItems={grenadeItems}
 						imageSources={pngImageSources}
 						items={items}
+						knifeItems={knifeItems}
 						locale={locale}
 						ref={pngTemplateRef}
 						t={t}
@@ -748,6 +770,6 @@ export default function BuildsLiteView({
 				previewUrl={pngPreviewUrl}
 				title={t('buildsLite.pngPreview')}
 			/>
-		</section>
+		</>
 	)
 }

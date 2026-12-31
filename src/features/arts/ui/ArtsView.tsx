@@ -8,15 +8,15 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { CLink } from '@/components/ui/Link'
-import { Modal } from '@/components/ui/Modal'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { CLink, Modal } from '@/components/ui'
 import { ArtType, artQueries, getArtImages } from '@/entities/art'
 import { useDebounce } from '@/hooks/useDebounce'
-import { cn } from '@/lib/cn'
 import { isVideoUrl, resolveImageUrl } from '@/lib/imageUrl'
+import { cn } from '@/shared/lib/cn'
 import { useNsfwGateStore } from '../model/nsfw-gate.store'
 
 export default function ArtsView() {
@@ -69,15 +69,15 @@ export default function ArtsView() {
 	const unblurNsfw = tab === 'nsfw' && ageConfirmed
 
 	return (
-		<section className="mx-auto max-w-380 space-y-6 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="flex flex-wrap items-end justify-between gap-3">
 				<div className="space-y-1">
 					<h1
-						className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+						className={`${mtsExtended.className} text-[28px] leading-none`}
 					>
 						{t('arts.title')}
 					</h1>
-					<p className="text-muted-foreground text-sm font-medium">
+					<p className="text-muted-foreground text-sm">
 						{t('arts.total', { count: data?.total_count ?? 0 })}
 					</p>
 				</div>
@@ -154,8 +154,8 @@ export default function ArtsView() {
 			{isPending ? (
 				<div className="columns-2 gap-3 sm:columns-4">
 					{Array.from({ length: take }).map((_, i) => (
-						<div
-							className="bg-card mb-3 aspect-square animate-pulse rounded-lg"
+						<Card.Root
+							className="mb-3 aspect-square animate-pulse p-0"
 							key={i}
 						/>
 					))}
@@ -166,9 +166,7 @@ export default function ArtsView() {
 						className="text-foreground size-10"
 						icon="lucide:image"
 					/>
-					<p className="text-foreground text-sm font-medium">
-						{t('arts.empty')}
-					</p>
+					<p className="text-foreground text-sm">{t('arts.empty')}</p>
 				</div>
 			) : (
 				<div
@@ -178,8 +176,8 @@ export default function ArtsView() {
 					)}
 				>
 					{arts.map((art) => (
-						<Link
-							className="group bg-card ring-primary/30 hover:ring-primary/70 relative mb-3 block cursor-pointer break-inside-avoid overflow-hidden rounded-lg ring-2 duration-200"
+						<Card.Link
+							className="group hover:border-border relative mb-3 block cursor-pointer break-inside-avoid overflow-hidden duration-200"
 							href={`/arts/${art.id}`}
 							key={art.id}
 							onClick={
@@ -276,7 +274,7 @@ export default function ArtsView() {
 											</div>
 										)}
 										{extraCount > 0 && (
-											<span className="absolute top-2 left-2 z-2 flex items-center gap-1 rounded-md bg-black/60 px-2 py-0.5 font-mono text-xs font-semibold text-white backdrop-blur">
+											<span className="absolute top-2 left-2 z-2 flex items-center gap-1 rounded-md bg-black/60 px-2 py-0.5 font-mono text-xs text-white backdrop-blur">
 												<Icon
 													className="size-3.5"
 													icon="lucide:images"
@@ -288,7 +286,7 @@ export default function ArtsView() {
 								)
 							})()}
 							<div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-linear-to-t from-black/70 to-transparent px-3 pt-8 pb-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-								<span className="truncate text-sm font-medium text-white">
+								<span className="truncate text-sm text-white">
 									{art.title}
 								</span>
 								{art.stars_count > 0 && (
@@ -298,7 +296,7 @@ export default function ArtsView() {
 									</span>
 								)}
 							</div>
-						</Link>
+						</Card.Link>
 					))}
 				</div>
 			)}
@@ -344,10 +342,8 @@ export default function ArtsView() {
 						</Modal.Title>
 					</Modal.Header>
 					<Modal.Body className="flex flex-col gap-2">
-						<p className="font-medium">
-							{t('arts.nsfwAge.description')}
-						</p>
-						<p className="text-foreground text-xs font-medium">
+						<p>{t('arts.nsfwAge.description')}</p>
+						<p className="text-foreground text-xs">
 							{t('arts.nsfwAge.terms')}{' '}
 							<Link
 								className="text-primary underline underline-offset-2"
@@ -386,6 +382,6 @@ export default function ArtsView() {
 					</Modal.Footer>
 				</Modal.Content>
 			</Modal.Root>
-		</section>
+		</div>
 	)
 }

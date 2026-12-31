@@ -4,11 +4,11 @@ import { Icon } from '@iconify/react'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { CheckBox } from '@/components/ui/CheckBox'
-import { Modal } from '@/components/ui/Modal'
-import { Textarea } from '@/components/ui/Textarea'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Textarea } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { articleService } from '@/entities/article'
 
 export default function PublishBlogButton({
@@ -127,13 +127,13 @@ export default function PublishBlogButton({
 						) : (
 							<>
 								<label
-									className="text-sm font-medium"
+									className="text-sm"
 									htmlFor={`digest-${articleId}`}
 								>
 									{t('blog.publish.digestLabel')}
 								</label>
 								<Textarea
-									className="border-primary/30 min-h-28 w-full border p-3 leading-6 font-normal"
+									className="border-primary/30 min-h-28 w-full border p-3 leading-6"
 									id={`digest-${articleId}`}
 									maxLength={1500}
 									onChange={(e) => setDigest(e.target.value)}

@@ -2,21 +2,18 @@
 
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { usePathname, useRouter } from 'next/navigation'
-import { Suspense, useEffect } from 'react'
+import { useEffect } from 'react'
 import { userQueries } from '@/entities/user'
-import { usePatchMe } from '@/features/me/ui/hooks/usePatchMe'
-import ClassicLayout from '@/features/me/ui/layouts/ClassicLayout'
-import CompactLayout from '@/features/me/ui/layouts/CompactLayout'
-import ModernLayout from '@/features/me/ui/layouts/ModernLayout'
-import MobileMeNav from '@/features/me/ui/MobileMeNav'
+import MeProfileHeader from '@/features/me/ui/components/MeProfileHeader'
+import { useMiniApp } from '@/providers/MiniAppProvider'
+import { cn } from '@/shared/lib/cn'
 import PageTransitionEffect from '@/shared/transitionEffects/PageTransitionEffect'
 
 export default function MeLayout({ children }: { children: React.ReactNode }) {
 	const pathname = usePathname()
 	const router = useRouter()
+	const { isTelegram } = useMiniApp()
 	const { data: user } = useSuspenseQuery(userQueries.getMe())
-	const { data: unreadCount } = useSuspenseQuery(userQueries.getUnreadCount())
-	const userCardUpdateMutation = usePatchMe()
 
 	const isOnboarding = pathname === '/me/onboarding'
 	const isArticleEditor =
@@ -36,32 +33,19 @@ export default function MeLayout({ children }: { children: React.ReactNode }) {
 		return <PageTransitionEffect>{children}</PageTransitionEffect>
 	}
 
-	const animatedChildren = (
-		<PageTransitionEffect>{children}</PageTransitionEffect>
-	)
-
-	const layoutProps = {
-		children: animatedChildren,
-		user,
-		unreadCount,
-		pathname,
-		onCardChange: userCardUpdateMutation.mutate,
-	}
-
-	const layout = user.customization.layout
-
 	return (
-		<>
-			{layout === 'MODERN' ? (
-				<ModernLayout {...layoutProps} />
-			) : layout === 'COMPACT' ? (
-				<CompactLayout {...layoutProps} />
-			) : (
-				<ClassicLayout {...layoutProps} />
+		<section
+			className={cn(
+				'mx-auto flex w-full flex-col gap-6',
+				isTelegram
+					? 'px-3 pt-6 pb-20 sm:px-6 lg:px-10 lg:pt-10 lg:pb-12'
+					: 'px-2 pb-4 sm:px-4 lg:px-0'
 			)}
-			<Suspense fallback={null}>
-				<MobileMeNav />
-			</Suspense>
-		</>
+		>
+			<MeProfileHeader user={user} />
+			<div className="min-w-0">
+				<PageTransitionEffect>{children}</PageTransitionEffect>
+			</div>
+		</section>
 	)
 }

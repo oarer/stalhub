@@ -4,7 +4,10 @@ import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { toast } from '@/components/ui/Toast'
+import { buttonVariants } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { useBuildStore } from '@/entities/build'
 import { buildApiQueries, buildApiService } from '@/entities/build-api'
 import { getQueryClient } from '@/providers/QueryProvider'
@@ -38,37 +41,50 @@ export default function MeBuildsView() {
 	})
 
 	return (
-		<div className="flex flex-col gap-4">
-			<div className="flex items-center justify-between">
-				<h1 className="text-xl font-semibold">
-					{t('me.builds.title')}
-				</h1>
-				<Link
-					className="bg-primary text-primary-foreground inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium shadow-md transition-all hover:brightness-120"
-					href={'/calcs/builds/lite'}
-				>
-					<Icon className="size-4" icon="lucide:plus" />
-					<p className="font-semibold">{t('me.builds.create')}</p>
-				</Link>
-			</div>
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				actions={
+					<Link
+						className={buttonVariants({
+							className: 'gap-2',
+							size: 'sm',
+						})}
+						href={'/calcs/builds/lite'}
+					>
+						<Icon className="size-4" icon="lucide:plus" />
+						{t('me.builds.create')}
+					</Link>
+				}
+				crumbs={[
+					{ label: t('me.nav.home'), href: '/me' },
+					{ label: t('me.nav.builds') },
+				]}
+				title={t('me.builds.title')}
+			/>
 
 			{builds?.data.length === 0 ? (
-				<p className="text-foreground text-sm font-semibold">
-					{t('me.builds.noBuilds')}
-				</p>
+				<Card.Root>
+					<Card.Content className="flex items-center justify-center py-12">
+						<p className="text-muted-foreground font-mono text-[0.6875rem]">
+							{t('me.builds.noBuilds')}
+						</p>
+					</Card.Content>
+				</Card.Root>
 			) : (
-				<div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-					{builds?.data.map((build) => (
-						<BuildCard
-							armorItems={armorItems}
-							artifacts={artifacts}
-							build={build}
-							containers={containers}
-							key={build.id}
-							onDelete={(id) => deleteMutation.mutate(id)}
-						/>
-					))}
-				</div>
+				<Card.Root className="p-5 sm:p-7">
+					<div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+						{builds?.data.map((build) => (
+							<BuildCard
+								armorItems={armorItems}
+								artifacts={artifacts}
+								build={build}
+								containers={containers}
+								key={build.id}
+								onDelete={(id) => deleteMutation.mutate(id)}
+							/>
+						))}
+					</div>
+				</Card.Root>
 			)}
 		</div>
 	)

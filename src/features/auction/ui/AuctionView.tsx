@@ -5,7 +5,7 @@ import {
 	useSuspenseQuery,
 } from '@tanstack/react-query'
 import { useEffect, useMemo, useState } from 'react'
-import { Card } from '@/components/ui/Card'
+import { Card } from '@/components/ui'
 import { auctionQueries } from '@/entities/auction'
 import { itemQueries } from '@/entities/items'
 import { useHotAuctionLots } from '@/hooks/useHotAuctionLots'
@@ -170,7 +170,7 @@ export default function AuctionView({
 	)
 
 	return (
-		<section className="mx-auto flex max-w-360 flex-col gap-4 px-4 pt-32 pb-12 md:px-8 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<Card.Root className="relative gap-0 overflow-hidden p-0">
 				<AuctionHeader item={item} path={path} />
 
@@ -198,6 +198,6 @@ export default function AuctionView({
 				onUpdateModeChange={handleUpdateModeChange}
 				updateMode={updateMode}
 			/>
-		</section>
+		</div>
 	)
 }

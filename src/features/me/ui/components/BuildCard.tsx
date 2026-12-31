@@ -6,20 +6,20 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Divider } from '@/components/ui/Divider'
-import { toast } from '@/components/ui/Toast'
-import HoverUserCard from '@/components/ui/user/HoverUserCard'
-import Username from '@/components/ui/user/Username'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import HoverUserCard from '@/components/domain/user/HoverUserCard'
+import Username from '@/components/domain/user/Username'
+import { Divider, toast } from '@/components/ui'
 import type { BuildApi } from '@/entities/build-api'
 import { buildApiService } from '@/entities/build-api'
 import type { Item } from '@/entities/items'
 import { useAuthStore } from '@/entities/session'
 import type { PublicUserBuild } from '@/entities/user'
 import { formatArtPrice } from '@/hooks/useBuildPrices'
-import { cn } from '@/lib/cn'
 import { getLocale } from '@/lib/getLocale'
 import { getQueryClient } from '@/providers/QueryProvider'
+import { cn } from '@/shared/lib/cn'
 import { messageToString } from '@/utils/itemUtils'
 import { getBuildItemIconUrl, useBuildCardItems } from './useBuildCardItems'
 
@@ -103,15 +103,16 @@ export function BuildCard({
 	})
 
 	return (
-		<div
-			className={`group bg-card hover:bg-muted relative flex min-w-0 cursor-pointer flex-col gap-2 overflow-hidden rounded-lg p-3 transition-colors ${
-				isOwner && 'border-primary/40 border-2'
-			}`}
+		<Card.Root
+			className={cn(
+				'group relative flex min-w-0 cursor-pointer flex-col gap-3 overflow-hidden p-4 transition-colors hover:bg-white/4',
+				isOwner && 'border-primary/40'
+			)}
 			onClick={() => router.push(`/calcs/builds/lite?build=${build.id}`)}
 		>
 			<div className="flex min-w-0 items-center justify-between gap-2">
 				<Link
-					className="text-md text-primary hover:bg-accent/20 min-w-0 flex-1 truncate rounded-lg px-2 py-1 font-medium transition-colors"
+					className="hover:text-primary min-w-0 flex-1 truncate text-[0.8125rem] font-semibold text-white transition-colors"
 					href={`/calcs/builds/lite?build=${build.id}`}
 				>
 					{build.title}
@@ -183,7 +184,7 @@ export function BuildCard({
 						<div className="flex w-full min-w-0 items-center justify-center">
 							{armorItem ? (
 								<span
-									className="font-body max-w-full truncate text-center"
+									className="max-w-full truncate text-center"
 									style={{ color: armorColor }}
 									title={messageToString(
 										armorItem.name,
@@ -217,7 +218,7 @@ export function BuildCard({
 									)}
 								</span>
 							) : (
-								<span className="font-body text-muted-foreground text-sm">
+								<span className="text-muted-foreground text-sm">
 									{t('me.buildCard.noContainer')}
 								</span>
 							)}
@@ -229,7 +230,7 @@ export function BuildCard({
 									key={entry.name + i}
 								>
 									<p
-										className="font-body min-w-0 flex-1 truncate text-sm transition-colors"
+										className="min-w-0 flex-1 truncate text-sm transition-colors"
 										style={{ color: entry.color }}
 										title={entry.name}
 									>
@@ -237,14 +238,14 @@ export function BuildCard({
 									</p>
 									{entry.potential !== 0 && (
 										<span
-											className={`shrink-0 font-mono text-sm font-medium whitespace-nowrap transition-colors`}
+											className={`shrink-0 font-mono text-sm whitespace-nowrap transition-colors`}
 											style={{ color: entry.color }}
 										>
 											+{entry.potential}
 										</span>
 									)}
 									<span
-										className={`shrink-0 font-mono text-sm font-medium whitespace-nowrap transition-colors`}
+										className={`shrink-0 font-mono text-sm whitespace-nowrap transition-colors`}
 										style={{ color: entry.color }}
 									>
 										{entry.percent}%
@@ -277,7 +278,7 @@ export function BuildCard({
 					<span onClick={(e) => e.stopPropagation()}>
 						<HoverUserCard id={author.id}>
 							<Username
-								className={`text-primary font-normal`}
+								className={`text-primary`}
 								user={author}
 							/>
 						</HoverUserCard>
@@ -289,7 +290,7 @@ export function BuildCard({
 				<div className="flex flex-wrap gap-1">
 					{build.tags.slice(0, 3).map((tag) => (
 						<span
-							className="bg-border-secondary text-foreground rounded px-1.5 py-0.5 text-xs font-semibold"
+							className="text-muted-foreground rounded-md border border-white/6 bg-white/4 px-1.5 py-0.5 font-mono text-[0.625rem]"
 							key={tag}
 						>
 							{t(`builds.tags.${tag}`)}
@@ -297,6 +298,6 @@ export function BuildCard({
 					))}
 				</div>
 			)}
-		</div>
+		</Card.Root>
 	)
 }

@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/ui/Badge'
-import Avatar from '@/components/ui/user/Avatar'
+import { Badge } from '@/components/ui'
+import { UserAvatar as Avatar } from '@/components/ui'
 import type { CommissionMessage } from '@/entities/commission'
 import { formatDate } from '@/lib/date'
 import { FileLinks } from './shared'
@@ -38,8 +38,8 @@ export function ChatMessage({
 
 	if (message.kind !== 'CHAT') {
 		return (
-			<article className="border-border/40 bg-muted/30 mx-auto flex w-full max-w-[45%] flex-col items-center gap-1.5 rounded-xl border px-4 py-3 text-center">
-				<span className="text-primary/90 flex items-center gap-1.5 text-sm font-medium">
+			<article className="border-border/70 mx-auto flex w-full max-w-[45%] flex-col items-center gap-1.5 rounded-2xl border bg-white/2 px-4 py-3 text-center">
+				<span className="text-primary/90 flex items-center gap-1.5 text-sm">
 					<Icon icon={eventIcon(message.kind)} />
 					{eventLabel(message.kind)}
 				</span>
@@ -99,10 +99,7 @@ export function ChatMessage({
 						{message.author.name || message.author.username}
 					</span>
 					{showAuthorBadge && message.author && (
-						<Badge
-							className="text-[11px] font-medium"
-							variant={'nsfw'}
-						>
+						<Badge className="text-[11px]" variant={'nsfw'}>
 							{t('artist')}
 						</Badge>
 					)}

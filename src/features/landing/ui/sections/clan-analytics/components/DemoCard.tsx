@@ -2,7 +2,7 @@
 
 import { useReducedMotion } from 'motion/react'
 import { useLocale } from 'next-intl'
-import { Card } from '@/components/ui/Card'
+import { Card } from '@/components/ui'
 import { PipelineStages } from '../../shared/PipelineStages'
 import { CLAN_STAGES } from '../config'
 import { useClanLog } from '../hooks/useClanLog'

@@ -9,14 +9,14 @@ import {
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Alert } from '@/components/ui/Alert'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { CLink } from '@/components/ui/Link'
-import { Pagination } from '@/components/ui/Pagination'
-import { Table } from '@/components/ui/Table'
+import { Alert } from '@/components/ui'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { CLink } from '@/components/ui'
+import { Pagination } from '@/components/ui'
+import { Table } from '@/components/ui'
 import { commissionMoney } from '@/entities/commission'
 import type { AdminDispute } from '@/entities/dispute'
 import { adminDisputeQueries, adminDisputeService } from '@/entities/dispute'
@@ -72,7 +72,7 @@ export default function DisputesAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<h1
-				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
 				{t('admin.disputes.title')}
 			</h1>
@@ -88,10 +88,10 @@ export default function DisputesAdminView() {
 								/>
 							</div>
 							<div>
-								<p className="font-mono text-2xl font-medium">
+								<p className="font-mono text-2xl">
 									{stats.open}
 								</p>
-								<p className="text-foreground text-xs font-medium">
+								<p className="text-foreground text-xs">
 									{t('admin.disputes.stats.open')}
 								</p>
 							</div>
@@ -106,10 +106,10 @@ export default function DisputesAdminView() {
 								/>
 							</div>
 							<div>
-								<p className="font-mono text-2xl font-medium">
+								<p className="font-mono text-2xl">
 									{stats.resolved}
 								</p>
-								<p className="text-foreground text-xs font-medium">
+								<p className="text-foreground text-xs">
 									{t('admin.disputes.stats.resolved')}
 								</p>
 							</div>
@@ -124,10 +124,10 @@ export default function DisputesAdminView() {
 								/>
 							</div>
 							<div>
-								<p className="font-mono text-2xl font-medium">
+								<p className="font-mono text-2xl">
 									{stats.unassigned}
 								</p>
-								<p className="text-foreground text-xs font-medium">
+								<p className="text-foreground text-xs">
 									{t('admin.disputes.stats.unassigned')}
 								</p>
 							</div>
@@ -142,10 +142,10 @@ export default function DisputesAdminView() {
 								/>
 							</div>
 							<div>
-								<p className="font-mono text-2xl font-medium">
+								<p className="font-mono text-2xl">
 									{stats.assigned_to_me}
 								</p>
-								<p className="text-foreground text-xs font-medium">
+								<p className="text-foreground text-xs">
 									{t('admin.disputes.stats.assignedToMe')}
 								</p>
 							</div>
@@ -290,7 +290,7 @@ export default function DisputesAdminView() {
 										</Table.Cell>
 										<Table.Cell>
 											<div className="flex flex-col">
-												<span className="text-sm font-medium">
+												<span className="text-sm">
 													{entry.order.title}
 												</span>
 												<span className="text-muted-foreground text-xs">

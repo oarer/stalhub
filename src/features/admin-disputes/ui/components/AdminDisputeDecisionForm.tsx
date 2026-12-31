@@ -3,9 +3,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Tabs } from '@/components/ui/Tabs'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Tabs } from '@/components/ui'
 import {
 	type CommissionFile,
 	parseCommissionMoney,
@@ -69,7 +69,7 @@ export function AdminDisputeDecisionForm({
 
 	return (
 		<Card.Root className="gap-4">
-			<h2 className="text-lg font-semibold">
+			<h2 className="text-lg">
 				{entry.status === 'OPEN' ? t('decision') : t('reopen')}
 			</h2>
 			<Area

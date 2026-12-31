@@ -1,13 +1,14 @@
 'use client'
 
+import { Icon } from '@iconify/react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
-import { CLink } from '@/components/ui/Link'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { CLink } from '@/components/ui'
 import {
 	type ArtistProfile,
 	commissionService as api,
@@ -58,10 +59,22 @@ export function ArtistOrderForm({ artist }: { artist: ArtistProfile }) {
 				mutation.mutate()
 			}}
 		>
-			<Card.Root className="gap-4">
-				<h2 className="text-xl font-semibold">
-					{t(step ? 'briefStep' : 'choose')}
-				</h2>
+			<Card.Root className="flex flex-col gap-4">
+				<div className="flex items-center gap-3.5">
+					<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+						<Icon
+							className="text-base"
+							icon={
+								step
+									? 'lucide:clipboard-list'
+									: 'lucide:palette'
+							}
+						/>
+					</span>
+					<h2 className="text-[0.8125rem] text-white">
+						{t(step ? 'briefStep' : 'choose')}
+					</h2>
+				</div>
 				{!step ? (
 					<>
 						<fieldset
@@ -75,7 +88,7 @@ export function ArtistOrderForm({ artist }: { artist: ArtistProfile }) {
 								)
 								return (
 									<div
-										className={`flex items-start gap-3 rounded-lg border p-3 transition-colors ${checked ? 'border-primary bg-primary/5' : 'border-border/20'}`}
+										className={`smooth flex items-start gap-3 rounded-2xl border p-3 transition-colors ${checked ? 'border-primary/60 bg-primary/10' : 'border-border/70 bg-white/2'}`}
 										key={price.id}
 									>
 										<CheckBox
@@ -99,22 +112,20 @@ export function ArtistOrderForm({ artist }: { artist: ArtistProfile }) {
 											}}
 										/>
 										<span className="flex min-w-0 flex-1 flex-col gap-1">
-											<span className="font-medium">
-												{price.title}
-											</span>
+											<span>{price.title}</span>
 											{price.description && (
 												<span className="text-muted-foreground text-sm">
 													{price.description}
 												</span>
 											)}
 											<span className="flex flex-wrap justify-between gap-2 text-sm">
-												<span className="text-primary font-medium">
+												<span className="text-primary">
 													{commissionMoney(
 														price.amount,
 														artist.currency
 													)}
 												</span>
-												<span className="text-muted-foreground">
+												<span className="text-muted-foreground font-mono text-[0.625rem]">
 													{t('days', {
 														min: price.days_min,
 														max: price.days_max,
@@ -126,14 +137,14 @@ export function ArtistOrderForm({ artist }: { artist: ArtistProfile }) {
 								)
 							})}
 						</fieldset>
-						<div className="border-border/20 flex justify-between border-t pt-3 font-semibold">
+						<div className="flex justify-between border-t border-white/6 pt-3 text-[0.75rem]">
 							<span>{t('total')}</span>
 							<span className="text-primary">
 								{commissionMoney(total, artist.currency)}
 							</span>
 						</div>
 						{items.length > 0 && (
-							<p className="text-muted-foreground text-sm">
+							<p className="text-muted-foreground font-mono text-[0.625rem]">
 								{t('estimate')}:{' '}
 								{t('days', {
 									min: items.reduce(
@@ -163,13 +174,13 @@ export function ArtistOrderForm({ artist }: { artist: ArtistProfile }) {
 							onChange={setBrief}
 							value={brief}
 						/>
-						<h3 className="font-medium">{t('references')}</h3>
+						<h3>{t('references')}</h3>
 						<FilePicker
 							files={files}
 							onBusy={setBusy}
 							onChange={setFiles}
 						/>
-						<p className="text-muted-foreground text-xs">
+						<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
 							{t('privacy')}
 						</p>
 						<CheckBox

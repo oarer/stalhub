@@ -3,12 +3,12 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { ART_IMAGES_MAX_COUNT, artService } from '@/entities/art'
-import { cn } from '@/lib/cn'
 import { isVideoUrl, resolveImageUrl } from '@/lib/imageUrl'
+import { cn } from '@/shared/lib/cn'
 import { UploadProgress } from './UploadProgress'
 
 const ACCEPTED_IMAGE_TYPES = [
@@ -147,7 +147,7 @@ export function ArtImagesField({
 						variant="secondary"
 					>
 						<Icon className="size-4" icon="lucide:upload" />
-						<span className="text-[13px] font-semibold">
+						<span className="text-[13px]">
 							{t('me.newArt.upload')} ({value.length}/
 							{ART_IMAGES_MAX_COUNT})
 						</span>
@@ -196,7 +196,7 @@ export function ArtImagesField({
 						return (
 							<div
 								className={cn(
-									'group relative aspect-square overflow-hidden rounded-lg ring-2',
+									'group relative aspect-square overflow-hidden rounded-2xl ring-2',
 									index === 0
 										? 'ring-primary'
 										: 'ring-primary/30'
@@ -219,7 +219,7 @@ export function ArtImagesField({
 									/>
 								)}
 								{index === 0 && (
-									<span className="bg-primary text-primary-foreground absolute top-1.5 left-1.5 rounded-md px-1.5 py-0.5 text-[11px] font-semibold">
+									<span className="bg-primary text-primary-foreground absolute top-1.5 left-1.5 rounded-md px-1.5 py-0.5 text-[11px]">
 										{t('me.newArt.cover')}
 									</span>
 								)}

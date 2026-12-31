@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { artService } from '@/entities/art'
 import { isVideoUrl, resolveImageUrl } from '@/lib/imageUrl'
 import { UploadProgress } from './UploadProgress'
@@ -90,9 +90,7 @@ export function ArtImageField({
 						variant="secondary"
 					>
 						<Icon className="size-4" icon="lucide:upload" />
-						<span className="text-lg font-semibold">
-							{t('me.newArt.upload')}
-						</span>
+						<span className="text-lg">{t('me.newArt.upload')}</span>
 					</Button>
 					<Input
 						containerClass="w-full"
@@ -106,7 +104,7 @@ export function ArtImageField({
 			{uploading && <UploadProgress progress={progress} />}
 
 			{previewSrc && !uploading && (
-				<div className="relative aspect-video w-full max-w-sm overflow-hidden rounded-lg">
+				<div className="relative aspect-video w-full max-w-sm overflow-hidden rounded-2xl border border-white/6">
 					{isVideo ? (
 						<video
 							className="h-full w-full object-contain"

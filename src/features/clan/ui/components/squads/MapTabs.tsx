@@ -3,8 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Tabs } from '@/components/ui/Tabs'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Tabs } from '@/components/ui'
 import type { SquadMap } from '@/types/clan/clan.type'
 import { MAX_SQUADS_PER_MAP, SQUAD_MAPS } from './squads.const'
 
@@ -53,7 +54,7 @@ export function MapTabs({
 							/>
 							<span className="truncate">{t(map.label)}</span>
 							{(squadsByMap[map.value] ?? 0) > 0 && (
-								<span className="bg-accent rounded-md px-1.5 py-0.5 font-mono text-xs font-semibold">
+								<span className="bg-accent rounded-md px-1.5 py-0.5 font-mono text-xs">
 									{squadsByMap[map.value]}
 								</span>
 							)}
@@ -75,17 +76,17 @@ export function MapTabs({
 				{children}
 				{Array.from({ length: placeholderCount }, (_, i) => (
 					<button
-						className="border-primary/50 bg-card/50 text-primary hover:border-primary hover:bg-primary/5 flex min-h-44 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed px-5 py-8 transition-colors"
+						className="border-border/70 text-muted-foreground hover:border-primary/50 flex min-h-44 cursor-pointer flex-col items-center justify-center gap-1 rounded-3xl border border-dashed bg-white/2 px-5 py-8 transition-colors hover:bg-white/4"
 						disabled={isCreating}
 						key={`${activeMap}-new-${squadCount + i}`}
 						onClick={() => onCreateSquad(activeMap)}
 						type="button"
 					>
 						<Icon className="text-2xl" icon="lucide:plus" />
-						<span className="text-sm font-semibold">
+						<span className="text-sm">
 							{t('clan.squads.newSquad')}
 						</span>
-						<span className="text-muted-foreground font-mono text-xs font-semibold">
+						<span className="text-muted-foreground font-mono text-xs">
 							{t('clan.squads.squadSlot', {
 								n: squadCount + i + 1,
 								max: MAX_SQUADS_PER_MAP,
@@ -95,17 +96,19 @@ export function MapTabs({
 				))}
 			</div>
 			{squadCount === 0 && (
-				<div className="bg-card flex flex-col items-center gap-1 rounded-xl px-5 py-4 text-center">
-					<Icon className="text-4xl" icon="lucide:map-pinned" />
-					<h2 className="text-lg font-semibold">
+				<Card.Root className="flex flex-col items-center gap-3 py-8 text-center">
+					<span className="border-border/70 text-muted-foreground flex size-12 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+						<Icon className="text-xl" icon="lucide:map-pinned" />
+					</span>
+					<h2 className="text-[0.8125rem] text-white">
 						{t('clan.squads.noSquadsHere')}
 					</h2>
 					{isOfficer && (
-						<p className="text-foreground text-sm font-semibold">
+						<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
 							{t('clan.squads.createFirstHint')}
 						</p>
 					)}
-				</div>
+				</Card.Root>
 			)}
 		</Tabs.Root>
 	)

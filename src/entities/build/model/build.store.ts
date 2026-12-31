@@ -50,6 +50,11 @@ type BuildState = {
 	setBoosts: (boosts: Record<BoostCategory, string | null>) => void
 	removeBoost: (category: BoostCategory) => void
 
+	setKnife: (knifeId: string) => void
+	removeKnife: () => void
+	setGrenade: (grenadeId: string) => void
+	removeGrenade: () => void
+
 	setReaction: (reaction: NonNullable<Build['reaction']>) => void
 	removeReaction: () => void
 
@@ -96,6 +101,8 @@ const initialBuild: Build = {
 		'item.effects.effect_type.healing': null,
 		'item.effects.effect_type.accumulation': null,
 	},
+	knife: null,
+	grenade: null,
 	armor: null,
 	container: null,
 	reaction: null,
@@ -591,6 +598,46 @@ export const useBuildStore = create<BuildState>()(
 							...state.build.boost,
 							[category]: null,
 						},
+					},
+				}))
+				doAutoSave(set, get)
+			},
+
+			setKnife: (knifeId) => {
+				set((state) => ({
+					build: {
+						...state.build,
+						knife: knifeId,
+					},
+				}))
+				doAutoSave(set, get)
+			},
+
+			removeKnife: () => {
+				set((state) => ({
+					build: {
+						...state.build,
+						knife: null,
+					},
+				}))
+				doAutoSave(set, get)
+			},
+
+			setGrenade: (grenadeId) => {
+				set((state) => ({
+					build: {
+						...state.build,
+						grenade: grenadeId,
+					},
+				}))
+				doAutoSave(set, get)
+			},
+
+			removeGrenade: () => {
+				set((state) => ({
+					build: {
+						...state.build,
+						grenade: null,
 					},
 				}))
 				doAutoSave(set, get)

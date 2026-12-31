@@ -1,8 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { HoverCard } from '@/components/ui/HoverCard'
-import { CLink } from '@/components/ui/Link'
+import { CLink, HoverCard } from '@/components/ui'
 import type { Item } from '@/entities/items'
 import type { PublicUserBuild } from '@/entities/user'
 import { formatArtPrice } from '@/hooks/useBuildPrices'
@@ -51,14 +50,14 @@ export function HoverBuildCard({
 				<div className="flex flex-col gap-2">
 					<div className="flex items-center justify-between">
 						<Link
-							className="text-primary hover:text-foreground truncate font-semibold transition-colors"
+							className="text-primary hover:text-foreground truncate transition-colors"
 							href={`/calcs/builds/lite?build=${build.id}`}
 						>
 							{build.title}
 						</Link>
 						{build.price != null && build.price > 0 && (
 							<span
-								className={`text-foreground shrink-0 font-mono text-xs font-semibold`}
+								className={`text-foreground shrink-0 font-mono text-xs`}
 							>
 								{formatArtPrice(build.price)}₽
 							</span>
@@ -78,7 +77,7 @@ export function HoverBuildCard({
 										src={getBuildItemIconUrl(armorItem)}
 									/>
 									<span
-										className="truncate text-sm font-semibold"
+										className="truncate text-sm"
 										style={{ color: armorColor }}
 									>
 										{messageToString(
@@ -99,7 +98,7 @@ export function HoverBuildCard({
 										src={getBuildItemIconUrl(containerItem)}
 									/>
 									<span
-										className="truncate text-sm font-semibold"
+										className="truncate text-sm"
 										style={{ color: containerColor }}
 									>
 										{messageToString(
@@ -117,14 +116,14 @@ export function HoverBuildCard({
 											key={entry.name + i}
 										>
 											<p
-												className="min-w-0 flex-1 truncate text-xs font-semibold"
+												className="min-w-0 flex-1 truncate text-xs"
 												style={{ color: entry.color }}
 											>
 												{entry.name}
 											</p>
 											{entry.potential !== 0 && (
 												<span
-													className={`shrink-0 font-mono text-xs font-medium`}
+													className={`shrink-0 font-mono text-xs`}
 													style={{
 														color: entry.color,
 													}}
@@ -133,7 +132,7 @@ export function HoverBuildCard({
 												</span>
 											)}
 											<span
-												className={`shrink-0 font-mono text-xs font-medium`}
+												className={`shrink-0 font-mono text-xs`}
 												style={{ color: entry.color }}
 											>
 												{entry.percent}%

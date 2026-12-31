@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
 import type { AwardCampaignStatus, AwardCategory } from '@/types/awards.type'
 
 export function CategoryVotingHeader({
@@ -23,13 +23,13 @@ export function CategoryVotingHeader({
 	return (
 		<div className="border-border/50 flex flex-col gap-4 border-b pb-2 md:flex-row md:items-center">
 			<div className="flex flex-1 flex-col gap-1">
-				<span className="text-primary text-xs font-semibold tracking-[0.2em] uppercase">
+				<span className="text-primary text-xs tracking-[0.2em] uppercase">
 					{published
 						? t('awards.results.resultsTagline')
 						: t(`awards.voteForKind.${category.kind}`)}
 				</span>
 				<h2
-					className={`${mtsExtended.className} text-2xl font-semibold tracking-tight`}
+					className={`${mtsExtended.className} text-2xl tracking-tight`}
 				>
 					{category.title}
 				</h2>

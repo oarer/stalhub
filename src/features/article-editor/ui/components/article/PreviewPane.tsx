@@ -2,7 +2,7 @@ import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { MDXRemote } from 'next-mdx-remote'
 import { useMDXComponents } from '@/components/wiki/mdx-components'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { EditorTab } from './editor-utils'
 
 const EMPTY_SCOPE = {}
@@ -31,7 +31,7 @@ export function PreviewPane({
 	return (
 		<div
 			className={cn(
-				'border-primary/20 bg-card relative my-2 mr-2 min-h-0 flex-1 overflow-y-auto rounded-lg border-2',
+				'border-border/70 bg-card relative my-2 mr-2 min-h-0 flex-1 overflow-y-auto rounded-3xl border',
 				mobileTab !== 'preview' && 'hidden md:flex'
 			)}
 			onScroll={onScroll}
@@ -53,7 +53,7 @@ export function PreviewPane({
 							className="text-foreground size-4 animate-spin"
 							icon="lucide:loader-circle"
 						/>
-						<p className="text-foreground text-md font-semibold">
+						<p className="text-foreground text-md">
 							{t('me.articleEditor.compiling')}
 						</p>
 					</div>
@@ -63,7 +63,7 @@ export function PreviewPane({
 							className="text-foreground text-4xl"
 							icon="lucide:file-text"
 						/>
-						<p className="text-foreground text-md font-semibold">
+						<p className="text-foreground text-md">
 							{t('me.articleEditor.previewHere')}
 						</p>
 					</div>
@@ -71,9 +71,7 @@ export function PreviewPane({
 				{compileError && (
 					<div className="border-destructive/20 bg-destructive/5 text-destructive flex items-center gap-2 border-t px-4 py-2 text-xs">
 						<Icon className="size-4" icon="lucide:alert-triangle" />
-						<p className="font-semibold">
-							{t('me.articleEditor.mdxError')}
-						</p>
+						<p>{t('me.articleEditor.mdxError')}</p>
 					</div>
 				)}
 			</div>

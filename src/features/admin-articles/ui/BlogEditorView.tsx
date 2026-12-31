@@ -6,10 +6,10 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Tabs } from '@/components/ui/Tabs'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Tabs } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	ARTICLE_STATUS_META,
 	type ArticleCoverConfig,
@@ -35,7 +35,7 @@ import {
 	useCompiledPreview,
 	useSyncedScroll,
 } from '@/features/article-editor'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { getQueryClient } from '@/providers/QueryProvider'
 import PublishBlogButton from './PublishBlogButton'
 
@@ -207,7 +207,7 @@ function EditorForm({
 			</header>
 
 			{isCreate && (
-				<p className="text-foreground px-4 text-xs font-medium">
+				<p className="text-foreground px-4 text-xs">
 					{t('blog.editor.galleryHint')}
 				</p>
 			)}
@@ -382,7 +382,7 @@ function EditMode({ articleId }: { articleId: string }) {
 			headerBadge={
 				<span
 					className={cn(
-						'hidden rounded-full px-2.5 py-0.5 text-xs font-semibold sm:inline-block',
+						'hidden rounded-full px-2.5 py-0.5 text-xs sm:inline-block',
 						ARTICLE_STATUS_META[article.status as ArticleStatus]
 							?.color
 					)}

@@ -4,8 +4,8 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
 import { unbounded } from '@/app/fonts'
-import { Badge } from '@/components/ui/Badge'
-import { Divider } from '@/components/ui/Divider'
+import { Badge } from '@/components/ui'
+import { Divider } from '@/components/ui'
 import type { PlayerStatsResponse } from '@/types/player.type'
 import { ROLE_META } from '@/types/playerNote.type'
 
@@ -21,7 +21,7 @@ export function PlayersList({ data }: { data: PlayerStatsResponse[] }) {
 						href={`/player/${p.region}/${p.username}`}
 					>
 						<Badge
-							className={`${unbounded.className} text-[10px] leading-relaxed font-semibold tracking-widest uppercase`}
+							className={`${unbounded.className} text-[10px] leading-relaxed tracking-widest uppercase`}
 						>
 							{p.region}
 						</Badge>
@@ -44,7 +44,7 @@ export function PlayersList({ data }: { data: PlayerStatsResponse[] }) {
 								/>
 
 								<span
-									className={`${unbounded.className} hidden text-[10px] leading-relaxed font-semibold tracking-widest uppercase sm:block`}
+									className={`${unbounded.className} hidden text-[10px] leading-relaxed tracking-widest uppercase sm:block`}
 								>
 									{t(ROLE_META[p.role].title)}
 								</span>

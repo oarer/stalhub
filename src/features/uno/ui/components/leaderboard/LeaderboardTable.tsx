@@ -4,8 +4,9 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { mtsWide } from '@/app/fonts'
-import { Table } from '@/components/ui/Table'
-import { cn } from '@/lib/cn'
+import { Card } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import { allianceColors } from '@/types/player.type'
 import type { UnoClanSummary } from '@/types/uno/uno.type'
 import { useUnoLocale } from '../../hooks/useUnoLocale'
@@ -18,7 +19,7 @@ export function LeaderboardTable({ clans }: { clans: UnoClanSummary[] }) {
 	const router = useRouter()
 
 	return (
-		<div className="border-primary/25 bg-card/50 rounded-2xl border-2 backdrop-blur-md">
+		<Card.Root className="overflow-hidden p-0 backdrop-blur-md">
 			<Table.Root>
 				<Table.Header>
 					<Table.Row>
@@ -51,7 +52,7 @@ export function LeaderboardTable({ clans }: { clans: UnoClanSummary[] }) {
 							>
 								<Table.Cell className="w-10 px-2 text-center align-middle sm:w-14 sm:px-5">
 									<span
-										className={`${mtsWide.className} text-primary inline-flex items-center align-middle font-semibold sm:text-lg`}
+										className={`${mtsWide.className} text-primary inline-flex items-center align-middle sm:text-lg`}
 									>
 										{clan.position ?? index + 1}
 									</span>
@@ -77,7 +78,7 @@ export function LeaderboardTable({ clans }: { clans: UnoClanSummary[] }) {
 											)}
 										>
 											{clan.tag && (
-												<span className="shrink-0 font-semibold">
+												<span className="shrink-0">
 													[{clan.tag}]{' '}
 												</span>
 											)}
@@ -85,7 +86,7 @@ export function LeaderboardTable({ clans }: { clans: UnoClanSummary[] }) {
 										</p>
 									</Link>
 								</Table.Cell>
-								<Table.Cell className="hidden px-5 text-right font-mono font-semibold sm:table-cell">
+								<Table.Cell className="hidden px-5 text-right font-mono sm:table-cell">
 									{formatUnoValue(clan.rating, locale)}
 								</Table.Cell>
 							</Table.Row>
@@ -93,6 +94,6 @@ export function LeaderboardTable({ clans }: { clans: UnoClanSummary[] }) {
 					})}
 				</Table.Body>
 			</Table.Root>
-		</div>
+		</Card.Root>
 	)
 }

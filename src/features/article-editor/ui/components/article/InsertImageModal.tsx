@@ -1,10 +1,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal, toast } from '@/components/ui'
 
 interface InsertImageModalProps {
 	open: boolean
@@ -112,7 +111,7 @@ export function InsertImageModal({
 							</div>
 						)}
 						{draft && (
-							<div className="relative aspect-video w-full overflow-hidden rounded-lg">
+							<div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/6">
 								<img
 									alt="Preview"
 									className="h-full w-full object-cover"

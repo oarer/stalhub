@@ -5,12 +5,12 @@ import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Switch } from '@/components/ui/Switch'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Switch } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { adminUserService } from '@/entities/admin'
 import { getQueryClient } from '@/providers/QueryProvider'
 import type { AdminUserDetail } from '@/types/admin.type'
@@ -167,7 +167,7 @@ export function UserInfoTab({
 						</div>
 						<div className="bg-card/50 grid grid-cols-1 gap-3 rounded-lg p-4 md:grid-cols-2">
 							<div className="flex items-center justify-between gap-2">
-								<span className="flex items-center gap-2 text-sm font-semibold">
+								<span className="flex items-center gap-2 text-sm">
 									<Icon
 										className="text-muted-foreground"
 										icon="lucide:check-circle"
@@ -180,7 +180,7 @@ export function UserInfoTab({
 								/>
 							</div>
 							<div className="flex items-center justify-between gap-2">
-								<span className="flex items-center gap-2 text-sm font-semibold">
+								<span className="flex items-center gap-2 text-sm">
 									<Icon
 										className="text-muted-foreground"
 										icon="lucide:globe"
@@ -225,7 +225,7 @@ export function UserInfoTab({
 										SOCIAL_ICONS[network] ?? 'lucide:link'
 									}
 								/>
-								<span className="w-20 shrink-0 text-sm font-semibold capitalize">
+								<span className="w-20 shrink-0 text-sm capitalize">
 									{network}
 								</span>
 								<Input

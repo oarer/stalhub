@@ -6,15 +6,19 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { CLink } from '@/components/ui/Link'
-import { toast } from '@/components/ui/Toast'
+import { Badge } from '@/components/ui'
+import { Button, buttonVariants } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { CLink, toast } from '@/components/ui'
 import { ArtType, artQueries, artService, getArtImages } from '@/entities/art'
-import { cn } from '@/lib/cn'
 import { formatDate } from '@/lib/date'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import { getQueryClient } from '@/providers/QueryProvider'
+import { cn } from '@/shared/lib/cn'
+
+const FILTER_BUTTON_CLASS =
+	'smooth flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-[0.6875rem]'
 
 export default function MeArtsView() {
 	const queryClient = getQueryClient()
@@ -40,62 +44,73 @@ export default function MeArtsView() {
 	})
 
 	return (
-		<div className="flex flex-col gap-4">
-			<div className="flex items-center justify-between">
-				<div className="flex items-center gap-3">
-					<h1 className="text-xl font-semibold">
-						{t('me.arts.title')}
-					</h1>
-					{arts?.total_count != null && (
-						<span className="text-foreground text-sm">
-							{arts.total_count}
-						</span>
-					)}
-				</div>
-				<Link
-					className="bg-primary text-primary-foreground inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium shadow-md transition-all hover:brightness-120"
-					href="/me/arts/new"
-				>
-					<Icon className="size-4" icon="lucide:plus" />
-					<p className="font-semibold">{t('me.arts.create')}</p>
-				</Link>
-			</div>
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				actions={
+					<>
+						{arts?.total_count != null && (
+							<span className="text-muted-foreground font-mono text-[0.625rem]">
+								{arts.total_count}
+							</span>
+						)}
+						<Link
+							className="smooth bg-primary text-primary-foreground inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-[0.75rem] shadow-sm transition-all hover:brightness-110"
+							href="/me/arts/new"
+						>
+							<Icon className="size-4" icon="lucide:plus" />
+							<span>{t('me.arts.create')}</span>
+						</Link>
+					</>
+				}
+				crumbs={[
+					{ label: t('me.nav.home'), href: '/me' },
+					{ label: t('me.arts.title') },
+				]}
+				title={t('me.arts.title')}
+			/>
 
-			<div className="flex flex-wrap gap-1.5">
-				<Button
+			<div
+				aria-label={t('me.arts.title')}
+				className="border-border/70 flex w-fit flex-wrap gap-1 rounded-xl border bg-white/2 p-1"
+				role="group"
+			>
+				<button
+					aria-pressed={filter === 'ALL'}
 					className={cn(
-						filter === 'ALL' && 'bg-accent text-text',
-						'font-semibold'
+						FILTER_BUTTON_CLASS,
+						filter === 'ALL'
+							? 'bg-accent text-white shadow-sm'
+							: 'text-muted-foreground hover:text-white'
 					)}
 					onClick={() => setFilter('ALL')}
-					size={'sm'}
-					variant={'ghost'}
+					type="button"
 				>
 					{t('me.arts.all')}
-				</Button>
+				</button>
 				{[ArtType.DEFAULT, ArtType.NSFW].map((type) => (
-					<Button
+					<button
+						aria-pressed={filter === type}
 						className={cn(
-							filter === type && 'bg-accent text-text',
-							'font-semibold'
+							FILTER_BUTTON_CLASS,
+							filter === type
+								? 'bg-accent text-white shadow-sm'
+								: 'text-muted-foreground hover:text-white'
 						)}
 						key={type}
 						onClick={() => setFilter(type)}
-						size={'sm'}
-						variant={'ghost'}
+						type="button"
 					>
 						{type}
-					</Button>
+					</button>
 				))}
 			</div>
 
 			{!filteredArts || filteredArts.length === 0 ? (
-				<div className="flex flex-col items-center gap-3 py-16">
-					<Icon
-						className="text-foreground size-10"
-						icon="lucide:palette"
-					/>
-					<p className="text-foreground text-sm font-semibold">
+				<Card.Root className="flex flex-col items-center gap-3 py-16">
+					<span className="border-border/70 text-muted-foreground flex size-10 items-center justify-center rounded-xl border bg-white/2">
+						<Icon className="size-5" icon="lucide:palette" />
+					</span>
+					<p className="text-muted-foreground font-mono text-[0.625rem]">
 						{t('me.arts.noArts')}
 					</p>
 					<CLink
@@ -104,16 +119,14 @@ export default function MeArtsView() {
 						variant={'primary'}
 					>
 						<Icon className="size-4" icon="lucide:plus" />
-						<p className="font-semibold">
-							{t('me.arts.createFirst')}
-						</p>
+						<p>{t('me.arts.createFirst')}</p>
 					</CLink>
-				</div>
+				</Card.Root>
 			) : (
-				<div className="grid grid-cols-1 gap-2">
+				<div className="grid grid-cols-1 gap-3">
 					{filteredArts.map((art) => (
-						<div
-							className="bg-card ring-primary/30 flex items-center gap-3 rounded-lg px-3 py-2 ring-2"
+						<Card.Root
+							className="smooth flex items-center gap-3.5"
 							key={art.id}
 						>
 							{(getArtImages(art)[0] ?? art.image_url) ? (
@@ -121,7 +134,7 @@ export default function MeArtsView() {
 									<Image
 										alt={art.title}
 										className={cn(
-											'h-14 w-14 rounded-md object-cover',
+											'h-14 w-14 rounded-xl object-cover',
 											art.type === ArtType.NSFW &&
 												'blur-lg'
 										)}
@@ -136,7 +149,7 @@ export default function MeArtsView() {
 										width={56}
 									/>
 									{getArtImages(art).length > 1 && (
-										<span className="bg-primary text-primary-foreground absolute -top-1.5 -right-1.5 flex items-center gap-0.5 rounded-md px-1 py-px font-mono text-[10px] font-semibold">
+										<span className="bg-primary text-primary-foreground absolute -top-1.5 -right-1.5 flex items-center gap-0.5 rounded-lg px-1 py-px font-mono text-[10px]">
 											<Icon
 												className="size-3"
 												icon="lucide:images"
@@ -146,31 +159,31 @@ export default function MeArtsView() {
 									)}
 								</div>
 							) : (
-								<div className="bg-border-secondary flex h-14 w-14 shrink-0 items-center justify-center rounded-md">
+								<div className="border-border/70 text-muted-foreground flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border bg-white/2">
 									<Icon
-										className="text-foreground size-5"
+										className="size-5"
 										icon="lucide:image-off"
 									/>
 								</div>
 							)}
 
-							<div className="flex min-w-0 flex-1 flex-col gap-0.5">
+							<div className="flex min-w-0 flex-1 flex-col gap-1">
 								<div className="flex items-center gap-2">
-									<span className="truncate font-semibold">
+									<span className="truncate text-[0.8125rem] text-white">
 										{art.title}
 									</span>
 									{art.type === ArtType.NSFW && (
 										<Badge variant={'nsfw'}>NSFW</Badge>
 									)}
 								</div>
-								<span className="text-foreground font-mono text-xs font-semibold">
+								<span className="text-muted-foreground font-mono text-[0.625rem]">
 									{formatDate(art.created_at, 'date')}
 								</span>
 								{art.tags.length > 0 && (
-									<div className="flex flex-wrap gap-1">
+									<div className="flex flex-wrap gap-1.5">
 										{art.tags.map((tag) => (
 											<span
-												className="bg-border-secondary text-foreground rounded px-1.5 py-0.5 text-xs font-semibold"
+												className="border-border/70 text-muted-foreground rounded-lg border bg-white/2 px-1.5 py-0.5 font-mono text-[0.625rem]"
 												key={tag}
 											>
 												{tag}
@@ -181,21 +194,29 @@ export default function MeArtsView() {
 							</div>
 
 							<div className="flex shrink-0 items-center gap-1">
-								<Link href={`/arts/${art.id}`}>
-									<Button size="sm" variant="ghost">
-										<Icon
-											className="size-4"
-											icon="lucide:external-link"
-										/>
-									</Button>
+								<Link
+									className={buttonVariants({
+										size: 'sm',
+										variant: 'ghost',
+									})}
+									href={`/arts/${art.id}`}
+								>
+									<Icon
+										className="size-4"
+										icon="lucide:external-link"
+									/>
 								</Link>
-								<Link href={`/me/arts/${art.id}/edit`}>
-									<Button size="sm" variant="ghost">
-										<Icon
-											className="size-4"
-											icon="lucide:pencil"
-										/>
-									</Button>
+								<Link
+									className={buttonVariants({
+										size: 'sm',
+										variant: 'ghost',
+									})}
+									href={`/me/arts/${art.id}/edit`}
+								>
+									<Icon
+										className="size-4"
+										icon="lucide:pencil"
+									/>
 								</Link>
 								<Button
 									onClick={() =>
@@ -210,7 +231,7 @@ export default function MeArtsView() {
 									/>
 								</Button>
 							</div>
-						</div>
+						</Card.Root>
 					))}
 				</div>
 			)}

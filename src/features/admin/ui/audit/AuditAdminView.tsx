@@ -4,14 +4,14 @@ import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Pagination } from '@/components/ui/Pagination'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Pagination } from '@/components/ui'
 import { adminAuditQueries } from '@/entities/admin'
 import { useDebounce } from '@/hooks/useDebounce'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { formatDate } from '@/lib/date'
 import type { AdminAuditEntry } from '@/types/admin.type'
 
@@ -51,7 +51,7 @@ export default function AuditAdminView() {
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-end justify-between gap-4">
 				<div>
-					<h1 className="text-2xl font-semibold">
+					<h1 className="text-2xl">
 						{t('admin.audit.title')}
 					</h1>
 					<p className="mt-1 text-sm text-neutral-400">
@@ -171,7 +171,7 @@ function Row({ entry }: { entry: AdminAuditEntry }) {
 		>
 			<span
 				className={cn(
-					'rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold',
+					'rounded-md px-2 py-0.5 font-mono text-[11px]',
 					ACTION_COLORS[method] ?? 'bg-muted text-foreground'
 				)}
 			>
@@ -179,7 +179,7 @@ function Row({ entry }: { entry: AdminAuditEntry }) {
 			</span>
 			<div className="flex min-w-0 flex-col">
 				<span className="text-sm">
-					<span className="font-semibold">{entity}</span>
+					<span>{entity}</span>
 					{entry.entity_id && (
 						<span className="font-mono text-xs text-neutral-400">
 							{' '}

@@ -104,7 +104,7 @@ export function CategoryVoting({
 
 			{published ? (
 				resultsError ? (
-					<p className="text-muted-foreground rounded-2xl border p-6 text-center">
+					<p className="text-muted-foreground border-border/70 rounded-3xl border p-6 text-center">
 						{t('loadError')}
 					</p>
 				) : results ? (

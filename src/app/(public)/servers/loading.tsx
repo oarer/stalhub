@@ -1,9 +1,9 @@
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 
 export default function LoadingServers() {
 	return (
-		<section className="mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="flex items-center gap-3">
 				<Skeleton className="size-8" />
 				<Skeleton className="h-8 w-56" />
@@ -32,6 +32,6 @@ export default function LoadingServers() {
 					</Card.Root>
 				))}
 			</div>
-		</section>
+		</div>
 	)
 }

@@ -5,7 +5,7 @@ import { motion } from 'motion/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { mtsExtended, mtsWide } from '@/app/fonts'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import type { AboutMember } from '@/features/about/model/about.types'
 import { view } from '../motion'
 
@@ -37,12 +37,12 @@ export function ContactCard({ name, description, links }: AboutMember) {
 					{...view}
 				>
 					<h2
-						className={`${mtsExtended.className} text-xl font-semibold tracking-widest uppercase sm:text-2xl`}
+						className={`${mtsExtended.className} text-xl tracking-widest uppercase sm:text-2xl`}
 					>
 						{name}
 					</h2>
 					<h3
-						className={`${mtsWide.className} text-primary text-sm font-medium tracking-widest uppercase`}
+						className={`${mtsWide.className} text-primary text-sm tracking-widest uppercase`}
 					>
 						{t(description)}
 					</h3>

@@ -3,9 +3,9 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { PaintMaskMode } from '@/app/calcs/builds/model/paint'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
+import { Alert } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import type { Locale } from '@/i18n/settings'
 import {
 	downloadAssets,
@@ -131,20 +131,20 @@ export default function ModelsView() {
 
 	if (isMobile) {
 		return (
-			<section className="mx-auto max-w-360 space-y-6 px-4 pt-32 pb-12 sm:px-6 md:px-8">
-				<h1 className="text-3xl font-semibold">{t('title')}</h1>
+			<div className="flex min-w-0 flex-col gap-7">
+				<h1 className="text-3xl">{t('title')}</h1>
 				<Alert.Root variant={'destructive'}>
 					<Alert.Description>
 						{t('mobileNotSupported')}
 					</Alert.Description>
 				</Alert.Root>
-			</section>
+			</div>
 		)
 	}
 
 	return (
-		<section className="mx-auto max-w-360 space-y-6 px-4 pt-32 pb-12 sm:px-6 md:px-8">
-			<h1 className="text-3xl font-semibold">{t('title')}</h1>
+		<div className="flex min-w-0 flex-col gap-7">
+			<h1 className="text-3xl">{t('title')}</h1>
 
 			<Alert.Root variant={'destructive'}>
 				<Alert.Description>{t('textureWarning')}</Alert.Description>
@@ -161,7 +161,7 @@ export default function ModelsView() {
 						<Card.Header className="space-y-3">
 							<Card.Title>{t('model')}</Card.Title>
 							<div className="flex items-center justify-between gap-3">
-								<p className="min-w-0 flex-1 truncate text-sm font-semibold">
+								<p className="min-w-0 flex-1 truncate text-sm">
 									{model
 										? (model.names[locale] ??
 											model.names.en ??
@@ -306,6 +306,6 @@ export default function ModelsView() {
 				selectedId={secondaryPaintId}
 				title={t('secondaryPaint')}
 			/>
-		</section>
+		</div>
 	)
 }

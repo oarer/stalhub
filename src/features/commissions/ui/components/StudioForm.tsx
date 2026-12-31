@@ -3,12 +3,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
-import { CLink } from '@/components/ui/Link'
-import { Switch } from '@/components/ui/Switch'
-import { Tabs } from '@/components/ui/Tabs'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { CLink, Switch, Tabs } from '@/components/ui'
 import { artQueries } from '@/entities/art'
 import {
 	type ArtistInput,
@@ -102,7 +100,7 @@ export function StudioForm({ initial }: { initial: ArtistProfile | null }) {
 					</Tabs.Trigger>
 				</Tabs.List>
 				<Tabs.Content className="flex flex-col gap-4" value="about">
-					<Card.Root className="gap-4">
+					<Card.Root className="flex flex-col gap-4">
 						<Area
 							label={t('description')}
 							maxLength={4000}
@@ -163,7 +161,7 @@ export function StudioForm({ initial }: { initial: ArtistProfile | null }) {
 							)
 						return (
 							<Card.Root
-								className="gap-3"
+								className="flex flex-col gap-3"
 								key={price.id ?? `new-${index}`}
 							>
 								<Field
@@ -248,8 +246,10 @@ export function StudioForm({ initial }: { initial: ArtistProfile | null }) {
 					</Button>
 				</Tabs.Content>
 				<Tabs.Content className="flex flex-col gap-4" value="portfolio">
-					<Card.Root className="gap-3">
-						<h2 className="font-semibold">{t('selectWorks')}</h2>
+					<Card.Root className="flex flex-col gap-3">
+						<h2 className="text-[0.8125rem] text-white">
+							{t('selectWorks')}
+						</h2>
 						<Feedback error={works.error} />
 						{works.data?.data.length ? (
 							works.data.data.map((art) => (
@@ -287,7 +287,7 @@ export function StudioForm({ initial }: { initial: ArtistProfile | null }) {
 			</Tabs.Root>
 			<Feedback error={mutation.error} />
 			<div className="sticky bottom-4 z-10">
-				<Card.Root className="flex-row items-center justify-between gap-3 px-4 py-3">
+				<Card.Root className="flex flex-row items-center justify-between gap-3">
 					<p className="text-muted-foreground min-w-0 flex-1 text-xs">
 						{pricesInvalid ||
 						(draft.accepting &&

@@ -6,9 +6,9 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
+import { Button } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { playerQueries } from '@/entities/player'
 import { Regions } from '@/types/api.type'
 import PlayersCards from './components/PlayersCards'
@@ -39,14 +39,14 @@ export default function PlayerSearchView() {
 	}
 
 	return (
-		<section className="mx-auto flex max-w-4xl flex-col gap-8 px-4 pt-32 pb-12 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="text-center">
 				<h1
-					className={`${mtsExtended.className} text-primary mb-2 text-3xl font-semibold tracking-tight md:text-3xl xl:text-4xl`}
+					className={`${mtsExtended.className} text-primary mb-2 text-3xl tracking-tight md:text-3xl xl:text-4xl`}
 				>
 					{t('playerSearch.title')}
 				</h1>
-				<p className="text-foreground text-sm font-medium">
+				<p className="text-foreground text-sm">
 					{t('playerSearch.description')}
 				</p>
 			</div>
@@ -90,6 +90,6 @@ export default function PlayerSearchView() {
 				</Button>
 			</div>
 			<PlayersCards popular={popular} recent={recent} />
-		</section>
+		</div>
 	)
 }

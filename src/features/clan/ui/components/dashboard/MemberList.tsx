@@ -1,13 +1,15 @@
 'use client'
 
+import { Icon } from '@iconify/react'
+
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/ui/Badge'
-import { Skeleton } from '@/components/ui/Skeleton'
-import Avatar from '@/components/ui/user/Avatar'
-import HoverUserCard from '@/components/ui/user/HoverUserCard'
-import Username from '@/components/ui/user/Username'
-import { Section } from '@/shared/components/Section'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { UserAvatar as Avatar } from '@/components/ui'
+import HoverUserCard from '@/components/domain/user/HoverUserCard'
+import Username from '@/components/domain/user/Username'
+import { Skeleton } from '@/components/ui'
 import type { ClanMember } from '@/types/clan/clan.type'
 import { RANK_COLORS } from '../../clan.const'
 
@@ -20,7 +22,15 @@ export function MemberList({ members, isLoading }: MemberListProps) {
 	const t = useTranslations()
 
 	return (
-		<Section icon="lucide:users" title={t('clan.members.title')}>
+		<Card.Root className="flex flex-col gap-4 p-5 sm:p-7">
+			<div className="flex items-center gap-3">
+				<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+					<Icon className="text-base" icon="lucide:users" />
+				</span>
+				<h2 className="text-[0.8125rem] text-white">
+					{t('clan.members.title')}
+				</h2>
+			</div>
 			{isLoading ? (
 				<div className="flex flex-col gap-2">
 					{[...Array(3)].map((_, i) => (
@@ -31,7 +41,7 @@ export function MemberList({ members, isLoading }: MemberListProps) {
 				<div className="flex flex-col">
 					{members.slice(0, 10).map((member) => (
 						<div
-							className="border-primary/50 flex items-center justify-between border-b py-2.5 last:border-b-0"
+							className="flex items-center justify-between border-b border-white/6 py-3 last:border-b-0"
 							key={member.id}
 						>
 							<div className="flex items-center gap-3">
@@ -43,18 +53,16 @@ export function MemberList({ members, isLoading }: MemberListProps) {
 										width={32}
 									/>
 								) : (
-									<div className="bg-accent/50 flex size-8 items-center justify-center rounded-full text-xs font-semibold">
+									<div className="border-border/70 flex size-8 items-center justify-center rounded-full border bg-white/2 text-xs">
 										{member.name.charAt(0).toUpperCase()}
 									</div>
 								)}
 								<div>
-									<p className="text-sm font-semibold">
-										{member.name}
-									</p>
+									<p className="text-sm">{member.name}</p>
 									{member.user && (
 										<HoverUserCard id={member.user.id}>
 											<Link
-												className="text-foreground font-mono text-xs font-semibold"
+												className="text-foreground font-mono text-xs"
 												href={`/users/${member.user.id}`}
 											>
 												<Username user={member.user} />
@@ -73,7 +81,7 @@ export function MemberList({ members, isLoading }: MemberListProps) {
 					))}
 					{members.length > 10 && (
 						<p
-							className={`text-foreground mt-2 text-center font-mono text-xs font-semibold`}
+							className={`text-foreground mt-2 text-center font-mono text-xs`}
 						>
 							{t('clan.members.more', {
 								count: members.length - 10,
@@ -82,6 +90,6 @@ export function MemberList({ members, isLoading }: MemberListProps) {
 					)}
 				</div>
 			)}
-		</Section>
+		</Card.Root>
 	)
 }

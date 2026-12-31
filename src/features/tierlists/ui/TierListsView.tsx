@@ -6,14 +6,14 @@ import axios from 'axios'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { CLink } from '@/components/ui/Link'
-import { Pagination } from '@/components/ui/Pagination'
-import { Skeleton } from '@/components/ui/Skeleton'
-import Username from '@/components/ui/user/Username'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import Username from '@/components/domain/user/Username'
+import { CLink, Pagination, Skeleton } from '@/components/ui'
 import { useAuthStore } from '@/entities/session'
 import { tierListQueries } from '@/entities/tier-list'
+import { cn } from '@/shared/lib/cn'
 import { TierItemKind, TierListKind } from '@/types/tier-list.type'
 
 const WEAPON_CATEGORIES: Array<{ key: string; labelKey: string }> = [
@@ -25,6 +25,9 @@ const WEAPON_CATEGORIES: Array<{ key: string; labelKey: string }> = [
 	{ key: 'machine_gun', labelKey: 'tierlists.categories.machine_gun' },
 	{ key: 'pistol', labelKey: 'tierlists.categories.pistol' },
 ]
+
+const FILTER_BUTTON_CLASS =
+	'smooth flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-[0.6875rem]'
 
 export default function TierListsView({ mine = false }: { mine?: boolean }) {
 	const t = useTranslations()
@@ -57,171 +60,226 @@ export default function TierListsView({ mine = false }: { mine?: boolean }) {
 	const isUnauthorized =
 		axios.isAxiosError(error) && error.response?.status === 401
 
-	return (
-		<section
-			className={
-				mine
-					? 'flex flex-col gap-8'
-					: 'mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36'
-			}
-		>
-			<div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-				<h1
-					className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
-				>
-					{t('tierlists.title')}
-				</h1>
-				{(user || mine) && (
-					<CLink
-						className="gap-2"
-						href="/me/tierlists/new"
-						variant={'outline'}
-					>
-						<Icon className="size-4" icon="lucide:plus" />
-						{t('tierlists.create')}
-					</CLink>
-				)}
-			</div>
+	const filterButtonClass = (active: boolean) =>
+		cn(
+			FILTER_BUTTON_CLASS,
+			active
+				? 'bg-accent text-white shadow-sm'
+				: 'text-muted-foreground hover:text-white'
+		)
 
-			<div className="flex flex-wrap gap-3">
-				<div className="flex gap-2">
-					<Button
+	return (
+		<div className="flex min-w-0 flex-col gap-7">
+			{mine ? (
+				<PageHeader
+					actions={
+						<CLink
+							className="gap-2"
+							href="/me/tierlists/new"
+							variant={'outline'}
+						>
+							<Icon className="size-4" icon="lucide:plus" />
+							{t('tierlists.create')}
+						</CLink>
+					}
+					crumbs={[
+						{ label: t('me.nav.home'), href: '/me' },
+						{ label: t('tierlists.title') },
+					]}
+					title={t('tierlists.title')}
+				/>
+			) : (
+				<div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+					<h1
+						className={`${mtsExtended.className} text-[28px] leading-none`}
+					>
+						{t('tierlists.title')}
+					</h1>
+					{(user || mine) && (
+						<CLink
+							className="gap-2"
+							href="/me/tierlists/new"
+							variant={'outline'}
+						>
+							<Icon className="size-4" icon="lucide:plus" />
+							{t('tierlists.create')}
+						</CLink>
+					)}
+				</div>
+			)}
+
+			<div className="flex flex-wrap items-center gap-3">
+				<div
+					className="border-border/70 flex w-fit flex-wrap gap-1 rounded-xl border bg-white/2 p-1"
+					role="group"
+				>
+					<button
+						aria-pressed={!kindFilter}
+						className={filterButtonClass(!kindFilter)}
 						onClick={() => updateFilter(setKindFilter, undefined)}
-						size="sm"
-						variant={!kindFilter ? 'primary' : 'outline'}
+						type="button"
 					>
 						{t('tierlists.all')}
-					</Button>
-					<Button
+					</button>
+					<button
+						aria-pressed={kindFilter === TierListKind.SYSTEM}
+						className={filterButtonClass(
+							kindFilter === TierListKind.SYSTEM
+						)}
 						onClick={() =>
 							updateFilter(setKindFilter, TierListKind.SYSTEM)
 						}
-						size="sm"
-						variant={
-							kindFilter === TierListKind.SYSTEM
-								? 'primary'
-								: 'outline'
-						}
+						type="button"
 					>
 						{t('tierlists.system')}
-					</Button>
-					<Button
+					</button>
+					<button
+						aria-pressed={kindFilter === TierListKind.USER}
+						className={filterButtonClass(
+							kindFilter === TierListKind.USER
+						)}
 						onClick={() =>
 							updateFilter(setKindFilter, TierListKind.USER)
 						}
-						size="sm"
-						variant={
-							kindFilter === TierListKind.USER
-								? 'primary'
-								: 'outline'
-						}
+						type="button"
 					>
 						{t('tierlists.user')}
-					</Button>
+					</button>
 				</div>
-				<div className="flex gap-2">
-					<Button
+				<div
+					className="border-border/70 flex w-fit flex-wrap gap-1 rounded-xl border bg-white/2 p-1"
+					role="group"
+				>
+					<button
+						aria-pressed={!itemKindFilter}
+						className={filterButtonClass(!itemKindFilter)}
 						onClick={() =>
 							updateFilter(setItemKindFilter, undefined)
 						}
-						size="sm"
-						variant={!itemKindFilter ? 'primary' : 'outline'}
+						type="button"
 					>
 						{t('tierlists.allItems')}
-					</Button>
-					<Button
+					</button>
+					<button
+						aria-pressed={itemKindFilter === TierItemKind.WEAPON}
+						className={filterButtonClass(
+							itemKindFilter === TierItemKind.WEAPON
+						)}
 						onClick={() =>
 							updateFilter(setItemKindFilter, TierItemKind.WEAPON)
 						}
-						size="sm"
-						variant={
-							itemKindFilter === TierItemKind.WEAPON
-								? 'primary'
-								: 'outline'
-						}
+						type="button"
 					>
 						{t('tierlists.weapons')}
-					</Button>
-					<Button
+					</button>
+					<button
+						aria-pressed={itemKindFilter === TierItemKind.ARMOR}
+						className={filterButtonClass(
+							itemKindFilter === TierItemKind.ARMOR
+						)}
 						onClick={() =>
 							updateFilter(setItemKindFilter, TierItemKind.ARMOR)
 						}
-						size="sm"
-						variant={
-							itemKindFilter === TierItemKind.ARMOR
-								? 'primary'
-								: 'outline'
-						}
+						type="button"
 					>
 						{t('tierlists.armor')}
-					</Button>
+					</button>
 				</div>
 			</div>
 
-			<div className="flex flex-wrap gap-2">
-				<Button
+			<div
+				className="border-border/70 flex w-fit max-w-full flex-wrap gap-1 rounded-xl border bg-white/2 p-1"
+				role="group"
+			>
+				<button
+					aria-pressed={!categoryFilter}
+					className={filterButtonClass(!categoryFilter)}
 					onClick={() => updateFilter(setCategoryFilter, undefined)}
-					size="sm"
-					variant={!categoryFilter ? 'primary' : 'outline'}
+					type="button"
 				>
 					{t('tierlists.allCategories')}
-				</Button>
+				</button>
 				{WEAPON_CATEGORIES.map((cat) => (
-					<Button
+					<button
+						aria-pressed={categoryFilter === cat.key}
+						className={filterButtonClass(
+							categoryFilter === cat.key
+						)}
 						key={cat.key}
 						onClick={() => updateFilter(setCategoryFilter, cat.key)}
-						size="sm"
-						variant={
-							categoryFilter === cat.key ? 'primary' : 'outline'
-						}
+						type="button"
 					>
 						{t(cat.labelKey)}
-					</Button>
+					</button>
 				))}
 			</div>
 
 			{isLoading ? (
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{Array.from({ length: 6 }).map((_, i) => (
-						<Skeleton className="h-48 rounded-xl" key={i} />
+						<Skeleton className="h-48 rounded-3xl" key={i} />
 					))}
 				</div>
 			) : isError && isUnauthorized ? (
-				<div className="flex flex-col items-center gap-3 py-16">
-					<Icon
-						className="text-foreground size-10"
-						icon="lucide:log-in"
-					/>
-					<p className="text-foreground text-sm font-medium">
+				<Card.Root className="flex flex-col items-center gap-3 py-16">
+					<span className="border-border/70 text-muted-foreground flex size-10 items-center justify-center rounded-xl border bg-white/2">
+						<Icon className="size-5" icon="lucide:log-in" />
+					</span>
+					<p className="text-muted-foreground font-mono text-[0.625rem]">
 						{t('auth.error')}
 					</p>
 					<CLink href="/auth" variant="outline">
 						{t('auth.login')}
 					</CLink>
-				</div>
+				</Card.Root>
 			) : data?.data.length === 0 || isError ? (
-				<div className="flex flex-col items-center gap-3 py-16">
-					<Icon
-						className="text-foreground size-10"
-						icon="lucide:layout-list"
-					/>
-					<p className="text-foreground text-sm font-medium">
+				<Card.Root className="flex flex-col items-center gap-3 py-16">
+					<span className="border-border/70 text-muted-foreground flex size-10 items-center justify-center rounded-xl border bg-white/2">
+						<Icon className="size-5" icon="lucide:layout-list" />
+					</span>
+					<p className="text-muted-foreground font-mono text-[0.625rem]">
 						{t('tierlists.empty')}
 					</p>
-				</div>
+				</Card.Root>
 			) : (
 				<>
 					<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{data?.data.map((tierList) => (
-							<CLink
-								className="group border-primary/50 bg-card hover:bg-muted flex flex-col items-start gap-3 rounded-lg border-2 p-4 transition-colors"
+							<Card.Link
+								className="group flex flex-col gap-3 px-5 py-4"
 								href={`/tierlists/${tierList.external_id}`}
 								key={tierList.id}
 							>
-								<div className="flex items-center justify-between gap-2">
-									<h2 className="text-text group-hover:text-primary max-w-50 truncate text-lg font-medium transition-colors">
-										{tierList.title}
-									</h2>
+								<div className="flex items-start justify-between gap-3">
+									<div className="flex min-w-0 items-center gap-3.5">
+										<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+											<Icon
+												className="text-base"
+												icon={
+													tierList.kind ===
+													TierListKind.SYSTEM
+														? 'lucide:bot'
+														: 'lucide:list'
+												}
+											/>
+										</span>
+										<div className="flex min-w-0 flex-col gap-1">
+											<h2 className="max-w-50 truncate text-[0.8125rem] text-white transition-colors group-hover:text-white/80">
+												{tierList.title}
+											</h2>
+											{tierList.author && (
+												<span className="text-muted-foreground flex items-center gap-1 font-mono text-[0.625rem]">
+													<Icon
+														className="size-3"
+														icon="lucide:user"
+													/>
+													<Username
+														user={tierList.author}
+													/>
+												</span>
+											)}
+										</div>
+									</div>
 									{tierList.kind === TierListKind.SYSTEM && (
 										<Badge className="bg-primary/10 text-primary shrink-0 gap-2">
 											<Icon
@@ -232,7 +290,7 @@ export default function TierListsView({ mine = false }: { mine?: boolean }) {
 										</Badge>
 									)}
 								</div>
-								<div className="text-foreground flex flex-wrap items-center gap-2 text-xs">
+								<div className="flex flex-wrap items-center gap-2 text-[0.6875rem]">
 									<Badge variant="secondary">
 										{tierList.item_kind ===
 										TierItemKind.WEAPON
@@ -249,34 +307,26 @@ export default function TierListsView({ mine = false }: { mine?: boolean }) {
 												)}
 											</Badge>
 										)}
+								</div>
+								<div className="border-border/70 text-muted-foreground flex items-center justify-between gap-3 border-t pt-3 font-mono text-[0.625rem]">
 									<span className="flex items-center gap-1">
 										<Icon
-											className="size-4"
+											className="size-3.5"
 											icon="lucide:list"
 										/>
 										{tierList.entry_count ??
 											tierList.entries?.length ??
 											0}
 									</span>
-									{tierList.author && (
-										<span className="flex items-center gap-1">
-											<Icon
-												className="size-3"
-												icon="lucide:user"
-											/>
-											<Username user={tierList.author} />
-										</span>
-									)}
-									<div className="text-foreground flex items-center gap-1">
-										<Icon icon="lucide:eye" />
-										<span
-											className={`font-mono text-xs font-medium`}
-										>
-											{tierList.views}
-										</span>
-									</div>
+									<span className="flex items-center gap-1">
+										<Icon
+											className="size-3.5"
+											icon="lucide:eye"
+										/>
+										{tierList.views}
+									</span>
 								</div>
-							</CLink>
+							</Card.Link>
 						))}
 					</div>
 
@@ -293,6 +343,6 @@ export default function TierListsView({ mine = false }: { mine?: boolean }) {
 					)}
 				</>
 			)}
-		</section>
+		</div>
 	)
 }

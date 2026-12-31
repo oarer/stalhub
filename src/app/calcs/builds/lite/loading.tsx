@@ -1,10 +1,10 @@
-import { Card } from '@/components/ui/Card'
-import { PageTitleSkeleton } from '@/components/ui/PageSkeletons'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/ui'
+import { PageTitleSkeleton } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 
 export default function LoadingBuildsLite() {
 	return (
-		<section className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-32 pb-12 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<PageTitleSkeleton center />
 			<div className="grid grid-cols-1 gap-8 lg:grid-cols-[70%_30%]">
 				<Card.Root>
@@ -25,6 +25,6 @@ export default function LoadingBuildsLite() {
 					<Skeleton className="h-24 w-full" />
 				</div>
 			</div>
-		</section>
+		</div>
 	)
 }

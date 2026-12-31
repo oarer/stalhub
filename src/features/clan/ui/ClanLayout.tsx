@@ -4,11 +4,10 @@ import { Icon } from '@iconify/react'
 import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { mtsExtended, mtsWide } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import DropdownMenu from '@/components/ui/DropDown'
-import { Skeleton } from '@/components/ui/Skeleton'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { DropdownMenu } from '@/components/ui'
+import { Skeleton, toast } from '@/components/ui'
 import { clanQueries, clanService } from '@/entities/clan'
 import { exboQueries } from '@/entities/exbo'
 import { getQueryClient } from '@/providers/QueryProvider'
@@ -61,7 +60,7 @@ export default function ClanLayout({
 
 	if (isLoading) {
 		return (
-			<div className="flex flex-col gap-4">
+			<div className="flex min-w-0 flex-col gap-7">
 				<Skeleton className="h-24 w-full" />
 				<Skeleton className="h-96 w-full" />
 			</div>
@@ -70,15 +69,15 @@ export default function ClanLayout({
 
 	if (error || !profile) {
 		return (
-			<div className="flex flex-col gap-4">
-				<div className="bg-card flex flex-col items-center gap-4 rounded-xl p-8 text-center">
-					<Icon className="text-4xl" icon="lucide:users" />
-					<h1
-						className={`${mtsExtended.className} text-xl font-semibold`}
-					>
+			<div className="flex min-w-0 flex-col gap-7">
+				<Card.Root className="flex flex-col items-center gap-4 py-8 text-center">
+					<span className="border-border/70 text-muted-foreground flex size-12 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+						<Icon className="text-xl" icon="lucide:users" />
+					</span>
+					<h1 className="text-[0.8125rem] text-white">
 						{t('clan.layout.notLinked.title')}
 					</h1>
-					<p className="text-foreground text-sm font-medium">
+					<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
 						{t('clan.layout.notLinked.desc')}
 					</p>
 					<Button
@@ -87,7 +86,7 @@ export default function ClanLayout({
 					>
 						{t('clan.layout.notLinked.settings')}
 					</Button>
-				</div>
+				</Card.Root>
 				<ClanStatsDemo />
 			</div>
 		)
@@ -95,18 +94,18 @@ export default function ClanLayout({
 
 	if (!profile.clan) {
 		return (
-			<div className="flex flex-col gap-4">
-				<div className="bg-card flex flex-col items-center gap-4 rounded-xl p-8 text-center">
-					<Icon className="text-4xl" icon="lucide:users" />
-					<h1
-						className={`${mtsExtended.className} text-xl font-semibold`}
-					>
+			<div className="flex min-w-0 flex-col gap-7">
+				<Card.Root className="flex flex-col items-center gap-4 py-8 text-center">
+					<span className="border-border/70 text-muted-foreground flex size-12 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+						<Icon className="text-xl" icon="lucide:users" />
+					</span>
+					<h1 className="text-[0.8125rem] text-white">
 						{t('clan.layout.notFound.title')}
 					</h1>
-					<p className="text-foreground text-sm font-medium whitespace-pre-line">
+					<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed whitespace-pre-line">
 						{t('clan.layout.notFound.desc')}
 					</p>
-				</div>
+				</Card.Root>
 				<ClanStatsDemo />
 			</div>
 		)
@@ -114,37 +113,32 @@ export default function ClanLayout({
 
 	if (profile.clan.blocked) {
 		return (
-			<div className="flex flex-col gap-4">
+			<div className="flex min-w-0 flex-col gap-7">
 				<ClanSelector
 					myClans={myClans}
 					profile={profile}
 					switchMutation={switchMutation}
 				/>
-				<div className="bg-card flex flex-col items-center gap-2 rounded-xl p-8 text-center">
-					<Icon
-						className="text-destructive text-4xl"
-						icon="lucide:shield-ban"
-					/>
+				<Card.Root className="flex flex-col items-center gap-4 py-8 text-center">
+					<span className="border-destructive/40 text-destructive flex size-12 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+						<Icon className="text-xl" icon="lucide:shield-ban" />
+					</span>
 
-					<h1
-						className={`${mtsExtended.className} text-destructive text-xl font-semibold`}
-					>
+					<h1 className="text-destructive text-[0.8125rem]">
 						{t('clan.layout.blocked.title')}
 					</h1>
 
-					<p className="text-sm font-medium whitespace-pre">
+					<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed whitespace-pre">
 						{t('clan.layout.blocked.desc')}
 					</p>
 
 					{profile.clan.block_reason && (
-						<p
-							className={`${mtsWide.className} text-[13px] font-medium tracking-widest uppercase`}
-						>
+						<p className="text-muted-foreground text-[0.6875rem] font-semibold tracking-[0.18em] uppercase">
 							{t('clan.layout.blocked.reason')}:{' '}
 							{profile.clan.block_reason}
 						</p>
 					)}
-				</div>
+				</Card.Root>
 			</div>
 		)
 	}
@@ -159,17 +153,17 @@ export default function ClanLayout({
 
 		if (!isLeader) {
 			return (
-				<div className="flex flex-col gap-4">
+				<div className="flex min-w-0 flex-col gap-7">
 					<ClanSelector
 						myClans={myClans}
 						profile={profile}
 						switchMutation={switchMutation}
 					/>
-					<div className="bg-card flex flex-col items-center gap-4 rounded-xl p-8 text-center">
-						<Icon className="text-4xl" icon="lucide:snowflake" />
-						<h1
-							className={`${mtsExtended.className} text-xl font-semibold`}
-						>
+					<Card.Root className="flex flex-col items-center gap-4 py-8 text-center">
+						<span className="border-border/70 text-muted-foreground flex size-12 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+							<Icon className="text-xl" icon="lucide:snowflake" />
+						</span>
+						<h1 className="text-[0.8125rem] text-white">
 							{t.rich('clan.layout.frozen.titleMember', {
 								name: profile.clan.name,
 								span: (chunks) => (
@@ -180,27 +174,27 @@ export default function ClanLayout({
 								tag: profile.clan.tag,
 							})}
 						</h1>
-						<p className="text-foreground text-sm font-medium whitespace-pre-line">
+						<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed whitespace-pre-line">
 							{t('clan.layout.frozen.descMember')}
 						</p>
-					</div>
+					</Card.Root>
 					<ClanStatsDemo />
 				</div>
 			)
 		}
 
 		return (
-			<div className="flex flex-col gap-4">
+			<div className="flex min-w-0 flex-col gap-7">
 				<ClanSelector
 					myClans={myClans}
 					profile={profile}
 					switchMutation={switchMutation}
 				/>
-				<div className="bg-card flex flex-col items-center gap-4 rounded-xl p-8 text-center">
-					<Icon className="text-4xl" icon="lucide:crown" />
-					<h1
-						className={`${mtsExtended.className} text-xl font-semibold`}
-					>
+				<Card.Root className="flex flex-col items-center gap-4 py-8 text-center">
+					<span className="border-border/70 text-muted-foreground flex size-12 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+						<Icon className="text-xl" icon="lucide:crown" />
+					</span>
+					<h1 className="text-[0.8125rem] text-white">
 						{t.rich('clan.layout.frozen.title', {
 							name: profile.clan.name,
 							span: (chunks) => (
@@ -209,7 +203,7 @@ export default function ClanLayout({
 							tag: profile.clan.tag,
 						})}
 					</h1>
-					<p className="text-sm font-medium whitespace-pre-line">
+					<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed whitespace-pre-line">
 						{t('clan.layout.frozen.desc')}
 					</p>
 					<Button
@@ -220,13 +214,13 @@ export default function ClanLayout({
 					>
 						{t('clan.layout.frozen.activate')}
 					</Button>
-				</div>
+				</Card.Root>
 			</div>
 		)
 	}
 
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="flex min-w-0 flex-col gap-4">
 			<ClanSelector
 				myClans={myClans}
 				profile={profile}
@@ -263,7 +257,7 @@ function ClanSelector({
 							}
 						}}
 					>
-						<span className="text-sm font-medium">
+						<span className="text-sm">
 							[{c.clan.tag}] {c.clan.name}
 						</span>
 						{c.clan_id === profile.clan_id && (

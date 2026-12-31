@@ -31,10 +31,7 @@ function seedCache(locale: Locale, initialMessages: Messages) {
 	}
 }
 
-function loadMissing(
-	locale: Locale,
-	missing: Namespace[]
-): Promise<void> {
+function loadMissing(locale: Locale, missing: Namespace[]): Promise<void> {
 	if (missing.length === 0) return resolved
 
 	const key = `${locale}:${[...missing].sort().join('|')}`
@@ -52,7 +49,11 @@ function loadMissing(
 				failed.add(cacheKey(locale, namespace))
 			}
 			if (process.env.NODE_ENV !== 'production') {
-				console.error('[i18n] failed to load namespaces', missing, error)
+				console.error(
+					'[i18n] failed to load namespaces',
+					missing,
+					error
+				)
 			}
 		})
 		.finally(() => {

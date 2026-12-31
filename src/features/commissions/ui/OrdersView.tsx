@@ -4,12 +4,11 @@ import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Card } from '@/components/ui/Card'
-import { Combobox } from '@/components/ui/Combobox'
-import { CLink } from '@/components/ui/Link'
-import { ListRowsSkeleton } from '@/components/ui/PageSkeletons'
-import { Tabs } from '@/components/ui/Tabs'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { CLink, ListRowsSkeleton, Tabs } from '@/components/ui'
 import {
 	commissionMoney,
 	commissionQueries as queries,
@@ -28,6 +27,7 @@ const STATUSES = [
 
 export default function OrdersView() {
 	const t = useTranslations('commissions')
+	const tNav = useTranslations()
 	const user = usePrivateScope()
 	const [side, setSide] = useState('customer')
 	const [page, setPage] = useState(1)
@@ -35,8 +35,14 @@ export default function OrdersView() {
 	const capabilities = useQuery(queries.capabilities(user))
 	const query = useQuery(queries.orders(user, side, page, status))
 	return (
-		<div className="flex flex-col gap-5">
-			<h1 className="text-2xl font-semibold">{t('orders')}</h1>
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				crumbs={[
+					{ label: tNav('me.nav.home'), href: '/me' },
+					{ label: t('orders') },
+				]}
+				title={t('orders')}
+			/>
 			<div className="flex flex-wrap items-center gap-3">
 				<Tabs.Root
 					onValueChange={(value) => {
@@ -96,7 +102,7 @@ export default function OrdersView() {
 			{query.isPending && <ListRowsSkeleton count={6} />}
 			{query.data?.data.map((order) => (
 				<Card.Link
-					className="flex-col gap-2 px-4 py-3 transition-colors md:flex-row md:items-center md:gap-4"
+					className="hover:border-border flex flex-col gap-3 px-5 py-4 transition-colors md:flex-row md:items-center md:gap-4"
 					href={`/me/commissions/${order.id}`}
 					key={order.id}
 				>
@@ -105,7 +111,7 @@ export default function OrdersView() {
 						value={order.status}
 					/>
 					<div className="min-w-0 flex-1">
-						<h2 className="flex items-center gap-2 font-semibold">
+						<h2 className="flex items-center gap-2 text-[0.8125rem] text-white">
 							<span className="truncate">{order.title}</span>
 							{order.unread && (
 								<Badge className="shrink-0" variant="stalhub">
@@ -113,7 +119,7 @@ export default function OrdersView() {
 								</Badge>
 							)}
 						</h2>
-						<p className="text-muted-foreground truncate text-sm">
+						<p className="text-muted-foreground truncate font-mono text-[0.625rem] leading-relaxed">
 							{t(side === 'artist' ? 'customer' : 'artist')}:{' '}
 							{side === 'artist'
 								? order.customer.name || order.customer.username
@@ -124,7 +130,7 @@ export default function OrdersView() {
 							value={order.status}
 						/>
 					</div>
-					<span className="hidden shrink-0 text-sm font-medium md:block">
+					<span className="hidden shrink-0 font-mono text-[0.6875rem] text-white/90 md:block">
 						{commissionMoney(order.total, order.currency)}
 					</span>
 					<Icon
@@ -139,7 +145,9 @@ export default function OrdersView() {
 						className="text-muted-foreground text-3xl"
 						icon="lucide:inbox"
 					/>
-					<p className="text-muted-foreground">{t('empty')}</p>
+					<p className="text-muted-foreground font-mono text-[0.625rem]">
+						{t('empty')}
+					</p>
 				</div>
 			)}
 			<Pages

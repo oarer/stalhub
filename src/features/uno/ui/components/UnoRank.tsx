@@ -1,7 +1,7 @@
 'use client'
 
 import { mtsExtended } from '@/app/fonts'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { unoRankColor } from '../utils/uno.utils'
 
 export function UnoRank({
@@ -16,7 +16,7 @@ export function UnoRank({
 	return (
 		<span
 			className={cn(
-				'py-3 text-lg leading-0 font-semibold',
+				'py-3 text-lg leading-0',
 				unoRankColor(rank),
 				className,
 				mtsExtended.className

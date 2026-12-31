@@ -2,13 +2,12 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Tabs } from '@/components/ui/Tabs'
+import { Alert } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal, Tabs } from '@/components/ui'
 import type { DetectedStage } from '@/constants/stageSchedule'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { STAGE_TYPES } from '@/widgets/clan-session'
 import type { PersonalUploadMode } from './hooks/usePersonalUpload'
 
@@ -94,12 +93,12 @@ export function PersonalUploadModal({
 
 						<Tabs.Content value="quick">
 							<div className="flex flex-col gap-4">
-								<div className="border-accent/40 bg-accent/10 flex items-center gap-2 rounded-lg border px-3 py-2 text-sm">
+								<div className="border-border/70 text-muted-foreground flex items-center gap-2 rounded-xl border bg-white/2 px-3 py-2 font-mono text-[0.625rem] leading-relaxed">
 									<Icon
 										className="text-base"
 										icon="lucide:sparkles"
 									/>
-									<span className="font-semibold">
+									<span>
 										{detected
 											? t.rich('clan.sessions.detected', {
 													label: t(
@@ -129,12 +128,12 @@ export function PersonalUploadModal({
 						<Tabs.Content value="stage">
 							<div className="flex flex-col gap-4">
 								{detected && (
-									<div className="border-accent/40 bg-accent/10 flex items-center gap-2 rounded-lg border px-3 py-2 text-sm">
+									<div className="border-border/70 text-muted-foreground flex items-center gap-2 rounded-xl border bg-white/2 px-3 py-2 font-mono text-[0.625rem] leading-relaxed">
 										<Icon
 											className="text-base"
 											icon="lucide:sparkles"
 										/>
-										<span className="font-semibold">
+										<span>
 											{t.rich('clan.sessions.detected', {
 												label: t(
 													`clan.stage.${detected.type}`
@@ -148,14 +147,14 @@ export function PersonalUploadModal({
 									</div>
 								)}
 								<div className="flex flex-col gap-2">
-									<p className="text-sm font-semibold">
+									<p className="text-sm">
 										{t('clan.sessions.stageType')}
 									</p>
 									<div className="grid grid-cols-2 gap-2">
 										{STAGE_TYPES.map((stageType, index) => (
 											<Button
 												className={cn(
-													'gap-2 font-semibold',
+													'gap-2',
 													index ===
 														STAGE_TYPES.length -
 															1 && 'col-span-2',
@@ -178,7 +177,7 @@ export function PersonalUploadModal({
 									</div>
 								</div>
 								<div className="flex flex-col gap-2">
-									<p className="text-sm font-semibold">
+									<p className="text-sm">
 										{t('clan.sessions.stage')}
 									</p>
 									<div className="grid grid-cols-4 gap-2">
@@ -187,7 +186,7 @@ export function PersonalUploadModal({
 											(_, i) => i + 1
 										).map((n) => (
 											<Button
-												className={`py-1 text-lg font-semibold ${
+												className={`py-1 text-lg ${
 													uploadStage === n &&
 													'bg-primary/60'
 												}`}
@@ -201,7 +200,7 @@ export function PersonalUploadModal({
 									</div>
 								</div>
 								<Input
-									className="font-mono text-[14px] font-semibold"
+									className="font-mono text-[14px]"
 									label="clan.sessions.stageDate"
 									onChange={(e) =>
 										onDateChange(e.target.value)
@@ -261,10 +260,8 @@ function FileDrop({
 	const t = useTranslations()
 	return (
 		<div className="flex flex-col gap-2">
-			<p className="text-sm font-semibold">
-				{t('clan.sessions.screenshotLabel')}
-			</p>
-			<label className="border-primary/50 hover:bg-accent/10 inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed px-3 py-3 text-sm font-semibold transition-colors">
+			<p className="text-sm">{t('clan.sessions.screenshotLabel')}</p>
+			<label className="border-border/70 hover:border-primary/50 text-muted-foreground inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed px-3 py-3 text-[0.75rem] transition-colors hover:bg-white/5">
 				<Icon className="text-lg" icon="lucide:image-plus" />
 				{file
 					? t('clan.sessions.fileSelected', { name: file.name })

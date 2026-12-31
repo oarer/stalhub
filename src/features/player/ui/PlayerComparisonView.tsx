@@ -12,11 +12,11 @@ import {
 	useState,
 } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
-import { StatComparisonTable } from '@/components/ui/StatComparisonTable'
-import { Switch } from '@/components/ui/Switch'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
+import { StatComparisonTable } from '@/components/domain/StatComparisonTable'
+import { Switch } from '@/components/ui'
 import type { Locale } from '@/entities/items'
 import { playerQueries } from '@/entities/player'
 import { Regions } from '@/types/api.type'
@@ -54,7 +54,7 @@ function Notice({
 	return (
 		<Card.Root className="items-center justify-center gap-3 py-12 text-center">
 			<Icon className="text-muted-foreground text-4xl" icon={icon} />
-			<p className="max-w-md text-sm font-medium">{text}</p>
+			<p className="max-w-md text-sm">{text}</p>
 			{(onRetry || onAction) && (
 				<div className="flex flex-wrap justify-center gap-2">
 					{onAction && actionLabel && (
@@ -269,11 +269,11 @@ export default function PlayerComparisonView() {
 	}
 
 	return (
-		<section className="mx-auto max-w-360 space-y-6 px-4 pt-32 pb-12 md:px-8 lg:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<header className="space-y-2">
 				<div className="flex flex-wrap items-end justify-between gap-3">
 					<h1
-						className={`${mtsExtended.className} text-2xl font-semibold md:text-3xl`}
+						className={`${mtsExtended.className} text-2xl md:text-3xl`}
 					>
 						{t('player.comparison.title')}
 					</h1>
@@ -354,6 +354,6 @@ export default function PlayerComparisonView() {
 				open={pickerTarget !== null}
 				region={pickerRegion}
 			/>
-		</section>
+		</div>
 	)
 }

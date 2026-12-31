@@ -3,10 +3,10 @@
 import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
-import { Modal } from '@/components/ui/Modal'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
+import { Card } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { adminUserQueries, adminUserService } from '@/entities/admin'
 import { getQueryClient } from '@/providers/QueryProvider'
 import { DeleteConfirmContent } from '@/widgets/admin-table'
@@ -57,32 +57,32 @@ export function UserSessionsTab({ userId }: { userId: number }) {
 							<Table.Row key={session.id}>
 								<Table.Cell>
 									<span
-										className={`font-mono text-xs font-semibold text-neutral-400`}
+										className={`font-mono text-xs text-neutral-400`}
 									>
 										{session.id}
 									</span>
 								</Table.Cell>
 								<Table.Cell>
-									<span className={`font-mono font-semibold`}>
+									<span className={`font-mono`}>
 										{session.ip}
 									</span>
 								</Table.Cell>
 								<Table.Cell>
 									<span
-										className={`max-w-50 truncate font-mono text-xs font-semibold`}
+										className={`max-w-50 truncate font-mono text-xs`}
 									>
 										{session.user_agent}
 									</span>
 								</Table.Cell>
 								<Table.Cell>
-									<span className={`font-mono font-semibold`}>
+									<span className={`font-mono`}>
 										{new Date(
 											session.last_used_at
 										).toLocaleDateString('ru-RU')}
 									</span>
 								</Table.Cell>
 								<Table.Cell>
-									<span className={`font-mono font-semibold`}>
+									<span className={`font-mono`}>
 										{new Date(
 											session.last_used_at
 										).toLocaleDateString('ru-RU')}

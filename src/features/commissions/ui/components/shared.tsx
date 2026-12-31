@@ -1,15 +1,13 @@
 'use client'
 
 import { isAxiosError } from 'axios'
-import type { VariantProps } from 'class-variance-authority'
 import { useTranslations } from 'next-intl'
 import { useId, useRef, useState } from 'react'
-import { Alert } from '@/components/ui/Alert'
-import { Badge, type badgeVariants } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Pagination } from '@/components/ui/Pagination'
-import { Textarea } from '@/components/ui/Textarea'
+import { Alert } from '@/components/ui'
+import { Badge, type BadgeVariant } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Pagination, Textarea } from '@/components/ui'
 import type { CommissionFile } from '@/entities/commission'
 import { commissionService as api } from '@/entities/commission'
 import { useAuthStore } from '@/entities/session'
@@ -54,7 +52,7 @@ export function Field({
 	const id = useId()
 	return (
 		<div className="flex flex-col gap-1.5">
-			<label className="text-sm" htmlFor={id}>
+			<label className="text-[0.75rem] text-white/90" htmlFor={id}>
 				{label}
 			</label>
 			<Input
@@ -85,7 +83,7 @@ export function Area({
 	const id = useId()
 	return (
 		<div className="flex flex-col gap-1.5">
-			<label className="text-sm" htmlFor={id}>
+			<label className="text-[0.75rem] text-white/90" htmlFor={id}>
 				{label}
 			</label>
 			<Textarea
@@ -119,7 +117,7 @@ export function Pages({
 	)
 }
 
-type StatusVariant = NonNullable<VariantProps<typeof badgeVariants>['variant']>
+type StatusVariant = BadgeVariant
 
 const STATUS_VARIANTS: Record<string, StatusVariant> = {
 	PENDING: 'exbo',
@@ -171,7 +169,7 @@ export function FileLinks({
 			<Feedback error={error} />
 			{files.map((file) => (
 				<Button
-					className="w-fit justify-start p-0 text-left text-sm font-normal underline underline-offset-4"
+					className="w-fit justify-start p-0 text-left text-sm underline underline-offset-4"
 					key={file.id}
 					onClick={() => {
 						void download(file).catch(setError)
@@ -256,8 +254,10 @@ export function FilePicker({
 	const uploads = useCommissionFiles({ files, onChange, onBusy })
 	return (
 		<div className="flex flex-col gap-2">
-			<p className="text-muted-foreground text-xs">{t('filesHint')}</p>
-			<label className="text-primary flex w-fit cursor-pointer flex-col gap-2 text-sm">
+			<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
+				{t('filesHint')}
+			</p>
+			<label className="text-primary flex w-fit cursor-pointer flex-col gap-2 text-[0.75rem]">
 				{t('addFiles')}
 				<input
 					accept={commissionFileAccept}
@@ -279,10 +279,12 @@ export function FilePicker({
 			<Feedback error={uploads.error} />
 			{files.map((file) => (
 				<div
-					className="flex items-center justify-between gap-2"
+					className="flex items-center justify-between gap-2 border-b border-white/6 py-2 last:border-b-0"
 					key={file.id}
 				>
-					<span className="text-sm break-all">{file.name}</span>
+					<span className="text-[0.75rem] break-all">
+						{file.name}
+					</span>
 					<Button
 						disabled={uploads.progress !== null}
 						onClick={() => void uploads.remove(file.id)}

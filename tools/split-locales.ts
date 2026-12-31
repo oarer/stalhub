@@ -1,4 +1,11 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+	existsSync,
+	mkdirSync,
+	readdirSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dir, '..')
@@ -114,7 +121,9 @@ if (legacy.size > 0) {
 		rmSync(join(localesDir, `${locale}.json`))
 	}
 
-	console.log(`Split ${namespaces.size} namespaces for ${locales.length} locales.`)
+	console.log(
+		`Split ${namespaces.size} namespaces for ${locales.length} locales.`
+	)
 } else {
 	console.log('Legacy locale files not found, verifying existing split.')
 }
@@ -142,8 +151,10 @@ for (const namespace of namespaces) {
 			console.error(
 				`${namespace}/${locale}: ${missing.length} missing, ${extra.length} extra keys`
 			)
-			for (const key of missing.slice(0, 10)) console.error(`  missing: ${key}`)
-			for (const key of extra.slice(0, 10)) console.error(`  extra: ${key}`)
+			for (const key of missing.slice(0, 10))
+				console.error(`  missing: ${key}`)
+			for (const key of extra.slice(0, 10))
+				console.error(`  extra: ${key}`)
 			failures++
 		}
 	}
@@ -158,4 +169,6 @@ if (failures > 0) {
 	console.warn(`${message} Run with --strict to fail on this.`)
 }
 
-console.log(`Checked ${namespaces.length} namespaces across ${locales.length} locales.`)
+console.log(
+	`Checked ${namespaces.length} namespaces across ${locales.length} locales.`
+)

@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 import { mtsExtended, unbounded } from '@/app/fonts'
 import { normalizeUnoFaction } from '@/features/uno'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import { weaponColor } from '../utils/weapon-color'
 
@@ -203,7 +203,7 @@ export function AwardHighlightCard({
 					/>
 					<p
 						className={cn(
-							'line-clamp-1 font-medium uppercase',
+							'line-clamp-1 uppercase',
 							compact
 								? 'text-[9px] tracking-[0.16em]'
 								: 'text-[10px] tracking-[0.2em]'
@@ -220,7 +220,7 @@ export function AwardHighlightCard({
 				</div>
 
 				<h3
-					className={`${mtsExtended.className} line-clamp-2 font-bold tracking-tight text-balance ${
+					className={`${mtsExtended.className} line-clamp-2 tracking-tight text-balance ${
 						compact ? 'mt-1.5 text-base' : 'mt-2 text-2xl'
 					}`}
 					style={{ color: weaponColor(color) }}
@@ -237,7 +237,7 @@ export function AwardHighlightCard({
 					{voted ? (
 						<span
 							className={cn(
-								'border-primary/40 bg-primary/10 text-primary flex items-center gap-1 border font-medium',
+								'border-primary/40 bg-primary/10 text-primary flex items-center gap-1 border',
 								compact
 									? 'rounded-lg px-2 py-1 text-[10px]'
 									: 'rounded-xl px-3 py-1.5 text-xs'

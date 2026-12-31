@@ -1,4 +1,4 @@
-import { Badge } from '@/components/ui/Badge'
+import { Badge } from '@/components/ui'
 import { formatGridDate } from './grid-detail.utils'
 
 export function DateBadge({ date }: { date: string | null }) {

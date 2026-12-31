@@ -57,7 +57,7 @@ export const WIDGETS: WidgetDef[] = [
 		minWidth: 440,
 		minHeight: 320,
 		fullPath: '/calcs/builds/lite',
-		render: () => <BuildsLiteView variant="widget" />,
+		render: () => <BuildsLiteView />,
 	},
 	{
 		id: 'ttk',
@@ -70,7 +70,7 @@ export const WIDGETS: WidgetDef[] = [
 		minWidth: 380,
 		minHeight: 280,
 		fullPath: '/calcs/ttk',
-		render: () => <TTKView variant="widget" />,
+		render: () => <TTKView />,
 	},
 	{
 		id: 'arsenal',
@@ -83,7 +83,7 @@ export const WIDGETS: WidgetDef[] = [
 		minWidth: 380,
 		minHeight: 280,
 		fullPath: '/calcs/arsenal',
-		render: () => <ArsenalView variant="widget" />,
+		render: () => <ArsenalView />,
 	},
 	{
 		id: 'modules',
@@ -96,7 +96,7 @@ export const WIDGETS: WidgetDef[] = [
 		minWidth: 380,
 		minHeight: 280,
 		fullPath: '/calcs/modules',
-		render: () => <ModulesView variant="widget" />,
+		render: () => <ModulesView />,
 	},
 	{
 		id: 'hideout',
@@ -110,7 +110,7 @@ export const WIDGETS: WidgetDef[] = [
 		minHeight: 320,
 		fullPath: '/calcs/hideout',
 		scrollable: false,
-		render: () => <HideoutView variant="widget" />,
+		render: () => <HideoutView />,
 	},
 	{
 		id: 'bp',
@@ -123,7 +123,7 @@ export const WIDGETS: WidgetDef[] = [
 		minWidth: 340,
 		minHeight: 260,
 		fullPath: '/calcs/bp',
-		render: () => <BPView variant="widget" />,
+		render: () => <BPView />,
 	},
 	{
 		id: 'dpi',
@@ -136,7 +136,7 @@ export const WIDGETS: WidgetDef[] = [
 		minWidth: 320,
 		minHeight: 240,
 		fullPath: '/calcs/dpi',
-		render: () => <DPIView variant="widget" />,
+		render: () => <DPIView />,
 	},
 	{
 		id: 'meHome',

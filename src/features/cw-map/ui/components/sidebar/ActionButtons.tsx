@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
 
 interface ActionButtonsProps {
 	onUndo: () => void
@@ -57,7 +57,7 @@ export function ActionButtons({
 				</div>
 			</div>
 
-			<div className="text-muted-foreground text-xs font-semibold">
+			<div className="text-muted-foreground text-xs">
 				<p>{t('cwMap.actions.undo')}</p>
 				<p>{t('cwMap.actions.save')}</p>
 			</div>

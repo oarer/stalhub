@@ -3,11 +3,11 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
-import { Section } from '@/shared/components/Section'
+import { Button } from '@/components/ui'
+import { Combobox } from '@/components/ui'
 import { Regions } from '@/types/api.type'
+import { SettingRow } from './SettingRow'
+import { SettingsSection } from './SettingsSection'
 
 const regionOptions = Object.values(Regions).map((region) => ({
 	value: region,
@@ -33,42 +33,32 @@ export function RegionSection({
 	}, [currentRegion])
 
 	return (
-		<Section icon="lucide:globe" title={t('me.settings.region')}>
-			<div className="flex flex-col gap-3">
-				<Alert.Root>
-					<Alert.Description>
-						{t('me.settings.regionDesc')}
-					</Alert.Description>
-				</Alert.Root>
-
-				<div className="bg-accent/50 flex items-center justify-between gap-3 rounded-lg px-4 py-3">
-					<div className="flex flex-col gap-1">
-						<span className="text-sm font-semibold">
-							{t('me.settings.regionLabel')}
-						</span>
-						<span className="text-foreground text-sm font-semibold">
-							{currentRegion ? t(`region.${currentRegion}`) : '—'}
-						</span>
-					</div>
-					<Combobox
-						className="w-fit"
-						onValueChange={setRegion}
-						options={regionOptions}
-						value={region}
-					/>
-				</div>
-
+		<SettingsSection
+			description={t('me.settings.regionDesc')}
+			title={t('me.settings.region')}
+		>
+			<SettingRow
+				description={currentRegion ? t(`region.${currentRegion}`) : '—'}
+				icon="lucide:globe"
+				title={t('me.settings.regionLabel')}
+			>
+				<Combobox
+					className="w-40"
+					onValueChange={setRegion}
+					options={regionOptions}
+					value={region}
+				/>
 				<Button
-					className="gap-2 self-start"
+					className="gap-2"
 					disabled={isPending || region === currentRegion}
 					loading={isPending}
 					onClick={() => onChange(region)}
-					type="button"
+					variant="secondary"
 				>
 					<Icon className="text-base" icon="lucide:refresh-cw" />
 					{t('me.settings.regionButton')}
 				</Button>
-			</div>
-		</Section>
+			</SettingRow>
+		</SettingsSection>
 	)
 }

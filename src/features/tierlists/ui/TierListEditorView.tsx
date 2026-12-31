@@ -4,16 +4,16 @@ import { Icon } from '@iconify/react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import axios from 'axios'
 import Image from 'next/image'
-import { useParams, useRouter } from 'next/navigation'
+import { useParams, usePathname, useRouter } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useMemo, useState } from 'react'
-import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Skeleton } from '@/components/ui/Skeleton'
-import { toast } from '@/components/ui/Toast'
-import { GITHUB_RAW_BASE } from '@/constants/github.const'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { Skeleton, toast } from '@/components/ui'
+import { GITHUB_RAW_BASE, withDbCacheBust } from '@/constants/github.const'
 import {
 	type InfoColor,
 	type Item,
@@ -22,6 +22,7 @@ import {
 } from '@/entities/items'
 import { tierListQueries, tierListService } from '@/entities/tier-list'
 import { useVisibleItems } from '@/lib/unoItems'
+import { cn } from '@/shared/lib/cn'
 import {
 	ALL_TIER_RANKS,
 	TIER_RANK_COLORS,
@@ -66,22 +67,23 @@ function TierRow({
 	})
 
 	return (
-		<div className="flex gap-2">
+		<div className="flex gap-3 border-b border-white/6 py-4 last:border-b-0">
 			<div
-				className={`flex size-17 shrink-0 items-center justify-center rounded-lg text-xl font-semibold ring-2 ${colors.bg} ${colors.text} ${colors.ring}`}
+				className={`flex size-12 shrink-0 items-center justify-center rounded-xl text-lg ring-1 ${colors.bg} ${colors.text} ${colors.ring}`}
 			>
 				{rank}
 			</div>
 			<div
 				{...droppableProps}
-				className={`flex min-h-14 flex-1 flex-wrap gap-2 rounded-lg border p-2 transition-colors ${
+				className={cn(
+					'flex min-h-12 flex-1 flex-wrap items-center gap-2 rounded-2xl border p-2 transition-colors',
 					isOver
 						? 'border-primary bg-primary/5'
-						: 'border-muted bg-card/50'
-				}`}
+						: 'border-white/6 bg-white/2'
+				)}
 			>
 				{entries.length === 0 && (
-					<span className="text-foreground flex items-center px-2 text-sm font-semibold">
+					<span className="text-muted-foreground font-mono text-[0.625rem]">
 						{t('tierlists.empty')}
 					</span>
 				)}
@@ -122,9 +124,9 @@ function DraggableEntry({
 	const name = item ? getItemName(item, locale) : entry.item_id
 
 	const content = (
-		<div
+		<Card.Root
 			{...draggableProps}
-			className={`group border-muted bg-card hover:border-primary/30 flex items-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors ${
+			className={`group hover:border-primary/30 flex items-center gap-2 px-3 py-2 text-sm transition-colors ${
 				isDragging ? 'opacity-50' : ''
 			}`}
 		>
@@ -142,7 +144,7 @@ function DraggableEntry({
 				/>
 			)}
 			<span
-				className={`truncate font-mono font-semibold`}
+				className={`truncate font-mono`}
 				style={{ color: infoColorMap[item?.color as InfoColor] }}
 			>
 				{name}
@@ -155,7 +157,7 @@ function DraggableEntry({
 			>
 				<Icon className="size-3" icon="lucide:x" />
 			</Button>
-		</div>
+		</Card.Root>
 	)
 
 	if (!item) return content
@@ -184,9 +186,24 @@ export default function TierListEditorView() {
 	const t = useTranslations()
 	const router = useRouter()
 	const params = useParams()
+	const pathname = usePathname()
 	const queryClient = useQueryClient()
 	const editId = params.id as string | undefined
 	const isEditing = Boolean(editId)
+	const inMe = pathname.startsWith('/me')
+	const pageTitle = isEditing
+		? t('tierlists.editor.edit')
+		: t('tierlists.editor.create')
+	const crumbs = inMe
+		? [
+				{ label: t('me.nav.home'), href: '/me' },
+				{ label: t('tierlists.title'), href: '/me/tierlists' },
+				{ label: pageTitle },
+			]
+		: [
+				{ label: t('tierlists.title'), href: '/tierlists' },
+				{ label: pageTitle },
+			]
 
 	const { data: existing, isLoading: loadingExisting } = useQuery({
 		...tierListQueries.get(editId!),
@@ -226,7 +243,7 @@ export default function TierListEditorView() {
 		queryFn: async () => {
 			const type = itemKind === TierItemKind.WEAPON ? 'weapons' : 'armor'
 			const { data } = await axios.get<Record<string, Item>>(
-				`${GITHUB_RAW_BASE}/listing/${type}.json`
+				withDbCacheBust(`${GITHUB_RAW_BASE}/listing/${type}.json`)
 			)
 			return data
 		},
@@ -340,44 +357,41 @@ export default function TierListEditorView() {
 
 	if (isEditing && loadingExisting) {
 		return (
-			<div className="flex flex-col gap-8">
-				<Skeleton className="mb-4 h-10 w-64" />
-				<Skeleton className="mb-2 h-20 w-full" />
-				<Skeleton className="mb-2 h-20 w-full" />
+			<div className="flex min-w-0 flex-col gap-7">
+				<Skeleton className="h-10 w-64" />
+				<Skeleton className="h-40 w-full rounded-3xl" />
+				<Skeleton className="h-64 w-full rounded-3xl" />
 			</div>
 		)
 	}
 
 	return (
 		<TierDndProvider>
-			<div className="flex flex-col gap-5">
-				<div className="flex items-center justify-between">
-					<h1
-						className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
-					>
-						{isEditing
-							? t('tierlists.editor.edit')
-							: t('tierlists.editor.create')}
-					</h1>
-					<Button
-						className="gap-2"
-						loading={!title.trim() || saveMutation.isPending}
-						onClick={() => saveMutation.mutate()}
-						size="sm"
-					>
-						{saveMutation.isPending ? (
-							<Icon
-								className="size-4 animate-spin"
-								icon="lucide:loader-circle"
-							/>
-						) : (
-							<Icon className="size-4" icon="lucide:save" />
-						)}
-						{t('tierlists.editor.save')}
-					</Button>
-				</div>
+			<div className="flex min-w-0 flex-col gap-7">
+				<PageHeader
+					actions={
+						<Button
+							className="gap-2"
+							loading={!title.trim() || saveMutation.isPending}
+							onClick={() => saveMutation.mutate()}
+							size="sm"
+						>
+							{saveMutation.isPending ? (
+								<Icon
+									className="size-4 animate-spin"
+									icon="lucide:loader-circle"
+								/>
+							) : (
+								<Icon className="size-4" icon="lucide:save" />
+							)}
+							{t('tierlists.editor.save')}
+						</Button>
+					}
+					crumbs={crumbs}
+					title={pageTitle}
+				/>
 
-				<div className="flex flex-col gap-3">
+				<Card.Root className="flex flex-col gap-4">
 					<Input
 						label="tierlists.editor.title"
 						onChange={(e) => setTitle(e.target.value)}
@@ -388,10 +402,8 @@ export default function TierListEditorView() {
 						onChange={(e) => setDescription(e.target.value)}
 						value={description}
 					/>
-					<div>
-						<p
-							className={`text-muted-foreground mb-1 font-mono text-sm font-semibold`}
-						>
+					<div className="flex flex-col gap-1.5">
+						<p className="text-muted-foreground font-mono text-[0.625rem]">
 							{t('tierlists.editor.category')}
 						</p>
 						<Combobox
@@ -401,33 +413,40 @@ export default function TierListEditorView() {
 							value={category}
 						/>
 					</div>
-					<div className="flex gap-2">
-						<Button
-							onClick={() => setItemKind(TierItemKind.WEAPON)}
-							size="sm"
-							variant={
+					<div
+						className="border-border/70 flex w-fit flex-wrap gap-1 rounded-xl border bg-white/2 p-1"
+						role="group"
+					>
+						<button
+							aria-pressed={itemKind === TierItemKind.WEAPON}
+							className={cn(
+								'smooth flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-[0.6875rem]',
 								itemKind === TierItemKind.WEAPON
-									? 'primary'
-									: 'outline'
-							}
+									? 'bg-accent text-white shadow-sm'
+									: 'text-muted-foreground hover:text-white'
+							)}
+							onClick={() => setItemKind(TierItemKind.WEAPON)}
+							type="button"
 						>
 							{t('tierlists.weapons')}
-						</Button>
-						<Button
-							onClick={() => setItemKind(TierItemKind.ARMOR)}
-							size="sm"
-							variant={
+						</button>
+						<button
+							aria-pressed={itemKind === TierItemKind.ARMOR}
+							className={cn(
+								'smooth flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-[0.6875rem]',
 								itemKind === TierItemKind.ARMOR
-									? 'primary'
-									: 'outline'
-							}
+									? 'bg-accent text-white shadow-sm'
+									: 'text-muted-foreground hover:text-white'
+							)}
+							onClick={() => setItemKind(TierItemKind.ARMOR)}
+							type="button"
 						>
 							{t('tierlists.armor')}
-						</Button>
+						</button>
 					</div>
-				</div>
+				</Card.Root>
 
-				<div className="space-y-2">
+				<Card.Root className="flex flex-col gap-0 px-5 py-2">
 					{ALL_TIER_RANKS.map((rank) => (
 						<TierRow
 							entries={groupedEntries[rank] ?? []}
@@ -439,7 +458,7 @@ export default function TierListEditorView() {
 							ttkMap={ttkMap}
 						/>
 					))}
-				</div>
+				</Card.Root>
 
 				<Button
 					className="w-fit gap-2"

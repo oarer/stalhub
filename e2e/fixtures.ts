@@ -72,7 +72,7 @@ export async function installExternalFixtures(
 					},
 				],
 			})
-		if (url.hostname === 'cdn.stalhub.dev') {
+		if (['cdn.stalhub.dev', 'static.stalhub.dev'].includes(url.hostname)) {
 			const path = url.pathname.replace(/\/+/g, '/')
 			if (['/db/listing/weapons.json', '/db/listing.json'].includes(path))
 				return route.fulfill({ json: { [itemID]: item } })
@@ -84,7 +84,10 @@ export async function installExternalFixtures(
 				].includes(path)
 			)
 				return route.fulfill({ json: {} })
-			if (/\.(png|jpg|webp|svg)$/.test(path))
+			if (
+				url.hostname === 'cdn.stalhub.dev' &&
+				/\.(png|jpg|webp|svg)$/.test(path)
+			)
 				return route.fulfill({ contentType: 'image/png', body: pixel })
 		}
 		if (

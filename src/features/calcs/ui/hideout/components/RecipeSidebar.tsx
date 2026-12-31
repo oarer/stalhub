@@ -3,11 +3,11 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { memo, useMemo, useState } from 'react'
-import { Accordion } from '@/components/ui/Accordion'
-import Input from '@/components/ui/Input'
-import Sidebar from '@/components/ui/sideBar/SideBar'
+import { Accordion } from '@/components/ui'
+import { Input } from '@/components/ui'
+import Sidebar from '@/components/domain/sidebar/SideBar'
 import type { Locale } from '@/entities/items'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { ItemListing } from '@/types/api.type'
 import type { Hideout } from '@/types/hideout.type'
 import { messageToString } from '@/utils/itemUtils'
@@ -120,7 +120,7 @@ export const RecipeSidebar = memo(function RecipeSidebar({
 								className={cn(
 									'hover:bg-card flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-left transition-colors',
 									selectedItem === recipe.id &&
-										'text-primary font-semibold'
+										'text-primary'
 								)}
 								key={recipe.id}
 								onClick={() => onItemChange(recipe.id)}
@@ -134,7 +134,7 @@ export const RecipeSidebar = memo(function RecipeSidebar({
 										width={32}
 									/>
 								)}
-								<span className="truncate text-sm font-semibold">
+								<span className="truncate text-sm">
 									{recipe.name}
 								</span>
 							</button>

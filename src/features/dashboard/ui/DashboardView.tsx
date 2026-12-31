@@ -4,8 +4,8 @@ import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Button } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 import { useDashboardStore } from '../model/dashboard.store'
 import { DashboardCanvas } from './components/DashboardCanvas'
 import { WidgetPickerModal } from './components/WidgetPickerModal'
@@ -25,14 +25,14 @@ export function DashboardView() {
 	}
 
 	return (
-		<section className="flex h-dvh w-full flex-col">
-			<div className="mx-auto flex w-full max-w-400 flex-col items-center gap-4 px-4 pt-24 pb-5 text-center lg:pt-34">
+		<div className="flex h-dvh w-full min-w-0 flex-col">
+			<div className="flex w-full flex-col items-center gap-4 text-center">
 				<h1
-					className={`${mtsExtended.className} text-2xl font-semibold tracking-tight md:text-3xl xl:text-4xl`}
+					className={`${mtsExtended.className} text-2xl tracking-tight md:text-3xl xl:text-4xl`}
 				>
 					{t('dashboard.title')}
 				</h1>
-				<p className="text-foreground text-[16px] font-medium">
+				<p className="text-foreground text-[16px]">
 					{t('dashboard.subtitle')}
 				</p>
 
@@ -77,10 +77,10 @@ export function DashboardView() {
 							icon="lucide:layout-grid"
 						/>
 						<div className="flex flex-col gap-1">
-							<p className="text-lg font-medium">
+							<p className="text-lg">
 								{t('dashboard.emptyTitle')}
 							</p>
-							<p className="text-foreground text-sm font-medium">
+							<p className="text-foreground text-sm">
 								{t('dashboard.emptySubtitle')}
 							</p>
 						</div>
@@ -98,6 +98,6 @@ export function DashboardView() {
 			</div>
 
 			<WidgetPickerModal onOpenChange={setPickerOpen} open={pickerOpen} />
-		</section>
+		</div>
 	)
 }

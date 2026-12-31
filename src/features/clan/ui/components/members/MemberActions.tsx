@@ -4,10 +4,10 @@ import { Icon } from '@iconify/react'
 import type { UseMutationResult } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import type { ClanMember } from '@/types/clan/clan.type'
 
 interface Props {
@@ -107,7 +107,7 @@ export function MemberActions({
 						</Modal.Title>
 					</Modal.Header>
 					<Modal.Body>
-						<p className="text-sm font-semibold">
+						<p className="text-sm">
 							{t('clan.members.deleteConfirm', {
 								name: member.name,
 							})}

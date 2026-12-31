@@ -5,12 +5,12 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Pagination } from '@/components/ui/Pagination'
-import { Table } from '@/components/ui/Table'
+import { Badge } from '@/components/ui'
+import { buttonVariants } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Pagination } from '@/components/ui'
+import { Table } from '@/components/ui'
 import { adminClanQueries } from '@/entities/admin'
 import { useDebounce } from '@/hooks/useDebounce'
 
@@ -34,7 +34,7 @@ export default function ClansAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.clans.title')}
 				</h1>
 				<span className="text-sm text-neutral-400">
@@ -86,7 +86,7 @@ export default function ClansAdminView() {
 								<Table.Row key={clan.id}>
 									<Table.Cell>
 										<Link
-											className="font-semibold text-sky-400 hover:underline"
+											className="text-sky-400 hover:underline"
 											href={`/admin/clans/${clan.id}`}
 										>
 											{clan.name}
@@ -128,10 +128,14 @@ export default function ClansAdminView() {
 										)}
 									</Table.Cell>
 									<Table.Cell>
-										<Link href={`/admin/clans/${clan.id}`}>
-											<Button size="sm" variant="ghost">
-												<Icon icon="lucide:eye" />
-											</Button>
+										<Link
+											className={buttonVariants({
+												size: 'sm',
+												variant: 'ghost',
+											})}
+											href={`/admin/clans/${clan.id}`}
+										>
+											<Icon icon="lucide:eye" />
 										</Link>
 									</Table.Cell>
 								</Table.Row>

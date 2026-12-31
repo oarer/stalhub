@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
 import { useDashboardStore } from '../../model/dashboard.store'
 import {
 	WIDGETS,
@@ -49,7 +49,7 @@ export function WidgetPickerModal({
 			>
 				<Modal.Header>
 					<Modal.Title>{t('dashboard.addWidget')}</Modal.Title>
-					<Modal.Description className="font-semibold">
+					<Modal.Description>
 						{t('dashboard.addWidgetSubtitle')}
 					</Modal.Description>
 				</Modal.Header>
@@ -70,7 +70,7 @@ export function WidgetPickerModal({
 
 						return (
 							<div className="flex flex-col gap-2" key={category}>
-								<p className="text-foreground text-sm font-semibold">
+								<p className="text-foreground text-sm">
 									{t(`dashboard.categories.${category}`)}
 								</p>
 								<div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -85,7 +85,7 @@ export function WidgetPickerModal({
 												className="text-primary text-xl"
 												icon={widget.icon}
 											/>
-											<span className="text-sm font-semibold">
+											<span className="text-sm">
 												{t(widget.titleKey)}
 											</span>
 											{widget.requiresAuth && (

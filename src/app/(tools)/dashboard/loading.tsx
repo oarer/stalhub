@@ -1,9 +1,9 @@
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui'
 
 export default function LoadingDashboard() {
 	return (
-		<section className="flex h-dvh w-full flex-col">
-			<div className="mx-auto flex w-full max-w-400 flex-col items-center gap-4 px-4 pt-24 pb-5 lg:pt-34">
+		<div className="flex h-dvh w-full min-w-0 flex-col">
+			<div className="flex w-full flex-col items-center gap-4">
 				<Skeleton className="h-9 w-64" />
 				<Skeleton className="h-5 w-80" />
 			</div>
@@ -12,6 +12,6 @@ export default function LoadingDashboard() {
 				<Skeleton className="h-64 w-full lg:h-full" />
 				<Skeleton className="h-64 w-full lg:h-full" />
 			</div>
-		</section>
+		</div>
 	)
 }

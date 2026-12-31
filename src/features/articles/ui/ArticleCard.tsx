@@ -1,10 +1,10 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/ui/Badge'
-import Username from '@/components/ui/user/Username'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
+import Username from '@/components/domain/user/Username'
 import {
 	type Article,
 	MAX_VISIBLE_TAGS,
@@ -31,8 +31,8 @@ export function ArticleCard({ article }: ArticleCardProps) {
 		'updated_at' in article ? article.updated_at : article.created_at
 
 	return (
-		<Link
-			className="group/card bg-card hover:bg-muted flex flex-col gap-2 rounded-lg p-3.5 transition-all hover:shadow-sm"
+		<Card.Link
+			className="group/card hover:border-border flex flex-col gap-2.5 px-5 py-4 transition-colors"
 			href={
 				isOwn
 					? `/me/articles/${article.id}/edit`
@@ -40,7 +40,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
 			}
 		>
 			<div className="flex items-center gap-2">
-				<h3 className="truncate text-sm font-semibold">
+				<h3 className="truncate text-[0.8125rem] text-white">
 					{article.title}
 				</h3>
 				{isOwn && (
@@ -50,14 +50,14 @@ export function ArticleCard({ article }: ArticleCardProps) {
 				)}
 			</div>
 
-			<div className="text-foreground flex items-center gap-2 text-xs">
+			<div className="text-muted-foreground flex items-center gap-2 font-mono text-[0.625rem]">
 				{article.stars_count > 0 && (
-					<div className="flex items-center gap-2">
-						<Icon icon="lucide:star" />
+					<div className="flex items-center gap-1">
+						<Icon className="size-3.5" icon="lucide:star" />
 						{article.stars_count}
 					</div>
 				)}
-				<p className={`font-mono font-semibold`}>
+				<p>
 					{author && (
 						<>
 							<Username user={author} /> ·{' '}
@@ -68,22 +68,22 @@ export function ArticleCard({ article }: ArticleCardProps) {
 			</div>
 
 			{tags.length > 0 && (
-				<div className="flex flex-wrap gap-1">
+				<div className="flex flex-wrap gap-1.5">
 					{tags.slice(0, MAX_VISIBLE_TAGS).map((tag) => (
 						<span
-							className="bg-border-secondary text-foreground rounded-md px-1.5 py-0.5 text-xs font-semibold"
+							className="border-border/70 text-muted-foreground rounded-lg border bg-white/2 px-1.5 py-0.5 font-mono text-[0.625rem]"
 							key={tag}
 						>
 							{tag}
 						</span>
 					))}
 					{tags.length > MAX_VISIBLE_TAGS && (
-						<span className="text-foreground text-xs font-semibold">
+						<span className="text-muted-foreground font-mono text-[0.625rem]">
 							+{tags.length - MAX_VISIBLE_TAGS}
 						</span>
 					)}
 				</div>
 			)}
-		</Link>
+		</Card.Link>
 	)
 }

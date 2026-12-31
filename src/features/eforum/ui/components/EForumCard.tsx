@@ -1,7 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { CLink } from '@/components/ui/Link'
+import { Card } from '@/components/ui'
+import { CLink } from '@/components/ui'
 import { formatDate } from '@/lib/date'
 import type {
 	EForumBlock,
@@ -29,7 +30,7 @@ export function renderWithMentions(text: string) {
 			const username = part.slice(1)
 			return (
 				<a
-					className={`text-primary font-mono font-semibold hover:underline`}
+					className={`text-primary font-mono hover:underline`}
 					href={profileUrl(username)}
 					key={i}
 					rel="noreferrer"
@@ -56,7 +57,7 @@ function ForumAvatar({
 	if (!href) {
 		return (
 			<span
-				className="bg-primary/10 text-primary flex shrink-0 items-center justify-center rounded-full text-[10px] font-semibold uppercase"
+				className="bg-primary/10 text-primary flex shrink-0 items-center justify-center rounded-full text-[10px] uppercase"
 				style={{ height: size, width: size }}
 			>
 				{username.slice(0, 2)}
@@ -87,7 +88,7 @@ function QuoteBlock({ quote }: { quote: EForumQuote }) {
 						username={name}
 					/>
 					<a
-						className={`text-muted-foreground hover:text-primary font-mono text-xs font-semibold`}
+						className={`text-muted-foreground hover:text-primary font-mono text-xs`}
 						href={
 							quote.authorUrl ??
 							(quote.author ? profileUrl(quote.author) : '#')
@@ -100,7 +101,7 @@ function QuoteBlock({ quote }: { quote: EForumQuote }) {
 					</a>
 				</div>
 			)}
-			<p className="font-semibold whitespace-pre-line">
+			<p className="whitespace-pre-line">
 				{renderWithMentions(quote.text)}
 			</p>
 		</div>
@@ -135,7 +136,7 @@ export default function DevTrackerCard({
 	const title = comment.discussion.title
 
 	return (
-		<article className="bg-card ring-primary/50 md:bg-card/50 flex flex-col gap-3 rounded-xl px-5 py-4 shadow-lg ring-2 md:backdrop-blur-md">
+		<Card.Root className="flex flex-col gap-3">
 			<header className="flex flex-wrap items-center gap-x-3 gap-y-1">
 				<a
 					className="flex items-center gap-2"
@@ -148,13 +149,13 @@ export default function DevTrackerCard({
 						username={comment.author.displayName}
 					/>
 					<span
-						className={`text-primary font-mono text-sm font-semibold hover:underline`}
+						className={`text-primary font-mono text-sm hover:underline`}
 					>
 						{comment.author.displayName}
 					</span>
 				</a>
 				<span
-					className={`text-muted-foreground font-mono text-xs font-semibold`}
+					className={`text-muted-foreground font-mono text-xs`}
 				>
 					{formatDate(comment.createdAt)}
 				</span>
@@ -171,7 +172,7 @@ export default function DevTrackerCard({
 			</header>
 
 			{title && (
-				<p className="text-muted-foreground text-xs font-semibold">
+				<p className="text-muted-foreground text-xs">
 					{title}
 				</p>
 			)}
@@ -184,7 +185,7 @@ export default function DevTrackerCard({
 					/>
 				) : block.text ? (
 					<p
-						className="text-sm font-semibold whitespace-pre-line"
+						className="text-sm whitespace-pre-line"
 						key={`t-${i}`}
 					>
 						{renderWithMentions(block.text)}
@@ -231,6 +232,6 @@ export default function DevTrackerCard({
 					))}
 				</div>
 			)}
-		</article>
+		</Card.Root>
 	)
 }

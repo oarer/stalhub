@@ -1,11 +1,11 @@
 'use client'
 import { Icon } from '@iconify/react'
 import Link from 'next/link'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
 
 const classNames = {
 	focus: 'focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[3px]',
-	tab: 'flex items-center gap-2 px-3.5 py-2.5 rounded-lg font-semibold text-sm aria-[current]:bg-primary aria-[current]:text-primary-foreground max-[760px]:text-xs max-[760px]:p-[9px]',
+	tab: 'flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm aria-[current]:bg-primary aria-[current]:text-primary-foreground max-[760px]:text-xs max-[760px]:p-[9px]',
 }
 
 export default function Map3DHeader({

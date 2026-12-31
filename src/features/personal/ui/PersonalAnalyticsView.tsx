@@ -9,13 +9,11 @@ import {
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Skeleton } from '@/components/ui/Skeleton'
-import { Tabs } from '@/components/ui/Tabs'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { Modal, Skeleton, Tabs, toast } from '@/components/ui'
 import { exboQueries } from '@/entities/exbo'
 import { personalQueries, personalService } from '@/entities/personal'
 import { Regions } from '@/types/api.type'
@@ -45,22 +43,33 @@ function apiError(e: unknown, fallback: string): string {
 
 export default function PersonalAnalyticsView() {
 	const qc = useQueryClient()
+	const t = useTranslations()
 	const { data: profile } = useSuspenseQuery(personalQueries.getMe())
 
-	if (!profile)
-		return (
-			<LinkCharacter
-				onLinked={() =>
-					qc.invalidateQueries({ queryKey: ['personal'] })
-				}
-			/>
-		)
-
 	return (
-		<AnalyticsContent
-			key={profile.character_name}
-			onChanged={() => qc.invalidateQueries({ queryKey: ['personal'] })}
-		/>
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				crumbs={[
+					{ label: t('me.nav.home'), href: '/me' },
+					{ label: t('me.nav.analytics') },
+				]}
+				title={t('me.nav.analytics')}
+			/>
+			{!profile ? (
+				<LinkCharacter
+					onLinked={() =>
+						qc.invalidateQueries({ queryKey: ['personal'] })
+					}
+				/>
+			) : (
+				<AnalyticsContent
+					key={profile.character_name}
+					onChanged={() =>
+						qc.invalidateQueries({ queryKey: ['personal'] })
+					}
+				/>
+			)}
+		</div>
 	)
 }
 
@@ -86,10 +95,22 @@ function LinkCharacter({ onLinked }: { onLinked: () => void }) {
 	}
 
 	return (
-		<div className="flex flex-col gap-4 p-5">
-			<div>
-				<h2 className="text-lg font-semibold">{t('title')}</h2>
-				<p className="text-muted-foreground text-sm">{t('linkHint')}</p>
+		<Card.Root className="flex flex-col gap-5">
+			<div className="flex items-start gap-3.5">
+				<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+					<Icon
+						className="text-base"
+						icon="lucide:user-round-search"
+					/>
+				</span>
+				<div className="flex min-w-0 flex-col gap-1">
+					<h2 className="text-[0.8125rem] text-white">
+						{t('title')}
+					</h2>
+					<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
+						{t('linkHint')}
+					</p>
+				</div>
 			</div>
 			<div className="flex flex-wrap gap-2">
 				{([Regions.RU, Regions.EU, Regions.NA] as Regions[]).map(
@@ -106,20 +127,20 @@ function LinkCharacter({ onLinked }: { onLinked: () => void }) {
 				)}
 			</div>
 			{characters && characters.length > 0 && (
-				<div className="flex flex-col gap-2">
-					<p className="text-muted-foreground text-sm">
+				<div className="flex flex-col">
+					<p className="text-muted-foreground pb-2 font-mono text-[0.625rem]">
 						{t('yourCharacters')}
 					</p>
 					{characters.map((c) => (
 						<button
-							className="bg-accent flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm transition hover:brightness-110"
+							className="border-border/70 flex cursor-pointer items-center justify-between border-b py-3 text-left text-[0.75rem] text-white/90 transition-colors last:border-b-0 hover:bg-white/5"
 							disabled={busy}
 							key={c.uuid}
 							onClick={() => submit(c.username)}
 							type="button"
 						>
-							<span className="font-medium">{c.username}</span>
-							<span className="text-muted-foreground text-xs">
+							<span>{c.username}</span>
+							<span className="text-muted-foreground font-mono text-[0.625rem]">
 								{t('track')}
 							</span>
 						</button>
@@ -139,7 +160,7 @@ function LinkCharacter({ onLinked }: { onLinked: () => void }) {
 					{t('linkAction')}
 				</Button>
 			</div>
-		</div>
+		</Card.Root>
 	)
 }
 
@@ -282,34 +303,34 @@ function AnalyticsContent({ onChanged }: { onChanged: () => void }) {
 	const selectedDelta = totalDeltas.get(statId) ?? 0
 
 	return (
-		<div className="flex flex-col gap-4">
-			<div className="flex flex-col gap-3 p-5">
-				<div className="flex flex-wrap items-center justify-between gap-3">
-					<div className="flex items-center gap-3">
-						<div className="bg-card rounded-lg p-1">
+		<div className="flex min-w-0 flex-col gap-7">
+			<Card.Root className="flex flex-col gap-4">
+				<div className="flex flex-wrap items-center justify-between gap-4">
+					<div className="flex items-center gap-3.5">
+						<div className="border-border/70 flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-white/2">
 							{summary?.last?.profile?.alliance ? (
 								<Image
 									alt={summary.last.profile.alliance}
-									height={28}
+									height={32}
 									src={`/images/alliance/${summary.last.profile.alliance}.png`}
-									width={28}
+									width={32}
 								/>
 							) : (
-								<Icon className="size-7" icon="lucide:user" />
+								<Icon className="size-5" icon="lucide:user" />
 							)}
 						</div>
-						<div>
-							<h2 className="text-lg font-semibold">
+						<div className="flex min-w-0 flex-col gap-1">
+							<h2 className="text-[0.8125rem] text-white">
 								{profile.character_name}
 							</h2>
-							<p className="text-muted-foreground text-sm">
+							<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
 								{profile.region} ·{' '}
 								{t('snapshots', { n: summary?.snapshots ?? 0 })}
 								{profile.last_snapshot_at &&
 									` · ${new Date(profile.last_snapshot_at).toLocaleString(locale)}`}
 							</p>
 							{summary?.last?.profile?.clan && (
-								<p className="text-muted-foreground text-sm">
+								<p className="text-muted-foreground font-mono text-[0.625rem]">
 									[{summary.last.profile.clan.tag}]{' '}
 									{summary.last.profile.clan.name}
 								</p>
@@ -347,7 +368,7 @@ function AnalyticsContent({ onChanged }: { onChanged: () => void }) {
 									{t.rich('unlinkBody', {
 										name: ` «${profile.character_name}»`,
 										span: (chunks) => (
-											<span className="text-primary font-mono text-sm font-semibold">
+											<span className="text-primary font-mono text-sm">
 												{chunks}
 											</span>
 										),
@@ -387,7 +408,7 @@ function AnalyticsContent({ onChanged }: { onChanged: () => void }) {
 				</div>
 				{publicUrl ? (
 					<button
-						className="bg-accent text-primary cursor-pointer truncate rounded-lg px-3 py-2 text-left text-sm hover:underline"
+						className="border-border/70 text-primary cursor-pointer truncate rounded-xl border bg-white/2 px-3 py-2 text-left font-mono text-[0.625rem] hover:bg-white/5"
 						onClick={() => {
 							navigator.clipboard.writeText(publicUrl)
 							toast.success(t('copied'))
@@ -397,11 +418,11 @@ function AnalyticsContent({ onChanged }: { onChanged: () => void }) {
 						{publicUrl}
 					</button>
 				) : (
-					<p className="text-muted-foreground text-xs">
+					<p className="text-muted-foreground font-mono text-[0.625rem]">
 						{t('privateHint')}
 					</p>
 				)}
-			</div>
+			</Card.Root>
 
 			<Tabs.Root onValueChange={setTab} value={tab}>
 				<Tabs.List className="grid grid-cols-3">
@@ -418,7 +439,7 @@ function AnalyticsContent({ onChanged }: { onChanged: () => void }) {
 					{isLoading ? (
 						<Skeleton className="h-64 w-full" />
 					) : (summary?.snapshots ?? 0) === 0 ? (
-						<Card.Root className="text-muted-foreground p-5 text-sm">
+						<Card.Root className="text-muted-foreground font-mono text-[0.625rem]">
 							{t('noSnapshots')}
 						</Card.Root>
 					) : (
@@ -429,19 +450,19 @@ function AnalyticsContent({ onChanged }: { onChanged: () => void }) {
 									const d = totalDeltas.get(id) ?? 0
 									return (
 										<button
-											className={`cursor-pointer rounded-xl p-3 text-left ring-2 transition hover:brightness-110 ${
+											className={`smooth cursor-pointer rounded-2xl border px-4 py-3 text-left transition-colors ${
 												statId === id
-													? 'bg-primary/10 ring-primary/60'
-													: 'bg-card ring-primary/30'
+													? 'border-primary/60 bg-primary/10'
+													: 'border-border/70 bg-white/2 hover:bg-white/5'
 											}`}
 											key={id}
 											onClick={() => setStatId(id)}
 											type="button"
 										>
-											<p className="text-muted-foreground text-xs">
+											<p className="text-muted-foreground text-[0.6875rem]">
 												{statLabel(id)}
 											</p>
-											<p className="truncate text-xl font-semibold">
+											<p className="truncate text-xl text-white">
 												{v !== undefined
 													? formatStatValue(
 															id,
@@ -451,7 +472,7 @@ function AnalyticsContent({ onChanged }: { onChanged: () => void }) {
 													: '—'}
 											</p>
 											<p
-												className={`text-xs ${d >= 0 ? 'text-primary' : 'text-destructive'}`}
+												className={`font-mono text-[0.625rem] ${d >= 0 ? 'text-primary' : 'text-destructive'}`}
 											>
 												{formatDelta(id, d, locale)} ·{' '}
 												{t('forPeriod')}
@@ -461,7 +482,7 @@ function AnalyticsContent({ onChanged }: { onChanged: () => void }) {
 								})}
 							</div>
 
-							<Card.Root className="flex flex-col gap-3 p-5">
+							<Card.Root className="flex flex-col gap-4">
 								<div className="flex flex-wrap items-center justify-between gap-2">
 									<MetricSelect
 										derivedIds={derivedIds}
@@ -495,8 +516,8 @@ function AnalyticsContent({ onChanged }: { onChanged: () => void }) {
 									</div>
 								</div>
 
-								<div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-									<span className="font-medium">
+								<div className="flex flex-wrap gap-x-4 gap-y-1 text-[0.75rem]">
+									<span className="text-white/90">
 										{statLabel(statId)}
 									</span>
 									<span

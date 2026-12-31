@@ -2,9 +2,9 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import type { ClanMember, GoldDrop } from '@/types/clan/clan.type'
 import { mskLabel } from './gold.utils'
 
@@ -57,14 +57,12 @@ export function AttendeesModal({
 									variant={'secondary'}
 								>
 									<div className="flex gap-2">
-										<div className="bg-card flex size-8 items-center justify-center rounded-full text-sm font-semibold">
+										<div className="border-border/70 flex size-8 items-center justify-center rounded-full border bg-white/2 text-sm">
 											{m.name.charAt(0)}
 										</div>
 										<div className="flex flex-col text-left">
-											<p className="text-sm font-semibold">
-												{m.name}
-											</p>
-											<p className="text-muted-foreground text-xs font-semibold">
+											<p className="text-sm">{m.name}</p>
+											<p className="text-muted-foreground text-xs">
 												{m.user?.name ?? m.rank}
 											</p>
 										</div>

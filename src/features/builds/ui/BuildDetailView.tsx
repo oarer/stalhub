@@ -2,7 +2,8 @@
 
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { ShareButton } from '@/components/ui/ShareButton'
+import { Card } from '@/components/ui'
+import { ShareButton } from '@/components/ui'
 import { buildApiQueries, buildApiService } from '@/entities/build-api'
 import { useAuthStore } from '@/entities/session'
 import {
@@ -92,9 +93,9 @@ export default function BuildDetailView({ id }: { id: string }) {
 			/>
 
 			<article className="flex flex-col gap-4">
-				<div className="border-primary/20 bg-muted/20 rounded-2xl border p-4">
+				<Card.Root className="p-4">
 					<BuildPreview build={build} />
-				</div>
+				</Card.Root>
 			</article>
 
 			<div className="border-primary/25 border-t pt-6">

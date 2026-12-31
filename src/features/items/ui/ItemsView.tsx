@@ -6,8 +6,8 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Card } from '@/components/ui/Card'
-import { CLink } from '@/components/ui/Link'
+import { Card } from '@/components/ui'
+import { CLink } from '@/components/ui'
 import {
 	type DamageDistanceInfoBlock,
 	type InfoBlock,
@@ -157,11 +157,11 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 	}, [data.infoBlocks, locale])
 
 	return (
-		<section className="mx-auto grid max-w-360 grid-cols-1 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 lg:grid-cols-[60%_40%] lg:pt-36">
+		<div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[60%_40%]">
 			<div className="space-y-4">
 				<Card.Root>
 					<Card.Header className="space-y-4">
-						<Card.Title className="mx-auto">
+						<div className="mx-auto">
 							<Image
 								alt={
 									messageToString(data.name, locale) || 'item'
@@ -170,11 +170,11 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 								src={iconUrl}
 								width={128}
 							/>
-						</Card.Title>
+						</div>
 
 						<div className="space-y-2 text-center">
 							<h1
-								className={`${mtsExtended.className} text-xl font-semibold`}
+								className={`${mtsExtended.className} text-xl`}
 								style={{
 									color:
 										infoColorMap[data.color as InfoColor] ||
@@ -183,13 +183,13 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 							>
 								{messageToString(data.name, locale) || data.id}
 							</h1>
-							<p className="text-foreground text-sm font-medium">
+							<p className="text-foreground text-sm">
 								{categoryLabel}
 							</p>
 						</div>
 					</Card.Header>
 
-					<Card.Description className="py-3">
+					<Card.Description as="div" className="py-3">
 						{textBlocks.map(({ block, key }) => (
 							<TextBlock
 								block={block}
@@ -216,10 +216,10 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 									/>
 								</span>
 								<div>
-									<p className="text-muted-foreground text-xs font-semibold tracking-widest uppercase">
+									<p className="text-muted-foreground text-xs tracking-widest uppercase">
 										{t('items.auction.title')}
 									</p>
-									<p className="text-foreground text-sm font-medium">
+									<p className="text-foreground text-sm">
 										{t('items.auction.cta')}
 									</p>
 								</div>
@@ -241,7 +241,7 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 
 					{barter && hasBarter && (
 						<div className="space-y-3">
-							<h2 className="text-foreground text-lg font-semibold">
+							<h2 className="text-foreground text-lg">
 								{t('barter.currency_options.barter')}
 							</h2>
 							<Barter data={barter} />
@@ -278,6 +278,6 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 					statOverrides={statOverrides}
 				/>
 			</div>
-		</section>
+		</div>
 	)
 }

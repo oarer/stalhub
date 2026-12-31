@@ -1,1 +1,1 @@
-export { UpgradeView, type UpgradeViewProps } from './UpgradeView'
+export { UpgradeView } from './UpgradeView'

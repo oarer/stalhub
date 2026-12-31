@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
-import { Tabs } from '@/components/ui/Tabs'
+import { Card } from '@/components/ui'
+import { Tabs } from '@/components/ui'
 import type { Lot, LotHistory } from '@/entities/items'
 import type { HotAuctionLotsResult } from '@/hooks/useHotAuctionLots'
 import AuctionAutoRefresh, {
@@ -153,7 +153,7 @@ export default function AuctionTabs({
 				<Tabs.Content value="charts">
 					<div className="flex flex-col gap-4">
 						<section className="flex flex-col gap-2">
-							<h3 className="text-foreground flex items-center gap-2 text-sm font-semibold">
+							<h3 className="text-foreground flex items-center gap-2 text-sm">
 								<Icon
 									className="text-primary text-lg"
 									icon="lucide:landmark"
@@ -164,7 +164,7 @@ export default function AuctionTabs({
 						</section>
 
 						<section className="flex flex-col gap-2">
-							<h3 className="text-foreground flex items-center gap-2 text-sm font-semibold">
+							<h3 className="text-foreground flex items-center gap-2 text-sm">
 								<Icon
 									className="text-primary text-lg"
 									icon="lucide:book-open-text"
@@ -184,7 +184,7 @@ function CountBadge({ value }: { value: number }) {
 	if (value <= 0) return null
 
 	return (
-		<span className="bg-primary/15 text-primary rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums sm:text-[11px]">
+		<span className="bg-primary/15 text-primary rounded-full px-1.5 py-0.5 font-mono text-[10px] tabular-nums sm:text-[11px]">
 			{value}
 		</span>
 	)

@@ -148,7 +148,9 @@ export function buildAllStatKeys(
 	armorsById: Map<string, Item>,
 	containersById: Map<string, Item>,
 	artefactsById: Map<string, Item>,
-	consumablesById: Map<string, Item>
+	consumablesById: Map<string, Item>,
+	knifeById: Map<string, Item>,
+	grenadeById: Map<string, Item>
 ): string[] {
 	const keys = new Set<string>()
 
@@ -179,6 +181,20 @@ export function buildAllStatKeys(
 		const boostItem = consumablesById.get(boostId)
 		if (boostItem) {
 			getItemKeys(boostItem).forEach((k) => keys.add(k))
+		}
+	}
+
+	if (build.knife) {
+		const knifeItem = knifeById.get(build.knife)
+		if (knifeItem) {
+			getItemKeys(knifeItem).forEach((k) => keys.add(k))
+		}
+	}
+
+	if (build.grenade) {
+		const grenadeItem = grenadeById.get(build.grenade)
+		if (grenadeItem) {
+			getItemKeys(grenadeItem).forEach((k) => keys.add(k))
 		}
 	}
 

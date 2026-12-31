@@ -1,7 +1,7 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import type { ChartOptions, TooltipItem } from 'chart.js'
+import type { TooltipItem } from 'chart.js'
 import {
 	BarElement,
 	CategoryScale,
@@ -15,10 +15,9 @@ import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { useMemo } from 'react'
 import { Bar } from 'react-chartjs-2'
-import { montserrat } from '@/app/fonts'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import {
 	alignClass,
 	type ColumnAlign,
@@ -27,7 +26,8 @@ import {
 	getColumnAlign,
 	Table,
 	useTableSort,
-} from '@/components/ui/Table'
+} from '@/components/ui'
+import { Modal } from '@/components/ui'
 import {
 	formatKd,
 	formatKda,
@@ -37,8 +37,8 @@ import {
 } from '@/entities/clan'
 import type { LoadoutData } from '@/entities/loadout'
 import { STAGE_TYPE_COLORS } from '@/features/clan/ui/clan.const'
+import { getBaseBarOptions, getChartColors } from '@/lib/chart-theme'
 import { formatDate, mskDate } from '@/lib/date'
-import { Section } from '@/shared/components/Section'
 import type { ClanMember, GrenadeStagesResponse } from '@/types/clan/clan.type'
 import {
 	ClanMemberGear,
@@ -120,9 +120,7 @@ export function PlayerList({
 	const t = useTranslations()
 
 	const { resolvedTheme } = useTheme()
-	const isDark = resolvedTheme === 'dark'
-	const axisColor = isDark ? '#a3a3a3' : '#525252'
-	const gridColor = isDark ? '#3f3f46' : '#e5e5e5'
+	const palette = getChartColors().palette
 
 	const chartRows = useMemo(() => {
 		if (!selectedPlayer) return []
@@ -147,73 +145,24 @@ export function PlayerList({
 			{
 				label: t('clan.charts.kdShort'),
 				data: chartRows.map((r) => r.kd),
-				backgroundColor: '#0092D1',
-				borderRadius: 4,
+				backgroundColor: palette.chart1,
+				borderRadius: 6,
 			},
 			{
 				label: t('clan.metrics.grenades'),
 				data: chartRows.map((r) => r.grenades),
-				backgroundColor: '#84cc16',
-				borderRadius: 4,
+				backgroundColor: palette.chart4,
+				borderRadius: 6,
 			},
 		],
 	}
 
-	const barOptions: ChartOptions<'bar'> = {
-		maintainAspectRatio: false,
-		responsive: true,
-		plugins: {
-			legend: {
-				display: true,
-				position: 'top',
-				labels: {
-					usePointStyle: true,
-					pointStyle: 'rectRounded',
-					boxWidth: 10,
-					boxHeight: 10,
-					padding: 12,
-					color: isDark ? '#c2c2c2' : '#404040',
-					font: {
-						size: 12,
-						weight: 'bold',
-						family: montserrat.style.fontFamily,
-					},
-				},
-			},
-			title: { display: false },
-			tooltip: {
-				backgroundColor: isDark ? '#080808' : '#fff',
-				titleColor: isDark ? '#fbfbfe' : '#171717',
-				bodyColor: isDark ? '#d4d4d4' : '#525252',
-				borderColor: isDark ? '#3d4a52' : '#e5e5e5',
-				borderWidth: 1,
-				titleFont: { size: 13, weight: 'bold' },
-				bodyFont: { size: 12, weight: 'bold' },
-				padding: 10,
-				callbacks: {
-					label: (item: TooltipItem<'bar'>) =>
-						`${item.dataset.label}: ${Number(item.raw ?? 0).toFixed(2)}`,
-				},
-			},
-		},
-		scales: {
-			x: {
-				ticks: {
-					color: axisColor,
-					maxRotation: 45,
-					font: { size: 11, weight: 'bold' },
-				},
-				grid: { display: false },
-			},
-			y: {
-				beginAtZero: true,
-				ticks: {
-					color: axisColor,
-					font: { size: 11, weight: 'bold' },
-				},
-				grid: { color: gridColor },
-			},
-		},
+	const barOptions = getBaseBarOptions('')
+	if (barOptions.plugins?.tooltip) {
+		barOptions.plugins.tooltip.callbacks = {
+			label: (item: TooltipItem<'bar'>) =>
+				`${item.dataset.label}: ${Number(item.raw ?? 0).toFixed(2)}`,
+		}
 	}
 
 	const columns = useMemo<ColumnDef<PlayerAgg>[]>(
@@ -358,9 +307,17 @@ export function PlayerList({
 	])
 
 	return (
-		<Section title={t('clan.stats.title')}>
-			<div className="rounded-lg p-3">
-				<Table.Root className="font-semibold">
+		<Card.Root className="flex flex-col gap-4 p-5 sm:p-7">
+			<div className="flex items-center gap-3">
+				<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+					<Icon className="text-base" icon="lucide:bar-chart-3" />
+				</span>
+				<h2 className="text-[0.8125rem] text-white">
+					{t('clan.stats.title')}
+				</h2>
+			</div>
+			<div className="flex flex-col">
+				<Table.Root>
 					<Table.Header>
 						{table.getHeaderGroups().map((headerGroup) => (
 							<Table.Row
@@ -436,9 +393,9 @@ export function PlayerList({
 						{selectedPlayer ? (
 							<div className="flex flex-col gap-3">
 								{selectedMember && (
-									<div className="bg-accent/50 rounded-lg px-3 py-2">
+									<div className="border-border/70 rounded-xl border bg-white/2 px-3 py-2">
 										<div className="mb-1 flex items-center gap-2">
-											<p className="text-muted-foreground flex items-center gap-2 text-sm font-semibold">
+											<p className="text-muted-foreground flex items-center gap-2 text-sm">
 												<Icon
 													className="text-base"
 													icon="lucide:shirt"
@@ -479,6 +436,7 @@ export function PlayerList({
 									<div className="h-48">
 										<Bar
 											data={chartData}
+											key={resolvedTheme ?? 'light'}
 											options={barOptions}
 										/>
 									</div>
@@ -493,7 +451,7 @@ export function PlayerList({
 										)
 										.map((s) => (
 											<div
-												className="bg-accent/50 flex items-center justify-between rounded-lg px-3 py-2"
+												className="border-border/70 flex items-center justify-between rounded-xl border bg-white/2 px-3 py-2"
 												key={`${s.session_id}-${s.map_name}`}
 											>
 												<div className="flex flex-col gap-2">
@@ -510,11 +468,11 @@ export function PlayerList({
 																`clan.stage.${s.type}`
 															)}
 														</Badge>
-														<span className="font-semibold">
+														<span>
 															{s.map_name || '—'}
 														</span>
 														<span
-															className={`rounded px-1.5 py-0.5 text-xs font-semibold ${
+															className={`rounded px-1.5 py-0.5 text-xs ${
 																s.victory
 																	? 'text-success bg-green-500/20'
 																	: 'text-destructive bg-red-500/20'
@@ -529,14 +487,14 @@ export function PlayerList({
 																	)}
 														</span>
 													</div>
-													<span className="text-foreground font-mono text-xs font-semibold">
+													<span className="text-foreground font-mono text-xs">
 														{formatDate(
 															s.started_at
 														)}
 													</span>
 												</div>
 												<span
-													className={`text-foreground font-mono text-sm font-semibold`}
+													className={`text-foreground font-mono text-sm`}
 												>
 													{s.kills}{' '}
 													{t(
@@ -548,7 +506,7 @@ export function PlayerList({
 													)}
 													. |{' '}
 													<span
-														className={`font-semibold ${kdClass(s.kills, s.deaths)}`}
+														className={`${kdClass(s.kills, s.deaths)}`}
 													>
 														{formatKd(
 															s.kills,
@@ -567,6 +525,6 @@ export function PlayerList({
 					</Modal.Footer>
 				</Modal.Content>
 			</Modal.Root>
-		</Section>
+		</Card.Root>
 	)
 }

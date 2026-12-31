@@ -2,11 +2,11 @@
 
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
-import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { mtsWide } from '@/app/fonts'
+import { Card } from '@/components/ui'
 import { allianceBackground } from '@/entities/user'
 import type { Regions } from '@/types/api.type'
+import { cn } from '@/shared/lib/cn'
 import type { PlayerResponse } from '@/types/player.type'
 
 interface Props {
@@ -18,11 +18,14 @@ export function CharacterCard({ character, region }: Props) {
 	const t = useTranslations()
 
 	return (
-		<Link
-			className={`${allianceBackground[character.alliance] ?? 'bg-card'} flex items-center gap-3 rounded-lg p-3 transition-all hover:brightness-90`}
+		<Card.Link
+			className={cn(
+				allianceBackground[character.alliance],
+				'flex items-center gap-3 p-3 transition-all hover:brightness-110'
+			)}
 			href={`/player/${region}/${character.username}`}
 		>
-			<div className="bg-card rounded-lg p-1">
+			<div className="bg-card/60 rounded-xl border border-white/6 p-1.5">
 				{character.alliance ? (
 					<Image
 						alt={character.alliance}
@@ -36,19 +39,17 @@ export function CharacterCard({ character, region }: Props) {
 			</div>
 
 			<div className="flex flex-col gap-0.5">
-				<h3
-					className={`${mtsWide.className} text-md truncate font-medium`}
-				>
+				<h3 className="truncate text-[0.8125rem] font-semibold text-white">
 					{character.username}
 				</h3>
 
 				{character.clan && (
-					<span className="text-muted-foreground text-xs font-semibold">
+					<span className="text-muted-foreground text-xs">
 						{character.clan.info.name} ·{' '}
 						{t(`player.rank.${character.clan.member.rank}`)}
 					</span>
 				)}
 			</div>
-		</Link>
+		</Card.Link>
 	)
 }

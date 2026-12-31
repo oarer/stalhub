@@ -3,11 +3,11 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { CheckBox } from '@/components/ui/CheckBox'
-import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
-import { toast } from '@/components/ui/Toast'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Combobox, type ComboboxOption } from '@/components/ui'
+import { toast } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import { WAYPOINT_ICON_OPTIONS } from './constants'
 import type { MarkerEditorEngine } from './engine'
 import type { UiSnapshot, WaypointRow } from './types'
@@ -19,7 +19,7 @@ function WaypointList({ waypoints }: { waypoints: WaypointRow[] }) {
 
 	if (!waypoints.length) {
 		return (
-			<p className="text-muted-foreground text-xs leading-relaxed font-semibold">
+			<p className="text-muted-foreground text-xs leading-relaxed">
 				{t('noMarkers')}
 			</p>
 		)
@@ -35,11 +35,11 @@ function WaypointList({ waypoints }: { waypoints: WaypointRow[] }) {
 					className="border-border/60 border-b px-2 py-1.5 text-xs last:border-b-0"
 					key={wp.key}
 				>
-					<p className="font-semibold">
+					<p>
 						{wp.buffer ? '[B] ' : ''}
 						{wp.name}
 					</p>
-					<p className="text-muted-foreground text-xs leading-relaxed font-semibold">
+					<p className="text-muted-foreground text-xs leading-relaxed">
 						{t('color')}{' '}
 						<span
 							className="border-foreground/45 inline-block h-2.5 w-2.5 rounded-sm border align-baseline"
@@ -47,18 +47,18 @@ function WaypointList({ waypoints }: { waypoints: WaypointRow[] }) {
 						/>
 						{` ${wp.colorHex}`}
 					</p>
-					<p className="text-muted-foreground text-xs leading-relaxed font-semibold">
+					<p className="text-muted-foreground text-xs leading-relaxed">
 						X: {wp.x.toFixed(2)} Y: {wp.y.toFixed(2)} Z:{' '}
 						{wp.z.toFixed(2)}
 					</p>
-					<p className="text-muted-foreground text-xs leading-relaxed font-semibold">
+					<p className="text-muted-foreground text-xs leading-relaxed">
 						Tile X: {wp.tileX.toFixed(2)} Tile Z:{' '}
 						{wp.tileZ.toFixed(2)}
 					</p>
 				</div>
 			))}
 			{rest > 0 && (
-				<p className="text-muted-foreground px-2 py-1.5 text-xs font-medium">
+				<p className="text-muted-foreground px-2 py-1.5 text-xs">
 					{t('moreMarkers', { rest, shown: shown.length })}
 				</p>
 			)}
@@ -145,7 +145,7 @@ function NumberField({
 	return (
 		<input
 			className={cn(
-				'border-muted bg-card text-foreground placeholder:text-muted-foreground focus:border-primary w-full rounded-lg border-2 px-2.5 py-1.5 font-semibold transition-all duration-300 outline-none',
+				'border-muted bg-card text-foreground placeholder:text-muted-foreground focus:border-primary w-full rounded-lg border-2 px-2.5 py-1.5 transition-all duration-300 outline-none',
 				className
 			)}
 			id={id}
@@ -201,7 +201,7 @@ export default function EngineControls({ engineOf, ui }: EngineControlsProps) {
 
 	return (
 		<div className="order-2 flex h-1/2 w-full shrink-0 flex-col gap-3 overflow-y-auto p-4 md:order-1 md:h-full md:w-80">
-			<p className="text-foreground text-sm font-semibold">
+			<p className="text-foreground text-sm">
 				{t('tools')}
 			</p>
 
@@ -220,12 +220,12 @@ export default function EngineControls({ engineOf, ui }: EngineControlsProps) {
 			>
 				{t('selectImage')}
 			</Button>
-			<p className="text-muted-foreground text-xs leading-relaxed font-semibold">
+			<p className="text-muted-foreground text-xs leading-relaxed">
 				{ui?.sourceNote ?? t('originalNotLoaded')}
 			</p>
 
 			<label
-				className="text-muted-foreground text-xs font-semibold"
+				className="text-muted-foreground text-xs"
 				htmlFor="target-width"
 			>
 				{t('targetResolution')}
@@ -265,12 +265,12 @@ export default function EngineControls({ engineOf, ui }: EngineControlsProps) {
 					value={height}
 				/>
 			</div>
-			<p className="text-muted-foreground text-xs leading-relaxed font-semibold">
+			<p className="text-muted-foreground text-xs leading-relaxed">
 				{width} x {height}
 			</p>
 
 			<label
-				className="text-muted-foreground text-xs font-semibold"
+				className="text-muted-foreground text-xs"
 				htmlFor="gen-icon"
 			>
 				{t('icon')}
@@ -301,7 +301,7 @@ export default function EngineControls({ engineOf, ui }: EngineControlsProps) {
 			</div>
 
 			<label
-				className="text-muted-foreground text-xs font-semibold"
+				className="text-muted-foreground text-xs"
 				htmlFor="sticker-scale"
 			>
 				{t('scale')}
@@ -367,11 +367,11 @@ export default function EngineControls({ engineOf, ui }: EngineControlsProps) {
 					{t('saveCfg')}
 				</Button>
 			</div>
-			<p className="text-muted-foreground text-xs leading-relaxed font-semibold">
+			<p className="text-muted-foreground text-xs leading-relaxed">
 				{ui?.genStats}
 			</p>
 
-			<p className="text-foreground text-sm font-semibold">{t('cfg')}</p>
+			<p className="text-foreground text-sm">{t('cfg')}</p>
 			<input
 				accept=".cfg,.json,application/json,text/plain"
 				className="hidden"
@@ -387,11 +387,11 @@ export default function EngineControls({ engineOf, ui }: EngineControlsProps) {
 			>
 				{t('selectCfg')}
 			</Button>
-			<p className="text-muted-foreground text-xs leading-relaxed font-semibold">
+			<p className="text-muted-foreground text-xs leading-relaxed">
 				{ui?.cfgStatus}
 			</p>
 
-			<p className="text-foreground text-sm font-semibold">
+			<p className="text-foreground text-sm">
 				{t('markers', {
 					total: ui?.waypointTotal ?? 0,
 					selected: ui?.selectedCount ?? 0,
@@ -399,7 +399,7 @@ export default function EngineControls({ engineOf, ui }: EngineControlsProps) {
 			</p>
 			<WaypointList waypoints={ui?.waypoints ?? []} />
 
-			<p className="text-muted-foreground text-xs font-medium">
+			<p className="text-muted-foreground text-xs">
 				{t('help')}
 			</p>
 		</div>

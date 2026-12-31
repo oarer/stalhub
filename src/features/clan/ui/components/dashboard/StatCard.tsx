@@ -1,4 +1,5 @@
 import { Icon } from '@iconify/react'
+import { Card } from '@/components/ui'
 
 export function StatCard({
 	icon,
@@ -10,14 +11,16 @@ export function StatCard({
 	value: number | string
 }) {
 	return (
-		<div className="bg-card flex items-center gap-4 rounded-lg p-4">
-			<Icon className="text-2xl" icon={icon} />
+		<Card.Root className="flex items-center gap-4">
+			<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
+				<Icon className="text-base" icon={icon} />
+			</span>
 			<div>
-				<p className="text-foreground text-[13px] font-medium">
+				<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
 					{label}
 				</p>
-				<p className={`font-mono text-[15px] font-medium`}>{value}</p>
+				<p className="font-mono text-[15px] text-white">{value}</p>
 			</div>
-		</div>
+		</Card.Root>
 	)
 }

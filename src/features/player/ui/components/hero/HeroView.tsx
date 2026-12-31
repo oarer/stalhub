@@ -4,10 +4,10 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import type { CSSProperties } from 'react'
-import { Card } from '@/components/ui/Card'
-import { SocialLinks } from '@/components/ui/user/SocialLinks'
+import { Card } from '@/components/ui'
+import { SocialLinks } from '@/components/ui'
 import { useImageLuminance } from '@/hooks/useImageLuminance'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { Regions } from '@/types/api.type'
 import type { PlayerResponse } from '@/types/player.type'
 import { allianceColors } from '@/types/player.type'
@@ -82,7 +82,10 @@ export default function HeroView({
 					<ProfileStickers customization={data.customization} />
 					<div style={textStyle}>
 						<Card.Header className="relative z-10 space-y-2">
-							<Card.Title className="flex flex-wrap items-center gap-4 text-xl font-semibold md:text-3xl">
+							<Card.Title
+							as="h1"
+							className="flex flex-wrap items-center gap-4 text-xl md:text-3xl"
+						>
 								<span className={allianceColors[data.alliance]}>
 									{t(`player.alliance.${data.alliance}`)}
 								</span>
@@ -98,7 +101,10 @@ export default function HeroView({
 									<PlayerBanBadge exens={data.exens} />
 								)}
 							</Card.Title>
-							<Card.Description className="flex flex-col items-start gap-3">
+							<Card.Description
+								as="div"
+								className="flex flex-col items-start gap-3"
+							>
 								<div className="flex w-full min-w-0 items-start gap-2">
 									<Icon
 										className="mt-0.5 shrink-0 text-xl"
@@ -140,14 +146,14 @@ export default function HeroView({
 									className="text-xl"
 									icon="lucide:trophy"
 								/>
-								<h1 className="text-lg font-semibold">
+								<h2 className="text-lg">
 									{t('player.hero.ach')}
-								</h1>
+								</h2>
 							</div>
 							<AchievementsView
 								data={data.displayedAchievements}
 							/>
-							<p className="font-mono text-sm font-semibold">
+							<p className="font-mono text-sm">
 								{t('player.hero.ach_points')}{' '}
 								{Number(getStatValue(data.stats, 'ach-points'))}
 							</p>

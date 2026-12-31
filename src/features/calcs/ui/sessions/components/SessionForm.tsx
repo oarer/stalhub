@@ -2,11 +2,11 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Alert } from '@/components/ui/Alert'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
-import Input from '@/components/ui/Input'
+import { Alert } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Input } from '@/components/ui'
 
 export interface SessionFormValues {
 	currentLevel: number
@@ -70,7 +70,7 @@ const dailyInputs: {
 
 const group = (icon: string, title: string, children: React.ReactNode) => (
 	<div className="flex flex-col gap-3">
-		<p className="text-muted-foreground flex items-center gap-2 text-sm font-semibold">
+		<p className="text-muted-foreground flex items-center gap-2 text-sm">
 			<Icon className="text-lg" icon={icon} />
 			{title}
 		</p>
@@ -84,12 +84,12 @@ export function SessionForm({ values, onChange }: SessionFormProps) {
 	return (
 		<Card.Root className="flex flex-col gap-4">
 			<Card.Header>
-				<Card.Title>
+				<Card.Title as="h2">
 					<Icon
 						className="text-xl text-neutral-700 dark:text-neutral-300"
 						icon="lucide:sliders-horizontal"
 					/>
-					<h2>{t('sessions.data')}</h2>
+					{t('sessions.data')}
 				</Card.Title>
 			</Card.Header>
 
@@ -175,7 +175,7 @@ export function SessionForm({ values, onChange }: SessionFormProps) {
 				)}
 
 				<div className="flex flex-col gap-3">
-					<p className="text-muted-foreground flex items-center gap-2 text-sm font-semibold">
+					<p className="text-muted-foreground flex items-center gap-2 text-sm">
 						<Icon className="text-lg" icon="lucide:timer-reset" />
 						{t('sessions.spartak_brawl')}
 					</p>
@@ -195,7 +195,7 @@ export function SessionForm({ values, onChange }: SessionFormProps) {
 								}
 							>
 								<p
-									className={`font-mono text-xs font-semibold`}
+									className={`font-mono text-xs`}
 								>
 									{boost === 0
 										? t('sessions.boost_off')

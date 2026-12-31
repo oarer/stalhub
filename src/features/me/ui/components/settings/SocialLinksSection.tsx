@@ -3,9 +3,10 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Section } from '@/shared/components/Section'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { SettingRow } from './SettingRow'
+import { SettingsSection } from './SettingsSection'
 
 export const SOCIAL_NETWORKS = [
 	'telegram',
@@ -61,26 +62,24 @@ export function SocialLinksSection({
 	}
 
 	return (
-		<Section icon="lucide:share-2" title={t('me.settings.socialLinks')}>
-			<div className="flex flex-col gap-2">
-				<p className="text-foreground text-xs font-semibold">
-					{t('me.settings.socialLinksDesc')}
-				</p>
-				<div className="flex flex-col gap-2">
+		<SettingsSection
+			description={t('me.settings.socialLinksDesc')}
+			title={t('me.settings.socialLinks')}
+		>
+			<div className="flex flex-col gap-4">
+				<div className="flex flex-col">
 					{SOCIAL_NETWORKS.map((network) => (
-						<div
-							className="bg-accent/50 flex items-center gap-2 rounded-lg p-2.5"
+						<SettingRow
+							childrenClassName="w-full sm:w-64"
+							icon={SOCIAL_ICONS[network] ?? 'lucide:link'}
 							key={network}
+							title={
+								network.charAt(0).toUpperCase() +
+								network.slice(1)
+							}
 						>
-							<Icon
-								className="text-foreground shrink-0"
-								icon={SOCIAL_ICONS[network] ?? 'lucide:link'}
-							/>
-							<span className="w-20 shrink-0 text-sm font-semibold capitalize">
-								{network}
-							</span>
 							<Input
-								className="flex-1 text-sm"
+								className="w-full"
 								onChange={(e) =>
 									setDrafts((prev) => ({
 										...prev,
@@ -92,21 +91,23 @@ export function SocialLinksSection({
 								)}
 								value={drafts[network] ?? ''}
 							/>
-						</div>
+						</SettingRow>
 					))}
 				</div>
-				<Button
-					className="gap-2 self-end"
-					disabled={!dirty}
-					loading={isPending}
-					onClick={handleSave}
-					size="md"
-					variant="secondary"
-				>
-					<Icon className="text-lg" icon="lucide:check" />
-					<span>{t('me.settings.socialLinksSave')}</span>
-				</Button>
+				<div className="flex justify-end">
+					<Button
+						className="gap-2"
+						disabled={!dirty}
+						loading={isPending}
+						onClick={handleSave}
+						size="sm"
+						variant="secondary"
+					>
+						<Icon className="text-base" icon="lucide:check" />
+						<span>{t('me.settings.socialLinksSave')}</span>
+					</Button>
+				</div>
 			</div>
-		</Section>
+		</SettingsSection>
 	)
 }

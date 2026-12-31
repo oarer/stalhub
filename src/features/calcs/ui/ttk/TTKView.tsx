@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useEffect } from 'react'
 import { mtsWide } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { useTTKStore } from '@/entities/ttk'
 import { useModulesStore } from '@/features/modules'
 import { messageToString } from '@/utils/itemUtils'
@@ -19,11 +19,7 @@ import { useTTKComputations } from './hooks/useTTKComputations'
 import { useTTKData } from './hooks/useTTKData'
 import { useTTKWeaponSlots } from './hooks/useTTKWeaponSlots'
 
-type TTKViewProps = {
-	variant?: 'page' | 'widget'
-}
-
-export function TTKView({ variant = 'page' }: TTKViewProps) {
+export function TTKView() {
 	const ttkData = useTTKData()
 	const modulesLoad = useModulesStore((s) => s.load)
 	const { locale, t, allAmmo } = ttkData
@@ -58,13 +54,7 @@ export function TTKView({ variant = 'page' }: TTKViewProps) {
 	}, [modulesLoad])
 
 	return (
-		<section
-			className={
-				variant === 'widget'
-					? 'flex flex-col gap-4'
-					: 'mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-32 pb-12 lg:pt-36'
-			}
-		>
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
 				<MannequinControls prime={prime} />
 
@@ -72,7 +62,7 @@ export function TTKView({ variant = 'page' }: TTKViewProps) {
 					<div className="flex items-center gap-2">
 						<Icon className="text-lg" icon="lucide:crosshair" />
 						<p
-							className={`${mtsWide.className} text-md font-semibold`}
+							className={`${mtsWide.className} text-md`}
 						>
 							{t('ttk.page.weapon')}
 						</p>
@@ -147,7 +137,7 @@ export function TTKView({ variant = 'page' }: TTKViewProps) {
 									className="text-neutral-400"
 									icon="lucide:plus"
 								/>
-								<p className="text-sm font-medium text-neutral-400">
+								<p className="text-sm text-neutral-400">
 									{t('ttk.page.weapon_add')}
 								</p>
 							</Button>
@@ -159,7 +149,7 @@ export function TTKView({ variant = 'page' }: TTKViewProps) {
 					<div className="flex items-center gap-2">
 						<Icon className="text-lg" icon="lucide:bar-chart-2" />
 						<p
-							className={`${mtsWide.className} text-md font-semibold`}
+							className={`${mtsWide.className} text-md`}
 							style={{ color: focusedItemColor }}
 						>
 							{focusedWeapon
@@ -196,11 +186,11 @@ export function TTKView({ variant = 'page' }: TTKViewProps) {
 			{ttkSeries.length > 0 && (
 				<Card.Root>
 					<HitZoneButtons hitZone={hitZone} onChange={setHitZone} />
-					<Card.Content className="h-72 font-medium">
+					<Card.Content className="h-72">
 						<TTKChart maxDist={maxDist} series={ttkSeries} />
 					</Card.Content>
 				</Card.Root>
 			)}
-		</section>
+		</div>
 	)
 }

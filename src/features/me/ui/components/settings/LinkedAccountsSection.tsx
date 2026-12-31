@@ -3,11 +3,11 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
 import type { User } from '@/entities/user'
 import type { ProviderName } from '@/features/me/ui/hooks/useSettingsMutations'
-import { Section } from '@/shared/components/Section'
 import { SettingRow } from './SettingRow'
+import { SettingsSection } from './SettingsSection'
 
 const PROVIDERS: ProviderName[] = ['discord', 'telegram', 'exbo']
 
@@ -31,29 +31,31 @@ export function LinkedAccountsSection({
 	const t = useTranslations()
 
 	return (
-		<Section icon="lucide:link" title={t('me.settings.linkAccounts')}>
-			<div className="flex flex-col gap-2">
+		<SettingsSection
+			description={t('me.settings.linkAccountsDesc')}
+			title={t('me.settings.linkAccounts')}
+		>
+			<div className="flex flex-col">
 				{PROVIDERS.map((provider) => (
-					<div
-						className="bg-accent/50 flex items-center justify-between rounded-lg p-4"
-						key={provider}
-					>
-						<div className="flex items-center gap-3">
+					<SettingRow
+						icon={
 							<Image
 								alt={`${provider} link`}
-								height={20}
+								height={18}
 								src={`/images/other/${provider}.png`}
-								width={20}
+								width={18}
 							/>
-							<span className="text-sm font-semibold capitalize">
-								{provider}
-							</span>
-						</div>
-
+						}
+						key={provider}
+						title={
+							provider.charAt(0).toUpperCase() + provider.slice(1)
+						}
+					>
 						{providers[provider] !== null ? (
 							<Button
 								className="ring-0"
 								onClick={() => onUnlink(provider)}
+								size="sm"
 								variant="danger"
 							>
 								<Icon icon="lucide:unlink" />
@@ -61,23 +63,26 @@ export function LinkedAccountsSection({
 						) : (
 							<Button
 								onClick={() => onLink(provider)}
+								size="sm"
 								variant="ghost"
 							>
 								<Icon icon="lucide:link" />
 							</Button>
 						)}
-					</div>
+					</SettingRow>
 				))}
 				{exbo && (
 					<SettingRow
 						description={t('me.settings.syncClansDesc')}
+						icon="lucide:refresh-cw"
 						title={t('me.settings.syncClansTitle')}
 					>
 						<Button
-							className="gap-2 self-start"
+							className="gap-2"
 							disabled={isClanSyncPending}
 							loading={isClanSyncPending}
 							onClick={onClanSync}
+							size="sm"
 							variant="secondary"
 						>
 							<Icon
@@ -88,6 +93,6 @@ export function LinkedAccountsSection({
 					</SettingRow>
 				)}
 			</div>
-		</Section>
+		</SettingsSection>
 	)
 }

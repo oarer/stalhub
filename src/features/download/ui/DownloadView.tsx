@@ -35,7 +35,7 @@ export default function DownloadView() {
 	const latest = releases[0] ?? null
 
 	return (
-		<div className="mx-auto flex max-w-6xl flex-col gap-16 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<Hero
 				hasError={hasError}
 				latest={latest}

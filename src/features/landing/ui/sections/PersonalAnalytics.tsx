@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { mtsExtended, mtsWide } from '@/app/fonts'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import { PersonalDemoCard } from './personal-analytics/components/DemoCard'
 import { PERSONAL_FEATURES } from './personal-analytics/config'
 import { FeatureList } from './shared/FeatureList'
@@ -32,7 +32,7 @@ export default function PersonalAnalytics() {
 				</div>
 				<div className="order-1 flex flex-col gap-4 lg:order-2 lg:self-start">
 					<motion.h2
-						className={`${mtsWide.className} text-[40px] leading-none font-semibold sm:text-5xl`}
+						className={`${mtsWide.className} text-[40px] leading-none sm:text-5xl`}
 						initial={{ y: shouldReduceMotion ? 0 : 30, opacity: 0 }}
 						transition={{ duration: 0.6, delay: 0.1 }}
 						viewport={{ once: true }}
@@ -47,7 +47,7 @@ export default function PersonalAnalytics() {
 						})}
 					</motion.h2>
 					<motion.p
-						className={`${mtsExtended.className} text-foreground text-md font-medium`}
+						className={`${mtsExtended.className} text-foreground text-md`}
 						initial={{ y: shouldReduceMotion ? 0 : 30, opacity: 0 }}
 						transition={{ duration: 0.6, delay: 0.2 }}
 						viewport={{ once: true }}
@@ -67,7 +67,7 @@ export default function PersonalAnalytics() {
 						whileInView={{ y: 0, opacity: 1 }}
 					>
 						<CLink
-							className={`${mtsExtended.className} flex w-fit gap-2 rounded-xl font-medium`}
+							className={`${mtsExtended.className} flex w-fit gap-2 rounded-xl`}
 							href="/me/analytics"
 							size="lg"
 							variant="primary"

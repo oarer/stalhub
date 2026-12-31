@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { normalizeUnoFaction } from '../utils/uno.utils'
 
 export function UnoFaction({

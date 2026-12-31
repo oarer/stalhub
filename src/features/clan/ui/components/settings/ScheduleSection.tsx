@@ -2,10 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Switch } from '@/components/ui/Switch'
-import { OptionDropdown } from '@/features/me'
+import { Button, Input, Switch } from '@/components/ui'
+import { OptionDropdown, SettingRow, SettingsSection } from '@/features/me'
 import {
 	type ClanSchedule,
 	type SundayActivity,
@@ -39,82 +37,86 @@ export function ScheduleSection({
 }: ScheduleSectionProps) {
 	const t = useTranslations()
 	return (
-		<div className="bg-card flex flex-col gap-3 rounded-xl px-5 py-4">
-			<div className="flex items-center gap-2 text-lg font-semibold">
-				<Icon className="text-xl" icon="lucide:calendar-days" />
-				{t('clan.settings.scheduleTitle')}
-			</div>
+		<SettingsSection
+			description={t('clan.settings.scheduleDesc')}
+			title={t('clan.settings.scheduleTitle')}
+		>
+			<div className="flex flex-col gap-5">
+				<div className="flex flex-col">
+					<SettingRow
+						icon="lucide:swords"
+						title={t('clan.settings.scheduleFields.brawlsPerWeek')}
+					>
+						<Input
+							className="w-28 font-mono"
+							max={4}
+							min={0}
+							onChange={(e) =>
+								onFieldChange(
+									'brawls_per_week',
+									Number(e.target.value)
+								)
+							}
+							type="number"
+							value={schedule.brawls_per_week}
+						/>
+					</SettingRow>
 
-			<Input
-				label="clan.settings.scheduleFields.brawlsPerWeek"
-				max={4}
-				min={0}
-				onChange={(e) =>
-					onFieldChange('brawls_per_week', Number(e.target.value))
-				}
-				type="number"
-				value={schedule.brawls_per_week}
-			/>
+					<SettingRow
+						description={t('clan.settings.sundayActivityHint')}
+						icon="lucide:calendar-days"
+						title={t('clan.settings.sundayActivityLabel')}
+					>
+						<OptionDropdown
+							onSelect={(value) =>
+								onFieldChange('sunday_activity', value)
+							}
+							options={SUNDAY_OPTIONS}
+							title={
+								SUNDAY_OPTIONS.find(
+									(option) =>
+										option.value ===
+										schedule.sunday_activity
+								)?.label ??
+								'clan.settings.sundayActivities.brawl'
+							}
+							value={schedule.sunday_activity}
+						/>
+					</SettingRow>
 
-			<div className="bg-border-secondary/40 flex items-center justify-between gap-3 rounded-lg px-4 py-3">
-				<div className="flex flex-col gap-1">
-					<span className="text-sm font-semibold">
-						{t('clan.settings.sundayActivityLabel')}
-					</span>
-					<span className="text-foreground text-sm font-semibold">
-						{t('clan.settings.sundayActivityHint')}
-					</span>
+					<SettingRow
+						description={t('clan.settings.brawlsMandatoryHint')}
+						icon="lucide:shield"
+						title={t('clan.settings.brawlsMandatoryLabel')}
+					>
+						<Switch
+							checked={schedule.brawls_mandatory}
+							disabled={isPending}
+							onCheckedChange={(value) =>
+								onFieldChange('brawls_mandatory', value)
+							}
+						/>
+					</SettingRow>
 				</div>
-				<OptionDropdown
-					onSelect={(value) =>
-						onFieldChange('sunday_activity', value)
-					}
-					options={SUNDAY_OPTIONS}
-					title={
-						SUNDAY_OPTIONS.find(
-							(option) =>
-								option.value === schedule.sunday_activity
-						)?.label ?? 'clan.settings.sundayActivities.brawl'
-					}
-					value={schedule.sunday_activity}
-				/>
-			</div>
 
-			<div className="bg-border-secondary/40 flex items-center justify-between gap-3 rounded-lg px-4 py-3">
-				<div className="flex flex-col gap-1">
-					<span className="text-sm font-semibold">
-						{t('clan.settings.brawlsMandatoryLabel')}
-					</span>
-					<span className="text-foreground text-sm font-semibold">
-						{t('clan.settings.brawlsMandatoryHint')}
-					</span>
-				</div>
-				<Switch
-					checked={schedule.brawls_mandatory}
+				<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
+					{t('clan.settings.scheduleTotal', {
+						tournament: TOURNAMENT_DAYS,
+						brawl: schedule.brawls_per_week,
+						mandatory: schedule.brawls_mandatory ? 'yes' : 'no',
+					})}
+				</p>
+
+				<Button
+					className="gap-2 self-start"
 					disabled={isPending}
-					onCheckedChange={(value) =>
-						onFieldChange('brawls_mandatory', value)
-					}
-				/>
+					onClick={onSave}
+					type="button"
+				>
+					<Icon className="text-lg" icon="lucide:save" />
+					{t('clan.settings.saveSchedule')}
+				</Button>
 			</div>
-
-			<p className={`text-foreground font-mono text-sm font-semibold`}>
-				{t('clan.settings.scheduleTotal', {
-					tournament: TOURNAMENT_DAYS,
-					brawl: schedule.brawls_per_week,
-					mandatory: schedule.brawls_mandatory ? 'yes' : 'no',
-				})}
-			</p>
-
-			<Button
-				className="gap-2 self-start"
-				disabled={isPending}
-				onClick={onSave}
-				type="button"
-			>
-				<Icon className="text-lg" icon="lucide:save" />
-				{t('clan.settings.saveSchedule')}
-			</Button>
-		</div>
+		</SettingsSection>
 	)
 }

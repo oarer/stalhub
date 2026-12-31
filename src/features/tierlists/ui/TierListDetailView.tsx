@@ -7,17 +7,20 @@ import Image from 'next/image'
 import { useParams } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Alert } from '@/components/ui/Alert'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { LightBox } from '@/components/ui/LightBox'
-import { CLink } from '@/components/ui/Link'
-import { Modal } from '@/components/ui/Modal'
-import { ShareButton } from '@/components/ui/ShareButton'
-import { Skeleton } from '@/components/ui/Skeleton'
-import { toast } from '@/components/ui/Toast'
-import { Tooltip } from '@/components/ui/Tooltip'
-import { GITHUB_RAW_BASE } from '@/constants/github.const'
+import { Alert } from '@/components/ui'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import {
+	CLink,
+	LightBox,
+	Modal,
+	ShareButton,
+	Skeleton,
+	Tooltip,
+	toast,
+} from '@/components/ui'
+import { GITHUB_RAW_BASE, withDbCacheBust } from '@/constants/github.const'
 import {
 	type InfoColor,
 	type Item,
@@ -88,7 +91,7 @@ export default function TierListDetailView() {
 					? 'weapons'
 					: 'armor'
 			const { data } = await axios.get<Record<string, Item>>(
-				`${GITHUB_RAW_BASE}/listing/${type}.json`
+				withDbCacheBust(`${GITHUB_RAW_BASE}/listing/${type}.json`)
 			)
 			return data
 		},
@@ -151,7 +154,7 @@ export default function TierListDetailView() {
 
 	if (isLoading) {
 		return (
-			<DetailShell wide>
+			<DetailShell>
 				<Skeleton className="mb-4 h-10 w-64" />
 				<Skeleton className="mb-2 h-20 w-full" />
 				<Skeleton className="mb-2 h-20 w-full" />
@@ -161,14 +164,16 @@ export default function TierListDetailView() {
 
 	if (!tierList) {
 		return (
-			<div className="mx-auto max-w-5xl px-4 py-16 text-center">
-				<p className="text-foreground">{t('tierlists.notFound')}</p>
-			</div>
+			<Card.Root className="text-center">
+				<p className="text-muted-foreground font-mono text-[0.625rem]">
+					{t('tierlists.notFound')}
+				</p>
+			</Card.Root>
 		)
 	}
 
 	return (
-		<DetailShell wide>
+		<DetailShell>
 			<ContentDetailHeader
 				actions={
 					<>
@@ -190,7 +195,7 @@ export default function TierListDetailView() {
 								{(close) => (
 									<>
 										<CLink
-											className="hover:bg-muted w-full justify-start gap-2 rounded-lg px-2.5 py-2 text-sm font-medium"
+											className="hover:bg-muted w-full justify-start gap-2 rounded-lg px-2.5 py-2 text-sm"
 											href={`/me/tierlists/${id}/edit`}
 											onClick={close}
 										>
@@ -311,7 +316,7 @@ export default function TierListDetailView() {
 				t={t}
 			/>
 
-			<div className="border-primary border-t pt-6">
+			<div className="border-border/70 border-t pt-6">
 				<FeedComments id={id} target="tier_list" />
 			</div>
 
@@ -326,7 +331,7 @@ export default function TierListDetailView() {
 								<LightBox.Trigger asChild>
 									<Image
 										alt="Build preview"
-										className="rounded-lg"
+										className="rounded-2xl"
 										height={600}
 										priority
 										src={pngPreviewUrl}
@@ -376,11 +381,9 @@ function TierListEntryCard({
 	const changed = rankChange != null && rankChange.prev !== rankChange.curr
 
 	const content = (
-		<div
-			className={`bg-card hover:border-primary/30 flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm transition-colors ${
-				changed
-					? 'border-primary/40 ring-primary/30 ring-1'
-					: 'border-muted'
+		<Card.Root
+			className={`hover:border-primary/30 flex items-center gap-2 px-3 py-1.5 text-sm transition-colors ${
+				changed ? 'border-primary/40 ring-primary/30 ring-1' : ''
 			}`}
 		>
 			{item && (
@@ -393,12 +396,12 @@ function TierListEntryCard({
 				/>
 			)}
 			<span
-				className={`truncate font-mono font-semibold`}
+				className={`truncate font-mono`}
 				style={{ color: infoColorMap[item?.color as InfoColor] }}
 			>
 				{name}
 			</span>
-		</div>
+		</Card.Root>
 	)
 
 	if (!item) {
@@ -439,7 +442,7 @@ function RankList({
 	t: ReturnType<typeof useTranslations>
 }) {
 	return (
-		<div className="space-y-2">
+		<Card.Root className="flex flex-col gap-0 px-5 py-2">
 			{ALL_TIER_RANKS.map((rank) => {
 				const colors = TIER_RANK_COLORS[rank]
 				const entries = (groups[rank] ?? []).slice().sort((a, b) => {
@@ -448,15 +451,18 @@ function RankList({
 					return ta - tb || a.position - b.position
 				})
 				return (
-					<div className="flex gap-2" key={rank}>
+					<div
+						className="flex gap-3 border-b border-white/6 py-4 last:border-b-0"
+						key={rank}
+					>
 						<div
-							className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-lg text-xl font-semibold ring-2 ${colors.bg} ${colors.text} ${colors.ring}`}
+							className={`flex size-12 shrink-0 items-center justify-center rounded-xl text-lg ring-1 ${colors.bg} ${colors.text} ${colors.ring}`}
 						>
 							{rank}
 						</div>
-						<div className="border-muted bg-card/50 flex min-h-14 flex-1 flex-wrap gap-2 rounded-lg border p-2">
+						<div className="flex min-h-12 flex-1 flex-wrap items-center gap-2">
 							{entries.length === 0 && (
-								<span className="text-foreground flex items-center px-2 text-sm font-semibold">
+								<span className="text-muted-foreground font-mono text-[0.625rem]">
 									{t('tierlists.empty')}
 								</span>
 							)}
@@ -488,6 +494,6 @@ function RankList({
 					</div>
 				)
 			})}
-		</div>
+		</Card.Root>
 	)
 }

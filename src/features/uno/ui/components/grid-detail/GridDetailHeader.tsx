@@ -2,9 +2,9 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { CLink } from '@/components/ui/Link'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { CLink } from '@/components/ui'
 import type { UnoGridSummary } from '@/types/uno/uno.type'
 import { GridNavLink } from './GridNavLink'
 
@@ -35,7 +35,7 @@ export function GridDetailHeader({
 					className="text-muted-foreground"
 					icon="lucide:layout-grid"
 				/>
-				<span className="font-semibold tracking-wide uppercase">
+				<span className="tracking-wide uppercase">
 					{t('grids.modeTitle')}
 				</span>
 			</CLink>

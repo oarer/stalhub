@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
 import type { AwardNominee } from '@/types/awards.type'
 import { type AwardMedia, youtubeThumbnail } from '../utils/media-embed'
 import { SocialLinks } from './SocialLinks'
@@ -85,7 +85,7 @@ export function MediaNomineeCard({
 				)}
 			</div>
 
-			<h3 className="line-clamp-2 text-center text-sm font-semibold tracking-tight sm:text-base">
+			<h3 className="line-clamp-2 text-center text-sm tracking-tight sm:text-base">
 				{candidate.name}
 			</h3>
 

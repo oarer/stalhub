@@ -6,9 +6,9 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import React, { useCallback, useMemo, useRef, useState } from 'react'
 import { unbounded } from '@/app/fonts'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Divider, Modal, Skeleton } from '@/components/ui'
 import type { Article } from '@/entities/article'
 import { infoColorMap } from '@/entities/items'
 import { useDebounce } from '@/hooks/useDebounce'
@@ -18,8 +18,6 @@ import { formatDate } from '@/lib/date'
 import { getLocale } from '@/lib/getLocale'
 import { getItemIcon } from '@/lib/itemIcon'
 import type { ItemListing } from '@/types/api.type'
-import { Divider } from '../ui/Divider'
-import { Skeleton } from '../ui/Skeleton'
 
 const PAGE_STEP = 15
 
@@ -81,7 +79,7 @@ const ItemCard = React.memo(function ItemCard({
 					</Card.Title>
 				)}
 				<p
-					className="min-w-0 flex-1 truncate text-base font-semibold"
+					className="min-w-0 flex-1 truncate text-base"
 					style={{ color: infoColorMap[item.color] }}
 				>
 					{name}
@@ -110,11 +108,9 @@ const PageCard = React.memo(function PageCard({
 					icon={page.icon}
 				/>
 				<div className="flex min-w-0 flex-col gap-1">
-					<p className="truncate text-lg font-semibold">
-						{page.title}
-					</p>
+					<p className="truncate text-lg">{page.title}</p>
 					{(page.groupTitle || page.description) && (
-						<p className="line-clamp-1 text-sm font-semibold">
+						<p className="line-clamp-1 text-sm">
 							{[page.groupTitle, page.description]
 								.filter(Boolean)
 								.join(' · ')}
@@ -145,9 +141,7 @@ const ArticleCard = React.memo(function ArticleCard({
 					icon="lucide:file-text"
 				/>
 				<div className="flex min-w-0 flex-col gap-1">
-					<p className="truncate text-lg font-semibold">
-						{article.title}
-					</p>
+					<p className="truncate text-lg">{article.title}</p>
 					<p className="text-foreground line-clamp-1 text-sm">
 						{article.author?.username}
 						{article.created_at && (
@@ -266,7 +260,7 @@ export default function ItemSearchModal({
 						{loading && (
 							<motion.div
 								animate={{ opacity: 1 }}
-								className="text-foreground flex h-24 items-center justify-center gap-2 font-semibold"
+								className="text-foreground flex h-24 items-center justify-center gap-2"
 								exit={{ opacity: 0 }}
 								initial={{ opacity: 0 }}
 								transition={{ duration: 0.15, ease: 'easeOut' }}
@@ -281,7 +275,7 @@ export default function ItemSearchModal({
 						{isEmpty && (
 							<motion.p
 								animate="animate"
-								className="text-foreground text-center font-semibold"
+								className="text-foreground text-center"
 								exit="exit"
 								initial="initial"
 								transition={sectionTransition}
@@ -305,7 +299,7 @@ export default function ItemSearchModal({
 							>
 								<section className="flex flex-col gap-2">
 									<h3
-										className={`${unbounded.className} text-foreground text-sm font-semibold tracking-widest uppercase`}
+										className={`${unbounded.className} text-foreground text-sm tracking-widest uppercase`}
 									>
 										{t('modals.search.pages')}
 									</h3>
@@ -386,7 +380,7 @@ export default function ItemSearchModal({
 								transition={sectionTransition}
 								variants={sectionVariants}
 							>
-								<h3 className="text-foreground text-sm font-semibold uppercase">
+								<h3 className="text-foreground text-sm uppercase">
 									{t('modals.search.articles')}
 								</h3>
 								<ul className="flex flex-col gap-3">

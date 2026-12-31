@@ -2,9 +2,9 @@
 
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
-import { Table } from '@/components/ui/Table'
-import { cn } from '@/lib/cn'
+import { Card } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import type { UnoGridClan } from '@/types/uno/uno.type'
 import { useUnoLocale } from '../../hooks/useUnoLocale'
 import { formatUnoValue } from '../../utils/uno.utils'
@@ -47,7 +47,7 @@ export function FallbackRanking({ clans }: { clans: UnoGridClan[] }) {
 										)}
 										<Link
 											className={cn(
-												'truncate text-[13px] font-medium hover:opacity-80',
+												'truncate text-[13px] hover:opacity-80',
 												clanColor(clan.faction)
 											)}
 											href={`/uno/clans/${clan.id}`}

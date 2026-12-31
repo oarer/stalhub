@@ -4,14 +4,14 @@ import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { adminClanQueries, adminClanService } from '@/entities/admin'
 import { formatDate } from '@/lib/date'
 import { getQueryClient } from '@/providers/QueryProvider'
@@ -233,7 +233,7 @@ export default function ClanAdminStagesView({ clanId }: { clanId: string }) {
 								<Table.Row key={stage.id}>
 									<Table.Cell>#{stage.id}</Table.Cell>
 									<Table.Cell>
-										<span className="font-semibold">
+										<span>
 											{stage.map_name}
 										</span>
 									</Table.Cell>

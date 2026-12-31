@@ -1,6 +1,6 @@
 'use client'
 
-import { createDnd } from '@/components/ui/Dnd'
+import { createDnd } from '@/components/ui'
 
 export interface DragSource {
 	squadId: number

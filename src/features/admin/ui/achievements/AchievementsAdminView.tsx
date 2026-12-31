@@ -4,13 +4,13 @@ import { Icon } from '@iconify/react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { type Dispatch, type SetStateAction, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox, type ComboboxOption } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	ACHIEVEMENT_RARITIES,
 	ACHIEVEMENT_RARITY_COLORS,
@@ -88,7 +88,7 @@ function FormFields({
 				value={value.icon}
 			/>
 			<div className="flex flex-col gap-1.5">
-				<span className="text-foreground text-xs font-semibold">
+				<span className="text-foreground text-xs">
 					{t('admin.achievements.rarity')}
 				</span>
 				<Combobox
@@ -116,7 +116,7 @@ function FormFields({
 function RarityBadge({ rarity }: { rarity: AchievementRarity }) {
 	return (
 		<span
-			className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold"
+			className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs"
 			style={{
 				backgroundColor: `${ACHIEVEMENT_RARITY_COLORS[rarity]}20`,
 				color: ACHIEVEMENT_RARITY_COLORS[rarity],
@@ -281,7 +281,7 @@ export default function AchievementsAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.achievements.title')}
 				</h1>
 				<span className="text-sm text-neutral-400">
@@ -327,7 +327,7 @@ export default function AchievementsAdminView() {
 				<Card.Content>
 					<div className="flex flex-col gap-3 md:flex-row md:items-end">
 						<div className="flex flex-1 flex-col gap-1.5">
-							<span className="text-foreground text-xs font-semibold">
+							<span className="text-foreground text-xs">
 								{t('admin.achievements.title')}
 							</span>
 							<Combobox
@@ -412,7 +412,7 @@ export default function AchievementsAdminView() {
 									<div className="flex items-center gap-2">
 										<Preview achievement={achievement} />
 										<div className="min-w-0">
-											<p className="truncate font-semibold">
+											<p className="truncate">
 												{achievement.title}
 											</p>
 											{achievement.description && (

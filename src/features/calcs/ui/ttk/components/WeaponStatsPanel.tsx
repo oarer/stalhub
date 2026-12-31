@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { memo, useMemo } from 'react'
-import { Divider } from '@/components/ui/Divider'
+import { Divider } from '@/components/ui'
 import type { Item } from '@/entities/items'
 import { getLocale } from '@/lib/getLocale'
 import { collectListBlocks } from '@/utils/itemUtils'
@@ -89,7 +89,7 @@ const WeaponStatsPanel = memo(function Wsp({
 							{t(labelKey)}
 						</span>
 						<span
-							className={`font-mono text-[17px] font-semibold ${color}`}
+							className={`font-mono text-[17px] ${color}`}
 						>
 							{value}
 						</span>

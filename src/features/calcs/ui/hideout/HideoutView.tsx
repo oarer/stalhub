@@ -6,10 +6,10 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import Input from '@/components/ui/Input'
-import Sidebar from '@/components/ui/sideBar/SideBar'
-import type { ColumnDef } from '@/components/ui/Table'
-import { flexRender, Table, useTableSort } from '@/components/ui/Table'
+import { Input } from '@/components/ui'
+import Sidebar from '@/components/domain/sidebar/SideBar'
+import type { ColumnDef } from '@/components/ui'
+import { flexRender, Table, useTableSort } from '@/components/ui'
 import { hideoutQueries } from '@/entities/calcs'
 import type { Locale } from '@/entities/items'
 import { useSearchItem } from '@/hooks/useSearchItem'
@@ -23,11 +23,7 @@ import { useHideoutGraph } from './hooks/useHideoutGraph'
 import type { IngredientRows } from './types'
 import { normalizeItemId } from './utils/hideoutUtils'
 
-type HideoutViewProps = {
-	variant?: 'page' | 'widget'
-}
-
-export function HideoutView({ variant = 'page' }: HideoutViewProps) {
+export function HideoutView() {
 	const t = useTranslations()
 	const { data: hideoutData } = useSuspenseQuery(hideoutQueries.get())
 	const { items } = useSearchItem()
@@ -217,11 +213,7 @@ export function HideoutView({ variant = 'page' }: HideoutViewProps) {
 	const { table } = useTableSort(ingredients, columns)
 
 	return (
-		<div
-			className={
-				variant === 'widget' ? 'h-full w-full' : 'h-screen w-full pt-24'
-			}
-		>
+		<div className="h-[calc(100dvh-4rem)] w-full lg:h-[calc(100dvh-5rem)]">
 			<ReactFlow
 				defaultEdgeOptions={{
 					style: {
@@ -253,7 +245,7 @@ export function HideoutView({ variant = 'page' }: HideoutViewProps) {
 					defaultOpen={false}
 					side="right"
 				>
-					<Table.Root className="font-semibold">
+					<Table.Root>
 						<Table.Header>
 							{table.getHeaderGroups().map((headerGroup) => (
 								<Table.Row key={headerGroup.id}>

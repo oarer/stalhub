@@ -3,9 +3,9 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Section } from '@/shared/components/Section'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { SettingsSection } from './SettingsSection'
 
 type MusicDraft = {
 	music_url: string
@@ -70,12 +70,12 @@ export function ProfileMusicSection({
 	}
 
 	return (
-		<Section icon="lucide:disc-3" title={t('me.settings.profileMusic')}>
-			<div className="flex flex-col gap-2">
-				<p className="text-foreground text-xs font-semibold">
-					{t('me.settings.profileMusicDesc')}
-				</p>
-				<div className="grid gap-2 md:grid-cols-2">
+		<SettingsSection
+			description={t('me.settings.profileMusicDesc')}
+			title={t('me.settings.profileMusic')}
+		>
+			<div className="flex flex-col gap-5">
+				<div className="grid gap-3 md:grid-cols-2">
 					<Input
 						label="me.settings.musicUrl"
 						onChange={(event) =>
@@ -106,18 +106,22 @@ export function ProfileMusicSection({
 					/>
 				</div>
 				{onUploadFile && (
-					<div className="border-primary/25 bg-primary/5 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2.5">
-						<div className="min-w-0">
-							<p className="flex items-center gap-1.5 text-[11px] font-semibold">
+					<div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/6 pt-4">
+						<div className="flex min-w-0 items-start gap-3.5">
+							<span className="border-border/70 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border bg-white/2">
 								<Icon
-									className="text-primary text-base"
+									className="text-base"
 									icon="lucide:file-audio"
 								/>
-								{t('me.settings.musicUploadTitle')}
-							</p>
-							<p className="text-muted-foreground mt-0.5 truncate text-[11px]">
-								{t('me.settings.musicUploadDesc')}
-							</p>
+							</span>
+							<div className="flex min-w-0 flex-col gap-1">
+								<p className="text-[0.75rem] text-white/90">
+									{t('me.settings.musicUploadTitle')}
+								</p>
+								<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
+									{t('me.settings.musicUploadDesc')}
+								</p>
+							</div>
 						</div>
 						<div className="flex shrink-0 items-center gap-2">
 							<input
@@ -159,18 +163,20 @@ export function ProfileMusicSection({
 						</div>
 					</div>
 				)}
-				<Button
-					className="gap-2 self-end"
-					disabled={!dirty}
-					loading={isUploadPending}
-					onClick={() => onSave(draft)}
-					size="md"
-					variant="secondary"
-				>
-					<Icon className="text-lg" icon="lucide:check" />
-					{t('me.settings.musicSave')}
-				</Button>
+				<div className="flex justify-end">
+					<Button
+						className="gap-2"
+						disabled={!dirty}
+						loading={isUploadPending}
+						onClick={() => onSave(draft)}
+						size="sm"
+						variant="secondary"
+					>
+						<Icon className="text-base" icon="lucide:check" />
+						{t('me.settings.musicSave')}
+					</Button>
+				</div>
 			</div>
-		</Section>
+		</SettingsSection>
 	)
 }

@@ -27,7 +27,7 @@ export default function TOSView({ source }: { source: string }) {
 	}, [source])
 
 	return (
-		<section className="mx-auto w-full max-w-4xl px-4 pt-34 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			{compiledSource ? (
 				<div className="prose prose-neutral dark:prose-invert max-w-none contain-content">
 					<MDXRemote
@@ -38,16 +38,16 @@ export default function TOSView({ source }: { source: string }) {
 					/>
 				</div>
 			) : compileError ? (
-				<p className="text-sm font-semibold text-red-400">
+				<p className="text-sm text-red-400">
 					Не удалось загрузить документ
 				</p>
 			) : (
 				<div className="flex items-center justify-center gap-2 py-16">
-					<span className="text-foreground text-sm font-semibold">
+					<span className="text-foreground text-sm">
 						Загрузка…
 					</span>
 				</div>
 			)}
-		</section>
+		</div>
 	)
 }

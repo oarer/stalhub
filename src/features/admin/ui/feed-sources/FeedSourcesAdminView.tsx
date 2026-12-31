@@ -6,14 +6,14 @@ import axios from 'axios'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Switch } from '@/components/ui/Switch'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Switch } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { toast } from '@/components/ui'
 import {
 	adminFeedSourcesQueries,
 	adminFeedSourcesService,
@@ -134,7 +134,7 @@ export default function FeedSourcesAdminView() {
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
 				<h1
-					className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+					className={`${mtsExtended.className} text-[28px] leading-none`}
 				>
 					{t('admin.feedSources.title')}
 				</h1>
@@ -159,10 +159,10 @@ export default function FeedSourcesAdminView() {
 				<Card.Content>
 					<div className="flex flex-col gap-3">
 						<div className="grid gap-3 md:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
-							<label className="text-muted-foreground flex flex-col gap-1.5 text-sm font-medium">
+							<label className="text-muted-foreground flex flex-col gap-1.5 text-sm">
 								<span>{t('admin.feedSources.form.type')}</span>
 								<select
-									className="border-muted bg-card text-foreground focus:border-primary/60 h-9 rounded-lg border-2 px-2.5 font-medium transition-colors outline-none"
+									className="border-muted bg-card text-foreground focus:border-primary/60 h-9 rounded-lg border-2 px-2.5 transition-colors outline-none"
 									onChange={(event) =>
 										setType(
 											event.target

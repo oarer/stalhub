@@ -4,8 +4,8 @@ import { Icon } from '@iconify/react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import type { CommissionFile } from '@/entities/commission'
 import type { AdminDisputeMessage } from '@/entities/dispute'
 import { adminDisputeQueries, adminDisputeService } from '@/entities/dispute'
@@ -94,7 +94,7 @@ export function AdminDisputeChat({
 					className="text-muted-foreground text-xl"
 					icon="lucide:messages-square"
 				/>
-				<h2 className="text-xl font-semibold">{t('chat')}</h2>
+				<h2 className="text-xl">{t('chat')}</h2>
 			</div>
 			<div className="px-4 pt-3">
 				<Feedback error={initial.error || updates.error} />

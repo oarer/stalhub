@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/ui'
+import { Modal } from '@/components/ui'
 import type { AwardCategory } from '@/types/awards.type'
 
 export function VoteNextCategoryDialog({
@@ -31,7 +31,7 @@ export function VoteNextCategoryDialog({
 					<p className="text-muted-foreground">
 						{t('awards.nextCategory')}
 					</p>
-					<p className="text-base font-semibold">{category.title}</p>
+					<p className="text-base">{category.title}</p>
 				</Modal.Body>
 				<Modal.Footer>
 					<Modal.Close>{t('awards.stay')}</Modal.Close>

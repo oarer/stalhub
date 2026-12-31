@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Card } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 import { playerQueries } from '@/entities/player'
 import { OperationSessionCard } from '@/features/operations'
 import type { Regions } from '@/types/api.type'
@@ -26,11 +26,11 @@ export default function OperationsSection({
 			<Card.Header>
 				<div className="flex items-center gap-2">
 					<Icon className="text-xl" icon="lucide:siren" />
-					<h1 className="text-xl font-semibold">
+					<h2 className="text-xl">
 						{t('player.operations.title')}
-					</h1>
+					</h2>
 					{data && data.total > 0 && (
-						<span className="bg-accent rounded-full px-2 py-0.5 text-xs font-semibold">
+						<span className="bg-accent rounded-full px-2 py-0.5 text-xs">
 							{data.total}
 						</span>
 					)}
@@ -44,12 +44,12 @@ export default function OperationsSection({
 					</>
 				)}
 				{!isLoading && isError && (
-					<p className="text-foreground font-semibold">
+					<p className="text-foreground">
 						{t('player.operations.error')}
 					</p>
 				)}
 				{!isLoading && data && data.sessions.length === 0 && (
-					<p className="text-foreground font-semibold">
+					<p className="text-foreground">
 						{t('player.operations.empty')}
 					</p>
 				)}

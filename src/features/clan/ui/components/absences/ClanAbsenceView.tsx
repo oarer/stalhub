@@ -2,8 +2,7 @@
 
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { mtsExtended } from '@/app/fonts'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui'
 import { clanQueries } from '@/entities/clan'
 import { mskDate, mskHour } from '@/lib/date'
 import { useClanAbsence } from '../../hooks/useClanAbsence'
@@ -60,13 +59,11 @@ function ClanAbsenceContent({
 
 	return (
 		<div className="flex flex-col gap-4">
-			<div>
-				<h1
-					className={`${mtsExtended.className} text-lg leading-none font-medium`}
-				>
+			<div className="flex flex-col gap-1">
+				<h2 className="text-[0.8125rem] text-white">
 					{t('clan.absence.title')}
-				</h1>
-				<p className="text-foreground text-sm font-semibold">
+				</h2>
+				<p className="text-muted-foreground font-mono text-[0.625rem] leading-relaxed">
 					{t('clan.absence.desc', {
 						hour: String(DEADLINE_MSK_HOUR).padStart(2, '0'),
 					})}

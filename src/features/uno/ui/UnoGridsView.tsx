@@ -24,7 +24,7 @@ export default function UnoGridsView({
 	const items = query.data?.items ?? []
 
 	return (
-		<section className="mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<UnoPageHeader
 				backHref="/uno"
 				description={t('grids.description')}
@@ -43,7 +43,7 @@ export default function UnoGridsView({
 					<UnoEmpty>{t('grids.empty')}</UnoEmpty>
 				) : (
 					<div className="space-y-3">
-						<div className="text-muted-foreground flex items-center gap-2 font-mono text-xs font-semibold">
+						<div className="text-muted-foreground flex items-center gap-2 font-mono text-xs">
 							<Icon icon="lucide:layers-3" />
 							{t('grids.total')}:{' '}
 							{formatUnoValue(
@@ -55,6 +55,6 @@ export default function UnoGridsView({
 					</div>
 				)}
 			</UnoFeedback>
-		</section>
+		</div>
 	)
 }

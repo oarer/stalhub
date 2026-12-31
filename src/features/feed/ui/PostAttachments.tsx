@@ -1,8 +1,8 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import Link from 'next/link'
 import { useTranslations } from 'next-intl'
+import { Card } from '@/components/ui'
 import type { FeedBuild, FeedTierList } from '@/types/feed.type'
 import { BuildPreview, TierListPreview } from './ContentPreviews'
 
@@ -23,8 +23,8 @@ export function PostAttachments({
 			{builds?.map(
 				(build) =>
 					build && (
-						<Link
-							className="border-primary/20 hover:border-primary/40 hover:bg-muted/20 flex flex-col gap-2 rounded-2xl border p-3 transition-colors"
+						<Card.Link
+							className="hover:border-primary/40 hover:bg-muted/20 flex flex-col gap-2 p-3 transition-colors"
 							href={`/builds/${build.external_id ?? build.id}`}
 							key={`build-${build.id}`}
 						>
@@ -33,7 +33,7 @@ export function PostAttachments({
 									className="text-primary/70 size-4 shrink-0"
 									icon="lucide:boxes"
 								/>
-								<span className="truncate text-sm font-semibold">
+								<span className="truncate text-sm">
 									{build.title}
 								</span>
 								<span className="text-foreground ml-auto shrink-0 text-[11px]">
@@ -41,14 +41,14 @@ export function PostAttachments({
 								</span>
 							</span>
 							<BuildPreview build={build} compact />
-						</Link>
+						</Card.Link>
 					)
 			)}
 			{tierLists?.map(
 				(list) =>
 					list && (
-						<Link
-							className="border-primary/20 hover:border-primary/40 hover:bg-muted/20 flex flex-col gap-2 rounded-2xl border p-3 transition-colors"
+						<Card.Link
+							className="hover:border-primary/40 hover:bg-muted/20 flex flex-col gap-2 p-3 transition-colors"
 							href={`/tierlists/${list.external_id ?? list.id}`}
 							key={`tier-${list.id}`}
 						>
@@ -57,7 +57,7 @@ export function PostAttachments({
 									className="text-primary/70 size-4 shrink-0"
 									icon="lucide:layout-list"
 								/>
-								<span className="truncate text-sm font-semibold">
+								<span className="truncate text-sm">
 									{list.title}
 								</span>
 								<span className="text-foreground ml-auto shrink-0 text-[11px]">
@@ -69,7 +69,7 @@ export function PostAttachments({
 								entries={list.entries}
 								itemKind={list.item_kind}
 							/>
-						</Link>
+						</Card.Link>
 					)
 			)}
 		</div>

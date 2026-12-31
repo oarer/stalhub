@@ -1,9 +1,9 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Switch } from '@/components/ui/Switch'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Switch } from '@/components/ui'
 
 export function SecondaryPaintCard({
 	onColorChange,
@@ -30,7 +30,7 @@ export function SecondaryPaintCard({
 					onCheckedChange={onEnabledChange}
 				/>
 				<div className="flex items-center justify-between gap-3">
-					<span className="text-muted-foreground text-sm font-semibold">
+					<span className="text-muted-foreground text-sm">
 						{t('secondaryColor')}
 					</span>
 					<div className="flex items-center gap-2">

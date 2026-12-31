@@ -5,15 +5,15 @@ import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { AwardApiError, useNominateClanMutation } from '@/entities/awards'
 import { unoService } from '@/entities/uno'
 import { normalizeUnoFaction, UnoFaction } from '@/features/uno'
 import { useDebounce } from '@/hooks/useDebounce'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { ClanCandidate } from '@/types/awards.type'
 import { allianceColors } from '@/types/player.type'
 
@@ -128,7 +128,7 @@ export function CategoryNominateClan({ categoryId }: { categoryId: string }) {
 
 	return (
 		<Card.Root>
-			<p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
+			<p className="text-primary text-xs tracking-[0.18em] uppercase">
 				{t('awards.nominateClan.title')}
 			</p>
 			<div className="flex flex-col gap-2 sm:flex-row sm:items-end">
@@ -157,7 +157,7 @@ export function CategoryNominateClan({ categoryId }: { categoryId: string }) {
 				{selected && (
 					<motion.div
 						animate={{ opacity: 1, y: 0 }}
-						className="border-primary/30 bg-primary/5 rounded-xl border p-3"
+						className="border-primary/30 bg-primary/5 rounded-3xl border p-3"
 						exit={{ opacity: 0, y: -4 }}
 						initial={{ opacity: 0, y: -4 }}
 						key={selected.id}
@@ -165,7 +165,7 @@ export function CategoryNominateClan({ categoryId }: { categoryId: string }) {
 						transition={{ duration: 0.2 }}
 					>
 						<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-							<p className="truncate font-semibold">
+							<p className="truncate">
 								{selected.tag && (
 									<span>{`[${selected.tag}] `}</span>
 								)}
@@ -208,7 +208,7 @@ export function CategoryNominateClan({ categoryId }: { categoryId: string }) {
 						layout
 						transition={{ duration: 0.2 }}
 					>
-						<p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+						<p className="text-muted-foreground text-xs tracking-wide uppercase">
 							{candidates.length > 0
 								? t('awards.nominateClan.ambiguous')
 								: t('awards.nominateClan.search')}
@@ -224,7 +224,7 @@ export function CategoryNominateClan({ categoryId }: { categoryId: string }) {
 								return (
 									<motion.button
 										animate={{ opacity: 1, y: 0 }}
-										className="bg-card border-primary/20 hover:border-primary/40 flex w-full cursor-pointer items-center gap-3 rounded-xl border-2 p-3 text-left transition-colors"
+										className="bg-card border-border/70 hover:border-primary/40 flex w-full cursor-pointer items-center gap-3 rounded-3xl border p-3 text-left transition-colors"
 										exit={{ opacity: 0, y: -4 }}
 										initial={{ opacity: 0, y: 6 }}
 										key={option.id}
@@ -239,7 +239,7 @@ export function CategoryNominateClan({ categoryId }: { categoryId: string }) {
 										<div className="flex min-w-0 flex-col gap-1">
 											<p
 												className={cn(
-													'truncate font-semibold',
+													'truncate',
 													color
 												)}
 											>

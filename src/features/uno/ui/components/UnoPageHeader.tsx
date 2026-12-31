@@ -3,8 +3,8 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { mtsExtended } from '@/app/fonts'
-import { CLink } from '@/components/ui/Link'
-import { cn } from '@/lib/cn'
+import { CLink } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 
 export function UnoPageHeader({
 	title,
@@ -40,7 +40,7 @@ export function UnoPageHeader({
 				<h1
 					className={cn(
 						mtsExtended.className,
-						'text-[28px] leading-none font-semibold sm:text-4xl'
+						'text-[28px] leading-none sm:text-4xl'
 					)}
 				>
 					{title}

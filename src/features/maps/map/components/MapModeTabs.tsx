@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { motion } from 'motion/react'
-import { Button } from '@/components/ui/Button'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 
 export type MapMode = 'view' | 'convert' | 'edit'
 
@@ -45,7 +45,7 @@ export default function MapModeTabs({
 					type="button"
 					variant={mode === item.value ? 'primary' : 'secondary'}
 				>
-					<span className="font-semibold">{item.label}</span>
+					<span>{item.label}</span>
 					<Icon className="text-lg" icon={item.icon} />
 				</Button>
 			))}

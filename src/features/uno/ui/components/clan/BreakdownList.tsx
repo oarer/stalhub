@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Card } from '@/components/ui/Card'
-import { Table } from '@/components/ui/Table'
+import { Card } from '@/components/ui'
+import { Table } from '@/components/ui'
 import type { UnoBreakdown } from '@/types/uno/uno.type'
 import { useUnoLocale } from '../../hooks/useUnoLocale'
 import { formatUnoPercent, formatUnoValue } from '../../utils/uno.utils'
@@ -21,7 +21,7 @@ export function BreakdownList({
 	return (
 		<Card.Root className="gap-0 overflow-hidden p-0">
 			<Card.Header className="border-primary/20 border-b px-5 py-4">
-				<Card.Title className="font-semibold">{title}</Card.Title>
+				<Card.Title>{title}</Card.Title>
 			</Card.Header>
 			<Table.Root>
 				<Table.Header>
@@ -40,13 +40,13 @@ export function BreakdownList({
 				<Table.Body>
 					{items.map((item) => (
 						<Table.Row key={item.key}>
-							<Table.Cell className="px-5 font-medium">
+							<Table.Cell className="px-5">
 								{item.label}
 							</Table.Cell>
-							<Table.Cell className="px-5 text-right font-mono text-sm font-semibold">
+							<Table.Cell className="px-5 text-right font-mono text-sm">
 								{formatUnoPercent(item.winRate, locale)}
 							</Table.Cell>
-							<Table.Cell className="text-muted-foreground hidden px-5 text-right font-mono text-sm font-semibold sm:table-cell">
+							<Table.Cell className="text-muted-foreground hidden px-5 text-right font-mono text-sm sm:table-cell">
 								{formatUnoValue(item.matches, locale)}
 							</Table.Cell>
 						</Table.Row>

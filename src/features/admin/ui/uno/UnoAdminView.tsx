@@ -10,14 +10,14 @@ import { isAxiosError } from 'axios'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Switch } from '@/components/ui/Switch'
-import { Table } from '@/components/ui/Table'
-import { Textarea } from '@/components/ui/Textarea'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Switch } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { Textarea } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { adminUnoQueries, adminUnoService } from '@/entities/admin'
 import { formatDate } from '@/lib/date'
 import type { AdminUnoBanInput } from '@/types/admin.type'
@@ -158,7 +158,7 @@ export default function UnoAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<h1
-				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
 				{t('admin.uno.title')}
 			</h1>
@@ -194,7 +194,7 @@ export default function UnoAdminView() {
 					</div>
 					<div className="flex flex-col gap-2">
 						<label
-							className="text-sm font-medium"
+							className="text-sm"
 							htmlFor="uno-maintenance-message"
 						>
 							{t('admin.uno.maintenance.message')}
@@ -290,7 +290,7 @@ export default function UnoAdminView() {
 									<Table.Row key={ban.user_id}>
 										<Table.Cell>
 											<div className="flex flex-col">
-												<span className="text-sm font-medium">
+												<span className="text-sm">
 													{ban.username
 														? `@${ban.username}`
 														: ban.user_id}
@@ -392,7 +392,7 @@ export default function UnoAdminView() {
 									<Table.Row key={stat.user_id}>
 										<Table.Cell>
 											<div className="flex flex-col">
-												<span className="text-sm font-medium">
+												<span className="text-sm">
 													{stat.username
 														? `@${stat.username}`
 														: stat.user_id}
@@ -403,21 +403,21 @@ export default function UnoAdminView() {
 											</div>
 										</Table.Cell>
 										<Table.Cell>
-											<span className="font-mono text-sm font-medium">
+											<span className="font-mono text-sm">
 												{numberFmt.format(stat.hits)}
 											</span>
 										</Table.Cell>
 										<Table.Cell>
 											<div className="flex flex-wrap gap-1.5">
 												{stat.manual_banned && (
-													<span className="rounded-full bg-rose-500/10 px-2 py-0.5 text-xs font-medium text-rose-400">
+													<span className="rounded-full bg-rose-500/10 px-2 py-0.5 text-xs text-rose-400">
 														{t(
 															'admin.uno.stats.badge.manual'
 														)}
 													</span>
 												)}
 												{stat.auto_blocked && (
-													<span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-400">
+													<span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-xs text-amber-400">
 														{t(
 															'admin.uno.stats.badge.auto'
 														)}

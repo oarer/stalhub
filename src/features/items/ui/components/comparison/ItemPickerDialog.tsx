@@ -3,11 +3,11 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Skeleton } from '@/components/ui'
 import type { Locale } from '@/entities/items'
 import { useSearchItem } from '@/hooks/useSearchItem'
 import { useVisibleItems } from '@/lib/unoItems'
@@ -87,7 +87,7 @@ export function ItemPickerDialog({
 				<div className="max-h-[60dvh]">
 					{status === 'loading' && (
 						<div aria-busy="true" className="space-y-2">
-							<p className="text-sm font-medium">
+							<p className="text-sm">
 								{t('items.comparison.catalogLoading')}
 							</p>
 							{SKELETON_ROWS.map((row) => (
@@ -102,7 +102,7 @@ export function ItemPickerDialog({
 								className="text-muted-foreground text-3xl"
 								icon="lucide:triangle-alert"
 							/>
-							<p className="text-sm font-medium">
+							<p className="text-sm">
 								{t('items.comparison.catalogError')}
 							</p>
 							<Button
@@ -125,7 +125,7 @@ export function ItemPickerDialog({
 								className="text-muted-foreground text-3xl"
 								icon="lucide:package-x"
 							/>
-							<p className="text-sm font-medium">
+							<p className="text-sm">
 								{t('items.comparison.catalogEmpty')}
 							</p>
 						</Card.Root>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type {
 	HotAuctionConnectionStatus,
 	HotAuctionSubscriptionState,
@@ -60,7 +60,7 @@ export default function HotAuctionStatus({
 
 	return (
 		<div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs">
-			<span className="flex items-center gap-1.5 font-semibold">
+			<span className="flex items-center gap-1.5">
 				<span
 					className={cn(
 						'relative flex size-2 shrink-0 items-center justify-center'
@@ -85,20 +85,20 @@ export default function HotAuctionStatus({
 				</span>
 			</span>
 
-			<span className={cn('font-semibold', TEXT_COLORS[level])}>
+			<span className={cn(TEXT_COLORS[level])}>
 				{reconnecting
 					? t('items.auction.live.reconnecting')
 					: t(FRESHNESS_LABEL[level])}
 			</span>
 
 			{age && (
-				<span className="text-muted-foreground font-mono font-semibold tabular-nums">
+				<span className="text-muted-foreground font-mono tabular-nums">
 					{t('items.auction.live.age', { sec: age })}
 				</span>
 			)}
 
 			{!reconnecting && typeof refreshInSec === 'number' && (
-				<span className="text-muted-foreground font-mono font-semibold tabular-nums">
+				<span className="text-muted-foreground font-mono tabular-nums">
 					{t('items.auction.live.next', { sec: refreshInSec })}
 				</span>
 			)}

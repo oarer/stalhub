@@ -1,7 +1,7 @@
 'use client'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import { commissionQueries } from '@/entities/commission'
 
 export default function ArtistOrderLink({ username }: { username: string }) {

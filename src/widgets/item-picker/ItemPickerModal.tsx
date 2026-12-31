@@ -6,14 +6,14 @@ import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import type { ReactNode } from 'react'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/ui'
+import { Combobox, type ComboboxOption } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
 import type { Item, Locale } from '@/entities/items'
 import { type InfoColor, infoColorMap } from '@/entities/items'
-import { cn } from '@/lib/cn'
 import { getItemIcon } from '@/lib/itemIcon'
+import { cn } from '@/shared/lib/cn'
 import type { FavoriteType } from '@/stores/useFavorites.store'
 import { collectListBlocks, messageToString } from '@/utils/itemUtils'
 import { ListBlock } from '@/widgets/item-blocks'
@@ -202,13 +202,14 @@ export function ItemPickerModal({
 													selectedItem.name,
 													locale
 												)}
+												className="size-12 object-contain"
 												height={48}
 												src={`https://cdn.stalhub.dev/db${getItemIcon(selectedItem)}`}
 												width={48}
 											/>
 
 											<h2
-												className="text-md font-medium"
+												className="text-md"
 												style={{
 													color: !isDark
 														? `color-mix(in srgb, ${
@@ -228,7 +229,7 @@ export function ItemPickerModal({
 											</h2>
 										</>
 									) : (
-										<h2 className="text-foreground font-semibold">
+										<h2 className="text-foreground">
 											{t(emptyTitle)}
 										</h2>
 									)}

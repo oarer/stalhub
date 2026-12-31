@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import type { Regions } from '@/types/api.type'
 
 type PlayerComparisonProps = {

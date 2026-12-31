@@ -8,6 +8,7 @@ export type ItemsParams = {
 		| 'containers'
 		| 'consumables'
 		| 'weapons'
+		| 'grenades'
 		| 'ammo'
 		| 'plates'
 }
@@ -65,6 +66,8 @@ export const REACTION_KEYS: Record<
 export type Build = {
 	arts: Art[]
 	boost: Record<BoostCategory, string | null>
+	knife?: string | null
+	grenade?: string | null
 	armor: Armor | null
 	container?: Container | null
 	reaction?: (typeof REACTION_KEYS)[keyof typeof REACTION_KEYS] | null

@@ -1,10 +1,10 @@
 'use client'
 
 import type { ChangeEvent } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Switch } from '@/components/ui/Switch'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Switch } from '@/components/ui'
 
 export function PaintSettingsCard({
 	currentPaintName,
@@ -42,7 +42,7 @@ export function PaintSettingsCard({
 				>
 					{currentPaintName || t('notSelected')}
 				</Button>
-				<span className="text-muted-foreground text-sm font-semibold">
+				<span className="text-muted-foreground text-sm">
 					{t('scale')}
 				</span>
 				<Input

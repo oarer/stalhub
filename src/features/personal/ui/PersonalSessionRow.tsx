@@ -4,11 +4,9 @@ import { Icon } from '@iconify/react'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Divider } from '@/components/ui/Divider'
-import { Modal } from '@/components/ui/Modal'
-import { Skeleton } from '@/components/ui/Skeleton'
-import { toast } from '@/components/ui/Toast'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Divider, Modal, Skeleton, toast } from '@/components/ui'
 import { personalService } from '@/entities/personal'
 import { formatDate } from '@/lib/date'
 import type { StageSessionDetail } from '@/types/clan/clan.type'
@@ -89,7 +87,7 @@ export function PersonalSessionRow({
 	const shotCount = session._count?.screenshots ?? 0
 
 	return (
-		<div className="bg-card rounded-lg px-5 py-4">
+		<Card.Root className="p-4">
 			<div className="flex items-start justify-between">
 				<button
 					className="flex-1 cursor-pointer text-left"
@@ -98,17 +96,17 @@ export function PersonalSessionRow({
 				>
 					<div className="flex flex-col gap-1">
 						<div className="flex flex-wrap items-center gap-2">
-							<h3 className="font-semibold">
+							<h3>
 								{t(`clan.stage.${session.type}`)} |{' '}
 								{session.map_name} | {t('clan.sessions.stage')}{' '}
 								{session.stage_number ?? '—'}
 							</h3>
 							{session.victory === true ? (
-								<span className="text-success rounded bg-green-500/20 px-1.5 py-0.5 text-xs font-semibold">
+								<span className="text-success rounded bg-green-500/20 px-1.5 py-0.5 text-xs">
 									{t('clan.common.victory')}
 								</span>
 							) : session.victory === false ? (
-								<span className="text-destructive rounded bg-red-500/20 px-1.5 py-0.5 text-xs font-semibold">
+								<span className="text-destructive rounded bg-red-500/20 px-1.5 py-0.5 text-xs">
 									{t('clan.common.defeat')}
 								</span>
 							) : null}
@@ -134,7 +132,7 @@ export function PersonalSessionRow({
 								</Badge>
 							)}
 						</div>
-						<p className="text-foreground font-mono text-[11px] font-semibold">
+						<p className="text-foreground font-mono text-[11px]">
 							{formatDate(session.started_at)}
 						</p>
 					</div>
@@ -160,7 +158,7 @@ export function PersonalSessionRow({
 										: '',
 									date: formatDate(session.started_at),
 									span: (chunks) => (
-										<span className="text-primary font-mono text-sm font-semibold">
+										<span className="text-primary font-mono text-sm">
 											{chunks}
 										</span>
 									),
@@ -216,7 +214,7 @@ export function PersonalSessionRow({
 					<Divider />
 					<div className="flex items-center justify-between">
 						<div className="flex items-center gap-2">
-							<p className="text-sm font-semibold">
+							<p className="text-sm">
 								{t('clan.sessions.screenshots')}
 							</p>
 							{session.map_name && (
@@ -260,7 +258,7 @@ export function PersonalSessionRow({
 					)}
 				</div>
 			)}
-		</div>
+		</Card.Root>
 	)
 }
 
@@ -287,7 +285,7 @@ function UploadIntoSession({
 
 	return (
 		<label
-			className="border-primary/50 hover:bg-accent/10 inline-flex cursor-pointer items-center gap-2 rounded-lg border-2 border-dashed px-3 py-2 text-sm font-semibold transition-colors"
+			className="border-border/70 hover:border-primary/50 text-muted-foreground inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed px-3 py-2 text-[0.75rem] transition-colors hover:bg-white/5"
 			title={t('clan.sessions.fullscreenHint')}
 		>
 			{busy || uploadMutation.isPending ? (

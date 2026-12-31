@@ -4,6 +4,7 @@ import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
+import { Card } from '@/components/ui'
 import { ARTEFACT_META_KEYS } from '@/constants/artefact_meta.const'
 import { MAX_UPGRADE_LEVEL } from '@/constants/upgrade.const'
 import { upgradePricesQueries } from '@/entities/calcs'
@@ -24,10 +25,6 @@ import {
 	type UpgradeMode,
 	type UpgradeTarget,
 } from './utils/upgrade'
-
-export type UpgradeViewProps = {
-	variant?: 'page' | 'widget'
-}
 
 export type MarketPrices = {
 	catalyst: number | null
@@ -63,7 +60,7 @@ const marketPricesFromResponse = (
 	return { catalyst, energy, tools }
 }
 
-export function UpgradeView({ variant = 'page' }: UpgradeViewProps) {
+export function UpgradeView() {
 	const t = useTranslations()
 
 	const artifactsQuery = useSuspenseQuery(
@@ -128,25 +125,17 @@ export function UpgradeView({ variant = 'page' }: UpgradeViewProps) {
 	const pricesUpdatedAt = pricesQuery.data?.updated_at ?? null
 
 	return (
-		<section
-			className={
-				variant === 'widget'
-					? 'flex flex-col gap-4'
-					: 'mx-auto flex max-w-6xl flex-col gap-10 px-4 pt-32 pb-12 lg:pt-36'
-			}
-		>
-			{variant === 'page' && (
-				<>
-					<h1
-						className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
-					>
-						{t('upgrade.title')}
-					</h1>
-					<p className="text-muted-foreground text-sm font-medium">
-						{t('upgrade.subtitle')}
-					</p>
-				</>
-			)}
+		<div className="flex min-w-0 flex-col gap-7">
+			<div className="flex flex-col gap-2">
+				<h1
+					className={`${mtsExtended.className} text-[28px] leading-none`}
+				>
+					{t('upgrade.title')}
+				</h1>
+				<p className="text-muted-foreground text-sm">
+					{t('upgrade.subtitle')}
+				</p>
+			</div>
 
 			<UpgradeForm
 				artifactOptions={artifactOptions}
@@ -170,11 +159,11 @@ export function UpgradeView({ variant = 'page' }: UpgradeViewProps) {
 					result={result}
 				/>
 			) : (
-				<div className="bg-card/50 text-muted-foreground ring-primary/30 flex items-center justify-center gap-2 rounded-xl px-5 py-10 ring-2">
-					<p className="font-medium">{t('upgrade.empty')}</p>
-				</div>
+				<Card.Root className="text-muted-foreground flex items-center justify-center gap-2 px-5 py-10">
+					<p>{t('upgrade.empty')}</p>
+				</Card.Root>
 			)}
-		</section>
+		</div>
 	)
 }
 

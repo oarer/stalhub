@@ -3,12 +3,12 @@
 import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import Image from 'next/image'
-import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
+import { Card } from '@/components/ui'
 import BlogCover from '@/components/blog/BlogCover'
-import { Pagination } from '@/components/ui/Pagination'
+import { Pagination } from '@/components/ui'
 import { articleQueries } from '@/entities/article'
 import { formatDate } from '@/lib/date'
 
@@ -23,14 +23,14 @@ export default function BlogView() {
 	const totalPages = data ? Math.ceil(data.total_count / take) : 1
 
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<div className="flex flex-col gap-2">
 				<h1
-					className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+					className={`${mtsExtended.className} text-[28px] leading-none`}
 				>
 					{t('blog.title')}
 				</h1>
-				<p className="text-muted-foreground text-sm font-medium">
+				<p className="text-muted-foreground text-sm">
 					{t('blog.subtitle', { count: data?.total_count ?? 0 })}
 				</p>
 			</div>
@@ -41,19 +41,19 @@ export default function BlogView() {
 						className="text-foreground size-10"
 						icon="lucide:scroll-text"
 					/>
-					<p className="text-foreground text-sm font-medium">
+					<p className="text-foreground text-sm">
 						{t('blog.empty')}
 					</p>
 				</div>
 			) : (
 				<div className="grid grid-cols-1 gap-6 md:grid-cols-2">
 					{articles.map((article) => (
-						<Link
-							className="group flex flex-col gap-3"
+						<Card.Link
+							className="group flex flex-col overflow-hidden"
 							href={`/blog/${article.id}`}
 							key={article.id}
 						>
-							<div className="border-primary/50 group-hover:border-primary overflow-hidden rounded-lg border-2 transition-colors">
+							<div className="overflow-hidden">
 								{article.image_url ? (
 									<div className="relative aspect-1200/630 w-full">
 										<Image
@@ -83,17 +83,17 @@ export default function BlogView() {
 								)}
 							</div>
 
-							<div className="flex flex-col gap-2 px-1">
+							<div className="flex flex-col gap-2 px-5 py-4">
 								<div className="flex items-center gap-2">
-									<span className="bg-primary/15 text-primary rounded-md px-1.5 py-0.5 font-mono text-[11px] font-semibold uppercase">
+									<span className="bg-primary/15 text-primary rounded-md px-1.5 py-0.5 font-mono text-[11px] uppercase">
 										stalhub
 									</span>
-									<h2 className="group-hover:text-primary text-lg font-medium transition-colors">
+									<h2 className="group-hover:text-primary text-lg transition-colors">
 										{article.title}
 									</h2>
 								</div>
 
-								<div className="text-foreground flex items-center gap-3 text-xs font-medium">
+								<div className="text-foreground flex items-center gap-3 text-xs">
 									<div className="flex items-center gap-1">
 										<Icon icon="lucide:calendar" />
 										{formatDate(article.created_at, 'date')}
@@ -114,7 +114,7 @@ export default function BlogView() {
 									<div className="flex flex-wrap gap-1">
 										{article.tags.slice(0, 5).map((tag) => (
 											<span
-												className="bg-border-secondary text-foreground rounded-md px-1.5 py-0.5 text-xs font-medium"
+												className="border-border/70 text-muted-foreground rounded-lg border bg-white/2 px-1.5 py-0.5 font-mono text-[0.625rem]"
 												key={tag}
 											>
 												{tag}
@@ -123,7 +123,7 @@ export default function BlogView() {
 									</div>
 								)}
 							</div>
-						</Link>
+						</Card.Link>
 					))}
 				</div>
 			)}
@@ -134,6 +134,6 @@ export default function BlogView() {
 				page={page}
 				totalPages={totalPages}
 			/>
-		</section>
+		</div>
 	)
 }

@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 
-import { Button } from '@/components/ui/Button'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import { MAPS } from '../../types'
 
 interface MapSelectorProps {

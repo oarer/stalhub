@@ -1,8 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { Badge } from '@/components/ui/Badge'
-import { LightBox } from '@/components/ui/LightBox'
+import { Badge } from '@/components/ui'
+import { LightBox } from '@/components/ui'
 import type { ArtistProfile } from '@/entities/commission'
 import { resolveImageUrl } from '@/lib/imageUrl'
 
@@ -25,7 +25,7 @@ function WorkTile({
 				className="focus-visible:outline-primary focus-visible:outline-2"
 			>
 				<button
-					className={`relative ${aspect} bg-muted w-full cursor-zoom-in overflow-hidden rounded-lg`}
+					className={`relative ${aspect} bg-muted border-border/70 w-full cursor-zoom-in overflow-hidden rounded-xl border`}
 					type="button"
 				>
 					{src && (

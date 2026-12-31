@@ -1,8 +1,8 @@
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui'
 
 export default function UnoSeasonTiersLoading() {
 	return (
-		<section className="mx-auto max-w-380 space-y-8 px-4 pt-32 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<Skeleton className="h-32 w-full max-w-3xl" />
 			<div className="space-y-8">
 				{['s', 'a', 'b', 'c', 'd'].map((rank) => (
@@ -21,6 +21,6 @@ export default function UnoSeasonTiersLoading() {
 					</div>
 				))}
 			</div>
-		</section>
+		</div>
 	)
 }

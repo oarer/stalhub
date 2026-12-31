@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Badge } from '@/components/ui/Badge'
+import { Badge } from '@/components/ui'
 import type { UnoGridGroup } from '@/types/uno/uno.type'
 import { UnoRank } from '../UnoRank'
 import { groupRanks } from './grid-detail.utils'

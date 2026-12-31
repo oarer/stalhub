@@ -2,7 +2,9 @@
 
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { Suspense } from 'react'
+import { Component, Suspense } from 'react'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
 import { articleQueries } from '@/entities/article'
 import { buildApiQueries } from '@/entities/build-api'
 import { exboQueries } from '@/entities/exbo'
@@ -34,23 +36,31 @@ export default function MeHomeView() {
 		articles?.data.filter((a) => a.status === 'REVIEW') ?? []
 
 	return (
-		<div className="flex flex-col gap-6">
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				crumbs={[{ label: t('me.nav.home') }]}
+				title={t('me.nav.home')}
+			/>
 			{user.customization?.music_url && (
-				<ProfileMusic
-					music={{
-						artist: user.customization.music_artist,
-						cover: user.customization.music_cover,
-						title: user.customization.music_title,
-						url: user.customization.music_url,
-					}}
-				/>
+				<Card.Root className="p-5 sm:p-7">
+					<ProfileMusic
+						music={{
+							artist: user.customization.music_artist,
+							cover: user.customization.music_cover,
+							title: user.customization.music_title,
+							url: user.customization.music_url,
+						}}
+					/>
+				</Card.Root>
 			)}
 			{hasExbo && (
-				<Suspense fallback={<CharactersSkeleton />}>
-					<ExboSection
-						region={user.providers.exbo?.region ?? Regions.RU}
-					/>
-				</Suspense>
+				<ExboSectionErrorBoundary>
+					<Suspense fallback={<CharactersSkeleton />}>
+						<ExboSection
+							region={user.providers.exbo?.region ?? Regions.RU}
+						/>
+					</Suspense>
+				</ExboSectionErrorBoundary>
 			)}
 
 			<HomeSection
@@ -59,11 +69,11 @@ export default function MeHomeView() {
 				title={t('me.home.builds')}
 			>
 				{builds?.data.length === 0 ? (
-					<p className="text-foreground text-sm font-semibold">
+					<p className="text-foreground text-sm">
 						{t('me.home.noBuilds')}
 					</p>
 				) : (
-					<div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+					<div className="grid grid-cols-1 gap-3 md:grid-cols-2">
 						{builds?.data.map((build) => (
 							<BuildCard
 								armorItems={armorItems}
@@ -83,7 +93,7 @@ export default function MeHomeView() {
 					actionLabel={t('me.home.allArticles')}
 					title={t('me.home.publishedArticles')}
 				>
-					<div className="grid grid-cols-1 gap-2">
+					<div className="grid grid-cols-1 gap-3">
 						{publishedArticles.map((article) => (
 							<ArticleCard article={article} key={article.id} />
 						))}
@@ -96,9 +106,8 @@ export default function MeHomeView() {
 					actionHref="/me/articles"
 					actionLabel={t('me.home.allArticles')}
 					title={t('me.home.underReview')}
-					titleClassName="text-lg"
 				>
-					<div className="grid grid-cols-1 gap-2">
+					<div className="grid grid-cols-1 gap-3">
 						{reviewArticles.map((article) => (
 							<ArticleCard article={article} key={article.id} />
 						))}
@@ -113,35 +122,50 @@ function CharactersSkeleton() {
 	const t = useTranslations()
 	return (
 		<HomeSection title={t('me.home.characters')}>
-			<div className="flex flex-col gap-2">
+			<div className="flex flex-col gap-3">
 				{Array.from({ length: 2 }).map((_, i) => (
-					<div
-						className="bg-card flex animate-pulse items-center gap-3 rounded-lg p-3"
+					<Card.Root
+						className="flex animate-pulse items-center gap-3 p-4"
 						key={i}
 					>
-						<div className="bg-accent size-9 rounded-lg" />
+						<div className="bg-accent size-9 rounded-xl" />
 						<div className="flex flex-col gap-1.5">
 							<div className="bg-accent h-3 w-32 rounded" />
 							<div className="bg-accent h-2.5 w-20 rounded" />
 						</div>
-					</div>
+					</Card.Root>
 				))}
 			</div>
 		</HomeSection>
 	)
 }
 
+class ExboSectionErrorBoundary extends Component<{
+	children: React.ReactNode
+}> {
+	state = { hasError: false }
+
+	static getDerivedStateFromError() {
+		return { hasError: true }
+	}
+
+	render() {
+		if (this.state.hasError) return null
+		return this.props.children
+	}
+}
+
 function ExboSection({ region }: { region: Regions }) {
 	const t = useTranslations()
 	const { data: characters } = useSuspenseQuery(
-		exboQueries.getCharacters(Regions.RU)
+		exboQueries.getCharacters(region)
 	)
 
 	if (!characters || characters.length === 0) return null
 
 	return (
 		<HomeSection title={t('me.home.characters')}>
-			<div className="flex flex-col gap-2">
+			<div className="flex flex-col gap-3">
 				{characters.map((character) => (
 					<CharacterCard
 						character={character}

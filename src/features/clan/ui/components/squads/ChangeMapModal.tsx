@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/ui'
+import { Modal } from '@/components/ui'
 import type { ClanSquad, SquadMap } from '@/types/clan/clan.type'
 import { SQUAD_MAPS } from './squads.const'
 
@@ -48,9 +48,7 @@ export function ChangeMapModal({
 								variant={'secondary'}
 							>
 								<Icon className="text-lg" icon={map.icon} />
-								<span className="text-sm font-semibold">
-									{t(map.label)}
-								</span>
+								<span className="text-sm">{t(map.label)}</span>
 								{targetMap === map.value && (
 									<Icon icon="lucide:check" />
 								)}

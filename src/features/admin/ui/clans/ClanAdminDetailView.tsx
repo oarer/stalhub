@@ -6,16 +6,19 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { Combobox } from '@/components/ui/Combobox'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
-import { Switch } from '@/components/ui/Switch'
-import { Table } from '@/components/ui/Table'
-import { Tabs } from '@/components/ui/Tabs'
-import { toast } from '@/components/ui/Toast'
+import { Badge } from '@/components/ui'
+import {
+	Button,
+	buttonVariants,
+} from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Combobox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
+import { Switch } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { Tabs } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { adminClanQueries, adminClanService } from '@/entities/admin'
 import { getQueryClient } from '@/providers/QueryProvider'
 import type { SundayActivity } from '@/types/clan/clan.type'
@@ -126,12 +129,13 @@ export default function ClanAdminDetailView({ clanId }: Props) {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center gap-3">
-				<Link href="/admin/clans">
-					<Button size="sm" variant="ghost">
-						<Icon icon="lucide:arrow-left" />
-					</Button>
+				<Link
+					className={buttonVariants({ size: 'sm', variant: 'ghost' })}
+					href="/admin/clans"
+				>
+					<Icon icon="lucide:arrow-left" />
 				</Link>
-				<h1 className="text-2xl font-semibold break-all">
+				<h1 className="text-2xl break-all">
 					{clan?.name}
 					{clan?.tag && (
 						<span className="ml-2 text-lg text-neutral-400">
@@ -299,7 +303,7 @@ export default function ClanAdminDetailView({ clanId }: Props) {
 									<div className="flex flex-wrap gap-2 text-sm text-neutral-400">
 										<span>
 											{t('admin.clans.detail.level')}:{' '}
-											<span className="font-semibold text-neutral-200">
+											<span className="text-neutral-200">
 												{clan.level}
 											</span>
 										</span>
@@ -308,19 +312,19 @@ export default function ClanAdminDetailView({ clanId }: Props) {
 												'admin.clans.detail.level_points'
 											)}
 											:{' '}
-											<span className="font-semibold text-neutral-200">
+											<span className="text-neutral-200">
 												{clan.level_points}
 											</span>
 										</span>
 										<span>
 											{t('admin.clans.detail.leader')}:{' '}
-											<span className="font-semibold text-neutral-200">
+											<span className="text-neutral-200">
 												{clan.leader || '—'}
 											</span>
 										</span>
 										<span>
 											{t('admin.clans.detail.alliance')}:{' '}
-											<span className="font-semibold text-neutral-200">
+											<span className="text-neutral-200">
 												{clan.alliance || '—'}
 											</span>
 										</span>
@@ -494,7 +498,7 @@ export default function ClanAdminDetailView({ clanId }: Props) {
 									{members?.map((member) => (
 										<Table.Row key={member.id}>
 											<Table.Cell>
-												<span className="font-semibold">
+												<span>
 													{member.name}
 												</span>
 											</Table.Cell>

@@ -3,10 +3,10 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { CLink } from '@/components/ui/Link'
+import { Button } from '@/components/ui'
+import { CLink } from '@/components/ui'
 import { normalizeUnoFaction, UnoFaction } from '@/features/uno'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import { allianceColors } from '@/types/player.type'
 
@@ -91,7 +91,7 @@ export function AwardPlayerCard({
 			</div>
 
 			<h3
-				className="line-clamp-2 text-center text-sm font-semibold tracking-tight sm:text-base"
+				className="line-clamp-2 text-center text-sm tracking-tight sm:text-base"
 				style={{ color: factionColor }}
 			>
 				{name}

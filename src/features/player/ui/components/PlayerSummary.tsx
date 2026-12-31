@@ -3,7 +3,7 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
-import { Card } from '@/components/ui/Card'
+import { Card } from '@/components/ui'
 import type { Stat } from '@/types/player.type'
 
 const STAT_KEYS = {
@@ -79,7 +79,7 @@ export default function PlayerSummary({ stats }: { stats: Stat[] }) {
 			<Card.Header className="gap-1">
 				<div className="flex items-center gap-2">
 					<Icon className="text-xl" icon="lucide:layout-dashboard" />
-					<h2 className="text-xl font-semibold">
+					<h2 className="text-xl">
 						{t('player.summary.title')}
 					</h2>
 				</div>
@@ -95,10 +95,10 @@ export default function PlayerSummary({ stats }: { stats: Stat[] }) {
 								<Icon icon={c.icon} />
 								<span>{c.label}</span>
 							</div>
-							<div className="font-mono text-2xl font-bold">
+							<div className="font-mono text-2xl">
 								{c.value}
 							</div>
-							<div className="text-muted-foreground font-mono text-[11px] font-semibold">
+							<div className="text-muted-foreground font-mono text-[11px]">
 								{c.hint}
 							</div>
 						</div>

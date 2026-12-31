@@ -1,13 +1,14 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { useSuspenseQuery } from '@tanstack/react-query'
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { HoverCard } from '@/components/ui/HoverCard'
-import Input from '@/components/ui/Input'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { HoverCard } from '@/components/ui'
 import {
 	type BoostSet,
 	useBoostSetsStore,
@@ -19,10 +20,10 @@ import {
 	infoColorMap,
 	itemsQueries,
 } from '@/entities/items'
-import { cn } from '@/lib/cn'
 import { getLocale } from '@/lib/getLocale'
 import { getItemIcon } from '@/lib/itemIcon'
 import { useVisibleItems } from '@/lib/unoItems'
+import { cn } from '@/shared/lib/cn'
 import { BoostButtons, type BoostCategory } from '@/types/build.type'
 import { collectListBlocks, messageToString } from '@/utils/itemUtils'
 import { ListBlock } from '@/widgets/item-blocks'
@@ -34,6 +35,18 @@ import {
 } from '../../utils/effectFilters'
 
 const CATEGORIES = Object.keys(BoostButtons) as BoostCategory[]
+const EXTRA_CATEGORIES = ['knife', 'grenade'] as const
+type ExtraCategory = (typeof EXTRA_CATEGORIES)[number]
+type SlotCategory = BoostCategory | ExtraCategory
+const ALL_CATEGORIES: SlotCategory[] = [...CATEGORIES, ...EXTRA_CATEGORIES]
+
+const SLOT_ICONS: Record<SlotCategory, string> = {
+	...BoostButtons,
+	knife: 'lucide:sword',
+	grenade: 'lucide:bomb',
+}
+
+const MAX_WEAPON_KNIFE_CATEGORY = 'weapon/melee'
 
 const boostSearchCache = new WeakMap<Item, string>()
 
@@ -67,37 +80,59 @@ function groupBoostsByCategory(items: Item[]): Map<BoostCategory, Item[]> {
 	return grouped
 }
 
-function categoryLabelKey(category: BoostCategory) {
+function isBoostCategory(category: SlotCategory): category is BoostCategory {
+	return category in BoostButtons
+}
+
+function categoryLabelKey(category: SlotCategory) {
+	if (category === 'knife') return 'modals.builds.consumables.knife'
+	if (category === 'grenade') return 'modals.builds.consumables.grenades'
 	return `boost.${category.split('.').pop()}`
 }
 
-function BoostSlot({
+function categoryPickTitle(
+	category: SlotCategory,
+	t: ReturnType<typeof useTranslations>
+) {
+	if (category === 'knife') {
+		return t('modals.builds.consumables.pick_knife')
+	}
+	if (category === 'grenade') {
+		return t('modals.builds.consumables.pick_grenades')
+	}
+	return `${t('modals.builds.consumables.pick_boost')} ${t(categoryLabelKey(category))}`
+}
+
+function ConsumableSlot({
 	category,
 	items,
-	selectedBoostId,
+	selectedItemId,
 	onOpen,
 	onRemove,
 }: {
-	category: BoostCategory
+	category: SlotCategory
 	items: Item[]
-	selectedBoostId: string | null
+	selectedItemId: string | null
 	onOpen: () => void
 	onRemove: () => void
 }) {
 	const locale = getLocale()
 	const t = useTranslations()
+	const pickTitle = categoryPickTitle(category, t)
 
-	const selectedItemData = items.find((i) => i.id === selectedBoostId) ?? null
+	const selectedItemData = items.find((i) => i.id === selectedItemId) ?? null
 
 	return (
 		<div className="relative size-14">
 			<Button
-				aria-label={`${t('modals.builds.consumables.pick_boost')} ${t(categoryLabelKey(category))}`}
-				className="size-14 p-2"
+				aria-label={pickTitle}
+				className="size-12 px-2 py-2"
 				onClick={onOpen}
+				size={'icon'}
+				title={pickTitle}
 				variant={'secondary'}
 			>
-				{selectedBoostId && selectedItemData ? (
+				{selectedItemId && selectedItemData ? (
 					<HoverCard.Root>
 						<HoverCard.Trigger className="flex items-center">
 							<Image
@@ -105,10 +140,10 @@ function BoostSlot({
 									selectedItemData.name,
 									locale
 								)}
-								className="size-12 object-contain"
-								height={42}
+								className="size-14 object-contain"
+								height={52}
 								src={`https://cdn.stalhub.dev/db${getItemIcon(selectedItemData)}`}
-								width={42}
+								width={52}
 							/>
 						</HoverCard.Trigger>
 
@@ -153,20 +188,20 @@ function BoostSlot({
 						</HoverCard.Content>
 					</HoverCard.Root>
 				) : (
-					<Icon className="size-7" icon={BoostButtons[category]} />
+					<Icon className="size-6" icon={SLOT_ICONS[category]} />
 				)}
 			</Button>
 
-			{selectedBoostId && selectedItemData && (
+			{selectedItemId && selectedItemData && (
 				<Button
 					aria-label={t('build.labels.delete')}
-					className="absolute -top-1 -right-1 z-10 flex size-7 items-center justify-center rounded-full p-0 ring-transparent"
+					className="absolute -top-1 -right-1 z-10 flex size-6! items-center justify-center"
 					onClick={onRemove}
+					size={'icon-sm'}
 					title={t('build.labels.delete')}
-					type="button"
 					variant="danger"
 				>
-					<Icon className="text-lg" icon="lucide:trash" />
+					<Icon className="text-sm" icon="lucide:trash" />
 				</Button>
 			)}
 		</div>
@@ -177,32 +212,29 @@ function BoostCategoryTabs({
 	activeCategory,
 	onSelect,
 }: {
-	activeCategory: BoostCategory
-	onSelect: (category: BoostCategory) => void
+	activeCategory: SlotCategory
+	onSelect: (category: SlotCategory) => void
 }) {
 	const t = useTranslations()
 
 	return (
 		<div className="flex flex-col gap-1">
-			<p className="text-muted-foreground text-sm font-medium">
+			<p className="text-muted-foreground text-sm">
 				{t('modals.builds.consumables.boost_list')}
 			</p>
-			<div className="grid grid-cols-6 gap-1">
-				{CATEGORIES.map((category) => (
+			<div className="grid grid-cols-8 gap-1">
+				{ALL_CATEGORIES.map((category) => (
 					<Button
 						aria-label={t(categoryLabelKey(category))}
-						className="h-9 px-0"
 						key={category}
 						onClick={() => onSelect(category)}
+						size={'icon'}
 						title={t(categoryLabelKey(category))}
 						variant={
 							activeCategory === category ? 'bordered' : 'ghost'
 						}
 					>
-						<Icon
-							className="text-lg"
-							icon={BoostButtons[category]}
-						/>
+						<Icon className="text-lg" icon={SLOT_ICONS[category]} />
 					</Button>
 				))}
 			</div>
@@ -258,7 +290,7 @@ function BoostSetsPanel({
 	return (
 		<div className="flex h-full max-h-[45dvh] min-h-0 flex-col gap-3">
 			<div className="flex items-center justify-between gap-2">
-				<h3 className="text-sm font-semibold">
+				<h3 className="text-sm">
 					{t('modals.builds.consumables.sets.title')}
 				</h3>
 				<span className="text-muted-foreground text-xs">
@@ -292,12 +324,12 @@ function BoostSetsPanel({
 							)
 
 							return (
-								<div
-									className="border-primary/20 bg-card flex flex-col gap-2 rounded-lg border-2 p-2"
+								<Card.Root
+									className="flex flex-col gap-2 p-2"
 									key={boostSet.id}
 								>
 									<p
-										className="truncate text-sm font-medium"
+										className="truncate text-sm"
 										title={boostSet.name}
 									>
 										{boostSet.name}
@@ -356,7 +388,7 @@ function BoostSetsPanel({
 											/>
 										</Button>
 									</div>
-								</div>
+								</Card.Root>
 							)
 						})}
 					</div>
@@ -431,12 +463,18 @@ export default function ConsumablesModalLite() {
 	const t = useTranslations()
 
 	const boost = useBuildStore((s) => s.build.boost)
+	const knife = useBuildStore((s) => s.build.knife ?? null)
+	const grenade = useBuildStore((s) => s.build.grenade ?? null)
 	const setBoost = useBuildStore((s) => s.setBoost)
 	const setBoosts = useBuildStore((s) => s.setBoosts)
 	const removeBoost = useBuildStore((s) => s.removeBoost)
+	const setKnife = useBuildStore((s) => s.setKnife)
+	const removeKnife = useBuildStore((s) => s.removeKnife)
+	const setGrenade = useBuildStore((s) => s.setGrenade)
+	const removeGrenade = useBuildStore((s) => s.removeGrenade)
 
 	const [showModal, setShowModal] = useState(false)
-	const [activeCategory, setActiveCategory] = useState<BoostCategory>(
+	const [activeCategory, setActiveCategory] = useState<SlotCategory>(
 		CATEGORIES[0]
 	)
 	const [previewId, setPreviewId] = useState<string | null>(null)
@@ -447,13 +485,44 @@ export default function ConsumablesModalLite() {
 		string[]
 	>([])
 
+	const { data: weaponsData } = useQuery({
+		...itemsQueries.get({ type: 'weapons' }),
+		enabled: Boolean(knife) || (showModal && activeCategory === 'knife'),
+	})
+	const visibleWeapons = useVisibleItems(weaponsData)
+	const knifeItems = useMemo(
+		() =>
+			(visibleWeapons ?? []).filter(
+				(item) => item.category === MAX_WEAPON_KNIFE_CATEGORY
+			),
+		[visibleWeapons]
+	)
+
+	const { data: grenadesData } = useQuery({
+		...itemsQueries.get({ type: 'grenades' }),
+		enabled:
+			Boolean(grenade) || (showModal && activeCategory === 'grenade'),
+	})
+	const grenadeItems = useMemo(
+		() =>
+			(grenadesData ?? []).filter((item) => item.category === 'grenade'),
+		[grenadesData]
+	)
+
 	const itemsByCategory = useMemo(() => groupBoostsByCategory(items), [items])
 
-	const categoryItems = itemsByCategory.get(activeCategory) ?? []
+	const categoryItems = useMemo(() => {
+		if (activeCategory === 'knife') return knifeItems
+		if (activeCategory === 'grenade') return grenadeItems
+		return itemsByCategory.get(activeCategory) ?? []
+	}, [activeCategory, grenadeItems, itemsByCategory, knifeItems])
 
 	const effectOptions = useMemo(
-		() => buildPositiveNegativeOptions(categoryItems, locale),
-		[categoryItems, locale]
+		() =>
+			isBoostCategory(activeCategory)
+				? buildPositiveNegativeOptions(categoryItems, locale)
+				: { positiveOptions: [], negativeOptions: [] },
+		[activeCategory, categoryItems, locale]
 	)
 
 	const statFilteredItems = useMemo(
@@ -493,23 +562,53 @@ export default function ConsumablesModalLite() {
 		[effectOptions, selectedPositiveStats, selectedNegativeStats]
 	)
 
-	const openPicker = (category: BoostCategory) => {
+	const getSelectedId = (category: SlotCategory): string | null => {
+		if (category === 'knife') return knife
+		if (category === 'grenade') return grenade
+		return boost[category] ?? null
+	}
+
+	const getSlotItems = (category: SlotCategory): Item[] => {
+		if (category === 'knife') return knifeItems
+		if (category === 'grenade') return grenadeItems
+		return items
+	}
+
+	const openPicker = (category: SlotCategory) => {
 		setActiveCategory(category)
-		setPreviewId(boost[category] ?? null)
+		setPreviewId(getSelectedId(category))
 		setSelectedPositiveStats([])
 		setSelectedNegativeStats([])
 		setShowModal(true)
 	}
 
-	const handleCategorySelect = (category: BoostCategory) => {
+	const handleCategorySelect = (category: SlotCategory) => {
 		setActiveCategory(category)
-		setPreviewId(boost[category] ?? null)
+		setPreviewId(getSelectedId(category))
 		setSelectedPositiveStats([])
 		setSelectedNegativeStats([])
 	}
 
-	const handleConfirm = (boostId: string) => {
-		setBoost(activeCategory, boostId)
+	const handleRemove = (category: SlotCategory) => {
+		if (category === 'knife') {
+			removeKnife()
+			return
+		}
+		if (category === 'grenade') {
+			removeGrenade()
+			return
+		}
+		removeBoost(category)
+	}
+
+	const handleConfirm = (itemId: string) => {
+		if (activeCategory === 'knife') {
+			setKnife(itemId)
+		} else if (activeCategory === 'grenade') {
+			setGrenade(itemId)
+		} else {
+			setBoost(activeCategory, itemId)
+		}
 		setShowModal(false)
 	}
 
@@ -523,17 +622,31 @@ export default function ConsumablesModalLite() {
 		setShowModal(false)
 	}
 
+	const emptyTitle =
+		activeCategory === 'knife'
+			? 'modals.builds.consumables.pick_knife'
+			: activeCategory === 'grenade'
+				? 'modals.builds.consumables.pick_grenades'
+				: 'modals.builds.consumables.header'
+
+	const favoriteType =
+		activeCategory === 'knife'
+			? 'weapon'
+			: activeCategory === 'grenade'
+				? 'grenade'
+				: 'boost'
+
 	return (
 		<>
-			<div className="grid w-full grid-cols-3 justify-items-center gap-4">
-				{CATEGORIES.map((category) => (
-					<BoostSlot
+			<div className="grid w-full grid-cols-4 justify-items-center gap-4">
+				{ALL_CATEGORIES.map((category) => (
+					<ConsumableSlot
 						category={category}
-						items={items}
+						items={getSlotItems(category)}
 						key={category}
 						onOpen={() => openPicker(category)}
-						onRemove={() => removeBoost(category)}
-						selectedBoostId={boost[category]}
+						onRemove={() => handleRemove(category)}
+						selectedItemId={getSelectedId(category)}
 					/>
 				))}
 			</div>
@@ -547,10 +660,10 @@ export default function ConsumablesModalLite() {
 					/>
 				}
 				contentClassName="max-w-6xl"
-				emptyTitle="modals.builds.consumables.header"
-				favoriteType="boost"
+				emptyTitle={emptyTitle}
+				favoriteType={favoriteType}
 				infoHeader={
-					<p className="text-muted-foreground text-sm font-medium">
+					<p className="text-muted-foreground text-sm">
 						{t('modals.builds.consumables.boost_info')}
 					</p>
 				}
@@ -568,9 +681,7 @@ export default function ConsumablesModalLite() {
 				setShowModal={handleModalOpenChange}
 				showModal={showModal}
 				statFilters={statFilters}
-				title={`${t('modals.builds.consumables.pick_boost')} ${t(
-					categoryLabelKey(activeCategory)
-				)}`}
+				title={categoryPickTitle(activeCategory, t)}
 			/>
 		</>
 	)

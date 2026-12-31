@@ -2,12 +2,12 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Accordion } from '@/components/ui/Accordion'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CheckBox } from '@/components/ui/CheckBox'
-import Input from '@/components/ui/Input'
-import Slider from '@/components/ui/Slider'
+import { Accordion } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CheckBox } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Slider } from '@/components/ui'
 import { BP_TARGET_PRESETS, BP_TASK_PRESETS } from '../utils/bp'
 import type { BPFormState } from './bp-form-state'
 
@@ -31,7 +31,7 @@ function Group({
 }) {
 	return (
 		<div className="flex flex-col gap-3">
-			<p className="text-muted-foreground flex items-center gap-2 text-sm font-semibold">
+			<p className="text-muted-foreground flex items-center gap-2 text-sm">
 				<Icon className="text-lg" icon={icon} />
 				{title}
 			</p>
@@ -51,12 +51,12 @@ export function BPDashboardForm({
 	return (
 		<Card.Root className="flex flex-col gap-4">
 			<Card.Header>
-				<Card.Title>
+				<Card.Title as="h2">
 					<Icon
 						className="text-xl text-neutral-700 dark:text-neutral-300"
 						icon="lucide:sliders-horizontal"
 					/>
-					<h2>{t('bp.data')}</h2>
+					{t('bp.data')}
 				</Card.Title>
 			</Card.Header>
 
@@ -106,7 +106,7 @@ export function BPDashboardForm({
 										: 'secondary'
 								}
 							>
-								<span className="font-mono text-xs font-semibold">
+								<span className="font-mono text-xs">
 									{t('bp.target_preset', {
 										count: preset,
 									})}
@@ -171,10 +171,10 @@ export function BPDashboardForm({
 										: 'secondary'
 								}
 							>
-								<span className="text-xs font-semibold">
+								<span className="text-xs">
 									{t(`bp.pace_${preset}`)}
 								</span>
-								<span className="font-mono text-[11px] font-semibold opacity-70">
+								<span className="font-mono text-[11px] opacity-70">
 									{t('bp.pace_tasks', { count: preset })}
 								</span>
 							</Button>
@@ -202,7 +202,7 @@ export function BPDashboardForm({
 									type="button"
 									variant={active ? 'primary' : 'secondary'}
 								>
-									<span className="font-mono text-xs font-semibold">
+									<span className="font-mono text-xs">
 										{t(`bp.weekday_${key}`)}
 									</span>
 								</Button>
@@ -224,7 +224,7 @@ export function BPDashboardForm({
 										{t('bp.boost_sub')}
 									</p>
 									<div className="flex flex-col gap-2">
-										<p className="text-muted-foreground text-sm font-semibold">
+										<p className="text-muted-foreground text-sm">
 											{t('bp.overloads')}
 										</p>
 										<div className="grid grid-cols-3 gap-2">
@@ -251,7 +251,7 @@ export function BPDashboardForm({
 															: 'secondary'
 													}
 												>
-													<span className="text-xs font-semibold">
+													<span className="text-xs">
 														{t(
 															`bp.overload_${mode}`
 														)}
@@ -282,7 +282,7 @@ export function BPDashboardForm({
 									</div>
 
 									<div className="flex flex-col gap-2">
-										<p className="text-muted-foreground text-sm font-semibold">
+										<p className="text-muted-foreground text-sm">
 											{t('bp.donations')}
 										</p>
 										<div className="grid grid-cols-4 gap-2">
@@ -304,7 +304,7 @@ export function BPDashboardForm({
 															: 'secondary'
 													}
 												>
-													<span className="font-mono text-xs font-semibold">
+													<span className="font-mono text-xs">
 														{packs === 0
 															? '0'
 															: `+${packs * 50}`}
@@ -314,7 +314,7 @@ export function BPDashboardForm({
 										</div>
 									</div>
 
-									<div className="bg-card flex items-center justify-between gap-3 rounded-lg px-3 py-2.5">
+									<Card.Root className="flex items-center justify-between gap-3 p-3">
 										<CheckBox
 											checked={state.boostOn}
 											description={t('bp.boost_3d_desc')}
@@ -323,7 +323,7 @@ export function BPDashboardForm({
 												onChange({ boostOn: checked })
 											}
 										/>
-									</div>
+									</Card.Root>
 
 									{state.boostOn && (
 										<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

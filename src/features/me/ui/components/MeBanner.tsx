@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import type { BannerMode, BannerType } from '@/entities/user'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 
 interface MeBannerProps {
 	bannerMode: BannerMode
@@ -8,6 +8,7 @@ interface MeBannerProps {
 	bannerColor?: string
 	bannerImage?: string | null
 	className?: string
+	embedded?: boolean
 }
 
 export default function MeBanner({
@@ -16,6 +17,7 @@ export default function MeBanner({
 	bannerColor,
 	bannerImage,
 	className,
+	embedded = false,
 }: MeBannerProps) {
 	if (bannerMode === 'NONE') return null
 
@@ -26,7 +28,9 @@ export default function MeBanner({
 			className={cn(
 				isBackground
 					? 'fixed inset-0 -z-1'
-					: 'relative h-32 w-full overflow-hidden rounded-xl',
+					: embedded
+						? 'w-full overflow-hidden'
+						: 'border-border/70 relative h-32 w-full overflow-hidden rounded-3xl border',
 				className
 			)}
 		>

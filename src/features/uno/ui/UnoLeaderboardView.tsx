@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import { unoQueries } from '@/entities/uno'
 import { useDebounce } from '@/hooks/useDebounce'
 import { LeaderboardFilters } from './components/leaderboard/LeaderboardFilters'
@@ -55,7 +55,7 @@ export default function UnoLeaderboardView({ season }: { season?: string }) {
 	)
 
 	return (
-		<section className="mx-auto max-w-380 space-y-8 px-4 pt-42 pb-12 sm:px-6">
+		<div className="flex min-w-0 flex-col gap-7">
 			<UnoPageHeader
 				actions={
 					<>
@@ -95,7 +95,7 @@ export default function UnoLeaderboardView({ season }: { season?: string }) {
 			{query.data?.season && (
 				<p className="text-muted-foreground text-sm">
 					{t('filters.season')}:{' '}
-					<span className="text-foreground font-medium">
+					<span className="text-foreground">
 						{query.data.season}
 					</span>
 				</p>
@@ -133,6 +133,6 @@ export default function UnoLeaderboardView({ season }: { season?: string }) {
 					<LeaderboardTable clans={filtered} />
 				)}
 			</UnoFeedback>
-		</section>
+		</div>
 	)
 }

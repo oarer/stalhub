@@ -2,9 +2,9 @@
 
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Modal } from '@/components/ui'
 
 export function DeleteAccountModal({
 	open,
@@ -34,14 +34,14 @@ export function DeleteAccountModal({
 				fullScreen={false}
 			>
 				<Modal.Header>
-					<Modal.Title className="font-semibold">
+					<Modal.Title>
 						{t('me.settings.deleteConfirmTitle')}
 					</Modal.Title>
-					<Modal.Description className="font-semibold">
+					<Modal.Description>
 						{t.rich('me.settings.deleteConfirmDesc', {
 							username,
 							bold: (chunks) => (
-								<span className="text-destructive font-semibold">
+								<span className="text-destructive">
 									{chunks}
 								</span>
 							),

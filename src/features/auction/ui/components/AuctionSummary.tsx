@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 import type { Lot, LotHistory } from '@/entities/items'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import { formatPrice } from './AuctionChart'
 
 type Props = {
@@ -85,7 +85,7 @@ export default function AuctionSummary({ current, history }: Props) {
 					className="bg-card/80 flex min-w-0 flex-col gap-1 px-3 py-2.5 sm:px-4"
 					key={item.key}
 				>
-					<div className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-[11px] font-semibold">
+					<div className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-[11px]">
 						<Icon
 							className="text-primary/70 size-3.5 shrink-0"
 							icon={item.icon}
@@ -94,7 +94,7 @@ export default function AuctionSummary({ current, history }: Props) {
 					</div>
 					<span
 						className={cn(
-							'text-foreground font-mono text-lg font-bold tabular-nums sm:text-xl',
+							'text-foreground font-mono text-lg tabular-nums sm:text-xl',
 							item.accent && 'text-primary'
 						)}
 					>

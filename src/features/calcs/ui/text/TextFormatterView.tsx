@@ -4,15 +4,15 @@ import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import { useMemo, useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
-import { Alert } from '@/components/ui/Alert'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import { CopyButton } from '@/components/ui/CopyButton'
-import { Divider } from '@/components/ui/Divider'
-import { Tabs } from '@/components/ui/Tabs'
-import { Textarea } from '@/components/ui/Textarea'
-import { Tooltip } from '@/components/ui/Tooltip'
+import { Alert } from '@/components/ui'
+import { Badge } from '@/components/ui'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CopyButton } from '@/components/ui'
+import { Divider } from '@/components/ui'
+import { Tabs } from '@/components/ui'
+import { Textarea } from '@/components/ui'
+import { Tooltip } from '@/components/ui'
 import { StalcraftText } from '@/components/wiki/StalcraftText'
 import {
 	buildCompressedGradient,
@@ -240,9 +240,9 @@ export default function TextFormatterView() {
 	const previewBar = colorMode === 'gradient' ? gradientBar(colors) : solid
 
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
+		<div className="flex min-w-0 flex-col gap-7">
 			<h1
-				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+				className={`${mtsExtended.className} text-[28px] leading-none`}
 			>
 				{t('textFormatter.title')}
 			</h1>
@@ -250,7 +250,7 @@ export default function TextFormatterView() {
 			<div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
 				<div className="flex min-w-0 flex-col gap-4">
 					<Card.Root className="gap-3">
-						<Card.Title className="text-sm font-semibold">
+						<Card.Title className="text-sm">
 							<Icon
 								className="text-muted-foreground size-4"
 								icon="lucide:type"
@@ -336,7 +336,7 @@ export default function TextFormatterView() {
 					</Card.Root>
 
 					<Card.Root className="gap-3">
-						<Card.Title className="text-sm font-semibold">
+						<Card.Title className="text-sm">
 							{t('textFormatter.preview')}
 						</Card.Title>
 						<Card.Description className="text-xs">
@@ -346,19 +346,19 @@ export default function TextFormatterView() {
 							className="h-2 w-full rounded-full"
 							style={{ background: previewBar }}
 						/>
-						<div className="bg-muted min-h-24 rounded-lg p-4 font-mono text-[15px] leading-relaxed font-semibold">
+						<div className="bg-muted min-h-24 rounded-lg p-4 font-mono text-[15px] leading-relaxed">
 							<StalcraftText text={preview} />
 						</div>
 					</Card.Root>
 
 					<Card.Root className="gap-3">
-						<Card.Title className="text-sm font-semibold">
+						<Card.Title className="text-sm">
 							{t('textFormatter.result')}
 						</Card.Title>
 						<Card.Description className="text-xs">
 							{t('textFormatter.resultSub')}
 						</Card.Description>
-						<pre className="border-border bg-background max-h-48 overflow-auto rounded-lg border p-3 font-mono text-xs font-semibold break-all whitespace-pre-wrap">
+						<pre className="border-border bg-background max-h-48 overflow-auto rounded-lg border p-3 font-mono text-xs break-all whitespace-pre-wrap">
 							{raw}
 						</pre>
 						<div className="flex items-center gap-2">
@@ -398,7 +398,7 @@ export default function TextFormatterView() {
 
 				<div className="flex min-w-0 flex-col gap-4">
 					<Card.Root className="gap-3">
-						<Card.Title className="text-sm font-semibold">
+						<Card.Title className="text-sm">
 							<Icon
 								className="text-muted-foreground size-4"
 								icon="lucide:palette"
@@ -615,7 +615,7 @@ export default function TextFormatterView() {
 					</Card.Root>
 
 					<Card.Root className="gap-3">
-						<Card.Title className="text-sm font-semibold">
+						<Card.Title className="text-sm">
 							<Icon
 								className="text-muted-foreground size-4"
 								icon="lucide:scissors"
@@ -658,7 +658,7 @@ export default function TextFormatterView() {
 					</Card.Root>
 
 					<Card.Root className="gap-3">
-						<Card.Title className="text-sm font-semibold">
+						<Card.Title className="text-sm">
 							{t('textFormatter.ready')}
 						</Card.Title>
 						<Card.Description className="text-xs">
@@ -690,6 +690,6 @@ export default function TextFormatterView() {
 				</div>
 			</div>
 			{/* <AsciiConverter /> */}
-		</section>
+		</div>
 	)
 }

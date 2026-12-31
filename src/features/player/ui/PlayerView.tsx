@@ -23,7 +23,7 @@ export default function PlayerView({
 	const isRu = String(region).toUpperCase() === Regions.RU
 
 	return (
-		<main className="mx-auto max-w-360 gap-12 space-y-6 px-4 pt-42 pb-12 sm:px-6 md:px-8">
+		<div className="flex min-w-0 flex-col gap-7">
 			<HeroView data={data} region={region} />
 			<PlayerSummary stats={data.stats} />
 			{isRu && (
@@ -33,6 +33,6 @@ export default function PlayerView({
 			<ClanHistoryView history={data.clan_history ?? []} />
 			<StatsView data={data.stats} />
 			<OperationsSection character={character} region={region} />
-		</main>
+		</div>
 	)
 }

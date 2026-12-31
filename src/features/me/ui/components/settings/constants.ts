@@ -1,10 +1,4 @@
-import type { BannerMode, BannerType, Layout } from '@/entities/user'
-
-export const LAYOUT_TYPES: { value: Layout; label: string }[] = [
-	{ value: 'CLASSIC', label: 'me.settings.layoutClassic' },
-	{ value: 'MODERN', label: 'me.settings.layoutModern' },
-	{ value: 'COMPACT', label: 'me.settings.layoutCompact' },
-]
+import type { BannerMode, BannerType } from '@/entities/user'
 
 export const BANNER_MODES: { value: BannerMode; label: string }[] = [
 	{ value: 'NONE', label: 'me.settings.bannerModeNone' },

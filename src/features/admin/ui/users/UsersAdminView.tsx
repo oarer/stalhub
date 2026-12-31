@@ -5,13 +5,13 @@ import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
-import { Pagination } from '@/components/ui/Pagination'
-import { Table } from '@/components/ui/Table'
-import { toast } from '@/components/ui/Toast'
-import Username from '@/components/ui/user/Username'
+import { buttonVariants } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
+import { Pagination } from '@/components/ui'
+import { Table } from '@/components/ui'
+import { toast } from '@/components/ui'
+import Username from '@/components/domain/user/Username'
 import { adminUserQueries, adminUserService } from '@/entities/admin'
 import { useDebounce } from '@/hooks/useDebounce'
 import { getQueryClient } from '@/providers/QueryProvider'
@@ -49,7 +49,7 @@ export default function UsersAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="text-2xl font-semibold">
+				<h1 className="text-2xl">
 					{t('admin.users.title')}
 				</h1>
 				<span className="text-sm text-neutral-400">
@@ -103,7 +103,7 @@ export default function UsersAdminView() {
 									</Table.Cell>
 									<Table.Cell>
 										<Link
-											className="font-semibold text-sky-400 hover:underline"
+											className="text-sky-400 hover:underline"
 											href={`/admin/users/${user.id}`}
 										>
 											<Username
@@ -117,7 +117,7 @@ export default function UsersAdminView() {
 										<div className="flex flex-wrap gap-1">
 											{user.roles.map((role) => (
 												<span
-													className="rounded-full bg-sky-400/10 px-2 py-0.5 text-xs font-semibold text-sky-400"
+													className="rounded-full bg-sky-400/10 px-2 py-0.5 text-xs text-sky-400"
 													key={role.id}
 												>
 													{role.name}
@@ -127,11 +127,11 @@ export default function UsersAdminView() {
 									</Table.Cell>
 									<Table.Cell>
 										{user.banned ? (
-											<span className="rounded-full bg-red-500/10 px-2 py-0.5 text-xs font-semibold text-red-400">
+											<span className="rounded-full bg-red-500/10 px-2 py-0.5 text-xs text-red-400">
 												{t('admin.users.status.banned')}
 											</span>
 										) : (
-											<span className="rounded-full bg-green-500/10 px-2 py-0.5 text-xs font-semibold text-green-400">
+											<span className="rounded-full bg-green-500/10 px-2 py-0.5 text-xs text-green-400">
 												{t('admin.users.status.active')}
 											</span>
 										)}
@@ -139,14 +139,13 @@ export default function UsersAdminView() {
 									<Table.Cell>
 										<div className="flex items-center gap-1">
 											<Link
+												className={buttonVariants({
+													size: 'sm',
+													variant: 'ghost',
+												})}
 												href={`/admin/users/${user.id}`}
 											>
-												<Button
-													size="sm"
-													variant="ghost"
-												>
-													<Icon icon="lucide:eye" />
-												</Button>
+												<Icon icon="lucide:eye" />
 											</Link>
 											<AdminDeleteModal
 												cancelLabel={t(

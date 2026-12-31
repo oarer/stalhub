@@ -2,7 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
+import { SettingRow, SettingsSection } from '@/features/me'
 
 interface SyncSectionProps {
 	isPending: boolean
@@ -12,24 +13,26 @@ interface SyncSectionProps {
 export function SyncSection({ isPending, onSync }: SyncSectionProps) {
 	const t = useTranslations()
 	return (
-		<div className="bg-card flex items-center justify-between rounded-lg p-4">
-			<div className="flex flex-col gap-3">
-				<div className="flex items-center gap-2 text-lg font-semibold">
-					<Icon className="text-xl" icon="lucide:refresh-cw" />
-					{t('clan.settings.syncTitle')}
-				</div>
-				<span className="text-foreground text-sm font-semibold">
-					{t('clan.settings.syncDesc')}
-				</span>
+		<SettingsSection title={t('clan.settings.syncTitle')}>
+			<div className="flex flex-col">
+				<SettingRow
+					description={t('clan.settings.syncDesc')}
+					icon="lucide:refresh-cw"
+					title={t('clan.settings.syncButton')}
+				>
+					<Button
+						className="gap-2"
+						disabled={isPending}
+						loading={isPending}
+						onClick={onSync}
+						size="sm"
+						variant="secondary"
+					>
+						<Icon className="text-base" icon="lucide:refresh-cw" />
+						{t('clan.settings.syncButton')}
+					</Button>
+				</SettingRow>
 			</div>
-			<Button
-				disabled={isPending}
-				loading={isPending}
-				onClick={onSync}
-				variant={'secondary'}
-			>
-				<Icon className="text-base" icon="lucide:refresh-cw" />
-			</Button>
-		</div>
+		</SettingsSection>
 	)
 }

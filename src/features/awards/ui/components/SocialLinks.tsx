@@ -1,7 +1,7 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { AwardSocialLink } from '@/types/awards.type'
 
 const PLATFORM_ICONS: { match: RegExp; icon: string }[] = [

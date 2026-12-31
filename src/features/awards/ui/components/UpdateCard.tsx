@@ -3,9 +3,10 @@
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { CLink } from '@/components/ui/Link'
-import { cn } from '@/lib/cn'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { CLink } from '@/components/ui'
+import { cn } from '@/shared/lib/cn'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type { AwardNominee } from '@/types/awards.type'
 import { SocialLinks } from './SocialLinks'
@@ -27,10 +28,10 @@ export function UpdateCard({
 	const avatar = resolveImageUrl(candidate.avatar_url)
 
 	return (
-		<article
+		<Card.Root
 			className={cn(
-				'bg-card ring-primary/20 grid overflow-hidden rounded-2xl shadow-lg ring-2 transition-all duration-300 md:grid-cols-[minmax(0,220px)_1fr]',
-				selected && 'bg-primary/10 ring-primary'
+				'grid overflow-hidden p-0 transition-all duration-300 md:grid-cols-[minmax(0,220px)_1fr]',
+				selected && 'bg-primary/10 ring-primary ring-2'
 			)}
 		>
 			<div className="bg-muted relative aspect-16/10 overflow-hidden md:aspect-auto md:min-h-44">
@@ -51,7 +52,7 @@ export function UpdateCard({
 					</div>
 				)}
 				<div className="from-card/70 absolute inset-0 bg-linear-to-t via-transparent to-transparent md:bg-linear-to-r" />
-				<span className="bg-background/80 absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium backdrop-blur">
+				<span className="bg-background/80 absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs backdrop-blur">
 					<Icon
 						className="text-primary text-sm"
 						icon="lucide:package-open"
@@ -63,20 +64,20 @@ export function UpdateCard({
 			<div className="flex flex-col gap-2 p-4">
 				<div className="flex flex-wrap items-center gap-2">
 					{candidate.date && (
-						<span className="text-muted-foreground inline-flex items-center gap-1 text-xs font-medium">
+						<span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
 							<Icon className="text-sm" icon="lucide:calendar" />
 							{candidate.date}
 						</span>
 					)}
 					{selected && (
-						<span className="bg-primary text-primary-foreground inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold">
+						<span className="bg-primary text-primary-foreground inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs">
 							<Icon className="text-sm" icon="lucide:check" />
 							{t('alreadyVoted')}
 						</span>
 					)}
 				</div>
 
-				<h3 className="text-lg font-semibold tracking-tight">
+				<h3 className="text-lg tracking-tight">
 					{candidate.name}
 				</h3>
 				<p className="text-muted-foreground line-clamp-3 max-w-2xl text-xs">
@@ -117,6 +118,6 @@ export function UpdateCard({
 					</Button>
 				</div>
 			</div>
-		</article>
+		</Card.Root>
 	)
 }

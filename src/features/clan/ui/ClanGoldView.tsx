@@ -4,9 +4,9 @@ import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { mtsExtended } from '@/app/fonts'
-import { Skeleton } from '@/components/ui/Skeleton'
-import { toast } from '@/components/ui/Toast'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { Skeleton, toast } from '@/components/ui'
 import { clanQueries, clanService } from '@/entities/clan'
 import { getQueryClient } from '@/providers/QueryProvider'
 import type { GoldDropStatus } from '@/types/clan/clan.type'
@@ -85,57 +85,61 @@ function ClanGoldContent({ clanId }: { clanId: string }) {
 		)
 	}
 
-	if (isLoading) {
-		return (
-			<div className="flex flex-col gap-2">
-				<Skeleton className="h-16 w-full" />
-				<Skeleton className="h-40 w-full" />
-				<Skeleton className="h-40 w-full" />
-			</div>
-		)
-	}
-
 	return (
-		<div className="flex flex-col gap-4">
-			<div>
-				<h1
-					className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
-				>
-					{t('clan.gold.title')}
-				</h1>
-				<p className="text-foreground text-sm font-semibold">
-					{t('clan.gold.desc')}
-				</p>
-			</div>
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader
+				crumbs={[
+					{ label: t('me.nav.home'), href: '/me' },
+					{ label: t('me.nav.clan'), href: '/me/clan' },
+					{ label: t('me.nav.gold') },
+				]}
+				description={t('clan.gold.desc')}
+				title={t('clan.gold.title')}
+			/>
 
-			{drops?.length === 0 && (
-				<div className="bg-card flex flex-col items-center gap-2 rounded-xl px-5 py-4">
-					<Icon className="text-4xl" icon="lucide:coins" />
-					<h3 className="text-lg font-semibold">
-						{t('clan.gold.empty')}
-					</h3>
+			{isLoading ? (
+				<div className="flex flex-col gap-2">
+					<Skeleton className="h-16 w-full" />
+					<Skeleton className="h-40 w-full" />
+					<Skeleton className="h-40 w-full" />
+				</div>
+			) : (
+				<div className="flex flex-col gap-4">
+					{drops?.length === 0 && (
+						<Card.Root className="flex flex-col items-center gap-2 py-8 text-center">
+							<Icon
+								className="text-muted-foreground text-4xl"
+								icon="lucide:coins"
+							/>
+							<h3 className="text-[0.8125rem] text-white">
+								{t('clan.gold.empty')}
+							</h3>
+						</Card.Root>
+					)}
+
+					{drops?.map((drop) => (
+						<GoldDropCard
+							drop={drop}
+							isAttendeesPending={attendeesMutation.isPending}
+							isOfficer={isOfficer}
+							isStatusPending={statusMutation.isPending}
+							key={drop.id}
+							onClaim={() =>
+								statusMutation.mutate({
+									dropId: drop.id,
+									status: 'CLAIMED',
+								})
+							}
+							onOpenAttendees={() => {
+								setSelectedIds(
+									drop.attendees.map((a) => a.member_id)
+								)
+								setEditDropId(drop.id)
+							}}
+						/>
+					))}
 				</div>
 			)}
-
-			{drops?.map((drop) => (
-				<GoldDropCard
-					drop={drop}
-					isAttendeesPending={attendeesMutation.isPending}
-					isOfficer={isOfficer}
-					isStatusPending={statusMutation.isPending}
-					key={drop.id}
-					onClaim={() =>
-						statusMutation.mutate({
-							dropId: drop.id,
-							status: 'CLAIMED',
-						})
-					}
-					onOpenAttendees={() => {
-						setSelectedIds(drop.attendees.map((a) => a.member_id))
-						setEditDropId(drop.id)
-					}}
-				/>
-			))}
 
 			<AttendeesModal
 				attendeeIdSet={attendeeIdSet}

@@ -5,11 +5,11 @@ import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Card } from '@/components/ui/Card'
-import Input from '@/components/ui/Input'
+import { Card } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { awardsService } from '@/entities/awards'
 import { useDebounce } from '@/hooks/useDebounce'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { AwardCategory, AwardPlayerCandidate } from '@/types/awards.type'
 import { AwardPlayerCard } from './AwardPlayerCard'
 
@@ -71,7 +71,7 @@ export function CategoryPlayers({
 	return (
 		<div className="flex flex-col gap-6">
 			<Card.Root>
-				<p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
+				<p className="text-primary text-xs tracking-[0.18em] uppercase">
 					{t('player.searchLabel')}
 				</p>
 				<div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -87,7 +87,7 @@ export function CategoryPlayers({
 					</div>
 					<button
 						className={cn(
-							'flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors',
+							'flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-sm transition-colors',
 							voted || !name.trim() || !canVote
 								? 'bg-muted text-muted-foreground cursor-not-allowed'
 								: 'bg-primary text-primary-foreground hover:opacity-90'
@@ -172,7 +172,7 @@ export function CategoryPlayers({
 			<div className="flex flex-col gap-2">
 				<div className="flex items-center gap-2">
 					<Icon className="text-primary" icon="lucide:flame" />
-					<p className="text-xs font-semibold tracking-[0.18em] uppercase">
+					<p className="text-xs tracking-[0.18em] uppercase">
 						{t('player.topTitle')}
 					</p>
 				</div>

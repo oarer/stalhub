@@ -2,8 +2,8 @@
 
 import { Icon } from '@iconify/react'
 import type { Ref } from 'react'
-import { Button } from '@/components/ui/Button'
-import { Textarea } from '@/components/ui/Textarea'
+import { Button } from '@/components/ui'
+import { Textarea } from '@/components/ui'
 
 interface CommentFormProps {
 	value: string

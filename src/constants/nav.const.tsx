@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
-import { CLink } from '@/components/ui/Link'
+import { CLink } from '@/components/ui'
 import type { AccordionItem } from '@/types/ui/accordion.type'
 import type { DropdownItem, DropdownMenuGroup } from '@/types/ui/dropdown.type'
 
@@ -514,12 +514,12 @@ const mapNavItem = (
 		>
 			<Icon className="text-xl" icon={item.icon} />
 			<div className="flex flex-col">
-				<p className="text-foreground font-semibold">
+				<p className="text-foreground">
 					{t(item.labelKey)}
 				</p>
 
 				{item.descriptionKey && (
-					<span className="text-muted-foreground text-xs font-semibold">
+					<span className="text-muted-foreground text-xs">
 						{t(item.descriptionKey)}
 					</span>
 				)}

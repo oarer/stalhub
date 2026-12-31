@@ -4,16 +4,16 @@ import { Icon } from '@iconify/react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { mtsExtended } from '@/app/fonts'
-import { Accordion } from '@/components/ui/Accordion'
-import { Badge } from '@/components/ui/Badge'
-import { Card } from '@/components/ui/Card'
-import { CLink } from '@/components/ui/Link'
+import { Badge } from '@/components/ui'
+import { Card } from '@/components/ui'
+import { PageHeader } from '@/components/ui'
+import { UserAvatar as Avatar } from '@/components/ui'
 import {
+	Accordion,
+	CLink,
 	GridCardsSkeleton,
 	PageTitleSkeleton,
-} from '@/components/ui/PageSkeletons'
-import Avatar from '@/components/ui/user/Avatar'
+} from '@/components/ui'
 import {
 	commissionMoney,
 	commissionQueries as queries,
@@ -28,12 +28,8 @@ export function ArtistsView() {
 	const [page, setPage] = useState(1)
 	const query = useQuery(queries.artists(page, search))
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-6 px-4 pt-32 pb-12 md:px-8">
-			<h1
-				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
-			>
-				{t('catalog')}
-			</h1>
+		<div className="flex min-w-0 flex-col gap-7">
+			<PageHeader title={t('catalog')} />
 			<Field
 				label={t('search')}
 				onChange={(value) => {
@@ -52,13 +48,13 @@ export function ArtistsView() {
 			<div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
 				{query.data?.data.map((artist) => (
 					<Card.Root
-						className="gap-3 overflow-hidden"
+						className="flex flex-col gap-3 overflow-hidden"
 						key={artist.user_id}
 					>
 						<ArtistPortfolio artist={artist} compact />
-						<div className="flex items-start justify-between gap-3 px-5">
+						<div className="flex items-start justify-between gap-3">
 							<CLink
-								className={`${mtsExtended.className} hover:text-primary px-0 text-lg`}
+								className="hover:text-primary px-0 text-[0.9375rem] font-medium text-white"
 								href={`/artists/${artist.user.username}`}
 								variant="none"
 							>
@@ -67,12 +63,12 @@ export function ArtistsView() {
 							<Badge variant="success">{t('open')}</Badge>
 						</div>
 						{artist.description && (
-							<p className="text-muted-foreground line-clamp-2 truncate px-5 text-sm">
+							<p className="text-muted-foreground line-clamp-2 truncate font-mono text-[0.625rem] leading-relaxed">
 								{artist.description}
 							</p>
 						)}
-						<div className="border-border/20 mt-auto flex flex-wrap justify-between gap-2 border-t px-5 py-3 text-sm">
-							<span className="text-primary font-medium">
+						<div className="mt-auto flex flex-wrap justify-between gap-2 border-t border-white/6 pt-3 text-[0.75rem]">
+							<span className="text-primary">
 								{t('from', {
 									price: commissionMoney(
 										Math.min(
@@ -113,7 +109,7 @@ export function ArtistsView() {
 				size={12}
 				total={query.data?.total ?? 0}
 			/>
-		</section>
+		</div>
 	)
 }
 
@@ -121,7 +117,7 @@ export function ArtistView({ username }: { username: string }) {
 	const t = useTranslations('commissions')
 	const query = useQuery(queries.artist(username))
 	return (
-		<section className="mx-auto flex max-w-380 flex-col gap-6 px-4 pt-32 pb-12 md:px-8">
+		<div className="flex min-w-0 flex-col gap-7">
 			<CLink
 				className="text-primary w-fit px-0"
 				href="/artists"
@@ -146,15 +142,13 @@ export function ArtistView({ username }: { username: string }) {
 							username={query.data.user.username}
 							width={64}
 						/>
-						<div className="flex-col gap-2">
-							<h1
-								className={`${mtsExtended.className} text-2xl font-medium`}
-							>
+						<div className="flex min-w-0 flex-col gap-1.5">
+							<h1 className="text-[1.75rem] leading-tight font-semibold text-white">
 								{query.data.user.name ||
 									query.data.user.username}
 							</h1>
 							{query.data.description && (
-								<p className="text-muted-foreground max-w-2xl">
+								<p className="text-muted-foreground max-w-2xl font-mono text-[0.625rem] leading-relaxed">
 									{query.data.description}
 								</p>
 							)}
@@ -171,7 +165,7 @@ export function ArtistView({ username }: { username: string }) {
 						<div className="flex min-w-0 flex-col gap-5">
 							{query.data.portfolio?.length ? (
 								<>
-									<h2 className="text-xl font-semibold">
+									<h2 className="text-[0.8125rem] text-white">
 										{t('portfolio')}
 									</h2>
 									<ArtistPortfolio artist={query.data} />
@@ -207,6 +201,6 @@ export function ArtistView({ username }: { username: string }) {
 					</div>
 				</>
 			)}
-		</section>
+		</div>
 	)
 }

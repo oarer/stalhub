@@ -1,11 +1,11 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui'
+import { Card } from '@/components/ui'
 import { normalizeUnoFaction } from '@/features/uno'
-import { cn } from '@/lib/cn'
+import { cn } from '@/shared/lib/cn'
 import type { AwardNominee } from '@/types/awards.type'
 import { allianceColors } from '@/types/player.type'
 import { SocialLinks } from './SocialLinks'
@@ -28,17 +28,15 @@ export function AwardClanCard({
 	const factionColor = faction ? allianceColors[faction] : undefined
 
 	return (
-		<motion.article
+		<Card.Root
 			className={cn(
-				'flex h-full flex-col gap-2 rounded-xl border p-3 text-sm',
-				selected
-					? 'border-primary bg-primary/10'
-					: 'border-border bg-card'
+				'flex h-full flex-col gap-2 p-3 text-sm',
+				selected && 'border-primary bg-primary/10'
 			)}
 		>
 			<p className={cn('flex items-center gap-1', factionColor)}>
 				{nominee.clan_tag && <span>[{nominee.clan_tag}]</span>}
-				<span className="font-medium">
+				<span>
 					{nominee.clan_name ?? nominee.name}
 				</span>
 			</p>
@@ -67,7 +65,7 @@ export function AwardClanCard({
 				<Icon icon={selected ? 'lucide:check' : 'lucide:vote'} />
 				{selected ? t('alreadyVoted') : t('vote')}
 			</Button>
-		</motion.article>
+		</Card.Root>
 	)
 }
 

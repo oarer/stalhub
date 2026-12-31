@@ -2,8 +2,8 @@
 
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
-import { toast } from '@/components/ui/Toast'
+import { Button } from '@/components/ui'
+import { toast } from '@/components/ui'
 import { adminAwardsService } from '@/entities/admin'
 import { resolveImageUrl } from '@/lib/imageUrl'
 import type {

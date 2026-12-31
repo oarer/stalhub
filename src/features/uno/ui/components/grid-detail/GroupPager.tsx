@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Pagination } from '@/components/ui/Pagination'
+import { Pagination } from '@/components/ui'
 import type { UnoGridGroup } from '@/types/uno/uno.type'
 
 export function GroupPager({

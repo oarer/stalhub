@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/Button'
-import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/ui'
+import { Modal } from '@/components/ui'
 import { LoadoutEditorModal } from '@/features/me'
 import type { ClanGearEdit } from '../../hooks/useClanGearEdit'
 import { SQUAD_MAPS } from '../squads/squads.const'
@@ -40,10 +40,10 @@ export function GearEditModals({ controller }: { controller: ClanGearEdit }) {
 									}
 									variant="secondary"
 								>
-									<span className="truncate text-sm font-semibold">
+									<span className="truncate text-sm">
 										{target.squadName}
 									</span>
-									<span className="text-muted-foreground shrink-0 font-mono text-xs font-semibold">
+									<span className="text-muted-foreground shrink-0 font-mono text-xs">
 										{t(
 											SQUAD_MAPS.find(
 												(m) => m.value === target.map

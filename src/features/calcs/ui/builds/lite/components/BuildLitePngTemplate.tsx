@@ -3,6 +3,7 @@
 import type { useTranslations } from 'next-intl'
 import { forwardRef, useMemo } from 'react'
 import { unbounded } from '@/app/fonts'
+import { Card } from '@/components/ui'
 import type { SavedBuild } from '@/entities/build'
 import {
 	InfoColor,
@@ -31,6 +32,8 @@ type BuildLitePngTemplateProps = {
 	build: Build
 	consumables: Item[]
 	containers: Item[]
+	grenadeItems: Item[]
+	knifeItems: Item[]
 	currentBuild: SavedBuild | undefined
 	imageSources: Record<string, string>
 	items: Item[]
@@ -50,6 +53,8 @@ export const BuildLitePngTemplate = forwardRef<
 		consumables,
 		containers,
 		currentBuild,
+		grenadeItems,
+		knifeItems,
 		imageSources,
 		items,
 		locale,
@@ -105,6 +110,21 @@ export const BuildLitePngTemplate = forwardRef<
 		return [{ category, boostItem }]
 	})
 
+	const knifeItem = build.knife
+		? (knifeItems.find((item) => item.id === build.knife) ?? null)
+		: null
+	const grenadeItem = build.grenade
+		? (grenadeItems.find((item) => item.id === build.grenade) ?? null)
+		: null
+	const consumableSlots = [
+		...boosts.map(({ category, boostItem }) => ({
+			key: category,
+			item: boostItem,
+		})),
+		...(knifeItem ? [{ key: 'knife', item: knifeItem }] : []),
+		...(grenadeItem ? [{ key: 'grenade', item: grenadeItem }] : []),
+	]
+
 	const totalPrice = useMemo(
 		() =>
 			build.arts.reduce((sum, art) => {
@@ -124,7 +144,7 @@ export const BuildLitePngTemplate = forwardRef<
 	return (
 		<div className="dark bg-background w-7xl p-8 text-white" ref={ref}>
 			<h1
-				className={`${unbounded.className} text-primary text-2xl font-bold tracking-[3] uppercase`}
+				className={`${unbounded.className} text-primary text-2xl tracking-[3] uppercase`}
 			>
 				stalhub.dev
 			</h1>
@@ -135,25 +155,25 @@ export const BuildLitePngTemplate = forwardRef<
 					{buildName}
 				</h2>
 				<div className={`flex gap-3 text-right font-mono`}>
-					<div className="bg-card rounded-lg px-4 py-1">
-						<p className="text-foreground text-xs font-semibold">
+					<div className="border-border/70 bg-card rounded-2xl border px-4 py-1">
+						<p className="text-foreground text-xs">
 							{t('build.stats.prime')}
 						</p>
-						<p className="text-primary text-lg font-bold">
+						<p className="text-primary text-lg">
 							{prime}
 						</p>
 					</div>
-					<div className="bg-card rounded-lg px-4 py-1">
-						<p className="text-foreground text-xs font-semibold">
+					<div className="border-border/70 bg-card rounded-2xl border px-4 py-1">
+						<p className="text-foreground text-xs">
 							{t('build.stats.regen')}
 						</p>
-						<p className="text-primary text-lg font-bold">{hps}%</p>
+						<p className="text-primary text-lg">{hps}%</p>
 					</div>
-					<div className="bg-card rounded-lg px-4 py-1">
-						<p className="text-foreground text-xs font-semibold">
+					<div className="border-border/70 bg-card rounded-2xl border px-4 py-1">
+						<p className="text-foreground text-xs">
 							{t('build.stats.stopping')}
 						</p>
-						<p className="text-primary text-lg font-bold">
+						<p className="text-primary text-lg">
 							{stopping}%
 						</p>
 					</div>
@@ -162,9 +182,9 @@ export const BuildLitePngTemplate = forwardRef<
 
 			<div className="grid grid-cols-[40%_1fr] gap-8">
 				<div className="space-y-5">
-					<section className="bg-card ring-primary/50 flex flex-col gap-4 rounded-lg p-5 ring-2">
+					<Card.Root className="flex flex-col gap-4 p-5">
 						<h1
-							className={`${unbounded.className} text-md font-bold tracking-widest uppercase`}
+							className={`${unbounded.className} text-md tracking-widest uppercase`}
 						>
 							{t('build.artifacts')}
 						</h1>
@@ -198,7 +218,7 @@ export const BuildLitePngTemplate = forwardRef<
 
 									return (
 										<div
-											className="border-primary/50 bg-card/40 flex items-center gap-3 rounded-lg border px-2 py-1.5"
+											className="border-border/70 bg-card/40 flex items-center gap-3 rounded-2xl border px-2 py-1.5"
 											key={`${index}-${instanceId ?? 'empty'}`}
 										>
 											{item ? (
@@ -218,7 +238,7 @@ export const BuildLitePngTemplate = forwardRef<
 														}
 													/>
 													<p
-														className="truncate text-sm font-semibold"
+														className="truncate text-sm"
 														style={{
 															color,
 														}}
@@ -226,7 +246,7 @@ export const BuildLitePngTemplate = forwardRef<
 														{itemName}
 													</p>
 													<p
-														className={`font-mono text-sm font-semibold`}
+														className={`font-mono text-sm`}
 														style={{ color }}
 													>
 														{art?.potential
@@ -235,7 +255,7 @@ export const BuildLitePngTemplate = forwardRef<
 														{art?.percent}%
 													</p>
 													<p
-														className={`text-primary ml-auto font-mono text-sm font-bold`}
+														className={`text-primary ml-auto font-mono text-sm`}
 													>
 														{price?.source ===
 														'estimate'
@@ -247,7 +267,7 @@ export const BuildLitePngTemplate = forwardRef<
 													</p>
 												</>
 											) : (
-												<p className="text-foreground/70 py-1.5 text-sm font-bold">
+												<p className="text-foreground/70 py-1.5 text-sm">
 													{t('build.empty_slot')}
 												</p>
 											)}
@@ -282,7 +302,7 @@ export const BuildLitePngTemplate = forwardRef<
 									src={imageSources[containerItem.id]}
 								/>
 								<p
-									className="text-sm font-semibold"
+									className="text-sm"
 									style={{ color: containerColor }}
 								>
 									{containerName}
@@ -294,22 +314,22 @@ export const BuildLitePngTemplate = forwardRef<
 							</p>
 						)}
 						{totalPrice > 0 && (
-							<div className="bg-card flex items-center justify-between rounded-lg px-4 py-1">
-								<p className="text-foreground text-xs font-semibold">
+							<div className="border-border/70 bg-card flex items-center justify-between rounded-2xl border px-4 py-1">
+								<p className="text-foreground text-xs">
 									{t('build.price_total')}
 								</p>
 								<p
-									className={`text-primary font-mono text-lg font-bold`}
+									className={`text-primary font-mono text-lg`}
 								>
 									{formatArtPrice(totalPrice)}
 								</p>
 							</div>
 						)}
-					</section>
+					</Card.Root>
 
-					<section className="bg-card ring-primary/50 flex flex-col gap-4 rounded-lg p-5 ring-2">
+					<Card.Root className="flex flex-col gap-4 p-5">
 						<h1
-							className={`${unbounded.className} text-md font-bold tracking-widest uppercase`}
+							className={`${unbounded.className} text-md tracking-widest uppercase`}
 						>
 							{t('build.armor')}
 						</h1>
@@ -328,62 +348,62 @@ export const BuildLitePngTemplate = forwardRef<
 									/>
 									<div>
 										<p
-											className="max-w-75 truncate text-lg font-bold"
+											className="max-w-75 truncate text-lg"
 											style={{ color: armorColor }}
 										>
 											{armorName}
 										</p>
-										<p className="text-foreground text-sm font-semibold">
+										<p className="text-foreground text-sm">
 											{t('build.sharpening')}: +
 											{build.armor.level}
 										</p>
 									</div>
 								</>
 							) : (
-								<p className="text-muted-foreground text-sm font-semibold">
+								<p className="text-muted-foreground text-sm">
 									{t('build.no_armor')}
 								</p>
 							)}
 						</div>
-					</section>
-					{boosts.length > 0 && (
-						<section className="bg-card ring-primary/50 flex flex-col gap-4 rounded-lg p-5 ring-2">
+					</Card.Root>
+					{consumableSlots.length > 0 && (
+						<Card.Root className="flex flex-col gap-4 p-5">
 							<h1
-								className={`${unbounded.className} text-md font-bold tracking-widest uppercase`}
+								className={`${unbounded.className} text-md tracking-widest uppercase`}
 							>
 								{t('build.consumables')}
 							</h1>
 
-							<div className="grid grid-cols-6 gap-2">
-								{boosts.map(({ category, boostItem }) => (
+							<div className="grid grid-cols-4 gap-2">
+								{consumableSlots.map(({ key, item }) => (
 									<div
-										className="bg-card flex size-14 items-center justify-center rounded-lg"
-										key={category}
+										className="border-border/70 bg-card flex size-14 items-center justify-center rounded-2xl border"
+										key={key}
 									>
 										<img
 											alt={messageToString(
-												boostItem.name,
+												item.name,
 												locale
 											)}
 											className="size-10 object-contain"
 											decoding="sync"
 											loading="eager"
-											src={imageSources[boostItem.id]}
+											src={imageSources[item.id]}
 										/>
 									</div>
 								))}
 							</div>
-						</section>
+						</Card.Root>
 					)}
 				</div>
 
-				<section className="bg-card ring-primary/50 flex flex-col gap-4 rounded-lg p-5 ring-2">
+						<Card.Root className="flex flex-col gap-4 p-5">
 					<h1
-						className={`${unbounded.className} text-md font-bold tracking-widest uppercase`}
+						className={`${unbounded.className} text-md tracking-widest uppercase`}
 					>
 						{t('build.stats.title')}
 					</h1>
-					<div className="text-foreground flex flex-col gap-1 text-sm font-semibold">
+					<div className="text-foreground flex flex-col gap-1 text-sm">
 						{sortedStats.length === 0 ? (
 							<p className="text-muted-foreground">
 								{t('build.stats.no_stats')}
@@ -394,7 +414,7 @@ export const BuildLitePngTemplate = forwardRef<
 									className="flex flex-col gap-1"
 									key={group.key}
 								>
-									<p className="border-primary text-muted-foreground border-b pb-1 text-xs font-semibold tracking-wider uppercase">
+									<p className="border-border/70 text-muted-foreground border-b pb-1 text-xs tracking-wider uppercase">
 										{t(
 											`build.stats.categories.${group.key}`
 										)}
@@ -411,7 +431,7 @@ export const BuildLitePngTemplate = forwardRef<
 							))
 						)}
 					</div>
-				</section>
+						</Card.Root>
 			</div>
 		</div>
 	)
